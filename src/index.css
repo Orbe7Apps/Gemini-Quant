@@ -49,15 +49,19 @@ body {
 @keyframes gqSheetIn { from { opacity: 0.4; transform: translateY(100%); } to { opacity: 1; transform: translateY(0); } }
 @keyframes gqGlowPulse { 0%, 100% { box-shadow: 0 0 12px rgba(0, 200, 255, 0.22); } 50% { box-shadow: 0 0 22px rgba(0, 200, 255, 0.48); } }
 @keyframes gqBarGrow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes gqShimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+@keyframes gqScan { 0% { transform: translateX(-100%); } 100% { transform: translateX(250%); } }
 
 .gq-fade-up { animation: gqFadeUp 0.32s cubic-bezier(0.22, 1, 0.36, 1) both; }
 .gq-modal-in { animation: gqModalIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both; }
 .gq-sheet-in { animation: gqSheetIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) both; }
 .gq-pulse-glow { animation: gqGlowPulse 3s ease-in-out infinite; }
 .gq-bar-grow { transform-origin: left center; animation: gqBarGrow 0.65s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.gq-skeleton { background: linear-gradient(90deg, rgba(14, 31, 48, 0.85) 25%, rgba(0, 200, 255, 0.14) 50%, rgba(14, 31, 48, 0.85) 75%); background-size: 200% 100%; animation: gqShimmer 1.35s ease-in-out infinite; }
+.gq-scan-bar { animation: gqScan 1.4s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
 
 @media (prefers-reduced-motion: reduce) {
-  .gq-fade-up, .gq-modal-in, .gq-sheet-in, .gq-pulse-glow, .gq-bar-grow { animation: none !important; }
+  .gq-fade-up, .gq-modal-in, .gq-sheet-in, .gq-pulse-glow, .gq-bar-grow, .gq-skeleton, .gq-scan-bar { animation: none !important; }
   .gq-card-hover:hover { transform: none !important; }
 }
 
