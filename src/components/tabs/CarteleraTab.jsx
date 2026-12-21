@@ -114,22 +114,17 @@ export function CarteleraTab({ cartelera, onSelectMatch }) {
 
   return (
     <div className="mx-auto max-w-4xl space-y-4">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <div className="flex flex-wrap items-center gap-2">
-            <h2 className="text-lg font-extrabold uppercase tracking-wide text-white sm:text-xl">
-              Cartelera Oficial del Día (VET)
-            </h2>
-            {liveCount > 0 && (
-              <span className="inline-flex items-center gap-1 rounded-full border border-[#00C8FF]/45 bg-[#00C8FF]/15 px-2.5 py-0.5 text-[10px] font-extrabold uppercase text-[#38BDF8]">
-                <Radio className="h-3 w-3 animate-pulse" />
-                {liveCount} en vivo
-              </span>
-            )}
-          </div>
-          <p className="text-xs text-slate-400">
-            Estado y marcadores sincronizados en vivo con ESPN cada 60s.
-          </p>
+      <div className="flex flex-col items-center gap-2.5 text-center sm:flex-row sm:items-center sm:justify-between sm:text-left">
+        <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-start">
+          <h2 className="text-lg font-extrabold uppercase tracking-wide text-white sm:text-xl">
+            Cartelera Oficial del Día (VET)
+          </h2>
+          {liveCount > 0 && (
+            <span className="inline-flex items-center gap-1 rounded-full border border-[#00C8FF]/45 bg-[#00C8FF]/15 px-2.5 py-0.5 text-[10px] font-extrabold uppercase text-[#38BDF8]">
+              <Radio className="h-3 w-3 animate-pulse" />
+              {liveCount} en vivo
+            </span>
+          )}
         </div>
 
         <div className="flex w-full flex-nowrap items-center justify-center gap-1.5 sm:w-auto sm:justify-end sm:gap-2">
