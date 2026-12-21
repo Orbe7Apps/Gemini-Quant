@@ -207,25 +207,25 @@ export function ParleySonadorTab({ sonador, sonadorCombinado, bankroll, trampaId
       {/* Parley Combinado Aparte (SGP · Alto Riesgo) */}
       <div className="pt-4 space-y-3 border-t border-slate-700/50">
         <div className="flex flex-col items-center gap-2.5 text-center sm:flex-row sm:items-center sm:justify-between sm:text-left">
-          <div className="flex items-center justify-center gap-2 sm:justify-start">
-            <Flame className="h-5 w-5 text-amber-400 shrink-0" />
-            <div>
-              <h3 className="text-base font-extrabold uppercase tracking-wide text-white sm:text-lg">
+          <div>
+            <h3 className="flex items-center justify-center gap-1.5 text-base font-extrabold uppercase tracking-wide text-white sm:justify-start sm:text-lg">
+              <Flame className="h-4.5 w-4.5 text-amber-400 shrink-0" />
+              <span>
                 Parley <span className="text-rose-400">Combinado</span> (Alto Riesgo)
-              </h3>
-              <p className="text-xs text-slate-400">
-                {comboSels.length > 0 ? (
-                  <>
-                    Prob. conjunta:{' '}
-                    <strong className="font-mono-num text-rose-300">
-                      {formatPct(comboProbConjunta)}
-                    </strong>
-                  </>
-                ) : (
-                  'Pendiente del próximo ciclo automático'
-                )}
-              </p>
-            </div>
+              </span>
+            </h3>
+            <p className="text-xs text-slate-400">
+              {comboSels.length > 0 ? (
+                <>
+                  Prob. conjunta:{' '}
+                  <strong className="font-mono-num text-rose-300">
+                    {formatPct(comboProbConjunta)}
+                  </strong>
+                </>
+              ) : (
+                'Pendiente del próximo ciclo automático'
+              )}
+            </p>
           </div>
 
           <div className="rounded-full border border-[#F43F5E]/50 bg-[#F43F5E]/15 px-3.5 py-1 font-mono-num text-xs font-extrabold text-rose-200 whitespace-nowrap">
