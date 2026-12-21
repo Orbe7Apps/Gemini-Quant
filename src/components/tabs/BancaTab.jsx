@@ -65,19 +65,17 @@ export function BancaTab({ bankroll, modoExposicion, onModoChange }) {
   }, [cuotaA, cuotaB, probReal])
 
   return (
-    <div className="grid gap-4 lg:grid-cols-2">
-      <section className="gq-card rounded-2xl p-4 sm:p-5">
+    <div className="grid min-w-0 gap-4 lg:grid-cols-2">
+      <section className="gq-card min-w-0 overflow-hidden rounded-2xl p-3.5 sm:p-5">
         <div className="flex flex-col items-center gap-2.5 text-center sm:flex-row sm:items-center sm:justify-between sm:text-left">
-          <div className="flex items-center justify-center gap-2 min-w-0 sm:justify-start">
-            <PieChart className="h-5 w-5 shrink-0 text-[#00C8FF]" />
-            <div className="min-w-0">
-              <h2 className="whitespace-nowrap text-base font-extrabold text-white">
-                Asignación de Bankroll
-              </h2>
-              <p className="whitespace-nowrap text-xs text-slate-400">
-                1 U = <span className="font-mono-num text-[#00C8FF] font-semibold">{formatBs(unit)}</span>
-              </p>
-            </div>
+          <div className="min-w-0">
+            <h2 className="flex items-center justify-center gap-2 whitespace-nowrap text-base font-extrabold text-white sm:justify-start">
+              <PieChart className="h-4.5 w-4.5 shrink-0 text-[#00C8FF]" />
+              <span>Asignación de Bankroll</span>
+            </h2>
+            <p className="whitespace-nowrap text-xs text-slate-400">
+              1 U = <span className="font-mono-num text-[#00C8FF] font-semibold">{formatBs(unit)}</span>
+            </p>
           </div>
 
           <div className="inline-flex w-fit flex-nowrap self-center rounded-xl border border-slate-700 bg-[#0A1624] p-1 sm:self-auto">
@@ -131,17 +129,15 @@ export function BancaTab({ bankroll, modoExposicion, onModoChange }) {
         </div>
       </section>
 
-      <section className="gq-card rounded-2xl p-5">
-        <div className="flex items-center gap-2">
-          <Calculator className="h-5 w-5 text-[#00C8FF]" />
-          <div>
-            <h2 className="text-base font-extrabold text-white">
-              Calculadora Vig y Valor Esperado (+EV)
-            </h2>
-            <p className="text-xs text-slate-400">
-              Convierte cuotas americanas (+/-) a probabilidad implícita y elimina el margen.
-            </p>
-          </div>
+      <section className="gq-card min-w-0 overflow-hidden rounded-2xl p-3.5 sm:p-5">
+        <div className="flex flex-col items-center text-center sm:items-start sm:text-left">
+          <h2 className="flex items-center justify-center gap-2 text-base font-extrabold text-white sm:justify-start">
+            <Calculator className="h-4.5 w-4.5 shrink-0 text-[#00C8FF]" />
+            <span>Calculadora Vig y Valor (+EV)</span>
+          </h2>
+          <p className="text-xs text-slate-400">
+            Convierte cuotas americanas (+/-) a probabilidad implícita sin margen.
+          </p>
         </div>
 
         <div className="mt-4 grid gap-3 sm:grid-cols-3">
