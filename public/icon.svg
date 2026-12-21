@@ -23,7 +23,7 @@
   <g transform="translate(256 256) scale(6.2) translate(-32 -32)">
     <polygon points="32,3 57,17.5 57,46.5 32,61 7,46.5 7,17.5" fill="url(#prismFill)" stroke="url(#prismStroke)" stroke-width="2.9" stroke-linejoin="round" />
     <path d="M32 3L32 23M32 3L16 25M32 3L48 25M7 17.5L16 25M57 17.5L48 25M16 25L32 23L48 25M16 25L19 44L32 61M48 25L45 44L32 61M32 23L32 61M7 46.5L19 44M57 46.5L45 44M16 25L32 41L48 25" stroke="#67E8F9" stroke-opacity="0.78" stroke-width="1.5" stroke-linejoin="round" />
-    <polygon points="32,16 44,28 32,48 20,28" fill="#00C8FF" fillOpacity="0.16" />
+    <polygon points="32,16 44,28 32,48 20,28" fill="#00C8FF" fill-opacity="0.16" />
     <circle cx="32" cy="23" r="2.3" fill="#E0F2FE" />
   </g>
 </svg>
