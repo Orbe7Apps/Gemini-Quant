@@ -67,8 +67,8 @@ export function BancaTab({ bankroll, modoExposicion, onModoChange }) {
   return (
     <div className="grid gap-4 lg:grid-cols-2">
       <section className="gq-card rounded-2xl p-4 sm:p-5">
-        <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-2 min-w-0">
+        <div className="flex flex-col items-center gap-2.5 text-center sm:flex-row sm:items-center sm:justify-between sm:text-left">
+          <div className="flex items-center justify-center gap-2 min-w-0 sm:justify-start">
             <PieChart className="h-5 w-5 shrink-0 text-[#00C8FF]" />
             <div className="min-w-0">
               <h2 className="whitespace-nowrap text-base font-extrabold text-white">
@@ -80,7 +80,7 @@ export function BancaTab({ bankroll, modoExposicion, onModoChange }) {
             </div>
           </div>
 
-          <div className="inline-flex w-fit flex-nowrap rounded-xl border border-slate-700 bg-[#0A1624] p-1">
+          <div className="inline-flex w-fit flex-nowrap self-center rounded-xl border border-slate-700 bg-[#0A1624] p-1 sm:self-auto">
             <button
               onClick={() => onModoChange('unico')}
               className={`whitespace-nowrap rounded-lg px-2.5 py-1 text-[11px] font-semibold transition sm:text-xs ${
@@ -129,12 +129,6 @@ export function BancaTab({ bankroll, modoExposicion, onModoChange }) {
             </div>
           </div>
         </div>
-
-        <p className="mt-3 text-[11px] text-slate-400">
-          Cambiar el modo aquí también ajusta automáticamente las unidades mostradas en las pestañas{' '}
-          <strong className="text-slate-200">Fútbol Europeo</strong> y{' '}
-          <strong className="text-slate-200">NBA</strong>.
-        </p>
       </section>
 
       <section className="gq-card rounded-2xl p-5">
