@@ -14,7 +14,9 @@
   --color-gq-purple-light: #9333EA;
 }
 
-:root { color-scheme: dark; }
+:root { color-scheme: dark; -webkit-text-size-adjust: 100%; }
+html, body { touch-action: manipulation; overscroll-behavior-y: none; }
+button, a, input, select { touch-action: manipulation; }
 
 body {
   font-family: var(--font-sans);
