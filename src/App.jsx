@@ -100,6 +100,10 @@ export default function App() {
     fetchJornada()
   }, [fetchJornada])
 
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'auto' })
+  }, [activeTab])
+
   const trampaIds = useMemo(() => {
     const ids = new Set()
     if (!data) return ids
