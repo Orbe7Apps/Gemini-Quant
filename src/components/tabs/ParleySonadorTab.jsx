@@ -103,18 +103,18 @@ export function ParleySonadorTab({ sonador, sonadorCombinado, bankroll, trampaId
 
   return (
     <div className="mx-auto max-w-4xl space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex flex-col items-center gap-2.5 text-center sm:flex-row sm:items-center sm:justify-between sm:text-left">
         <div>
           <h2 className="text-lg font-extrabold uppercase tracking-wide text-white sm:text-xl">
             Parley <span className="text-[#00C8FF]">Soñador</span>
           </h2>
           <p className="text-xs text-slate-400">
-            Probabilidad conjunta real:{' '}
+            Probabilidad conjunta:{' '}
             <strong className="font-mono-num text-[#38BDF8]">{formatPct(probConjunta)}</strong>
           </p>
         </div>
 
-        <div className="gq-pill-glow rounded-full px-4 py-1.5 font-mono-num text-xs font-extrabold text-white">
+        <div className="gq-pill-glow rounded-full px-4 py-1.5 font-mono-num text-xs font-extrabold text-white whitespace-nowrap">
           {units.toFixed(2)} U · {formatBs(montoBs)}
         </div>
       </div>
@@ -204,23 +204,16 @@ export function ParleySonadorTab({ sonador, sonadorCombinado, bankroll, trampaId
         ))}
       </div>
 
-      {/* Cintillo inferior discreto */}
-      <div className="rounded-xl border border-slate-700/60 bg-[#0B1826]/90 px-4 py-2.5 text-center font-mono-num text-[11px] font-semibold uppercase tracking-wide text-slate-300">
-        MONTO MÍNIMO: {units.toFixed(2)} U ({formatBs(montoBs)}) · {sonador.selecciones.length} SELECCIONES ·{' '}
-        {hasTrampaConflict ? 'REVISAR CONFLICTO TRAMPA' : 'CERO PARTIDOS TRAMPA'}
-      </div>
-
       {/* Parley Combinado Aparte (SGP · Alto Riesgo) */}
       <div className="pt-4 space-y-3 border-t border-slate-700/50">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2">
+        <div className="flex flex-col items-center gap-2.5 text-center sm:flex-row sm:items-center sm:justify-between sm:text-left">
+          <div className="flex items-center justify-center gap-2 sm:justify-start">
             <Flame className="h-5 w-5 text-amber-400 shrink-0" />
             <div>
               <h3 className="text-base font-extrabold uppercase tracking-wide text-white sm:text-lg">
                 Parley <span className="text-rose-400">Combinado</span> (Alto Riesgo)
               </h3>
               <p className="text-xs text-slate-400">
-                Boleto aparte · 2+ jugadas por partido y más encuentros ·{' '}
                 {comboSels.length > 0 ? (
                   <>
                     Prob. conjunta:{' '}
