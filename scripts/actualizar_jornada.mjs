@@ -111,17 +111,37 @@ async function fetchMatchSummaryContext(match, yesterdayNbaTeams) {
     const ultimos5 = (j.lastFiveGames || []).map((e) => ({ equipo: e.team?.shortDisplayName || e.team?.displayName || 'Equipo', juegos: (e.events || []).slice(0, 5).map((ev) => `${ev.gameResult || '?'}:${ev.score || ''}`) })).filter((g) => g.juegos.length > 0)
     const pc = j.pickcenter?.[0] || null
     const lineaMercado = pc ? { proveedor: pc.provider?.name || 'Referencia', detalle: pc.details || null, spread: pc.spread ?? null, overUnder: pc.overUnder ?? null, overOdds: pc.overOdds ?? null, underOdds: pc.underOdds ?? null } : null
+    const splitsLocal = (homeH?.record || []).map((r) => `${r.type || 'gen'}:${r.summary}`).filter(Boolean)
+    const splitsVisita = (awayH?.record || []).map((r) => `${r.type || 'gen'}:${r.summary}`).filter(Boolean)
+    const lideres = (j.leaders || []).map((g) => ({ equipo: g.team?.shortDisplayName || g.team?.displayName || 'Equipo', top: (g.leaders || []).slice(0, 2).map((cat) => { const top = cat.leaders?.[0]; return `${cat.displayName || cat.name}: ${top?.athlete?.shortName || top?.athlete?.displayName || '—'} (${top?.displayValue || ''})` }) })).filter((g) => g.top.length > 0)
     return {
-      formaLocal: homeH?.form || null, formaVisita: awayH?.form || null, predictor, lineaMercado,
+      formaLocal: homeH?.form || null, formaVisita: awayH?.form || null, splitsLocal, splitsVisita, predictor, lineaMercado,
       b2bLocal: match.deporte === 'nba' ? Boolean(yesterdayNbaTeams?.has(match.local.corto.toUpperCase())) : undefined,
       b2bVisita: match.deporte === 'nba' ? Boolean(yesterdayNbaTeams?.has(match.visitante.corto.toUpperCase())) : undefined,
       tablaLocal: extractStandingSummary(j.standings, homeH?.id, match.local.corto), tablaVisita: extractStandingSummary(j.standings, awayH?.id, match.visitante.corto),
-      statsLocal: pickStats(homeH, match.local.corto), statsVisita: pickStats(awayH, match.visitante.corto), bajas, ultimos5,
+      statsLocal: pickStats(homeH, match.local.corto), statsVisita: pickStats(awayH, match.visitante.corto), lideres, bajas, ultimos5,
     }
   } catch { return null }
 }
 
-const SYSTEM_INSTRUCTION = `Eres Gemini Quant, un motor profesional de análisis cuantitativo deportivo. Recibirás la cartelera REAL del día (Fútbol exclusivamente europeo y NBA) con récords, localía, forma reciente, últimos 5, estadísticas de temporada, líneas de referencia ("lineaMercado": spread/overUnder), bandera B2B (NBA), tabla, bajas y predictor de ESPN. Responde EXCLUSIVAMENTE con JSON válido siguiendo el Manual Maestro:\n1. SOLO usa partidos con "estado": "pre-partido" y "id" existente.\n2. Fundamenta cada "nota" y "motivo" en datos reales recibidos.\n3. Veto al -1.5 en fútbol (prefiere 1X, X2, DNB, Gana + Más de 1.5 goles o Más de 1.5 goles). En NBA, si |spread| > 9.5 prioriza 1H y penaliza equipos en B2B.\n4. Ningún partido en "trampa" puede aparecer en Doble Segura, Combinadas ni Parley Soñador.\n5. No inventes partidos, lesiones ni horarios.`.trim()
+const SYSTEM_INSTRUCTION = `
+Eres Gemini Quant, un analista cuantitativo deportivo de élite.
+Recibirás la cartelera REAL del día (Fútbol exclusivamente europeo y NBA) con récords, splits local/visita, posición en tabla, forma reciente, últimos 5 juegos, estadísticas de temporada, líderes clave, líneas de referencia ("lineaMercado": spread/overUnder/cuotas), bandera exacta B2B (NBA), bajas/lesiones reportadas y proyección pre-partido de ESPN.
+
+Responde EXCLUSIVAMENTE con un objeto JSON válido (sin markdown ni texto extra), aplicando el Manual Maestro con máximo rigor:
+
+1. SOLO usa partidos con "estado": "pre-partido" y cuyo "id" exista en la lista recibida.
+2. En CADA "nota" (2 frases concisas, estilo analista profesional), cita al menos 2–3 datos REALES recibidos: splits/récord local vs visita, tabla, goles/puntos por juego, últimos 5, bajas de figuras, B2B o spread/total de DraftKings. No escribas frases genéricas.
+3. Checklist Anti-Escudo obligatorio:
+   - Veto al -1.5 en fútbol: prefiere "Gana + Más de 1.5 goles", "1X", "X2", "DNB", "Más de 1.5 goles" o "BTTS" (solo si ambos cuentan con sus referentes ofensivos).
+   - Local cubriendo empate = "1X". Visitante cubriendo empate = "X2" o "DNB".
+   - En NBA, si |spread| > 9.5 o hay riesgo de garbage time / desgaste B2B, prioriza líneas "1H" (1ra Mitad).
+   - Penaliza equipos NBA en "B2B" (especialmente visitantes) y revisa siempre las bajas de líderes clave antes de fijar probabilidad.
+   - Marca en "trampa" los partidos con doble B2B, bajas de estrellas decisivas, alta paridad táctica o racha muy volátil, y explica en "motivo" exactamente qué factor de riesgo lo descarta.
+4. Coherencia absoluta: ningún partido marcado en "trampa" puede aparecer en Doble Segura, Combinada 1, Combinada 2 ni Parley Soñador.
+5. Estructura de probabilidades realistas (45–86%) e incluye en el campo raíz "notaOperativa" un resumen táctico corto (1–2 líneas) de la jornada de hoy.
+6. No inventes partidos, estadísticas, lesiones ni horarios.
+`.trim()
 
 function extractJson(text) {
   const cleaned = text.replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/```\s*$/i, '').trim()
@@ -168,7 +188,7 @@ async function run() {
     if (extra?.lineaMercado?.detalle || extra?.lineaMercado?.overUnder) p.linea = [extra.lineaMercado.detalle, extra.lineaMercado.overUnder ? `O/U ${extra.lineaMercado.overUnder}` : null].filter(Boolean).join(' · ')
     return { id: p.id, deporte: p.deporte, liga: p.liga, horaVet: p.horaVet, local: p.local.nombre, visitante: p.visitante.nombre, recordLocal: p.localRecord, recordVisitante: p.visitanteRecord, ...(extra || {}) }
   }))
-  const userPrompt = `Fecha VET: ${clock.fecha} · Hora: ${clock.horaVet}\nCiclo: ${clock.ciclo}\n\nPartidos REALES pre-partido:\n${JSON.stringify(compactMatches, null, 2)}\n\nDevuelve JSON con futbol ({dobleSegura,combinada1,combinada2,trampa}), nba ({dobleSegura,combinada1,combinada2,trampa}) y parleySonador ({selecciones}). Parley Soñador: 5 a 7 patas sin partidos trampa.`
+  const userPrompt = `Fecha VET: ${clock.fecha} · Hora: ${clock.horaVet}\nCiclo: ${clock.ciclo}\n\nPartidos REALES pre-partido:\n${JSON.stringify(compactMatches, null, 2)}\n\nDevuelve JSON con notaOperativa, futbol ({dobleSegura,combinada1,combinada2,trampa}), nba ({dobleSegura,combinada1,combinada2,trampa}) y parleySonador ({selecciones}). Parley Soñador: 5 a 7 patas sin partidos trampa.`
   const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(MODEL)}:generateContent?key=${encodeURIComponent(API_KEY)}`
   let res
   for (let attempt = 1; attempt <= 3; attempt++) {
@@ -180,7 +200,8 @@ async function run() {
   const payload = await res.json()
   const text = payload?.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('\n') || ''
   if (!text) throw new Error('Gemini devolvió una respuesta vacía.')
-  const sanitized = sanitizeOutput(extractJson(text), cartelera)
+  const parsed = extractJson(text)
+  const sanitized = sanitizeOutput(parsed, cartelera)
 
   let calibracion = previousData?.calibracion || { aciertoPorMercado: [], radarDeportes: [], evolucionBankroll: [], auditorias: [] }
   let historial = await loadHistorial()
@@ -188,7 +209,7 @@ async function run() {
   const auditRes = await auditarPendientes({ historial, calibracion, feeds: FEEDS, fechaHoy: clock.fecha, apiKey: API_KEY, model: MODEL })
   historial = auditRes.historial; calibracion = auditRes.calibracion
 
-  const finalData = { actualizadoEn: clock.nowIso, jornada: clock.fecha, cicloActual: clock.ciclo, modoExposicion: 'dividida', notaOperativa: `Cartelera real obtenida de ESPN y analizada con ${MODEL}.`, cartelera: cartelera.map(({ horaUtc, localRecord, visitanteRecord, ...rest }) => rest), futbol: sanitized.futbol, nba: sanitized.nba, parleySonador: sanitized.parleySonador, calibracion }
+  const finalData = { actualizadoEn: clock.nowIso, jornada: clock.fecha, cicloActual: clock.ciclo, modoExposicion: 'dividida', notaOperativa: parsed.notaOperativa || `Cartelera real obtenida de ESPN y analizada con ${MODEL} bajo el Manual Maestro.`, cartelera: cartelera.map(({ horaUtc, localRecord, visitanteRecord, ...rest }) => rest), futbol: sanitized.futbol, nba: sanitized.nba, parleySonador: sanitized.parleySonador, calibracion }
   historial = registrarBoletosJornada(historial, finalData)
   await saveHistorial(historial)
   await fs.mkdir(path.dirname(OUTPUT_PATH), { recursive: true })
