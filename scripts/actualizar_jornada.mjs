@@ -48,9 +48,9 @@ function getVenezuelaClock() {
   })
   const parts = Object.fromEntries(formatter.formatToParts(now).map((p) => [p.type, p.value]))
   const hora = Number(parts.hour)
-  let ciclo = 'Estudio inicial (6:00 AM VET)'
-  if (hora >= 9 && hora < 14) ciclo = 'Validación de onces Fútbol Europeo (10:00 AM VET)'
-  else if (hora >= 14 && hora < 20) ciclo = 'Parte médico vespertino NBA (4:30 PM VET)'
+  let ciclo = 'Estudio inicial y auditoría (7:00 AM VET)'
+  if (hora >= 11 && hora < 15) ciclo = 'Revisión previa Fútbol Europeo (12:00 PM VET)'
+  else if (hora >= 15 && hora < 20) ciclo = 'Parte médico vespertino NBA (4:30 PM VET)'
   else if (hora >= 20 || hora < 4) ciclo = 'Auditoría post-jornada y calibración (9:00 PM VET)'
 
   return {
