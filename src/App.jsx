@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback, useMemo } from 'react'
-import { Calendar, Trophy, Dribbble, Sparkles, Calculator, BarChart3, BookOpen, CalendarClock, CheckCheck, Info } from 'lucide-react'
+import { Calendar, Dribbble, Sparkles, Calculator, BarChart3, BookOpen, CalendarClock, CheckCheck, Info } from 'lucide-react'
+import { SoccerBallIcon } from './components/Icons'
 import { Header } from './components/Header'
 import { MobileNav } from './components/MobileNav'
 import { SportTicketsView } from './components/TicketSection'
@@ -17,7 +18,7 @@ const MODO_KEY = 'gemini_quant_modo_v1'
 
 const TABS = [
   { id: 'cartelera', label: 'Cartelera (VET)', icon: Calendar },
-  { id: 'futbol', label: 'Fútbol Europeo', icon: Trophy },
+  { id: 'futbol', label: 'Fútbol Europeo', icon: SoccerBallIcon },
   { id: 'nba', label: 'NBA (Basket)', icon: Dribbble },
   { id: 'sonador', label: 'Parley Soñador', icon: Sparkles },
   { id: 'resultados', label: 'Resultados', icon: CheckCheck },
@@ -70,7 +71,7 @@ export default function App() {
     <div className="min-h-screen flex flex-col">
       <Header bankroll={bankroll} onBankrollChange={handleBankrollChange} onReload={fetchJornada} loading={loading} actualizadoEn={data?.actualizadoEn} activeTab={activeTab} />
       <nav className="hidden border-b border-slate-800/80 bg-[#0A1624]/80 md:block">
-        <div className="gq-scrollbar mx-auto flex max-w-7xl gap-1.5 overflow-x-auto px-4 py-2.5 sm:px-6">
+        <div className="gq-scrollbar mx-auto flex max-w-7xl justify-center gap-1.5 overflow-x-auto px-4 py-2.5 sm:px-6">
           {TABS.map((tab) => {
             const Icon = tab.icon; const active = activeTab === tab.id; const isSonador = tab.id === 'sonador'
             return (
