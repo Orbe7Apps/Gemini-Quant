@@ -132,7 +132,7 @@ export function CarteleraTab({ cartelera, onSelectMatch }) {
           </p>
         </div>
 
-        <div className="flex flex-nowrap items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar">
+        <div className="flex w-full flex-nowrap items-center justify-center gap-1.5 overflow-x-auto no-scrollbar sm:w-auto sm:justify-end sm:gap-2">
           <div className="inline-flex shrink-0 rounded-xl border border-slate-700/80 bg-[#0E1F30] p-0.5 sm:p-1">
             {[
               { id: 'todos', label: 'Todos' },
