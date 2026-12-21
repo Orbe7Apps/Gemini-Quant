@@ -6,6 +6,8 @@ import { formatBs } from '../../utils/format'
 const FILTERS = ['Todos', 'Fútbol', 'NBA', 'LVBP']
 const SPORT_COLORS = { Fútbol: '#00C8FF', NBA: '#22C55E', LVBP: '#F59E0B' }
 const tooltipStyle = { backgroundColor: '#07131F', border: '1px solid rgba(0, 200, 255, 0.45)', borderRadius: '12px', color: '#F1F5F9', fontSize: '12px', boxShadow: '0 10px 28px rgba(0,0,0,0.48)' }
+const tooltipItemStyle = { color: '#F1F5F9', fontWeight: 600 }
+const tooltipLabelStyle = { color: '#38BDF8', fontWeight: 700, marginBottom: '2px' }
 
 function AuditBadge({ text }) {
   const lower = String(text || '').toLowerCase()
@@ -86,7 +88,7 @@ export function CalibracionTab({ calibracion }) {
         <section className="gq-card overflow-hidden rounded-2xl border border-[#22C55E]/45">
           <div className="flex items-center justify-between bg-gradient-to-r from-[#16A34A] via-[#22C55E] to-[#16A34A] px-4 py-2.5"><h3 className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wide text-white"><PieChartIcon className="h-4 w-4" />Aciertos vs Fallos</h3><span className="gq-dark-pill font-mono-num rounded-full px-2 py-0.5 text-[10px] font-bold text-white">{filtro}</span></div>
           <div className="relative flex h-60 items-center justify-center p-3">
-            <ResponsiveContainer width="100%" height="100%"><PieChart><Tooltip contentStyle={tooltipStyle} /><Pie data={donutData} dataKey="value" nameKey="name" innerRadius="62%" outerRadius="86%" paddingAngle={3} stroke="none" animationDuration={850}>{donutData.map((entry) => <Cell key={entry.name} fill={entry.color} />)}</Pie></PieChart></ResponsiveContainer>
+            <ResponsiveContainer width="100%" height="100%"><PieChart><Tooltip contentStyle={tooltipStyle} itemStyle={tooltipItemStyle} labelStyle={tooltipLabelStyle} /><Pie data={donutData} dataKey="value" nameKey="name" innerRadius="62%" outerRadius="86%" paddingAngle={3} stroke="none" animationDuration={850}>{donutData.map((entry) => <Cell key={entry.name} fill={entry.color} />)}</Pie></PieChart></ResponsiveContainer>
             <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center"><span className="font-mono-num text-3xl font-extrabold text-white">{kpis.aciertoGlobal.toFixed(1)}%</span><span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Acierto Real</span></div>
           </div>
           <div className="flex items-center justify-center gap-5 border-t border-slate-800/80 bg-[#081523] py-2 text-[11px] font-semibold"><span className="inline-flex items-center gap-1.5 text-emerald-300"><span className="h-2.5 w-2.5 rounded-full bg-[#22C55E]" />{kpis.aciertosRound} Aciertos</span><span className="inline-flex items-center gap-1.5 text-rose-300"><span className="h-2.5 w-2.5 rounded-full bg-[#F43F5E]" />{kpis.fallosRound} Fallos</span></div>
@@ -130,10 +132,10 @@ export function CalibracionTab({ calibracion }) {
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={marketData} margin={{ top: 20, right: 8, left: -18, bottom: 4 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.12)" vertical={false} />
-                <XAxis dataKey="etiqueta" tick={{ fill: '#CBD5E1', fontSize: 10 }} axisLine={{ stroke: 'rgba(148,163,184,0.22)' }} tickLine={false} />
+                <XAxis dataKey="etiqueta" interval={0} angle={-28} textAnchor="end" height={48} tick={{ fill: '#CBD5E1', fontSize: 9 }} axisLine={{ stroke: 'rgba(148,163,184,0.22)' }} tickLine={false} />
                 <YAxis domain={[0, 100]} tick={{ fill: '#94A3B8', fontSize: 10 }} axisLine={false} tickLine={false} tickFormatter={(v) => `${v}%`} />
                 <ReferenceLine y={60} stroke="#CBD5E1" strokeDasharray="4 4" strokeOpacity={0.7} />
-                <Tooltip contentStyle={tooltipStyle} cursor={{ fill: 'rgba(0, 200, 255, 0.06)' }} formatter={(v, _, props) => [`${v}% (${props.payload.muestra} jugadas)`, props.payload.deporte]} />
+                <Tooltip contentStyle={tooltipStyle} itemStyle={tooltipItemStyle} labelStyle={tooltipLabelStyle} cursor={{ fill: 'rgba(0, 200, 255, 0.06)' }} formatter={(v, _, props) => [`${v}% (${props.payload.muestra} jugadas)`, props.payload.deporte]} />
                 <Bar dataKey="acierto" radius={[7, 7, 0, 0]} maxBarSize={42} animationDuration={850}>
                   {marketData.map((entry, idx) => <Cell key={`cell-${idx}`} fill={SPORT_COLORS[entry.deporte] || '#00C8FF'} />)}
                   <LabelList dataKey="acierto" position="top" formatter={(v) => `${v}%`} style={{ fill: '#E2E8F0', fontSize: 10, fontWeight: 700 }} />
@@ -143,14 +145,14 @@ export function CalibracionTab({ calibracion }) {
           </div>
         </section>
         <section className="gq-card overflow-hidden rounded-2xl border border-[#22C55E]/45">
-          <div className="flex items-center justify-between bg-gradient-to-r from-[#16A34A] via-[#22C55E] to-[#16A34A] px-4 py-2.5"><h3 className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wide text-white sm:text-sm"><Activity className="h-4 w-4" />Fortaleza por Deporte (Radar)</h3><span className="gq-dark-pill rounded-full px-2.5 py-0.5 text-[10px] font-bold text-white">ESCALA 0–100</span></div>
+          <div className="flex items-center justify-between gap-2 bg-gradient-to-r from-[#16A34A] via-[#22C55E] to-[#16A34A] px-4 py-2.5"><h3 className="flex min-w-0 items-center gap-2 text-xs font-extrabold uppercase tracking-wide text-white sm:text-sm"><Activity className="h-4 w-4 shrink-0" />Fortaleza por Deporte (Radar)</h3><span className="gq-dark-pill shrink-0 whitespace-nowrap rounded-full px-2.5 py-0.5 text-[10px] font-bold text-white">ESCALA 0–100</span></div>
           <div className="h-80 w-full p-3">
             <ResponsiveContainer width="100%" height="100%">
               <RadarChart data={calibracion.radarDeportes} outerRadius="64%" cy="46%">
                 <PolarGrid stroke="rgba(148,163,184,0.22)" />
                 <PolarAngleAxis dataKey="metrica" tick={{ fill: '#E2E8F0', fontSize: 11, fontWeight: 600 }} />
                 <PolarRadiusAxis angle={90} domain={[0, 100]} tick={{ fill: '#64748B', fontSize: 9 }} tickCount={4} axisLine={false} />
-                <Tooltip contentStyle={tooltipStyle} />
+                <Tooltip contentStyle={tooltipStyle} itemStyle={tooltipItemStyle} labelStyle={tooltipLabelStyle} />
                 {(filtro === 'Todos' || filtro === 'Fútbol') && <Radar name="Fútbol" dataKey="Fútbol" stroke="#00C8FF" strokeWidth={2} fill="#00C8FF" fillOpacity={0.22} dot={{ r: 3, fill: '#00C8FF' }} />}
                 {(filtro === 'Todos' || filtro === 'NBA') && <Radar name="NBA" dataKey="NBA" stroke="#22C55E" strokeWidth={2} fill="#22C55E" fillOpacity={0.18} dot={{ r: 3, fill: '#22C55E' }} />}
                 {(filtro === 'Todos' || filtro === 'LVBP') && <Radar name="LVBP" dataKey="LVBP" stroke="#F59E0B" strokeWidth={2} fill="#F59E0B" fillOpacity={0.16} dot={{ r: 3, fill: '#F59E0B' }} />}
@@ -171,7 +173,7 @@ export function CalibracionTab({ calibracion }) {
                 <XAxis dataKey="fecha" tick={{ fill: '#CBD5E1', fontSize: 10 }} axisLine={{ stroke: 'rgba(148,163,184,0.22)' }} tickLine={false} />
                 <YAxis tick={{ fill: '#94A3B8', fontSize: 10 }} axisLine={false} tickLine={false} domain={['dataMin - 250', 'dataMax + 250']} tickFormatter={(v) => `${(v / 1000).toFixed(1)}k`} />
                 {kpis.inicial > 0 && <ReferenceLine y={kpis.inicial} stroke="#94A3B8" strokeDasharray="4 4" label={{ value: `Inicio ${formatBs(kpis.inicial)}`, position: 'insideBottomRight', fill: '#94A3B8', fontSize: 10 }} />}
-                <Tooltip contentStyle={tooltipStyle} formatter={(v, _, props) => [`${formatBs(Number(v))} (${props.payload.unidades?.toFixed?.(1) ?? '—'} U)`, 'Bankroll']} />
+                <Tooltip contentStyle={tooltipStyle} itemStyle={tooltipItemStyle} labelStyle={tooltipLabelStyle} formatter={(v, _, props) => [`${formatBs(Number(v))} (${props.payload.unidades?.toFixed?.(1) ?? '—'} U)`, 'Bankroll']} />
                 <Area type="monotone" dataKey="bankroll" stroke="#00C8FF" strokeWidth={2.8} fillOpacity={1} fill="url(#gqBankrollGrad)" dot={{ r: 3.5, fill: '#00C8FF', stroke: '#07131F', strokeWidth: 1.5 }} activeDot={{ r: 6, fill: '#67E8F9', stroke: '#00C8FF', strokeWidth: 2 }} animationDuration={900} />
               </AreaChart>
             </ResponsiveContainer>
@@ -186,7 +188,7 @@ export function CalibracionTab({ calibracion }) {
                 <XAxis dataKey="fecha" tick={{ fill: '#CBD5E1', fontSize: 10 }} axisLine={{ stroke: 'rgba(148,163,184,0.22)' }} tickLine={false} />
                 <YAxis tick={{ fill: '#94A3B8', fontSize: 10 }} axisLine={false} tickLine={false} />
                 <ReferenceLine y={0} stroke="#64748B" />
-                <Tooltip contentStyle={tooltipStyle} formatter={(v) => [`${Number(v) >= 0 ? '+' : ''}${v} U`, 'Cambio']} />
+                <Tooltip contentStyle={tooltipStyle} itemStyle={tooltipItemStyle} labelStyle={tooltipLabelStyle} formatter={(v) => [`${Number(v) >= 0 ? '+' : ''}${v} U`, 'Cambio']} />
                 <Bar dataKey="delta" radius={[5, 5, 0, 0]} maxBarSize={30} animationDuration={850}>{bankrollDeltaSeries.map((entry, i) => <Cell key={`d-${i}`} fill={entry.delta >= 0 ? '#22C55E' : '#F43F5E'} />)}</Bar>
               </BarChart>
             </ResponsiveContainer>
