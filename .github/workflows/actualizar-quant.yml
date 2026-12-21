@@ -2,10 +2,10 @@ name: Actualizar Gemini Quant
 
 on:
   schedule:
-    # 6:00 AM VET (10:00 UTC) - Estudio inicial y cartelera oficial
-    - cron: '0 10 * * *'
-    # 10:00 AM VET (14:00 UTC) - Validación de onces titulares Fútbol Europeo
-    - cron: '0 14 * * *'
+    # 7:00 AM VET (11:00 UTC) - Estudio inicial, auditoría y cartelera oficial
+    - cron: '0 11 * * *'
+    # 12:00 PM VET (16:00 UTC) - Revisión previa Fútbol Europeo (rotación, bajas y líneas)
+    - cron: '0 16 * * *'
     # 4:30 PM VET (20:30 UTC) - Parte médico vespertino NBA
     - cron: '30 20 * * *'
     # 9:00 PM VET (01:00 UTC) - Auditoría post-jornada y calibración
