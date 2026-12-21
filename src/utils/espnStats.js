@@ -1,0 +1,114 @@
+const LEAGUE_SLUGS = {
+  'Premier League': { sport: 'soccer', slug: 'eng.1' },
+  LaLiga: { sport: 'soccer', slug: 'esp.1' },
+  'Serie A': { sport: 'soccer', slug: 'ita.1' },
+  Bundesliga: { sport: 'soccer', slug: 'ger.1' },
+  'Ligue 1': { sport: 'soccer', slug: 'fra.1' },
+  'Primeira Liga': { sport: 'soccer', slug: 'por.1' },
+  'Champions League': { sport: 'soccer', slug: 'uefa.champions' },
+  'Europa League': { sport: 'soccer', slug: 'uefa.europa' },
+  'Conference League': { sport: 'soccer', slug: 'uefa.europa.conf' },
+  'FA Cup': { sport: 'soccer', slug: 'eng.fa' },
+  'Copa del Rey': { sport: 'soccer', slug: 'esp.copa_del_rey' },
+  NBA: { sport: 'basketball', slug: 'nba' },
+}
+
+const STAT_LABELS = {
+  goalDifference: 'Dif. de goles',
+  totalGoals: 'Goles a favor',
+  goalsConceded: 'Goles en contra',
+  goalAssists: 'Asistencias',
+  shotsOnTarget: 'Tiros al arco',
+  possessionPct: 'Posesión %',
+  streak: 'Racha actual',
+  'Last Ten Games': 'Últimos 10',
+  avgPoints: 'Pts a favor / juego',
+  avgPointsAgainst: 'Pts en contra / juego',
+  fieldGoalPct: 'TC %',
+  threePointFieldGoalPct: 'Triples %',
+}
+
+const cache = new Map()
+const mapResultLetter = (ch) => { const u = String(ch || '').toUpperCase(); return u === 'W' ? 'G' : u === 'L' ? 'P' : u === 'D' ? 'E' : u }
+
+export async function fetchMatchDetails(partidoId, liga, localCorto, visitanteCorto) {
+  if (!partidoId || !liga) return null
+  const mapping = LEAGUE_SLUGS[liga]
+  const eventId = String(partidoId).split('-').pop()
+  if (!mapping || !/^\d+$/.test(eventId)) return null
+  const cacheKey = `${mapping.slug}-${eventId}`
+  if (cache.has(cacheKey)) return cache.get(cacheKey)
+
+  const res = await fetch(`https://site.api.espn.com/apis/site/v2/sports/${mapping.sport}/${mapping.slug}/summary?event=${eventId}`)
+  if (!res.ok) throw new Error(`HTTP ${res.status}`)
+  const j = await res.json()
+
+  const headerComps = j.header?.competitions?.[0]?.competitors || []
+  const homeHeader = headerComps.find((c) => c.homeAway === 'home') || headerComps[0]
+  const awayHeader = headerComps.find((c) => c.homeAway === 'away') || headerComps[1]
+  const formLocal = homeHeader?.form ? homeHeader.form.split('').map(mapResultLetter) : []
+  const formVisita = awayHeader?.form ? awayHeader.form.split('').map(mapResultLetter) : []
+
+  const boxTeams = j.boxscore?.teams || []
+  const matchTeamBox = (header, corto) => boxTeams.find((b) => (header?.id && b.team?.id === header.id) || (corto && b.team?.abbreviation?.toUpperCase() === corto.toUpperCase()))
+  const homeBox = matchTeamBox(homeHeader, localCorto) || boxTeams[1] || boxTeams[0]
+  const awayBox = matchTeamBox(awayHeader, visitanteCorto) || boxTeams[0] || boxTeams[1]
+
+  const statsMap = new Map()
+  ;(homeBox?.statistics || []).forEach((s) => statsMap.set(s.name, { name: s.name, label: STAT_LABELS[s.name] || s.label || s.name, home: s.displayValue, away: '—' }))
+  ;(awayBox?.statistics || []).forEach((s) => {
+    const ex = statsMap.get(s.name)
+    if (ex) ex.away = s.displayValue
+    else statsMap.set(s.name, { name: s.name, label: STAT_LABELS[s.name] || s.label || s.name, home: '—', away: s.displayValue })
+  })
+
+  const priorityOrder = ['streak', 'Last Ten Games', 'avgPoints', 'avgPointsAgainst', 'totalGoals', 'goalsConceded', 'goalDifference', 'goalAssists', 'possessionPct', 'shotsOnTarget']
+  const stats = Array.from(statsMap.values()).sort((a, b) => {
+    const ia = priorityOrder.indexOf(a.name); const ib = priorityOrder.indexOf(b.name)
+    if (ia === -1 && ib === -1) return 0
+    if (ia === -1) return 1
+    if (ib === -1) return -1
+    return ia - ib
+  }).slice(0, 6)
+
+  const predictor = j.predictor?.homeTeam?.gameProjection
+    ? { home: Number(j.predictor.homeTeam.gameProjection), away: Number(j.predictor.awayTeam?.gameProjection ?? 100 - Number(j.predictor.homeTeam.gameProjection)) }
+    : null
+
+  const injuries = (j.injuries || []).map((g) => ({
+    team: g.team?.shortDisplayName || g.team?.displayName || 'Equipo',
+    items: (g.injuries || []).slice(0, 5).map((item) => ({ name: item.athlete?.displayName || 'Jugador', status: item.status || 'En duda', detail: item.details?.type || item.shortComment || '' })),
+  })).filter((g) => g.items.length > 0)
+
+  const leaders = (j.leaders || []).map((g) => ({
+    team: g.team?.shortDisplayName || g.team?.displayName || 'Equipo',
+    items: (g.leaders || []).slice(0, 3).map((cat) => { const top = cat.leaders?.[0]; return { category: cat.displayName || cat.name, player: top?.athlete?.shortName || top?.athlete?.displayName || '—', value: top?.displayValue || '' } }),
+  })).filter((g) => g.items.length > 0)
+
+  const lastFive = (j.lastFiveGames || []).map((entry) => ({
+    team: entry.team?.shortDisplayName || entry.team?.displayName || 'Equipo',
+    games: (entry.events || []).slice(0, 5).map((ev) => ({ opponent: ev.opponent?.abbreviation || ev.opponent?.shortDisplayName || 'Rival', score: ev.score || '', result: mapResultLetter(ev.gameResult || ''), homeAway: ev.atVs === '@' ? 'V' : 'L' })),
+  })).filter((g) => g.games.length > 0)
+
+  const pc = j.pickcenter?.[0] || null
+  const odds = pc ? { provider: pc.provider?.name || 'Referencia', details: pc.details || '', spread: pc.spread ?? null, overUnder: pc.overUnder ?? null, overOdds: pc.overOdds ?? null, underOdds: pc.underOdds ?? null } : null
+
+  const findRank = (header, corto) => {
+    for (const g of j.standings?.groups || []) {
+      const entries = g.standings?.entries || []
+      for (let i = 0; i < entries.length; i++) {
+        const e = entries[i]
+        const abbr = e.team?.abbreviation?.toUpperCase()
+        if ((header?.id && e.team?.id === header.id) || (corto && abbr === corto.toUpperCase())) {
+          const rankStat = (e.stats || []).find((s) => s.name === 'rank' || s.name === 'playoffSeed')
+          return `#${rankStat?.displayValue || i + 1}`
+        }
+      }
+    }
+    return null
+  }
+
+  const parsed = { stats, predictor, odds, homeRank: findRank(homeHeader, localCorto), awayRank: findRank(awayHeader, visitanteCorto), formLocal, formVisita, injuries, leaders, lastFive, homeRecords: (homeHeader?.record || []).map((r) => r.summary).filter(Boolean), awayRecords: (awayHeader?.record || []).map((r) => r.summary).filter(Boolean) }
+  cache.set(cacheKey, parsed)
+  return parsed
+}
