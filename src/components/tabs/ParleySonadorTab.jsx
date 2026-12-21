@@ -121,12 +121,12 @@ export function ParleySonadorTab({ sonador, sonadorCombinado, bankroll, trampaId
 
       {/* Banner Morado principal con leyenda semáforo */}
       <div className="gq-card overflow-hidden rounded-2xl border border-[#9333EA]/65">
-        <div className="flex flex-wrap items-center justify-between gap-2 bg-gradient-to-r from-[#7C3AED] via-[#8B5CF6] to-[#9333EA] px-4 py-2.5">
-          <span className="text-xs font-extrabold uppercase tracking-wide text-white sm:text-sm">
+        <div className="flex flex-nowrap items-center justify-between gap-2 bg-gradient-to-r from-[#7C3AED] via-[#8B5CF6] to-[#9333EA] px-3 py-2.5 sm:px-4">
+          <span className="min-w-0 truncate text-[11.5px] font-extrabold uppercase tracking-wide text-white sm:text-sm">
             PARLEY SOÑADOR · {sonador.cintillo}
           </span>
-          <span className="gq-dark-pill font-mono-num rounded-full px-3 py-1 text-[11px] font-extrabold text-white">
-            MONTO MÍNIMO · {units.toFixed(2)} U
+          <span className="gq-dark-pill shrink-0 whitespace-nowrap font-mono-num rounded-full px-2.5 py-0.5 text-[10px] font-extrabold text-white sm:px-3 sm:py-1 sm:text-[11px]">
+            MÍN. {units.toFixed(2)} U
           </span>
         </div>
 
@@ -253,11 +253,11 @@ export function ParleySonadorTab({ sonador, sonadorCombinado, bankroll, trampaId
 
         {comboByMatch.length > 0 ? (
           <div className="gq-card overflow-hidden rounded-2xl border border-[#F43F5E]/55">
-            <div className="flex items-center justify-between gap-2 bg-gradient-to-r from-[#E11D48] via-[#F43F5E] to-[#BE123C] px-4 py-2.5">
-              <span className="text-xs font-extrabold uppercase tracking-wide text-white sm:text-sm">
+            <div className="flex flex-nowrap items-center justify-between gap-2 bg-gradient-to-r from-[#E11D48] via-[#F43F5E] to-[#BE123C] px-3 py-2.5 sm:px-4">
+              <span className="min-w-0 truncate text-[11.5px] font-extrabold uppercase tracking-wide text-white sm:text-sm">
                 COMBINADAS DEL MISMO PARTIDO · SGP
               </span>
-              <span className="gq-dark-pill font-mono-num rounded-full px-3 py-0.5 text-[11px] font-extrabold text-white whitespace-nowrap">
+              <span className="gq-dark-pill shrink-0 whitespace-nowrap font-mono-num rounded-full px-2.5 py-0.5 text-[10px] font-extrabold text-white sm:px-3 sm:text-[11px]">
                 {comboSels.length} PATAS · {comboByMatch.length} JUEGOS
               </span>
             </div>
