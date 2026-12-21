@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from 'react'
 import { ResponsiveContainer, BarChart, Bar, Cell, LabelList, ReferenceLine, XAxis, YAxis, Tooltip, CartesianGrid, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, Radar, AreaChart, Area, PieChart, Pie, Legend } from 'recharts'
-import { BarChart3, Activity, ClipboardCheck, TrendingUp, Target, Award, Layers, ShieldCheck, PieChart as PieChartIcon, Gauge } from 'lucide-react'
+import { BarChart3, Activity, ClipboardCheck, TrendingUp, Target, Award, Layers, ShieldCheck, PieChart as PieChartIcon, Gauge, Lightbulb } from 'lucide-react'
 import { formatBs } from '../../utils/format'
 
 const FILTERS = ['Todos', 'Fútbol', 'NBA', 'LVBP']
@@ -9,9 +9,9 @@ const tooltipStyle = { backgroundColor: '#07131F', border: '1px solid rgba(0, 20
 
 function AuditBadge({ text }) {
   const lower = String(text || '').toLowerCase()
-  if (lower.includes('acertada')) return <span className="inline-flex rounded-md border border-emerald-500/40 bg-emerald-500/15 px-2 py-0.5 font-semibold text-emerald-300">{text}</span>
-  if (lower.includes('fallada')) return <span className="inline-flex rounded-md border border-rose-500/40 bg-rose-500/15 px-2 py-0.5 font-semibold text-rose-300">{text}</span>
-  return <span className="text-slate-300">{text}</span>
+  if (lower.includes('acertada')) return <span className="inline-flex rounded-md border border-emerald-500/40 bg-emerald-500/15 px-2 py-0.5 text-[11px] font-semibold text-emerald-300">{text}</span>
+  if (lower.includes('fallada')) return <span className="inline-flex rounded-md border border-rose-500/40 bg-rose-500/15 px-2 py-0.5 text-[11px] font-semibold text-rose-300">{text}</span>
+  return <span className="text-[11px] text-slate-300">{text}</span>
 }
 
 export function CalibracionTab({ calibracion }) {
@@ -194,30 +194,52 @@ export function CalibracionTab({ calibracion }) {
         </section>
       </div>
       <section className="gq-card overflow-hidden rounded-2xl border border-slate-700/60">
-        <div className="flex items-center gap-2 border-b border-slate-700/60 bg-[#0E1F30]/90 px-4 py-3"><ClipboardCheck className="h-4.5 w-4.5 text-[#00C8FF]" /><h3 className="text-sm font-extrabold uppercase tracking-wide text-white">Historial de Auditorías Post-Jornada</h3></div>
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[680px] text-left text-xs">
-            <thead className="bg-[#081523] text-[10px] uppercase tracking-wider text-slate-400">
-              <tr><th className="px-4 py-2.5">Fecha</th><th className="px-4 py-2.5">Deporte</th><th className="px-4 py-2.5">Doble Segura</th><th className="px-4 py-2.5">Comb. 1</th><th className="px-4 py-2.5">Comb. 2</th><th className="px-4 py-2.5">Soñador</th><th className="px-4 py-2.5">Ajuste Aplicado</th></tr>
-            </thead>
-            <tbody className="divide-y divide-slate-800/80 text-slate-200">
-              {auditoriasFiltradas.length === 0 ? (
-                <tr><td colSpan={7} className="px-4 py-6 text-center text-slate-400">Sin auditorías registradas para este filtro.</td></tr>
-              ) : (
-                auditoriasFiltradas.map((a) => (
-                  <tr key={a.fecha} className="transition hover:bg-slate-800/35">
-                    <td className="font-mono-num whitespace-nowrap px-4 py-3 font-semibold text-white">{a.fecha}</td>
-                    <td className="whitespace-nowrap px-4 py-3 text-slate-300">{a.deporte}</td>
-                    <td className="whitespace-nowrap px-4 py-3"><AuditBadge text={a.dobleSegura} /></td>
-                    <td className="whitespace-nowrap px-4 py-3"><AuditBadge text={a.combinada1} /></td>
-                    <td className="whitespace-nowrap px-4 py-3"><AuditBadge text={a.combinada2} /></td>
-                    <td className="whitespace-nowrap px-4 py-3"><AuditBadge text={a.sonador} /></td>
-                    <td className="px-4 py-3 text-slate-300">{a.ajuste}</td>
-                  </tr>
-                ))
-              )}
-            </tbody>
-          </table>
+        <div className="flex items-center justify-between gap-2 border-b border-slate-700/60 bg-[#0E1F30]/90 px-4 py-3">
+          <div className="flex items-center gap-2">
+            <ClipboardCheck className="h-4.5 w-4.5 text-[#00C8FF] shrink-0" />
+            <h3 className="text-sm font-extrabold uppercase tracking-wide text-white">Historial de Auditorías Post-Jornada</h3>
+          </div>
+          <span className="gq-dark-pill font-mono-num shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-bold text-slate-200">
+            {auditoriasFiltradas.length} {auditoriasFiltradas.length === 1 ? 'día' : 'días'}
+          </span>
+        </div>
+        <div className="divide-y divide-slate-800/80">
+          {auditoriasFiltradas.length === 0 ? (
+            <p className="px-4 py-8 text-center text-xs text-slate-400">Sin auditorías registradas para este filtro.</p>
+          ) : (
+            auditoriasFiltradas.map((a) => (
+              <article key={a.fecha} className="space-y-3 p-4 transition hover:bg-slate-800/25">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <span className="font-mono-num text-sm font-extrabold text-white">{a.fecha}</span>
+                    <span className="rounded-full border border-slate-700/80 bg-[#0A1624] px-2.5 py-0.5 text-[10.5px] font-semibold text-slate-300">{a.deporte}</span>
+                  </div>
+                </div>
+                <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                  {[
+                    { label: 'Doble Segura', value: a.dobleSegura },
+                    { label: 'Combinada 1', value: a.combinada1 },
+                    { label: 'Combinada 2', value: a.combinada2 },
+                    { label: 'Soñador', value: a.sonador },
+                  ].map((item) => (
+                    <div key={item.label} className="flex flex-col gap-1 rounded-xl border border-slate-800/90 bg-[#091522]/80 px-2.5 py-2">
+                      <span className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">{item.label}</span>
+                      <div><AuditBadge text={item.value} /></div>
+                    </div>
+                  ))}
+                </div>
+                {a.ajuste && (
+                  <div className="flex items-start gap-2.5 rounded-xl border border-[#00C8FF]/25 bg-[#00C8FF]/8 px-3.5 py-2.5">
+                    <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-[#38BDF8]" />
+                    <div className="min-w-0">
+                      <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#38BDF8]">Ajuste aplicado</span>
+                      <p className="mt-0.5 text-xs leading-relaxed text-slate-200">{a.ajuste}</p>
+                    </div>
+                  </div>
+                )}
+              </article>
+            ))
+          )}
         </div>
       </section>
     </div>
