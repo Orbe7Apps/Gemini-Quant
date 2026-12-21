@@ -189,16 +189,16 @@ function TicketResultCard({ title, barClass, borderClass, titleTextClass = 'text
 
   return (
     <section className={`gq-card overflow-hidden rounded-2xl border ${borderClass}`}>
-      <div className={`flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 ${barClass}`}>
-        <div>
-          <h3 className={`text-sm font-extrabold uppercase tracking-wide ${titleTextClass}`}>
+      <div className={`flex flex-nowrap items-center justify-between gap-2 px-3 py-2.5 sm:px-4 ${barClass}`}>
+        <div className="min-w-0">
+          <h3 className={`truncate text-xs font-extrabold uppercase tracking-wide sm:text-sm ${titleTextClass}`}>
             {title}
           </h3>
-          <p className={`text-[10.5px] font-mono-num opacity-85 ${titleTextClass}`}>
+          <p className={`whitespace-nowrap text-[10.5px] font-mono-num opacity-85 ${titleTextClass}`}>
             {units.toFixed(2)} U · {formatBs(montoBs)}
           </p>
         </div>
-        <span className={`rounded-full px-3 py-1 text-[11px] font-extrabold uppercase tracking-wide ${statePillClass}`}>
+        <span className={`shrink-0 whitespace-nowrap rounded-full px-2.5 py-1 text-[10.5px] font-extrabold uppercase tracking-wide sm:px-3 sm:text-[11px] ${statePillClass}`}>
           {ticketState.label}
         </span>
       </div>
