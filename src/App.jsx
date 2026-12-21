@@ -186,7 +186,6 @@ export default function App() {
                 <SportTicketsView
                   title="Fútbol Europeo"
                   shortSport="FÚTBOL"
-                  subtitle="Toca cualquier partido para ver estadísticas y criterio · Cero fútbol de América"
                   icon="⚽"
                   data={data.futbol}
                   bankroll={bankroll}
@@ -198,7 +197,6 @@ export default function App() {
                 <SportTicketsView
                   title="NBA (Basket)"
                   shortSport="NBA"
-                  subtitle="Toca cualquier partido para ver estadísticas y criterio · Uso de 1H"
                   icon="🏀"
                   data={data.nba}
                   bankroll={bankroll}
@@ -243,7 +241,7 @@ export default function App() {
       />
 
       <footer className="border-t border-slate-800/80 bg-[#0A1624]/80 px-4 py-3 pb-24 text-center text-[11px] text-slate-500 md:pb-3">
-        Gemini Quant · Probabilidad pura e independencia de casas · Unidad base 1% del bankroll · Solo con fines informativos y de análisis estadístico.
+        Gemini Quant · Unidad base 1% · Solo con fines informativos.
       </footer>
 
       <MobileNav activeTab={activeTab} onSelectTab={setActiveTab} />
