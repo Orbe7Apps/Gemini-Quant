@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { RefreshCw, Wallet, Check, Pencil } from 'lucide-react'
 import { Logo } from './Logo'
-import { formatBs, formatUpdatedAt } from '../utils/format'
+import { formatBs } from '../utils/format'
 
 export function Header({
   bankroll,
@@ -45,10 +45,7 @@ export function Header({
                 VET · UTC-4
               </span>
             </div>
-            <p className="text-[11px] text-slate-400">
-              Inteligencia cuantitativa · Actualizado:{' '}
-              <span className="text-slate-300 font-medium">{formatUpdatedAt(actualizadoEn)}</span>
-            </p>
+            <p className="text-[11px] text-slate-400">Inteligencia cuantitativa</p>
           </div>
         </div>
 
