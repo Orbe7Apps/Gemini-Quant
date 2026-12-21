@@ -41,11 +41,11 @@ function TicketCard({ ticket, variant, bankroll, useSingleSportUnits, shortTitle
 
   return (
     <div className={`gq-card overflow-hidden rounded-2xl border ${style.border}`}>
-      <div className={`flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 ${style.bar}`}>
-        <h3 className={`text-sm font-extrabold uppercase tracking-wide sm:text-base ${style.titleText}`}>
+      <div className={`flex flex-nowrap items-center justify-between gap-2 px-3 py-2.5 sm:px-4 ${style.bar}`}>
+        <h3 className={`min-w-0 truncate text-[11.5px] font-extrabold uppercase tracking-wide sm:text-base ${style.titleText}`}>
           {shortTitle || ticket.titulo}
         </h3>
-        <span className={`gq-dark-pill font-mono-num rounded-full px-3 py-1 text-xs font-extrabold whitespace-nowrap ${style.pillText}`}>
+        <span className={`gq-dark-pill shrink-0 whitespace-nowrap font-mono-num rounded-full px-2.5 py-0.5 text-[10.5px] font-extrabold sm:px-3 sm:py-1 sm:text-xs ${style.pillText}`}>
           {Number.isInteger(units * 2) ? units.toFixed(1) : units.toFixed(2)} U · {formatBs(montoBs)}
         </span>
       </div>
