@@ -547,23 +547,24 @@ function sanitizeOutput(analysis, cartelera) {
     }
   }
 
-  const sonadorSels = (Array.isArray(analysis.parleySonador?.selecciones)
-    ? analysis.parleySonador.selecciones
-    : []
-  )
-    .filter((s) => preIds.has(s.partidoId) && !trampaIds.has(s.partidoId))
-    .map((s) => {
-      const m = byId.get(s.partidoId)
-      return {
-        partidoId: m.id,
-        deporte: m.deporte === 'futbol' ? 'Fútbol' : m.deporte === 'nba' ? 'NBA' : 'LVBP',
-        liga: m.liga,
-        local: m.local,
-        visitante: m.visitante,
-        mercado: s.mercado || 'ML',
-        probabilidad: Math.max(45, Math.min(92, Math.round(Number(s.probabilidad) || 60))),
-      }
-    })
+  const mapSonadorArr = (arr) =>
+    (Array.isArray(arr) ? arr : [])
+      .filter((s) => preIds.has(s.partidoId) && !trampaIds.has(s.partidoId))
+      .map((s) => {
+        const m = byId.get(s.partidoId)
+        return {
+          partidoId: m.id,
+          deporte: m.deporte === 'futbol' ? 'Fútbol' : m.deporte === 'nba' ? 'NBA' : 'LVBP',
+          liga: m.liga,
+          local: m.local,
+          visitante: m.visitante,
+          mercado: s.mercado || 'ML',
+          probabilidad: Math.max(45, Math.min(92, Math.round(Number(s.probabilidad) || 60))),
+        }
+      })
+
+  const sonadorSels = mapSonadorArr(analysis.parleySonador?.selecciones)
+  const sonadorCombinadoSels = mapSonadorArr(analysis.parleySonadorCombinado?.selecciones)
 
   const sportsInSonador = new Set(sonadorSels.map((s) => s.deporte))
   const cintillo =
@@ -625,6 +626,11 @@ function sanitizeOutput(analysis, cartelera) {
       subtitulo: 'Correlación positiva, cero relleno · Tope estricto de banca',
       unidades: 0.25,
       selecciones: sonadorSels,
+    },
+    parleySonadorCombinado: {
+      subtitulo: 'Alto riesgo: jugadas combinadas del mismo partido y más encuentros',
+      unidades: 0.1,
+      selecciones: sonadorCombinadoSels,
     },
   }
 }
@@ -765,12 +771,16 @@ Devuelve un JSON con exactamente esta estructura:
   },
   "parleySonador": {
     "selecciones": [ { "partidoId": "...", "mercado": "...", "probabilidad": 72 } ]
+  },
+  "parleySonadorCombinado": {
+    "selecciones": [ { "partidoId": "...", "mercado": "...", "probabilidad": 65 } ]
   }
 }
 
 Reglas:
 - Si un deporte no tiene suficientes partidos pre-partido, arma las selecciones posibles sin inventar IDs.
-- El Parley Soñador debe tener entre 5 y 7 selecciones limpias (sin ningún partido de "trampa").
+- El Parley Soñador debe tener entre 5 y 7 selecciones limpias (sin ningún partido de "trampa", 1 jugada por partido).
+- El Parley Soñador Combinado ("parleySonadorCombinado") es un boleto aparte de ALTO RIESGO: incluye 6 a 10 selecciones sin ningún partido de "trampa", permitiendo 2+ jugadas correlacionadas dentro del MISMO partido (ej. ganador/1X + más de 1.5 goles o hándicap + total).
 - Probabilidades realistas entre 45 y 88.
 `.trim()
 
@@ -829,6 +839,7 @@ Reglas:
     futbol: sanitized.futbol,
     nba: sanitized.nba,
     parleySonador: sanitized.parleySonador,
+    parleySonadorCombinado: sanitized.parleySonadorCombinado,
     calibracion,
   }
 
