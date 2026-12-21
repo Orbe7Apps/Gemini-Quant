@@ -1,9 +1,10 @@
 import React, { useState } from 'react'
-import { Calendar, Trophy, Dribbble, Sparkles, Plus, X, CheckCheck, Calculator, BarChart3, BookOpen, CalendarClock } from 'lucide-react'
+import { Calendar, Dribbble, Sparkles, Plus, X, CheckCheck, Calculator, BarChart3, BookOpen, CalendarClock } from 'lucide-react'
+import { SoccerBallIcon } from './Icons'
 
 const PRIMARY_TABS = [
   { id: 'cartelera', label: 'Cartelera', icon: Calendar },
-  { id: 'futbol', label: 'Fútbol', icon: Trophy },
+  { id: 'futbol', label: 'Fútbol', icon: SoccerBallIcon },
   { id: 'nba', label: 'NBA', icon: Dribbble },
   { id: 'sonador', label: 'Soñador', icon: Sparkles, accent: 'purple' },
 ]
