@@ -74,7 +74,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data }) {
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-3 sm:p-4 backdrop-blur-sm" onClick={onClose} role="dialog" aria-modal="true">
       <div className="gq-card gq-scrollbar gq-modal-in relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#00C8FF]/45 shadow-[0_24px_60px_rgba(0,0,0,0.65)]" onClick={(e) => e.stopPropagation()}>
         <div className={`sticky top-0 z-10 flex items-center justify-between px-5 py-3 ${trampaInfo ? 'bg-gradient-to-r from-[#F43F5E] to-[#E11D48]' : 'bg-gradient-to-r from-[#0284C7] via-[#00B4FF] to-[#0369A1]'}`}>
-          <div className="flex items-center gap-2 text-white">{trampaInfo ? <ShieldAlert className="h-4.5 w-4.5" /> : <BarChart2 className="h-4.5 w-4.5" />}<span className="text-xs font-extrabold uppercase tracking-wider sm:text-sm">{liga} · Estadísticas y Criterio</span></div>
+          <div className="flex items-center gap-2 text-white">{trampaInfo ? <ShieldAlert className="h-4.5 w-4.5" /> : <BarChart2 className="h-4.5 w-4.5" />}<span className="text-xs font-extrabold uppercase tracking-wider sm:text-sm">{liga} · Informe Estadístico</span></div>
           <button onClick={onClose} className="rounded-lg bg-black/25 p-1.5 text-white transition hover:bg-black/45" aria-label="Cerrar desglose"><X className="h-4 w-4" /></button>
         </div>
         <div className="space-y-4 p-4 sm:p-5">
@@ -131,18 +131,35 @@ export function MatchDetailModal({ open, onClose, partidoId, data }) {
           )}
           {picks.length > 0 && (
             <div className="space-y-2.5">
-              <h4 className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide text-white"><ShieldCheck className="h-4 w-4 text-[#00C8FF]" />Por qué elegimos esta jugada ({picks.length})</h4>
+              <h4 className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide text-white"><ShieldCheck className="h-4 w-4 text-[#00C8FF]" />Análisis Crítico de la Jugada ({picks.length})</h4>
               {picks.map((p, idx) => {
                 const light = getTrafficLight(p.probabilidad)
                 return (
-                  <div key={`${p.boleto}-${idx}`} className="rounded-xl border border-slate-700/70 bg-[#0A1624]/75 p-3.5 space-y-2">
+                  <div key={`${p.boleto}-${idx}`} className="rounded-xl border border-slate-700/70 bg-[#0A1624]/75 p-3.5 space-y-2.5">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className={`text-[11px] font-bold uppercase tracking-wide ${p.color}`}>{p.boleto}</span>
                       <span className={`inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-[10px] font-bold ${light.bg} ${light.border} ${light.text}`}><span className={`h-1.5 w-1.5 rounded-full ${light.dot}`} />{light.label} · {p.probabilidad}%</span>
                     </div>
                     <p className="text-sm font-bold text-white">{p.mercado}</p>
                     <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-800"><div className="gq-bar-grow h-full rounded-full" style={{ width: `${Math.min(100, Math.max(5, p.probabilidad))}%`, backgroundColor: light.color }} /></div>
-                    {p.nota && <p className="text-xs leading-relaxed text-slate-300/95">{p.nota}</p>}
+                    {p.nota && (
+                      <div className="space-y-1 pt-0.5">
+                        <p className="text-[10px] font-extrabold uppercase tracking-wider text-[#38BDF8]">Tesis Estadística</p>
+                        <p className="text-xs leading-relaxed text-slate-200">{p.nota}</p>
+                      </div>
+                    )}
+                    {p.riesgo && (
+                      <div className="rounded-lg border border-amber-500/35 bg-amber-500/10 px-3 py-2">
+                        <p className="text-[10px] font-extrabold uppercase tracking-wider text-amber-300">Contra-análisis · Riesgo Crítico</p>
+                        <p className="mt-0.5 text-[11.5px] leading-relaxed text-amber-100/90">{p.riesgo}</p>
+                      </div>
+                    )}
+                    {p.edge && (
+                      <div className="rounded-lg border border-emerald-500/35 bg-emerald-500/10 px-3 py-2">
+                        <p className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-300">Lectura vs Línea / Valor</p>
+                        <p className="mt-0.5 text-[11.5px] leading-relaxed text-emerald-100/90">{p.edge}</p>
+                      </div>
+                    )}
                   </div>
                 )
               })}
