@@ -1,0 +1,40 @@
+import React from 'react'
+
+export function Logo({ sport = 'default', size = 44 }) {
+  return (
+    <div
+      className="relative flex items-center justify-center shrink-0"
+      style={{ width: size, height: size }}
+      aria-label="Gemini Quant Logo"
+    >
+      <svg
+        viewBox="0 0 64 64"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className="w-full h-full drop-shadow-[0_0_12px_rgba(0,200,255,0.55)]"
+      >
+        <defs>
+          <linearGradient id="gqPrismStroke" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#67E8F9" />
+            <stop offset="50%" stopColor="#00C8FF" />
+            <stop offset="100%" stopColor="#0284C7" />
+          </linearGradient>
+          <linearGradient id="gqPrismFill" x1="12" y1="10" x2="52" y2="54" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#0B2E46" stopOpacity="0.92" />
+            <stop offset="100%" stopColor="#061423" stopOpacity="0.95" />
+          </linearGradient>
+        </defs>
+        <polygon points="32,3 57,17.5 57,46.5 32,61 7,46.5 7,17.5" fill="url(#gqPrismFill)" stroke="url(#gqPrismStroke)" strokeWidth="2.8" strokeLinejoin="round" />
+        <path d="M32 3L32 23M32 3L16 25M32 3L48 25M7 17.5L16 25M57 17.5L48 25M16 25L32 23L48 25M16 25L19 44L32 61M48 25L45 44L32 61M32 23L32 61M7 46.5L19 44M57 46.5L45 44M16 25L32 41L48 25" stroke="#67E8F9" strokeOpacity="0.72" strokeWidth="1.5" strokeLinejoin="round" />
+        <polygon points="32,16 44,28 32,48 20,28" fill="#00C8FF" fillOpacity="0.14" />
+        <circle cx="32" cy="23" r="2.2" fill="#E0F2FE" />
+      </svg>
+      {sport === 'futbol' && (
+        <span className="absolute -bottom-0.5 -right-0.5 flex h-5 w-5 items-center justify-center rounded-full border border-[#00C8FF] bg-[#07131F] text-[10px] shadow-[0_0_8px_rgba(0,200,255,0.6)]" title="Fútbol Europeo">⚽</span>
+      )}
+      {sport === 'nba' && (
+        <span className="absolute -bottom-0.5 -right-0.5 flex h-5 w-5 items-center justify-center rounded-full border border-[#00C8FF] bg-[#07131F] text-[10px] shadow-[0_0_8px_rgba(0,200,255,0.6)]" title="NBA">🏀</span>
+      )}
+    </div>
+  )
+}
