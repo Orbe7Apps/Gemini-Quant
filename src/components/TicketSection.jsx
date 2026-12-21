@@ -45,7 +45,7 @@ function TicketCard({ ticket, variant, bankroll, useSingleSportUnits, shortTitle
         <h3 className={`text-sm font-extrabold uppercase tracking-wide sm:text-base ${style.titleText}`}>
           {shortTitle || ticket.titulo}
         </h3>
-        <span className={`gq-dark-pill font-mono-num rounded-full px-3 py-1 text-xs font-extrabold ${style.pillText}`}>
+        <span className={`gq-dark-pill font-mono-num rounded-full px-3 py-1 text-xs font-extrabold whitespace-nowrap ${style.pillText}`}>
           {Number.isInteger(units * 2) ? units.toFixed(1) : units.toFixed(2)} U · {formatBs(montoBs)}
         </span>
       </div>
@@ -82,9 +82,9 @@ function TicketCard({ ticket, variant, bankroll, useSingleSportUnits, shortTitle
         ))}
       </div>
 
-      <div className="flex items-center justify-between border-t border-slate-800/80 bg-[#081523] px-4 py-2 text-[11px] text-slate-400">
-        <span>{ticket.subtitulo}</span>
-        <span className={`font-mono-num font-bold ${style.accentText}`}>
+      <div className="flex items-center justify-between gap-2 border-t border-slate-800/80 bg-[#081523] px-4 py-2 text-[11px] text-slate-400">
+        <span className="min-w-0 truncate sm:whitespace-normal">{ticket.subtitulo}</span>
+        <span className={`shrink-0 whitespace-nowrap font-mono-num font-bold ${style.accentText}`}>
           Conjunta: {formatPct(ticket.probConjunta)}
         </span>
       </div>
@@ -152,11 +152,11 @@ export function SportTicketsView({ title, shortSport, subtitle, icon, data, bank
 
         <div className={`gq-card overflow-hidden rounded-2xl border ${BLOCK_STYLES.trampa.border}`}>
           <div className={`flex items-center justify-between gap-2 px-4 py-2.5 ${BLOCK_STYLES.trampa.bar}`}>
-            <h3 className="flex items-center gap-2 text-sm font-extrabold uppercase tracking-wide text-white sm:text-base">
-              <ShieldAlert className="h-4 w-4" />
+            <h3 className="flex min-w-0 items-center gap-1.5 whitespace-nowrap text-xs font-extrabold uppercase tracking-wide text-white sm:gap-2 sm:text-base">
+              <ShieldAlert className="h-4 w-4 shrink-0" />
               NO TOCAR · TRAMPA
             </h3>
-            <span className="gq-dark-pill font-mono-num rounded-full px-3 py-1 text-xs font-extrabold text-white">
+            <span className="gq-dark-pill shrink-0 whitespace-nowrap font-mono-num rounded-full px-2.5 py-1 text-[10.5px] font-extrabold text-white sm:px-3 sm:text-xs">
               BLOQUEADO · 0.00 U
             </span>
           </div>
