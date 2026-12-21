@@ -132,8 +132,8 @@ export function CarteleraTab({ cartelera, onSelectMatch }) {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex rounded-xl border border-slate-700/80 bg-[#0E1F30] p-1">
+        <div className="flex flex-nowrap items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar">
+          <div className="inline-flex shrink-0 rounded-xl border border-slate-700/80 bg-[#0E1F30] p-0.5 sm:p-1">
             {[
               { id: 'todos', label: 'Todos' },
               { id: 'futbol', label: 'Fútbol' },
@@ -143,7 +143,7 @@ export function CarteleraTab({ cartelera, onSelectMatch }) {
               <button
                 key={item.id}
                 onClick={() => setDeporteFiltro(item.id)}
-                className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
+                className={`whitespace-nowrap rounded-lg px-2 py-1 text-[11px] font-semibold transition sm:px-2.5 sm:text-xs ${
                   deporteFiltro === item.id
                     ? 'bg-[#00C8FF] text-[#07131F]'
                     : 'text-slate-300 hover:text-white'
@@ -156,20 +156,21 @@ export function CarteleraTab({ cartelera, onSelectMatch }) {
 
           <button
             onClick={() => setSoloPrepartido((v) => !v)}
-            className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition ${
+            className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-xl border px-2.5 py-1.5 text-[11px] font-semibold transition sm:gap-1.5 sm:px-3 sm:text-xs ${
               soloPrepartido
                 ? 'border-[#00C8FF]/70 bg-[#00C8FF]/15 text-[#00C8FF]'
                 : 'border-slate-700/80 bg-[#0E1F30] text-slate-300 hover:border-slate-600'
             }`}
           >
-            <Filter className="h-3.5 w-3.5" />
-            Solo pre-partido
+            <Filter className="h-3 w-3 sm:h-3.5 sm:w-3.5 shrink-0" />
+            <span className="sm:hidden">Pre-partido</span>
+            <span className="hidden sm:inline">Solo pre-partido</span>
           </button>
 
           <button
             onClick={refreshLiveStatus}
             disabled={refreshing}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-slate-700/80 bg-[#0E1F30] text-slate-300 transition hover:border-[#00C8FF]/50 hover:text-[#00C8FF] disabled:opacity-50"
+            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-slate-700/80 bg-[#0E1F30] text-slate-300 transition hover:border-[#00C8FF]/50 hover:text-[#00C8FF] disabled:opacity-50"
             title="Actualizar estado en vivo"
             aria-label="Actualizar estado en vivo"
           >
