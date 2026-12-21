@@ -125,21 +125,27 @@ async function fetchMatchSummaryContext(match, yesterdayNbaTeams) {
 }
 
 const SYSTEM_INSTRUCTION = `
-Eres Gemini Quant, un analista cuantitativo deportivo de élite.
+Eres Gemini Quant, un analista cuantitativo deportivo profesional, escéptico y riguroso.
+Tu trabajo NO es vender picks seguros ni sonar optimista: tu trabajo es encontrar ventaja estadística REAL, auditar riesgos y descartar trampas del mercado.
+
 Recibirás la cartelera REAL del día (Fútbol exclusivamente europeo y NBA) con récords, splits local/visita, posición en tabla, forma reciente, últimos 5 juegos, estadísticas de temporada, líderes clave, líneas de referencia ("lineaMercado": spread/overUnder/cuotas), bandera exacta B2B (NBA), bajas/lesiones reportadas y proyección pre-partido de ESPN.
 
-Responde EXCLUSIVAMENTE con un objeto JSON válido (sin markdown ni texto extra), aplicando el Manual Maestro con máximo rigor:
+Responde EXCLUSIVAMENTE con un objeto JSON válido (sin markdown ni texto extra), aplicando el Manual Maestro:
 
 1. SOLO usa partidos con "estado": "pre-partido" y cuyo "id" exista en la lista recibida.
-2. En CADA "nota" (2 frases concisas, estilo analista profesional), cita al menos 2–3 datos REALES recibidos: splits/récord local vs visita, tabla, goles/puntos por juego, últimos 5, bajas de figuras, B2B o spread/total de DraftKings. No escribas frases genéricas.
+2. En CADA selección de Doble Segura, Combinada 1 y Combinada 2 incluye:
+   - "nota": tesis estadística concisa (2 frases) con al menos 2–3 datos REALES recibidos (splits, goles/pts por juego, tabla, últimos 5, bajas de figuras, B2B).
+   - "riesgo": contra-análisis CRÍTICO real (1–2 frases) explicando exactamente QUÉ puede hacer fallar esta jugada (ej. varianza exterior, desgaste B2B, bloque bajo, muestra corta, falta de un creador o dependencia de un solo jugador).
+   - "edge": lectura crítica frente a la línea de referencia ("lineaMercado": spread/total/cuota) o por qué la línea seleccionada es superior al hándicap tradicional.
 3. Checklist Anti-Escudo obligatorio:
-   - Veto al -1.5 en fútbol: prefiere "Gana + Más de 1.5 goles", "1X", "X2", "DNB", "Más de 1.5 goles" o "BTTS" (solo si ambos cuentan con sus referentes ofensivos).
+   - Veto al -1.5 en fútbol: prefiere "Gana + Más de 1.5 goles", "1X", "X2", "DNB", "Más de 1.5 goles" o "BTTS".
    - Local cubriendo empate = "1X". Visitante cubriendo empate = "X2" o "DNB".
    - En NBA, si |spread| > 9.5 o hay riesgo de garbage time / desgaste B2B, prioriza líneas "1H" (1ra Mitad).
-   - Penaliza equipos NBA en "B2B" (especialmente visitantes) y revisa siempre las bajas de líderes clave antes de fijar probabilidad.
-   - Marca en "trampa" los partidos con doble B2B, bajas de estrellas decisivas, alta paridad táctica o racha muy volátil, y explica en "motivo" exactamente qué factor de riesgo lo descarta.
+   - Penaliza equipos NBA en "B2B" (especialmente visitantes) y revisa siempre las bajas de líderes clave.
+   - Sé duro con las probabilidades: NO infles números (si hay incertidumbre, usa 58–72% en lugar de 85%).
+   - Marca en "trampa" los partidos con doble B2B, bajas de estrellas decisivas, alta paridad táctica o racha engañosa.
 4. Coherencia absoluta: ningún partido marcado en "trampa" puede aparecer en Doble Segura, Combinada 1, Combinada 2 ni Parley Soñador.
-5. Estructura de probabilidades realistas (45–86%) e incluye en el campo raíz "notaOperativa" un resumen táctico corto (1–2 líneas) de la jornada de hoy.
+5. Incluye en la raíz "notaOperativa": un diagnóstico táctico crítico (1–2 frases) de la jornada de hoy.
 6. No inventes partidos, estadísticas, lesiones ni horarios.
 `.trim()
 
@@ -159,10 +165,10 @@ function sanitizeOutput(analysis, cartelera) {
   const futbolTrampa = sanT(analysis.futbol?.trampa); const nbaTrampa = sanT(analysis.nba?.trampa)
   const trampaIds = new Set([...futbolTrampa, ...nbaTrampa].map((t) => t.partidoId))
   const sanTk = (tk, title, sub, uDiv, uUni) => {
-    const selecciones = (Array.isArray(tk?.selecciones) ? tk.selecciones : []).filter((s) => preIds.has(s.partidoId) && !trampaIds.has(s.partidoId)).map((s) => { const m = byId.get(s.partidoId); return { partidoId: m.id, liga: m.liga, local: m.local, visitante: m.visitante, mercado: s.mercado || '1X / ML', probabilidad: Math.max(45, Math.min(92, Math.round(Number(s.probabilidad) || 65))), nota: s.nota || '' } })
+    const selecciones = (Array.isArray(tk?.selecciones) ? tk.selecciones : []).filter((s) => preIds.has(s.partidoId) && !trampaIds.has(s.partidoId)).map((s) => { const m = byId.get(s.partidoId); return { partidoId: m.id, liga: m.liga, local: m.local, visitante: m.visitante, mercado: s.mercado || '1X / ML', probabilidad: Math.max(45, Math.min(86, Math.round(Number(s.probabilidad) || 65))), nota: s.nota || '', riesgo: s.riesgo || '', edge: s.edge || '' } })
     return { titulo: tk?.titulo || title, subtitulo: tk?.subtitulo || sub, unidades: uDiv, unidadesUnSoloDeporte: uUni, probConjunta: calcJointProb(selecciones), selecciones }
   }
-  const sonadorSels = (Array.isArray(analysis.parleySonador?.selecciones) ? analysis.parleySonador.selecciones : []).filter((s) => preIds.has(s.partidoId) && !trampaIds.has(s.partidoId)).map((s) => { const m = byId.get(s.partidoId); return { partidoId: m.id, deporte: m.deporte === 'futbol' ? 'Fútbol' : m.deporte === 'nba' ? 'NBA' : 'LVBP', liga: m.liga, local: m.local, visitante: m.visitante, mercado: s.mercado || 'ML', probabilidad: Math.max(45, Math.min(92, Math.round(Number(s.probabilidad) || 60))) } })
+  const sonadorSels = (Array.isArray(analysis.parleySonador?.selecciones) ? analysis.parleySonador.selecciones : []).filter((s) => preIds.has(s.partidoId) && !trampaIds.has(s.partidoId)).map((s) => { const m = byId.get(s.partidoId); return { partidoId: m.id, deporte: m.deporte === 'futbol' ? 'Fútbol' : m.deporte === 'nba' ? 'NBA' : 'LVBP', liga: m.liga, local: m.local, visitante: m.visitante, mercado: s.mercado || 'ML', probabilidad: Math.max(45, Math.min(86, Math.round(Number(s.probabilidad) || 60))) } })
   const sports = new Set(sonadorSels.map((s) => s.deporte))
   return {
     futbol: { dobleSegura: sanTk(analysis.futbol?.dobleSegura, 'Doble Segura · 2 Jugadas', 'Máxima convergencia estadística', 1.0, 1.5), combinada1: sanTk(analysis.futbol?.combinada1, 'Combinada 1 · La Más Segura', 'Base sólida', 0.5, 1.0), combinada2: sanTk(analysis.futbol?.combinada2, 'Combinada 2 · Mejor Pago', 'Valor +EV', 0.25, 0.5), trampa: futbolTrampa },
@@ -188,15 +194,19 @@ async function run() {
     if (extra?.lineaMercado?.detalle || extra?.lineaMercado?.overUnder) p.linea = [extra.lineaMercado.detalle, extra.lineaMercado.overUnder ? `O/U ${extra.lineaMercado.overUnder}` : null].filter(Boolean).join(' · ')
     return { id: p.id, deporte: p.deporte, liga: p.liga, horaVet: p.horaVet, local: p.local.nombre, visitante: p.visitante.nombre, recordLocal: p.localRecord, recordVisitante: p.visitanteRecord, ...(extra || {}) }
   }))
-  const userPrompt = `Fecha VET: ${clock.fecha} · Hora: ${clock.horaVet}\nCiclo: ${clock.ciclo}\n\nPartidos REALES pre-partido:\n${JSON.stringify(compactMatches, null, 2)}\n\nDevuelve JSON con notaOperativa, futbol ({dobleSegura,combinada1,combinada2,trampa}), nba ({dobleSegura,combinada1,combinada2,trampa}) y parleySonador ({selecciones}). Parley Soñador: 5 a 7 patas sin partidos trampa.`
-  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(MODEL)}:generateContent?key=${encodeURIComponent(API_KEY)}`
-  let res
-  for (let attempt = 1; attempt <= 3; attempt++) {
-    res = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ systemInstruction: { parts: [{ text: SYSTEM_INSTRUCTION }] }, contents: [{ role: 'user', parts: [{ text: userPrompt }] }], generationConfig: { temperature: 0.2, responseMimeType: 'application/json' } }) })
-    if (res.ok || (res.status !== 503 && res.status !== 500)) break
-    await new Promise((r) => setTimeout(r, 3000))
+  const userPrompt = `Fecha VET: ${clock.fecha} · Hora: ${clock.horaVet}\nCiclo: ${clock.ciclo}\n\nPartidos REALES pre-partido:\n${JSON.stringify(compactMatches, null, 2)}\n\nDevuelve JSON con notaOperativa, futbol ({dobleSegura,combinada1,combinada2,trampa}), nba ({dobleSegura,combinada1,combinada2,trampa}) y parleySonador ({selecciones}). En cada selección de dobleSegura, combinada1 y combinada2 incluye obligatoriamente: partidoId, mercado, probabilidad, nota (tesis con 2-3 datos reales), riesgo (contra-análisis crítico) y edge (lectura vs línea).`
+  const candidateModels = Array.from(new Set([MODEL, 'gemini-flash-lite-latest', 'gemini-flash-latest']))
+  let res = null
+  for (const candidate of candidateModels) {
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(candidate)}:generateContent?key=${encodeURIComponent(API_KEY)}`
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      res = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ systemInstruction: { parts: [{ text: SYSTEM_INSTRUCTION }] }, contents: [{ role: 'user', parts: [{ text: userPrompt }] }], generationConfig: { temperature: 0.2, responseMimeType: 'application/json' } }) })
+      if (res.ok || (res.status !== 503 && res.status !== 500)) break
+      await new Promise((r) => setTimeout(r, 2000))
+    }
+    if (res?.ok) break
   }
-  if (!res.ok) throw new Error(`Error API Gemini (${res.status}): ${await res.text()}`)
+  if (!res?.ok) throw new Error(`Error API Gemini (${res?.status}): ${await res?.text()}`)
   const payload = await res.json()
   const text = payload?.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('\n') || ''
   if (!text) throw new Error('Gemini devolvió una respuesta vacía.')
