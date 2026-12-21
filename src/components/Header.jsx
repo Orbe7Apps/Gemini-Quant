@@ -20,8 +20,8 @@ export function Header({ bankroll, onBankrollChange, onReload, loading, actualiz
 
   return (
     <header className="sticky top-0 z-40 border-b border-cyan-500/20 bg-[#0A1624]/92 backdrop-blur-md">
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
-        <div className="flex items-center gap-3">
+      <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2.5 px-3 py-2.5 sm:flex-row sm:flex-wrap sm:gap-3 sm:px-6 sm:py-3">
+        <div className="flex items-center justify-center gap-2.5 sm:justify-start sm:gap-3">
           <Logo sport={logoSport} size={42} />
           <div>
             <div className="flex items-center gap-2">
@@ -38,7 +38,7 @@ export function Header({ bankroll, onBankrollChange, onReload, loading, actualiz
             </p>
           </div>
         </div>
-        <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+        <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-end sm:gap-3">
           <div className="flex items-center gap-2 rounded-xl border border-slate-700/80 bg-[#0E1F33] px-3 py-1.5">
             <Wallet className="h-4 w-4 text-[#00C8FF] shrink-0" />
             <div className="flex flex-col leading-tight">
