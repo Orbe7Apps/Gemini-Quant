@@ -1,8 +1,18 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 
 export function TeamBadge({ team, size = 'md' }) {
   const [imgError, setImgError] = useState(false)
-  const sizes = { sm: 'h-6.5 w-6.5 text-[9px]', md: 'h-8 w-8 text-[9.5px]', lg: 'h-14 w-14 text-xs' }
+
+  useEffect(() => {
+    setImgError(false)
+  }, [team?.logo])
+
+  const sizes = {
+    sm: 'h-6.5 w-6.5 text-[9px]',
+    md: 'h-8 w-8 text-[9.5px]',
+    lg: 'h-14 w-14 text-xs',
+  }
+
   const bg = team?.color || '#1E293B'
   const sec = team?.secundario || '#FFFFFF'
   const label = (team?.corto || team?.nombre?.slice(0, 3) || 'EQ').toUpperCase().slice(0, 3)
@@ -15,8 +25,11 @@ export function TeamBadge({ team, size = 'md' }) {
         alt={team?.nombre || label}
         title={team?.nombre}
         onError={() => setImgError(true)}
-        loading="lazy"
-        className={`shrink-0 object-contain select-none drop-shadow-[0_2px_6px_rgba(0,0,0,0.65)] ${sizes[size] || sizes.md}`}
+        loading="eager"
+        decoding="sync"
+        draggable={false}
+        style={{ transform: 'translateZ(0)', WebkitBackfaceVisibility: 'hidden' }}
+        className={`shrink-0 object-contain select-none ${sizes[size] || sizes.md}`}
       />
     )
   }
