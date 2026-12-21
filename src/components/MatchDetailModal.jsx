@@ -104,14 +104,14 @@ export function MatchDetailModal({ open, onClose, partidoId, data }) {
           </div>
           {match?.contexto && <div className="flex items-start gap-2 rounded-xl border border-slate-800 bg-[#0A1624]/60 px-3.5 py-2.5 text-xs text-slate-300"><MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#00C8FF]" /><span>{match.contexto}</span></div>}
           {liveStats?.odds && (liveStats.odds.details || liveStats.odds.overUnder !== null) && (
-            <div className="grid gap-2.5 sm:grid-cols-3">
+            <div className="gq-fade-up grid gap-2.5 sm:grid-cols-3">
               <div className="rounded-xl border border-amber-500/35 bg-amber-500/8 px-3 py-2.5"><p className="text-[10px] font-bold uppercase tracking-wider text-amber-300">Línea ({liveStats.odds.provider})</p><p className="font-mono-num mt-0.5 text-sm font-extrabold text-white">{liveStats.odds.details || '—'}</p></div>
               <div className="rounded-xl border border-[#00C8FF]/35 bg-[#00C8FF]/8 px-3 py-2.5"><p className="text-[10px] font-bold uppercase tracking-wider text-[#38BDF8]">Total (Over / Under)</p><p className="font-mono-num mt-0.5 text-sm font-extrabold text-white">{liveStats.odds.overUnder ?? '—'}</p></div>
               <div className="rounded-xl border border-slate-700/70 bg-[#0A1624]/75 px-3 py-2.5"><p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Cuota O / U</p><p className="font-mono-num mt-0.5 text-xs font-bold text-slate-200">{liveStats.odds.overOdds ?? '—'} / {liveStats.odds.underOdds ?? '—'}</p></div>
             </div>
           )}
           {liveStats?.predictor && (
-            <div className="rounded-xl border border-[#00C8FF]/35 bg-[#0A1624]/80 p-3.5">
+            <div className="gq-fade-up rounded-xl border border-[#00C8FF]/35 bg-[#0A1624]/80 p-3.5">
               <div className="mb-2 flex items-center justify-between text-[11px] font-bold">
                 <span className="text-[#38BDF8]">{local?.corto} {liveStats.predictor.home.toFixed(1)}%</span>
                 <span className="uppercase tracking-wider text-slate-400">Proyección Pre-Partido</span>
@@ -141,7 +141,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data }) {
                       <span className={`inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-[10px] font-bold ${light.bg} ${light.border} ${light.text}`}><span className={`h-1.5 w-1.5 rounded-full ${light.dot}`} />{light.label} · {p.probabilidad}%</span>
                     </div>
                     <p className="text-sm font-bold text-white">{p.mercado}</p>
-                    <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-800"><div className="h-full rounded-full" style={{ width: `${Math.min(100, Math.max(5, p.probabilidad))}%`, backgroundColor: light.color }} /></div>
+                    <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-800"><div className="gq-bar-grow h-full rounded-full" style={{ width: `${Math.min(100, Math.max(5, p.probabilidad))}%`, backgroundColor: light.color }} /></div>
                     {p.nota && <p className="text-xs leading-relaxed text-slate-300/95">{p.nota}</p>}
                   </div>
                 )
@@ -151,9 +151,23 @@ export function MatchDetailModal({ open, onClose, partidoId, data }) {
           <div className="space-y-3">
             <h4 className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide text-white"><Activity className="h-4 w-4 text-[#00C8FF]" />Estadísticas Reales de Temporada (ESPN)</h4>
             {statsLoading ? (
-              <div className="flex items-center justify-center gap-2 rounded-xl border border-slate-800 bg-[#0A1624]/60 py-5 text-xs text-slate-400"><Loader2 className="h-4 w-4 animate-spin text-[#00C8FF]" />Cargando estadísticas, bajas y últimos 5 partidos…</div>
+              <div className="space-y-3 rounded-2xl border border-[#00C8FF]/30 bg-[#0A1624]/85 p-4">
+                <div className="flex items-center justify-between text-xs font-semibold text-[#38BDF8]">
+                  <span className="inline-flex items-center gap-2"><Loader2 className="h-4 w-4 animate-spin" />Analizando métricas, cuotas, bajas y últimos 5…</span>
+                  <span className="font-mono-num text-[10px] uppercase tracking-wider text-cyan-300/80">ESPN en vivo</span>
+                </div>
+                <div className="relative h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
+                  <div className="gq-scan-bar h-full w-2/5 rounded-full bg-gradient-to-r from-transparent via-[#00C8FF] to-transparent" />
+                </div>
+                <div className="grid grid-cols-3 gap-2">
+                  <div className="gq-skeleton h-12 rounded-xl" /><div className="gq-skeleton h-12 rounded-xl" /><div className="gq-skeleton h-12 rounded-xl" />
+                </div>
+                <div className="space-y-2">
+                  <div className="gq-skeleton h-7 rounded-lg" /><div className="gq-skeleton h-7 rounded-lg" /><div className="gq-skeleton h-7 rounded-lg" />
+                </div>
+              </div>
             ) : liveStats ? (
-              <>
+              <div className="gq-fade-up space-y-3">
                 {liveStats.stats.length > 0 && (
                   <div className="overflow-hidden rounded-xl border border-slate-800 bg-[#0A1624]/75">
                     <div className="grid grid-cols-3 bg-[#0E1F30] px-3 py-2 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
@@ -217,7 +231,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data }) {
                     </div>
                   </div>
                 )}
-              </>
+              </div>
             ) : (
               <p className="rounded-xl border border-slate-800 bg-[#0A1624]/60 px-3.5 py-3 text-xs text-slate-400">No hay estadísticas extendidas disponibles para este encuentro en este momento.</p>
             )}
