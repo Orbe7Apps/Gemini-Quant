@@ -470,6 +470,9 @@ Responde EXCLUSIVAMENTE con un objeto JSON válido (sin markdown ni texto extra)
 4. Coherencia absoluta: ningún partido marcado en "trampa" puede aparecer en Doble Segura, Combinada 1, Combinada 2 ni Parley Soñador.
 5. Incluye en la raíz "notaOperativa": un diagnóstico táctico crítico (1–2 frases) de la jornada de hoy (qué factor domina el día: ej. volumen de B2B, bajas clave o paridad en fútbol).
 6. No inventes partidos, estadísticas, lesiones ni horarios.
+7. Autocorrección con historial ("leccionesPrevias", si viene incluido):
+   - Lee cada "ajuste" de las últimas auditorías y evita repetir exactamente los errores que ya hicieron fallar boletos recientes.
+   - Si "mercadosBajos" lista mercados con <60% de acierto histórico, sé más exigente: exige mejor respaldo estadístico, baja la probabilidad asignada o elige una línea más protegida (ej. 1X/X2/DNB/1H).
 `.trim()
 
 function extractJson(text) {
@@ -626,6 +629,25 @@ function sanitizeOutput(analysis, cartelera) {
   }
 }
 
+function buildLessonsBlock(calibracion) {
+  const auditorias = Array.isArray(calibracion?.auditorias) ? calibracion.auditorias : []
+  const ultimasAuditorias = auditorias.slice(0, 5).map((a) => ({
+    fecha: a.fecha,
+    dobleSegura: a.dobleSegura || '',
+    combinada1: a.combinada1 || '',
+    combinada2: a.combinada2 || '',
+    sonador: a.sonador || '',
+    ajuste: a.ajuste || '',
+  }))
+
+  const mercadosBajos = (Array.isArray(calibracion?.aciertoPorMercado) ? calibracion.aciertoPorMercado : [])
+    .filter((m) => Number.isFinite(Number(m.acierto)) && Number(m.acierto) < 60)
+    .map((m) => `${m.mercado || m.nombre || 'Mercado'}: ${m.acierto}%`)
+
+  if (ultimasAuditorias.length === 0 && mercadosBajos.length === 0) return null
+  return { ultimasAuditorias, mercadosBajos }
+}
+
 async function run() {
   const clock = getVenezuelaClock()
   let previousData = null
@@ -692,9 +714,37 @@ async function run() {
   )
   const compactMatches = enrichedMatches
 
+  let calibracion = previousData?.calibracion || {
+    aciertoPorMercado: [],
+    radarDeportes: [],
+    evolucionBankroll: [],
+    auditorias: [],
+  }
+
+  // 1. Auditar jornadas anteriores ANTES de analizar hoy para que Gemini aprenda de sus fallos
+  let historial = await loadHistorial()
+  if (previousData?.jornada) {
+    historial = registrarBoletosJornada(historial, previousData)
+  }
+  const auditRes = await auditarPendientes({
+    historial,
+    calibracion,
+    feeds: FEEDS,
+    fechaHoy: clock.fecha,
+    apiKey: API_KEY,
+    model: MODEL,
+  })
+  historial = auditRes.historial
+  calibracion = auditRes.calibracion
+
+  const leccionesPrevias = buildLessonsBlock(calibracion)
+  const leccionesText = leccionesPrevias
+    ? `\n\nleccionesPrevias (autocorrección desde auditorías anteriores — respétalas):\n${JSON.stringify(leccionesPrevias, null, 2)}`
+    : ''
+
   const userPrompt = `
 Fecha actual VET: ${clock.fecha} · Hora: ${clock.horaVet}
-Ciclo: ${clock.ciclo}
+Ciclo: ${clock.ciclo}${leccionesText}
 
 Aquí tienes los partidos REALES pre-partido de hoy (Fútbol Europeo y NBA):
 ${JSON.stringify(compactMatches, null, 2)}
@@ -768,29 +818,6 @@ Reglas:
 
   const parsed = extractJson(text)
   const sanitized = sanitizeOutput(parsed, cartelera)
-
-  let calibracion = previousData?.calibracion || {
-    aciertoPorMercado: [],
-    radarDeportes: [],
-    evolucionBankroll: [],
-    auditorias: [],
-  }
-
-  // 1. Auditar jornadas anteriores cuyos partidos ya finalizaron en ESPN
-  let historial = await loadHistorial()
-  if (previousData?.jornada) {
-    historial = registrarBoletosJornada(historial, previousData)
-  }
-  const auditRes = await auditarPendientes({
-    historial,
-    calibracion,
-    feeds: FEEDS,
-    fechaHoy: clock.fecha,
-    apiKey: API_KEY,
-    model: MODEL,
-  })
-  historial = auditRes.historial
-  calibracion = auditRes.calibracion
 
   const finalData = {
     actualizadoEn: clock.nowIso,
