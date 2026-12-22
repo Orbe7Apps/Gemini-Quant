@@ -14,13 +14,24 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: actualizar-quant
+  cancel-in-progress: false
 
 jobs:
   actualizar-datos:
     runs-on: ubuntu-latest
+    outputs:
+      updated: ${{ steps.guardar.outputs.updated }}
+      sha: ${{ steps.guardar.outputs.sha }}
     steps:
       - name: Descargar repositorio
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Configurar Node.js
         uses: actions/setup-node@v4
@@ -34,13 +45,37 @@ jobs:
         run: node scripts/actualizar_jornada.mjs
 
       - name: Guardar cambios en public/data/
+        id: guardar
         run: |
           if git diff --quiet public/data/ && [ -z "$(git ls-files --others --exclude-standard public/data/)" ]; then
             echo "Sin cambios en public/data/"
+            echo "updated=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add public/data/
           git commit -m "chore(quant): actualizar jornada y auditoría automática VET"
-          git push
+          for intento in 1 2 3; do
+            if git pull --rebase origin main && git push origin HEAD:main; then
+              echo "updated=true" >> "$GITHUB_OUTPUT"
+              echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            echo "Intento $intento de push falló; reintentando..."
+            sleep 2
+          done
+          echo "No se pudo subir el commit tras 3 intentos"
+          exit 1
+
+  publicar-pages:
+    needs: actualizar-datos
+    if: needs.actualizar-datos.outputs.updated == 'true'
+    uses: ./.github/workflows/deploy-pages.yml
+    with:
+      ref: ${{ needs.actualizar-datos.outputs.sha }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write

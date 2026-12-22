@@ -3,6 +3,12 @@ name: Publicar en GitHub Pages
 on:
   push:
     branches: ['main']
+  workflow_call:
+    inputs:
+      ref:
+        description: 'Commit SHA o rama a desplegar'
+        required: false
+        type: string
   workflow_dispatch:
 
 permissions:
@@ -20,6 +26,8 @@ jobs:
     steps:
       - name: Descargar repositorio
         uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref || github.ref }}
 
       - name: Configurar Node.js
         uses: actions/setup-node@v4
