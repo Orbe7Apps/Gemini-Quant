@@ -320,8 +320,35 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
         <div className="space-y-3 p-3.5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
           {modalTab === 'resumen' && (
             <div className={modalTabExiting ? 'gq-fade-out space-y-2.5' : 'gq-fade-up space-y-2.5'}>
+              {/* Fila fija de Línea / O/U con skeleton mientras carga (siempre arriba, sin salto brusco) */}
+              {statsLoading && !liveStats ? (
+                <div className="grid grid-cols-3 gap-1.5" aria-label="Cargando líneas">
+                  {['Línea', 'Total O/U', 'Cuota O/U'].map((lbl) => (
+                    <div key={lbl} className="rounded-2xl border border-white/8 bg-white/[0.035] px-2.5 py-2 text-center">
+                      <p className="truncate text-[9px] font-semibold uppercase tracking-wide text-slate-500">{lbl}</p>
+                      <div className="gq-skeleton mx-auto mt-1 h-4 w-12 rounded-md" />
+                    </div>
+                  ))}
+                </div>
+              ) : liveStats?.odds && (liveStats.odds.details || liveStats.odds.overUnder !== null) ? (
+                <div className="grid grid-cols-3 gap-1.5 transition-opacity duration-300">
+                  <div className="rounded-2xl border border-white/8 bg-white/[0.035] px-2.5 py-2 text-center">
+                    <p className="truncate text-[9px] font-semibold uppercase tracking-wide text-slate-400">Línea</p>
+                    <p className="font-mono-num mt-0.5 text-[12px] font-bold text-amber-300">{liveStats.odds.details || '—'}</p>
+                  </div>
+                  <div className="rounded-2xl border border-white/8 bg-white/[0.035] px-2.5 py-2 text-center">
+                    <p className="truncate text-[9px] font-semibold uppercase tracking-wide text-slate-400">Total O/U</p>
+                    <p className="font-mono-num mt-0.5 text-[12px] font-bold text-[#7DD3FC]">{liveStats.odds.overUnder ?? '—'}</p>
+                  </div>
+                  <div className="rounded-2xl border border-white/8 bg-white/[0.035] px-2.5 py-2 text-center">
+                    <p className="truncate text-[9px] font-semibold uppercase tracking-wide text-slate-400">Cuota O/U</p>
+                    <p className="font-mono-num mt-0.5 text-[10.5px] font-semibold text-slate-200">{liveStats.odds.overOdds ?? '—'}/{liveStats.odds.underOdds ?? '—'}</p>
+                  </div>
+                </div>
+              ) : null}
+
               {liveStats?.keyEvents?.length > 0 && (
-                <div className="rounded-2xl border border-white/8 bg-white/[0.035] p-3">
+                <div className="gq-fade-up rounded-2xl border border-white/8 bg-white/[0.035] p-3">
                   <div className="mb-2 flex items-center justify-between text-[9.5px] font-bold uppercase tracking-wider text-slate-400">
                     <span>Impacto del partido</span>
                     <span className="font-mono-num text-slate-500">{liveStats.keyEvents.length} {liveStats.keyEvents.length === 1 ? 'evento' : 'eventos'}</span>
@@ -374,7 +401,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
               )}
 
               {liveStats?.live?.periods?.length > 0 && (
-                <div className="rounded-2xl border border-white/8 bg-white/[0.035] px-3 py-2">
+                <div className="gq-fade-up rounded-2xl border border-white/8 bg-white/[0.035] px-3 py-2">
                   <div className="flex items-center justify-between text-[9.5px] font-bold uppercase tracking-wider text-slate-400">
                     <span>Parciales</span>
                     <span>{liveStats.live.state === 'in' ? 'En vivo · auto 30s' : 'Final'}</span>
@@ -386,23 +413,6 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                         <p className="font-mono-num text-[11px] font-bold text-white">{pd.home}-{pd.away}</p>
                       </div>
                     ))}
-                  </div>
-                </div>
-              )}
-
-              {liveStats?.odds && (liveStats.odds.details || liveStats.odds.overUnder !== null) && (
-                <div className="grid grid-cols-3 gap-1.5">
-                  <div className="rounded-2xl border border-white/8 bg-white/[0.035] px-2.5 py-2 text-center">
-                    <p className="truncate text-[9px] font-semibold uppercase tracking-wide text-slate-400">Línea</p>
-                    <p className="font-mono-num mt-0.5 text-[12px] font-bold text-amber-300">{liveStats.odds.details || '—'}</p>
-                  </div>
-                  <div className="rounded-2xl border border-white/8 bg-white/[0.035] px-2.5 py-2 text-center">
-                    <p className="truncate text-[9px] font-semibold uppercase tracking-wide text-slate-400">Total O/U</p>
-                    <p className="font-mono-num mt-0.5 text-[12px] font-bold text-[#7DD3FC]">{liveStats.odds.overUnder ?? '—'}</p>
-                  </div>
-                  <div className="rounded-2xl border border-white/8 bg-white/[0.035] px-2.5 py-2 text-center">
-                    <p className="truncate text-[9px] font-semibold uppercase tracking-wide text-slate-400">Cuota O/U</p>
-                    <p className="font-mono-num mt-0.5 text-[10.5px] font-semibold text-slate-200">{liveStats.odds.overOdds ?? '—'}/{liveStats.odds.underOdds ?? '—'}</p>
                   </div>
                 </div>
               )}
