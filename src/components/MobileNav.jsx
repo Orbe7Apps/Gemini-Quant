@@ -31,7 +31,7 @@ const MORE_TABS = [
   { id: 'agenda', label: 'Agenda', desc: 'Horarios VET y checklist Anti-Escudo', icon: CalendarClock, color: 'text-cyan-300 bg-cyan-500/15 border-cyan-500/35' },
 ]
 
-export function MobileNav({ activeTab, onSelectTab, onOpenSettings, motion = 'suave' }) {
+export function MobileNav({ activeTab, onSelectTab, onOpenSettings, motion = 'suave', liveCount = 0 }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const [menuClosing, setMenuClosing] = useState(false)
   const isMoreActive = MORE_TABS.some((t) => t.id === activeTab)
@@ -119,7 +119,15 @@ export function MobileNav({ activeTab, onSelectTab, onOpenSettings, motion = 'su
                       <Icon className="h-4.5 w-4.5" />
                     </span>
                     <div className="min-w-0 flex-1">
-                      <p className="text-sm font-bold text-white leading-tight">{tab.label}</p>
+                      <div className="flex items-center gap-2">
+                        <p className="text-sm font-bold text-white leading-tight">{tab.label}</p>
+                        {tab.id === 'live' && liveCount > 0 && (
+                          <span className="inline-flex items-center gap-1 rounded-full border border-rose-400/40 bg-rose-500/20 px-1.5 py-0.5 font-mono-num text-[9px] font-bold text-rose-200">
+                            <span className="gq-live-dot h-1.5 w-1.5 rounded-full bg-rose-400" />
+                            {liveCount}
+                          </span>
+                        )}
+                      </div>
                       <p className="truncate text-[11px] text-slate-400">{tab.desc}</p>
                     </div>
                     {active && <span className="h-2 w-2 rounded-full bg-[#00C8FF]" />}
@@ -196,7 +204,15 @@ export function MobileNav({ activeTab, onSelectTab, onOpenSettings, motion = 'su
                   aria-expanded={menuOpen}
                   aria-label="Abrir más opciones"
                 >
-                  <Plus className={`h-[18px] w-[18px] transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] ${menuOpen ? 'rotate-45' : ''}`} />
+                  <span className="relative">
+                    <Plus className={`h-[18px] w-[18px] transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] ${menuOpen ? 'rotate-45' : ''}`} />
+                    {liveCount > 0 && !menuOpen && (
+                      <span
+                        className="gq-live-dot absolute -top-0.5 -right-1 h-2 w-2 rounded-full bg-rose-400 ring-2 ring-[#0B1426]"
+                        aria-hidden="true"
+                      />
+                    )}
+                  </span>
                   <span className="leading-none">Más</span>
                 </button>
               </div>

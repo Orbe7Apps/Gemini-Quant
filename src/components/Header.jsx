@@ -40,8 +40,9 @@ export function Header({
             <h1 className="truncate text-[16px] font-bold tracking-tight text-white sm:text-lg">
               Apex <span style={{ color: 'var(--gq-accent-light)' }}>Quant</span>
             </h1>
-            <p className="hidden text-[10.5px] text-slate-400 sm:block">
-              Inteligencia cuantitativa · 1 U = {formatBs(unit)}
+            <p className="truncate text-[9.5px] text-slate-400 sm:text-[10.5px]">
+              <span className="hidden sm:inline">Inteligencia cuantitativa · </span>
+              <span className="font-mono-num">1 U = {formatBs(unit)}</span>
             </p>
           </div>
         </div>

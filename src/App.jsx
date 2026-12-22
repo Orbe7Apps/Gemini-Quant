@@ -75,6 +75,7 @@ export default function App() {
   const [error, setError] = useState(null)
   const [selectedMatchId, setSelectedMatchId] = useState(null)
   const [settingsOpen, setSettingsOpen] = useState(false)
+  const [liveCount, setLiveCount] = useState(0)
   const [prefs, setPrefs] = useState(() => {
     try {
       const raw = JSON.parse(localStorage.getItem(PREFS_KEY) || 'null')
@@ -220,12 +221,12 @@ export default function App() {
         ) : data ? (
           <>
             {data.cicloActual && (
-              <div className="mb-3.5 flex items-center justify-center gap-2 text-center text-[11px] text-slate-400 sm:justify-between sm:text-left">
-                <div className="inline-flex items-center gap-1.5 truncate">
+              <div className="mb-3.5 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1.5 text-center text-[11px] text-slate-400 sm:justify-between sm:text-left">
+                <div className="inline-flex min-w-0 items-center gap-1.5">
                   <Info className="h-3 w-3 shrink-0 text-[#38BDF8]/80" />
                   <span className="truncate">{data.cicloActual}</span>
                 </div>
-                <span className="hidden shrink-0 rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 font-mono-num text-[10.5px] text-slate-300 sm:inline">
+                <span className="shrink-0 rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 font-mono-num text-[10px] text-slate-300 sm:text-[10.5px]">
                   {modoExposicion === 'unico' ? '1 Deporte · 3.35 U' : 'Dividida · 3.60 U'}
                 </span>
               </div>
@@ -236,6 +237,8 @@ export default function App() {
                 <CarteleraTab
                   cartelera={data.cartelera}
                   onSelectMatch={setSelectedMatchId}
+                  onLiveCountChange={setLiveCount}
+                  onOpenLive={() => handleSelectTab('live')}
                 />
               )}
               {activeTab === 'live' && (
@@ -327,6 +330,7 @@ export default function App() {
         onSelectTab={handleSelectTab}
         onOpenSettings={() => setSettingsOpen(true)}
         motion={prefs.motion}
+        liveCount={liveCount}
       />
     </div>
   )

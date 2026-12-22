@@ -52,7 +52,7 @@ function getTodayCompactVet() {
   }
 }
 
-export function CarteleraTab({ cartelera, onSelectMatch }) {
+export function CarteleraTab({ cartelera, onSelectMatch, onLiveCountChange, onOpenLive }) {
   const [deporteFiltro, setDeporteFiltro] = useState('todos')
   const [soloPrepartido, setSoloPrepartido] = useState(false)
   const [liveMap, setLiveMap] = useState(new Map())
@@ -123,6 +123,10 @@ export function CarteleraTab({ cartelera, onSelectMatch }) {
     [enrichedCartelera],
   )
 
+  useEffect(() => {
+    onLiveCountChange?.(liveCount)
+  }, [liveCount, onLiveCountChange])
+
   const filterCounts = useMemo(() => {
     const base = soloPrepartido
       ? enrichedCartelera.filter((p) => p.estado === 'pre-partido')
@@ -143,10 +147,15 @@ export function CarteleraTab({ cartelera, onSelectMatch }) {
             Cartelera
           </h2>
           {liveCount > 0 && (
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#38BDF8]/35 bg-[#00C8FF]/15 px-2.5 py-0.5 text-[10.5px] font-semibold text-[#7DD3FC]">
+            <button
+              type="button"
+              onClick={onOpenLive}
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#38BDF8]/35 bg-[#00C8FF]/15 px-2.5 py-0.5 text-[10.5px] font-semibold text-[#7DD3FC] transition hover:bg-[#00C8FF]/25 active:scale-95"
+              title="Abrir Apuestas Live"
+            >
               <span className="gq-live-dot h-1.5 w-1.5 rounded-full bg-[#38BDF8]" />
-              {liveCount} en vivo
-            </span>
+              {liveCount} en vivo →
+            </button>
           )}
         </div>
 
