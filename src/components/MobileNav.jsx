@@ -149,9 +149,18 @@ export function MobileNav({ activeTab, onSelectTab, onOpenSettings, motion = 'su
                   className={`pointer-events-none absolute inset-y-0 left-0 w-1/5 rounded-full transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] ${
                     isPurpleActive
                       ? 'bg-[#7C3AED]/32 ring-1 ring-purple-400/40 shadow-[0_0_16px_rgba(124,58,237,0.3)]'
-                      : 'bg-[#00C8FF]/20 ring-1 ring-[#38BDF8]/35 shadow-[0_0_16px_rgba(0,200,255,0.22)]'
+                      : 'ring-1'
                   }`}
-                  style={{ transform: `translateX(${activeIndex * 100}%)` }}
+                  style={{
+                    transform: `translateX(${activeIndex * 100}%)`,
+                    ...(isPurpleActive
+                      ? {}
+                      : {
+                          backgroundColor: 'rgba(var(--gq-accent-rgb), 0.2)',
+                          boxShadow: '0 0 18px rgba(var(--gq-accent-rgb), 0.28)',
+                          ['--tw-ring-color']: 'rgba(var(--gq-accent-rgb), 0.42)',
+                        }),
+                  }}
                 />
 
                 {PRIMARY_TABS.map((tab) => {

@@ -110,9 +110,9 @@ body {
   font-family: var(--font-sans);
   background-color: #060B17;
   background-image:
-    radial-gradient(ellipse 80% 45% at 50% -10%, rgba(var(--gq-accent-rgb), 0.16), transparent 68%),
-    radial-gradient(circle at 8% 32%, rgba(var(--gq-accent-2-rgb), 0.09), transparent 38%),
-    radial-gradient(circle at 94% 68%, rgba(124, 58, 237, 0.11), transparent 44%),
+    radial-gradient(ellipse 85% 50% at 50% -10%, rgba(var(--gq-accent-rgb), 0.25), transparent 68%),
+    radial-gradient(circle at 8% 32%, rgba(var(--gq-accent-2-rgb), 0.14), transparent 40%),
+    radial-gradient(circle at 94% 68%, rgba(var(--gq-accent-rgb), 0.12), transparent 44%),
     linear-gradient(180deg, #060B17 0%, #091225 50%, #060A16 100%);
   background-attachment: fixed;
   min-height: 100vh;
@@ -385,6 +385,71 @@ body {
   .gq-card-hover:hover {
     transform: none !important;
   }
+}
+
+/* Propaga el color principal elegido a todos los acentos cian de la app */
+[data-accent]:not([data-accent="cyan"]) .text-\[\#38BDF8\],
+[data-accent]:not([data-accent="cyan"]) .text-\[\#00C8FF\],
+[data-accent]:not([data-accent="cyan"]) .text-\[\#7DD3FC\] {
+  color: var(--gq-accent-light) !important;
+}
+
+[data-accent]:not([data-accent="cyan"]) .text-\[\#38BDF8\]\/80,
+[data-accent]:not([data-accent="cyan"]) .text-\[\#7DD3FC\]\/90 {
+  color: rgba(var(--gq-accent-rgb), 0.85) !important;
+}
+
+[data-accent]:not([data-accent="cyan"]) .bg-\[\#00C8FF\]\/15,
+[data-accent]:not([data-accent="cyan"]) .bg-\[\#00C8FF\]\/18,
+[data-accent]:not([data-accent="cyan"]) .bg-\[\#00C8FF\]\/20,
+[data-accent]:not([data-accent="cyan"]) .bg-\[\#00C8FF\]\/22,
+[data-accent]:not([data-accent="cyan"]) .bg-\[\#38BDF8\]\/12,
+[data-accent]:not([data-accent="cyan"]) .bg-\[\#38BDF8\]\/15 {
+  background-color: rgba(var(--gq-accent-rgb), 0.18) !important;
+}
+
+[data-accent]:not([data-accent="cyan"]) .bg-\[\#00C8FF\]\/\[0\.06\],
+[data-accent]:not([data-accent="cyan"]) .bg-\[\#00C8FF\]\/12 {
+  background-color: rgba(var(--gq-accent-rgb), 0.1) !important;
+}
+
+[data-accent]:not([data-accent="cyan"]) .bg-\[\#38BDF8\],
+[data-accent]:not([data-accent="cyan"]) .bg-\[\#00C8FF\] {
+  background-color: var(--gq-accent) !important;
+}
+
+[data-accent]:not([data-accent="cyan"]) .border-\[\#38BDF8\]\/25,
+[data-accent]:not([data-accent="cyan"]) .border-\[\#38BDF8\]\/30,
+[data-accent]:not([data-accent="cyan"]) .border-\[\#38BDF8\]\/35,
+[data-accent]:not([data-accent="cyan"]) .border-\[\#38BDF8\]\/40,
+[data-accent]:not([data-accent="cyan"]) .border-\[\#00C8FF\]\/35,
+[data-accent]:not([data-accent="cyan"]) .border-\[\#00C8FF\]\/60 {
+  border-color: rgba(var(--gq-accent-rgb), 0.42) !important;
+}
+
+[data-accent]:not([data-accent="cyan"]) .ring-\[\#38BDF8\]\/35,
+[data-accent]:not([data-accent="cyan"]) .ring-\[\#38BDF8\] {
+  --tw-ring-color: rgba(var(--gq-accent-rgb), 0.45) !important;
+}
+
+[data-accent]:not([data-accent="cyan"]) .shadow-\[0_0_10px_\#38BDF8\],
+[data-accent]:not([data-accent="cyan"]) .shadow-\[0_0_8px_\#38BDF8\] {
+  box-shadow: 0 0 12px rgba(var(--gq-accent-rgb), 0.8) !important;
+}
+
+[data-accent]:not([data-accent="cyan"]) .from-\[\#0284C7\] {
+  --tw-gradient-from: rgba(var(--gq-accent-rgb), 0.7) !important;
+  --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position)) !important;
+}
+
+[data-accent]:not([data-accent="cyan"]) .via-\[\#00C8FF\],
+[data-accent]:not([data-accent="cyan"]) .via-\[\#38BDF8\] {
+  --tw-gradient-via: var(--gq-accent) !important;
+}
+
+[data-accent]:not([data-accent="cyan"]) .to-\[\#7DD3FC\],
+[data-accent]:not([data-accent="cyan"]) .to-\[\#38BDF8\] {
+  --tw-gradient-to: var(--gq-accent-light) !important;
 }
 
 .gq-scrollbar::-webkit-scrollbar {

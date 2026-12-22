@@ -37,7 +37,7 @@ export function Header({
           <Logo sport={logoSport} size={34} />
           <div className="min-w-0 leading-tight">
             <h1 className="truncate text-[16px] font-bold tracking-tight text-white sm:text-lg">
-              Gemini <span className="text-[#38BDF8]">Quant</span>
+              Gemini <span style={{ color: 'var(--gq-accent-light)' }}>Quant</span>
             </h1>
             <p className="hidden text-[10.5px] text-slate-400 sm:block">
               Inteligencia cuantitativa · 1 U = {formatBs(unit)}
