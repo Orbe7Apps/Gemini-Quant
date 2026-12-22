@@ -473,6 +473,7 @@ Responde EXCLUSIVAMENTE con un objeto JSON válido (sin markdown ni texto extra)
 3. Checklist Anti-Escudo obligatorio:
    - Veto al -1.5 en fútbol: prefiere "Gana + Más de 1.5 goles", "1X", "X2", "DNB", "Más de 1.5 goles" o "BTTS" (solo si ambos cuentan con sus referentes ofensivos).
    - Local cubriendo empate = "1X". Visitante cubriendo empate = "X2" o "DNB".
+   - PISO MÍNIMO DE VALOR (veto a cuotas basura): PROHIBIDO recomendar "1X", "X2" o "ML" cuando un equipo sea mega-favorito (cuota más fuerte que -350 / decimal < 1.29 / prob. implícita > 78%, revisando "lineaMercado"). En esos casos busca valor real en "Gana + Más de 1.5 goles", "Gana + Más de 2.5 goles", "Más de 2.5 goles", "1H (1ra Mitad)" o "Hándicap -1.0"; si ninguna alternativa aporta valor razonable, descarta el partido en lugar de meter relleno.
    - En NBA, si |spread| > 9.5 o hay riesgo de garbage time / desgaste B2B, prioriza líneas "1H" (1ra Mitad).
    - Penaliza equipos NBA en "B2B" (especialmente visitantes) y revisa siempre las bajas de líderes clave antes de fijar probabilidad.
    - Rotación estimada por competición y calendario: NO esperes ni finjas onces oficiales. Usa el bloque "rotacion" y las competiciones de "ultimos5" para estimar desgaste y cambios: en copas nacionales ("copa") o equipos con <=3 días de descanso / doble competición, asume posible equipo mixto o rotación (baja confianza, protege la línea o márcalo en "trampa"). En NBA, si hay B2B o 3+ juegos en 4 días, asume posible restricción/descanso de titulares y menciónalo como estimación en "riesgo".
@@ -791,7 +792,7 @@ Devuelve un JSON con exactamente esta estructura:
 Reglas:
 - Si un deporte no tiene suficientes partidos pre-partido, arma las selecciones posibles sin inventar IDs.
 - El Parley Soñador debe tener entre 5 y 7 selecciones limpias (sin ningún partido de "trampa", 1 jugada por partido).
-- El Parley Soñador Combinado ("parleySonadorCombinado") es un boleto aparte de ALTO RIESGO: incluye 6 a 10 selecciones sin ningún partido de "trampa", permitiendo 2+ jugadas correlacionadas dentro del MISMO partido (ej. ganador/1X + más de 1.5 goles o hándicap + total).
+- El Parley Soñador Combinado ("parleySonadorCombinado") es un boleto aparte de ALTO RIESGO: incluye 6 a 10 selecciones sin ningún partido de "trampa", permitiendo 2+ jugadas correlacionadas dentro del MISMO partido (ej. ganador/1X + más de 1.5 goles o hándicap + total). Equilibra selecciones de Fútbol Europeo y NBA (si ambos tienen partidos pre-partido limpios) para que el filtro por deporte funcione bien, respetando también el piso mínimo de valor (-350).
 - Probabilidades realistas entre 45 y 88.
 `.trim()
 
