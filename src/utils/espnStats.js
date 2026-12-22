@@ -117,6 +117,48 @@ export async function fetchMatchDetails(partidoId, liga, localCorto, visitanteCo
     })
   }
   const live = { state, detail, scoreHome, scoreAway, periods }
+  const homeTeamId = homeHeader?.id ? String(homeHeader.id) : null
+  const awayTeamId = awayHeader?.id ? String(awayHeader.id) : null
+
+  const rawKeyEvents = Array.isArray(j.keyEvents) && j.keyEvents.length > 0
+    ? j.keyEvents
+    : Array.isArray(headerComp.details)
+      ? headerComp.details
+      : []
+
+  const keyEvents = rawKeyEvents
+    .map((ev) => {
+      const typeText = String(ev.type?.text || '')
+      const lower = typeText.toLowerCase()
+      const isScoring = Boolean(ev.scoringPlay) || lower.includes('goal') || lower.includes('penalty') && !lower.includes('missed')
+      const isRed = lower.includes('red card')
+      const isOwnGoal = lower.includes('own goal')
+      const isPenalty = lower.includes('penalty') && !lower.includes('missed')
+      if (!isScoring && !isRed) return null
+
+      const teamId = ev.team?.id ? String(ev.team.id) : null
+      const side = teamId && homeTeamId && teamId === homeTeamId
+        ? 'home'
+        : teamId && awayTeamId && teamId === awayTeamId
+          ? 'away'
+          : 'neutral'
+
+      const athleteFromParticipants = ev.participants?.[0]?.athlete?.displayName
+      const athleteFromInvolved = ev.athletesInvolved?.[0]?.displayName
+      const rawShort = String(ev.shortText || ev.text || '')
+      const cleanedText = rawShort
+        .replace(/\s*\(?\s*(Goal|Own Goal|Penalty|Red Card)\s*\)?\s*/gi, '')
+        .replace(/^\s*-\s*|\s*-\s*$/g, '')
+        .trim()
+      const player = athleteFromParticipants || athleteFromInvolved || cleanedText || typeText
+      const kind = isRed ? 'red' : isOwnGoal ? 'og' : isPenalty ? 'pen' : 'goal'
+      const label = isRed ? 'Roja' : isOwnGoal ? 'Autogol' : isPenalty ? 'Penal' : 'Gol'
+      const minute = ev.clock?.displayValue || ''
+      const teamName = ev.team?.shortDisplayName || ev.team?.displayName || ''
+      return { minute, player, kind, label, side, teamName }
+    })
+    .filter(Boolean)
+
   const formLocal = homeHeader?.form ? homeHeader.form.split('').map(mapResultLetter) : []
   const formVisita = awayHeader?.form ? awayHeader.form.split('').map(mapResultLetter) : []
 
@@ -229,6 +271,7 @@ export async function fetchMatchDetails(partidoId, liga, localCorto, visitanteCo
 
   const parsed = {
     live,
+    keyEvents,
     stats,
     predictor,
     odds,
