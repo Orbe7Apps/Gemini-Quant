@@ -78,28 +78,37 @@ export function MatchDetailModal({ open, onClose, partidoId, data }) {
           <button onClick={onClose} className="shrink-0 rounded-lg bg-black/25 p-1.5 text-white transition hover:bg-black/45" aria-label="Cerrar desglose"><X className="h-4 w-4" /></button>
         </div>
         <div className="space-y-4 p-3 sm:p-5">
-          <div className="flex items-center justify-between gap-1.5 rounded-xl border border-slate-700/60 bg-[#0A1624]/80 p-3 sm:gap-3 sm:p-4">
-            <div className="flex min-w-0 flex-1 flex-col items-center gap-1.5 text-center">
-              <TeamBadge team={local} size="lg" />
-              <p className="w-full truncate text-sm font-extrabold leading-tight text-white">{local?.nombre}</p>
-              <div className="flex flex-wrap items-center justify-center gap-1">
-                <span className="font-mono-num rounded bg-slate-800 px-1.5 py-0.5 text-[9.5px] font-semibold leading-tight text-slate-300 sm:px-2 sm:text-[10px]">{liveStats?.homeRank ? `${liveStats.homeRank} · ` : ''}Local {local?.record ? `· ${local.record}` : ''}</span>
-                {match?.b2bLocal && <span className="rounded border border-rose-500/45 bg-rose-500/15 px-1.5 py-0.5 text-[9.5px] font-extrabold text-rose-300">B2B</span>}
+          <div className="overflow-hidden rounded-xl border border-slate-700/60 bg-[#0A1624]/80 p-3 sm:p-4">
+            {match?.horaVet && (
+              <div className="mb-2.5 flex justify-center sm:hidden">
+                <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-[#00C8FF]/30 bg-[#00C8FF]/10 px-2.5 py-0.5 font-mono-num text-[10px] font-bold text-[#38BDF8]">
+                  <Clock className="h-3 w-3 shrink-0" /> {match.horaVet}
+                </span>
               </div>
-              {liveStats?.formLocal?.length > 0 && <div className="mt-1 flex items-center justify-center gap-0.5 sm:gap-1">{liveStats.formLocal.map((r, i) => <ResultPill key={`fl-${i}`} r={r} />)}</div>}
-            </div>
-            <div className="flex shrink-0 flex-col items-center gap-1.5 px-0.5 sm:px-2">
-              <span className="text-xs font-extrabold uppercase text-slate-500">VS</span>
-              {match?.horaVet && <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-[#00C8FF]/30 bg-[#00C8FF]/10 px-2 py-0.5 font-mono-num text-[9.5px] font-bold text-[#38BDF8] sm:px-2.5 sm:text-[10px]"><Clock className="h-3 w-3 shrink-0" /> {match.horaVet}</span>}
-            </div>
-            <div className="flex min-w-0 flex-1 flex-col items-center gap-1.5 text-center">
-              <TeamBadge team={visitante} size="lg" />
-              <p className="w-full truncate text-sm font-extrabold leading-tight text-white">{visitante?.nombre}</p>
-              <div className="flex flex-wrap items-center justify-center gap-1">
-                <span className="font-mono-num rounded bg-slate-800 px-1.5 py-0.5 text-[9.5px] font-semibold leading-tight text-slate-300 sm:px-2 sm:text-[10px]">{liveStats?.awayRank ? `${liveStats.awayRank} · ` : ''}Visita {visitante?.record ? `· ${visitante.record}` : ''}</span>
-                {match?.b2bVisita && <span className="rounded border border-rose-500/45 bg-rose-500/15 px-1.5 py-0.5 text-[9.5px] font-extrabold text-rose-300">B2B</span>}
+            )}
+            <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 sm:gap-3">
+              <div className="flex min-w-0 flex-col items-center gap-1.5 text-center">
+                <TeamBadge team={local} size="lg" />
+                <p className="w-full truncate text-sm font-extrabold leading-tight text-white">{local?.nombre}</p>
+                <div className="flex max-w-full flex-wrap items-center justify-center gap-1">
+                  <span className="font-mono-num rounded bg-slate-800 px-1.5 py-0.5 text-[9.5px] font-semibold leading-tight text-slate-300 sm:px-2 sm:text-[10px]">{liveStats?.homeRank ? `${liveStats.homeRank} · ` : ''}Local {local?.record ? `· ${local.record}` : ''}</span>
+                  {match?.b2bLocal && <span className="rounded border border-rose-500/45 bg-rose-500/15 px-1.5 py-0.5 text-[9.5px] font-extrabold text-rose-300">B2B</span>}
+                </div>
+                {liveStats?.formLocal?.length > 0 && <div className="mt-1 flex max-w-full flex-wrap items-center justify-center gap-1">{liveStats.formLocal.map((r, i) => <ResultPill key={`fl-${i}`} r={r} />)}</div>}
               </div>
-              {liveStats?.formVisita?.length > 0 && <div className="mt-1 flex items-center justify-center gap-0.5 sm:gap-1">{liveStats.formVisita.map((r, i) => <ResultPill key={`fv-${i}`} r={r} />)}</div>}
+              <div className="flex shrink-0 flex-col items-center gap-1.5 px-1 sm:px-2">
+                <span className="text-xs font-extrabold uppercase text-slate-500">VS</span>
+                {match?.horaVet && <span className="hidden items-center gap-1 whitespace-nowrap rounded-full border border-[#00C8FF]/30 bg-[#00C8FF]/10 px-2.5 py-0.5 font-mono-num text-[10px] font-bold text-[#38BDF8] sm:inline-flex"><Clock className="h-3 w-3 shrink-0" /> {match.horaVet}</span>}
+              </div>
+              <div className="flex min-w-0 flex-col items-center gap-1.5 text-center">
+                <TeamBadge team={visitante} size="lg" />
+                <p className="w-full truncate text-sm font-extrabold leading-tight text-white">{visitante?.nombre}</p>
+                <div className="flex max-w-full flex-wrap items-center justify-center gap-1">
+                  <span className="font-mono-num rounded bg-slate-800 px-1.5 py-0.5 text-[9.5px] font-semibold leading-tight text-slate-300 sm:px-2 sm:text-[10px]">{liveStats?.awayRank ? `${liveStats.awayRank} · ` : ''}Visita {visitante?.record ? `· ${visitante.record}` : ''}</span>
+                  {match?.b2bVisita && <span className="rounded border border-rose-500/45 bg-rose-500/15 px-1.5 py-0.5 text-[9.5px] font-extrabold text-rose-300">B2B</span>}
+                </div>
+                {liveStats?.formVisita?.length > 0 && <div className="mt-1 flex max-w-full flex-wrap items-center justify-center gap-1">{liveStats.formVisita.map((r, i) => <ResultPill key={`fv-${i}`} r={r} />)}</div>}
+              </div>
             </div>
           </div>
           {match?.contexto && <div className="flex min-w-0 items-start gap-2 rounded-xl border border-slate-800 bg-[#0A1624]/60 px-3.5 py-2.5 text-xs text-slate-300"><MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#00C8FF]" /><span className="min-w-0 break-words">{match.contexto}</span></div>}
