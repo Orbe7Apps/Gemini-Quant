@@ -62,6 +62,19 @@ export function LiveTab({ cartelera, appData, onSelectMatch }) {
   const [copiedId, setCopiedId] = useState(null)
   const [aiCache, setAiCache] = useState({})
   const [aiLoadingId, setAiLoadingId] = useState(null)
+  const [aiElapsed, setAiElapsed] = useState(0)
+
+  useEffect(() => {
+    if (!aiLoadingId) {
+      setAiElapsed(0)
+      return
+    }
+    const start = Date.now()
+    const t = window.setInterval(() => {
+      setAiElapsed(((Date.now() - start) / 1000))
+    }, 150)
+    return () => window.clearInterval(t)
+  }, [aiLoadingId])
 
   const liveAiEndpoint =
     import.meta.env?.VITE_LIVE_AI_URL || 'https://homninhiimgcpkbqbycg.supabase.co/functions/v1/live-ai'
@@ -359,8 +372,35 @@ export function LiveTab({ cartelera, appData, onSelectMatch }) {
                     </button>
                   </div>
 
-                  {aiEntry && (
-                    <div className="whitespace-pre-line rounded-xl border border-purple-400/25 bg-purple-500/[0.08] px-3 py-2.5 text-[11px] leading-relaxed text-purple-100">
+                  {aiLoadingId === match.id && (
+                    <div className="gq-fade-up space-y-2 rounded-2xl border border-purple-400/25 bg-purple-500/[0.08] px-3.5 py-3">
+                      <div className="flex items-center justify-between gap-2 text-[11px]">
+                        <div className="flex items-center gap-2 font-semibold text-purple-100">
+                          <span className="inline-flex items-center gap-1" aria-hidden="true">
+                            <span className="h-1.5 w-1.5 rounded-full bg-purple-300 animate-bounce [animation-delay:0ms]" />
+                            <span className="h-1.5 w-1.5 rounded-full bg-purple-300 animate-bounce [animation-delay:140ms]" />
+                            <span className="h-1.5 w-1.5 rounded-full bg-purple-300 animate-bounce [animation-delay:280ms]" />
+                          </span>
+                          <span>
+                            {aiElapsed < 1.5
+                              ? 'Leyendo stats en vivo…'
+                              : aiElapsed < 3.2
+                                ? 'Aplicando filtro Anti-Trampa…'
+                                : 'Evaluando valor y riesgo…'}
+                          </span>
+                        </div>
+                        <span className="font-mono-num shrink-0 text-[10px] font-semibold text-purple-200/80">
+                          {aiElapsed.toFixed(1)}s · ~2–5 s
+                        </span>
+                      </div>
+                      <div className="h-[3px] w-full overflow-hidden rounded-full bg-white/10">
+                        <div className="gq-scan-bar h-full w-2/5 rounded-full bg-gradient-to-r from-transparent via-purple-400 to-transparent" />
+                      </div>
+                    </div>
+                  )}
+
+                  {aiEntry && aiLoadingId !== match.id && (
+                    <div className="gq-fade-up whitespace-pre-line rounded-xl border border-purple-400/25 bg-purple-500/[0.08] px-3 py-2.5 text-[11px] leading-relaxed text-purple-100">
                       {aiEntry.text}
                     </div>
                   )}
