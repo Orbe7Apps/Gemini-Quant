@@ -21,6 +21,7 @@ export function BancaTab({ bankroll, modoExposicion, onModoChange }) {
         { label: 'Combinada 1 · La Más Segura', u: 1.0, color: 'text-emerald-400', dot: 'bg-emerald-400' },
         { label: 'Combinada 2 · Mejor Pago', u: 0.5, color: 'text-amber-400', dot: 'bg-amber-400' },
         { label: 'Parley Soñador (tope estricto)', u: 0.25, color: 'text-purple-400', dot: 'bg-purple-400' },
+        { label: 'Parley Combinado SGP (alto riesgo)', u: 0.1, color: 'text-rose-400', dot: 'bg-rose-400' },
       ]
     }
     return [
@@ -31,6 +32,7 @@ export function BancaTab({ bankroll, modoExposicion, onModoChange }) {
       { label: 'NBA · Combinada 1', u: 0.5, color: 'text-emerald-400', dot: 'bg-emerald-400' },
       { label: 'NBA · Combinada 2', u: 0.25, color: 'text-amber-400', dot: 'bg-amber-400' },
       { label: 'Parley Soñador Multi-Deporte', u: 0.25, color: 'text-purple-400', dot: 'bg-purple-400' },
+      { label: 'Parley Combinado SGP (alto riesgo)', u: 0.1, color: 'text-rose-400', dot: 'bg-rose-400' },
     ]
   }, [modoExposicion])
 
@@ -87,7 +89,7 @@ export function BancaTab({ bankroll, modoExposicion, onModoChange }) {
                   : 'text-slate-300 hover:text-white'
               }`}
             >
-              1 Deporte (3.25 U)
+              1 Deporte (3.35 U)
             </button>
             <button
               onClick={() => onModoChange('dividida')}
@@ -97,7 +99,7 @@ export function BancaTab({ bankroll, modoExposicion, onModoChange }) {
                   : 'text-slate-300 hover:text-white'
               }`}
             >
-              Dividida (3.50 U)
+              Dividida (3.60 U)
             </button>
           </div>
         </div>
@@ -150,7 +152,7 @@ export function BancaTab({ bankroll, modoExposicion, onModoChange }) {
               value={cuotaA}
               onChange={(e) => setCuotaA(e.target.value)}
               placeholder="-110 o +150"
-              className="font-mono-num mt-1 w-full rounded-xl border border-slate-700 bg-[#0A1624] px-3 py-2 text-sm font-bold text-white outline-none focus:border-[#00C8FF]"
+              className="font-mono-num mt-1 w-full rounded-xl border border-slate-700 bg-[#0A1624] px-3 py-2 text-base font-bold text-white outline-none focus:border-[#00C8FF]"
             />
           </label>
 
@@ -163,7 +165,7 @@ export function BancaTab({ bankroll, modoExposicion, onModoChange }) {
               value={cuotaB}
               onChange={(e) => setCuotaB(e.target.value)}
               placeholder="-110 o -170"
-              className="font-mono-num mt-1 w-full rounded-xl border border-slate-700 bg-[#0A1624] px-3 py-2 text-sm font-bold text-white outline-none focus:border-[#00C8FF]"
+              className="font-mono-num mt-1 w-full rounded-xl border border-slate-700 bg-[#0A1624] px-3 py-2 text-base font-bold text-white outline-none focus:border-[#00C8FF]"
             />
           </label>
 
@@ -178,7 +180,7 @@ export function BancaTab({ bankroll, modoExposicion, onModoChange }) {
               step="0.5"
               value={probReal}
               onChange={(e) => setProbReal(e.target.value)}
-              className="font-mono-num mt-1 w-full rounded-xl border border-slate-700 bg-[#0A1624] px-3 py-2 text-sm font-bold text-white outline-none focus:border-[#00C8FF]"
+              className="font-mono-num mt-1 w-full rounded-xl border border-slate-700 bg-[#0A1624] px-3 py-2 text-base font-bold text-white outline-none focus:border-[#00C8FF]"
             />
           </label>
         </div>

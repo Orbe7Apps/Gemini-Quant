@@ -185,6 +185,17 @@ export function CarteleraTab({ cartelera, onSelectMatch }) {
         </div>
       </div>
 
+      {filtered.length === 0 && (
+        <div className="gq-card rounded-2xl border border-slate-700/60 px-4 py-10 text-center">
+          <p className="text-sm font-semibold text-slate-200">
+            No hay partidos para este filtro hoy.
+          </p>
+          <p className="mt-1 text-xs text-slate-400">
+            Prueba cambiar a <strong className="text-[#00C8FF]">Todos</strong> o desactivar <strong className="text-[#00C8FF]">Solo pre-partido</strong>.
+          </p>
+        </div>
+      )}
+
       {GROUPS.map((group) => {
         if (deporteFiltro !== 'todos' && deporteFiltro !== group.key) return null
         const items = filtered.filter((p) => p.deporte === group.key)

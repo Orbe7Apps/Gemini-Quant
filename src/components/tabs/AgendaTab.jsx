@@ -58,8 +58,16 @@ const CHECKLIST = [
     desc: 'Usar líneas 1H para evitar desplomes en el 4.° cuarto o garbage time en spreads mayores a -9.5.',
   },
   {
-    titulo: 'Bloqueo total de No Tocar · Trampa',
-    desc: 'Todo partido descartado por paridad táctica, exceso de bajas, rotación de copa o fatiga queda prohibido en todos los boletos, incluido el Parley Soñador.',
+    titulo: 'Piso mínimo de valor (-350)',
+    desc: 'Prohibido recomendar 1X, X2 o ML en mega-favoritos (cuota más fuerte que -350). Se busca valor en Gana +1.5/+2.5, Más de 2.5, 1H o se descarta el partido.',
+  },
+  {
+    titulo: 'Tope ±4.5 pts en totales NBA',
+    desc: 'Las líneas alternativas Más de / Menos de no pueden alejarse más de 4.5 puntos del O/U oficial de referencia para evitar cuotas sin valor.',
+  },
+  {
+    titulo: 'Anti-Trampa automático y unicidad',
+    desc: 'Se bloquean por código paridad engañosa (favorito fuerte con récords iguales), doble B2B y bajas múltiples en ambos lados. No se repite partido en Doble/Combinadas/Soñador (solo en SGP).',
   },
 ]
 
