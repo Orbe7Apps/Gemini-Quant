@@ -9,7 +9,7 @@ import {
 } from './auditar_jornada.mjs'
 
 const API_KEY = process.env.GEMINI_API_KEY
-const MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite'
+const MODEL = process.env.GEMINI_MODEL || 'gemini-flash-latest'
 const OUTPUT_PATH = path.resolve(process.cwd(), 'public/data/jornada.json')
 
 if (!API_KEY) {
@@ -482,6 +482,11 @@ Responde EXCLUSIVAMENTE con un objeto JSON válido (sin markdown ni texto extra)
 4. Coherencia absoluta: ningún partido marcado en "trampa" puede aparecer en Doble Segura, Combinada 1, Combinada 2 ni Parley Soñador.
 5. Incluye en la raíz "notaOperativa": un diagnóstico táctico crítico (1–2 frases) de la jornada de hoy (qué factor domina el día: ej. volumen de B2B, bajas clave o paridad en fútbol).
 6. No inventes partidos, estadísticas, lesiones ni horarios.
+   - PROHIBIDO mezclar nombres o estadísticas de otros partidos dentro de "nota", "riesgo" o "edge". Cada selección debe citar exclusivamente los datos del "partidoId" al que pertenece.
+   - PROHIBIDO recomendar líneas alternativas NBA de totales (Más de / Menos de) separadas más de 4.5 puntos del "overUnder" real de "lineaMercado".
+   - PROHIBIDO repetir el mismo "partidoId" dentro de Doble Segura, Combinada 1, Combinada 2 o Parley Soñador (solo se permite en "parleySonadorCombinado").
+   - Si tras aplicar los filtros quedan menos de 2 partidos limpios en un deporte, devuelve menos selecciones (o lista vacía) sin inventar ni rellenar con partidos "trampa" o duplicados.
+   - Cualquier partido que ya venga con "trampaForzada" en los datos de entrada está BLOQUEADO como "trampa" por código y NO puede usarse en ningún boleto.
 7. Autocorrección con historial ("leccionesPrevias", si viene incluido):
    - Lee cada "ajuste" de las últimas auditorías y evita repetir exactamente los errores que ya hicieron fallar boletos recientes.
    - Si "mercadosBajos" lista mercados con <60% de acierto histórico, sé más exigente: exige mejor respaldo estadístico, baja la probabilidad asignada o elige una línea más protegida (ej. 1X/X2/DNB/1H).
@@ -507,33 +512,180 @@ function calcJointProb(selecciones) {
   return Number((prod * 100).toFixed(1))
 }
 
-function sanitizeOutput(analysis, cartelera) {
+function parseSoccerMoneyline(detalle) {
+  if (!detalle || typeof detalle !== 'string') return null
+  const m = detalle.match(/([A-Z]{2,5})\s*([+-]\d{3,4})\b/)
+  if (!m) return null
+  return { abbr: m[1], odds: Number(m[2]) }
+}
+
+function parseRecordStats(deporte, recordStr) {
+  if (!recordStr || typeof recordStr !== 'string') return null
+  const parts = recordStr.trim().split('-').map((n) => Number(n))
+  if (parts.some((n) => !Number.isFinite(n))) return null
+  if (deporte === 'futbol' && parts.length === 3) {
+    const [w, d, l] = parts
+    const games = w + d + l
+    if (games === 0) return null
+    return { games, ptsPct: (w * 3 + d) / (games * 3), record: recordStr }
+  }
+  if (deporte === 'nba' && parts.length === 2) {
+    const [w, l] = parts
+    const games = w + l
+    if (games === 0) return null
+    return { games, ptsPct: w / games, record: recordStr }
+  }
+  return null
+}
+
+function countOutInjuries(bajas, teamName) {
+  if (!Array.isArray(bajas) || !teamName) return 0
+  const key = teamName.toLowerCase()
+  const group = bajas.find((g) => {
+    const n = String(g.equipo || '').toLowerCase()
+    return n && (n === key || n.includes(key) || key.includes(n))
+  })
+  if (!group || !Array.isArray(group.jugadores)) return 0
+  return group.jugadores.filter((j) => /\b(out|fuera|baja)\b/i.test(String(j))).length
+}
+
+function computeDeterministicTrampa(match, extra) {
+  if (!match || match.estado !== 'pre-partido') return null
+
+  if (match.deporte === 'futbol') {
+    const ml = parseSoccerMoneyline(extra?.lineaMercado?.detalle)
+    const loc = parseRecordStats('futbol', match.localRecord || match.local?.record)
+    const vis = parseRecordStats('futbol', match.visitanteRecord || match.visitante?.record)
+    if (
+      ml &&
+      ml.odds <= -180 &&
+      loc &&
+      vis &&
+      loc.games >= 6 &&
+      vis.games >= 6 &&
+      Math.abs(loc.ptsPct - vis.ptsPct) <= 0.08
+    ) {
+      return `Filtro automático Anti-Trampa: paridad real en récords (${loc.record} vs ${vis.record}) con cuota favorita excesiva (${ml.abbr} ${ml.odds}).`
+    }
+  }
+
+  if (match.deporte === 'nba') {
+    if (extra?.b2bLocal && extra?.b2bVisita) {
+      return 'Filtro automático Anti-Trampa: doble B2B (ambos equipos jugaron ayer), alta fatiga y varianza de rotación.'
+    }
+    const spread = Math.abs(Number(extra?.lineaMercado?.spread))
+    const outLoc = countOutInjuries(extra?.bajas, match.local?.nombre)
+    const outVis = countOutInjuries(extra?.bajas, match.visitante?.nombre)
+    if (Number.isFinite(spread) && spread <= 4.5 && outLoc >= 2 && outVis >= 2) {
+      return `Filtro automático Anti-Trampa: partido cerrado (spread ${spread}) con múltiples bajas confirmadas en ambos equipos (${outLoc} vs ${outVis} Out).`
+    }
+  }
+
+  return null
+}
+
+function isBannedLowValueMarket(match, mercado, extra) {
+  if (!match || match.deporte !== 'futbol') return null
+  const ml = parseSoccerMoneyline(extra?.lineaMercado?.detalle)
+  if (!ml || ml.odds > -350) return null
+  const text = String(mercado || '').toLowerCase()
+  const isDoubleChance = /\b(1x|x2|doble oportunidad|gana o empata|empata o gana)\b/i.test(text)
+  const isPureMl =
+    /\b(ml|moneyline)\b/i.test(text) && !/\+|y\s+m[aá]s|m[aá]s\s+de|h[aá]ndicap|1h|1ra|mitad/i.test(text)
+  if (isDoubleChance || isPureMl) {
+    return `Cuota bloqueada (${ml.abbr} ${ml.odds} < -350): "${mercado}" no aporta valor mínimo.`
+  }
+  return null
+}
+
+function isExtremeAltTotal(match, mercado, extra) {
+  if (!match || match.deporte !== 'nba') return null
+  const ou = Number(extra?.lineaMercado?.overUnder)
+  if (!Number.isFinite(ou) || ou <= 0) return null
+  const text = String(mercado || '')
+  const m = text.match(/(?:m[aá]s\s+de|menos\s+de|over|under)\s*(\d{2,3}(?:\.\d+)?)/i)
+  if (!m) return null
+  const pickedLine = Number(m[1])
+  if (!Number.isFinite(pickedLine)) return null
+  const diff = Math.abs(pickedLine - ou)
+  if (diff > 4.5) {
+    return `Línea alternativa NBA bloqueada ("${mercado}" vs O/U real ${ou}, desviación ${diff.toFixed(1)} pts > 4.5).`
+  }
+  return null
+}
+
+function sanitizeOutput(analysis, cartelera, enrichedById = new Map(), deterministicTrampas = new Map()) {
   const byId = new Map(cartelera.map((m) => [m.id, m]))
   const preIds = new Set(cartelera.filter((m) => m.estado === 'pre-partido').map((m) => m.id))
 
-  const sanitizeTrampa = (arr) =>
-    (Array.isArray(arr) ? arr : [])
-      .filter((t) => byId.has(t.partidoId))
-      .map((t) => {
-        const m = byId.get(t.partidoId)
-        m.filtro = 'trampa'
-        return {
-          partidoId: m.id,
-          liga: m.liga,
-          local: m.local,
-          visitante: m.visitante,
-          motivo: t.motivo || 'Partido marcado con alto ruido/paridad por el filtro Anti-Escudo.',
-        }
+  const sanitizeTrampa = (deporte, arr) => {
+    const seen = new Set()
+    const out = []
+    for (const [id, motivo] of deterministicTrampas.entries()) {
+      const m = byId.get(id)
+      if (!m || m.deporte !== deporte) continue
+      m.filtro = 'trampa'
+      seen.add(id)
+      out.push({
+        partidoId: m.id,
+        liga: m.liga,
+        local: m.local,
+        visitante: m.visitante,
+        motivo,
       })
+    }
+    for (const t of Array.isArray(arr) ? arr : []) {
+      if (!byId.has(t.partidoId) || seen.has(t.partidoId)) continue
+      const m = byId.get(t.partidoId)
+      if (m.deporte !== deporte) continue
+      m.filtro = 'trampa'
+      seen.add(t.partidoId)
+      out.push({
+        partidoId: m.id,
+        liga: m.liga,
+        local: m.local,
+        visitante: m.visitante,
+        motivo: t.motivo || 'Partido marcado con alto ruido/paridad por el filtro Anti-Escudo.',
+      })
+    }
+    return out
+  }
 
-  const futbolTrampa = sanitizeTrampa(analysis.futbol?.trampa)
-  const nbaTrampa = sanitizeTrampa(analysis.nba?.trampa)
+  const futbolTrampa = sanitizeTrampa('futbol', analysis.futbol?.trampa)
+  const nbaTrampa = sanitizeTrampa('nba', analysis.nba?.trampa)
   const trampaIds = new Set([...futbolTrampa, ...nbaTrampa].map((t) => t.partidoId))
 
-  const sanitizeTicket = (ticket, fallbackTitle, fallbackSub, uDiv, uUnico) => {
+  const isPickAllowed = (s, usedIds, allowRepeatPartido, ticketLabel) => {
+    if (!s || !preIds.has(s.partidoId)) return false
+    if (trampaIds.has(s.partidoId)) {
+      console.warn(`   [GUARDRAIL:${ticketLabel}] Rechazado ${s.partidoId} (${s.mercado}): partido en trampa.`)
+      return false
+    }
+    if (!allowRepeatPartido && usedIds.has(s.partidoId)) {
+      console.warn(`   [GUARDRAIL:${ticketLabel}] Rechazado duplicado ${s.partidoId} (${s.mercado}).`)
+      return false
+    }
+    const m = byId.get(s.partidoId)
+    const extra = enrichedById.get(s.partidoId)
+    const lowValErr = isBannedLowValueMarket(m, s.mercado, extra)
+    if (lowValErr) {
+      console.warn(`   [GUARDRAIL:${ticketLabel}] ${lowValErr}`)
+      return false
+    }
+    const altTotalErr = isExtremeAltTotal(m, s.mercado, extra)
+    if (altTotalErr) {
+      console.warn(`   [GUARDRAIL:${ticketLabel}] ${altTotalErr}`)
+      return false
+    }
+    usedIds.add(s.partidoId)
+    return true
+  }
+
+  const sanitizeTicket = (ticket, fallbackTitle, fallbackSub, uDiv, uUnico, ticketLabel) => {
     const rawSels = Array.isArray(ticket?.selecciones) ? ticket.selecciones : []
+    const usedIds = new Set()
     const selecciones = rawSels
-      .filter((s) => preIds.has(s.partidoId) && !trampaIds.has(s.partidoId))
+      .filter((s) => isPickAllowed(s, usedIds, false, ticketLabel))
       .map((s) => {
         const m = byId.get(s.partidoId)
         return {
@@ -551,7 +703,10 @@ function sanitizeOutput(analysis, cartelera) {
 
     return {
       titulo: ticket?.titulo || fallbackTitle,
-      subtitulo: ticket?.subtitulo || fallbackSub,
+      subtitulo:
+        selecciones.length === 0
+          ? 'Sin jugadas de valor tras filtros de calidad'
+          : ticket?.subtitulo || fallbackSub,
       unidades: uDiv,
       unidadesUnSoloDeporte: uUnico,
       probConjunta: calcJointProb(selecciones),
@@ -559,9 +714,10 @@ function sanitizeOutput(analysis, cartelera) {
     }
   }
 
-  const mapSonadorArr = (arr) =>
-    (Array.isArray(arr) ? arr : [])
-      .filter((s) => preIds.has(s.partidoId) && !trampaIds.has(s.partidoId))
+  const mapSonadorArr = (arr, allowRepeatPartido, ticketLabel) => {
+    const usedIds = new Set()
+    return (Array.isArray(arr) ? arr : [])
+      .filter((s) => isPickAllowed(s, usedIds, allowRepeatPartido, ticketLabel))
       .map((s) => {
         const m = byId.get(s.partidoId)
         return {
@@ -574,9 +730,14 @@ function sanitizeOutput(analysis, cartelera) {
           probabilidad: Math.max(45, Math.min(92, Math.round(Number(s.probabilidad) || 60))),
         }
       })
+  }
 
-  const sonadorSels = mapSonadorArr(analysis.parleySonador?.selecciones)
-  const sonadorCombinadoSels = mapSonadorArr(analysis.parleySonadorCombinado?.selecciones)
+  const sonadorSels = mapSonadorArr(analysis.parleySonador?.selecciones, false, 'parleySonador')
+  const sonadorCombinadoSels = mapSonadorArr(
+    analysis.parleySonadorCombinado?.selecciones,
+    true,
+    'parleySonadorCombinado',
+  )
 
   const sportsInSonador = new Set(sonadorSels.map((s) => s.deporte))
   const cintillo =
@@ -592,6 +753,7 @@ function sanitizeOutput(analysis, cartelera) {
         'Máxima convergencia estadística · Sujeto a onces',
         1.0,
         1.5,
+        'futbol.dobleSegura',
       ),
       combinada1: sanitizeTicket(
         analysis.futbol?.combinada1,
@@ -599,6 +761,7 @@ function sanitizeOutput(analysis, cartelera) {
         'Base de Doble Segura + 1 selección sólida',
         0.5,
         1.0,
+        'futbol.combinada1',
       ),
       combinada2: sanitizeTicket(
         analysis.futbol?.combinada2,
@@ -606,6 +769,7 @@ function sanitizeOutput(analysis, cartelera) {
         'Valor matemático controlado (+EV)',
         0.25,
         0.5,
+        'futbol.combinada2',
       ),
       trampa: futbolTrampa,
     },
@@ -616,6 +780,7 @@ function sanitizeOutput(analysis, cartelera) {
         'Sin equipos en ajuste por traspasos · Revisar parte 4:30 PM VET',
         0.75,
         1.5,
+        'nba.dobleSegura',
       ),
       combinada1: sanitizeTicket(
         analysis.nba?.combinada1,
@@ -623,6 +788,7 @@ function sanitizeOutput(analysis, cartelera) {
         'Protección 1ra Mitad y ritmo controlado',
         0.5,
         1.0,
+        'nba.combinada1',
       ),
       combinada2: sanitizeTicket(
         analysis.nba?.combinada2,
@@ -630,6 +796,7 @@ function sanitizeOutput(analysis, cartelera) {
         'Valor en splits y descanso',
         0.25,
         0.5,
+        'nba.combinada2',
       ),
       trampa: nbaTrampa,
     },
@@ -730,7 +897,19 @@ async function run() {
       }
     }),
   )
-  const compactMatches = enrichedMatches
+  const enrichedById = new Map()
+  const deterministicTrampas = new Map()
+  const compactMatches = enrichedMatches.map((em) => {
+    enrichedById.set(em.id, em)
+    const preMatch = prePartidos.find((p) => p.id === em.id)
+    const trampaMotivo = computeDeterministicTrampa(preMatch, em)
+    if (trampaMotivo) {
+      deterministicTrampas.set(em.id, trampaMotivo)
+      console.log(`   [TRAMPA DETERMINÍSTICA] ${em.local} vs ${em.visitante}: ${trampaMotivo}`)
+      return { ...em, trampaForzada: trampaMotivo }
+    }
+    return em
+  })
 
   let calibracion = previousData?.calibracion || {
     aciertoPorMercado: [],
@@ -797,14 +976,14 @@ Reglas:
 `.trim()
 
   const candidateModels = Array.from(
-    new Set([MODEL, 'gemini-flash-lite-latest', 'gemini-flash-latest']),
+    new Set([MODEL, 'gemini-2.5-flash', 'gemini-3.5-flash-lite', 'gemini-flash-lite-latest']),
   )
 
   let res = null
   let usedModel = MODEL
   for (const candidate of candidateModels) {
     const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(candidate)}:generateContent?key=${encodeURIComponent(API_KEY)}`
-    console.log(`🧠 Analizando con Gemini (${candidate}, sin googleSearch, 100% gratis)...`)
+    console.log(`🧠 Analizando con Gemini (${candidate}, temp=0, sin googleSearch, 100% gratis)...`)
     for (let attempt = 1; attempt <= 2; attempt++) {
       res = await fetch(endpoint, {
         method: 'POST',
@@ -813,7 +992,7 @@ Reglas:
           systemInstruction: { parts: [{ text: SYSTEM_INSTRUCTION }] },
           contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
           generationConfig: {
-            temperature: 0.2,
+            temperature: 0,
             responseMimeType: 'application/json',
           },
         }),
@@ -839,7 +1018,7 @@ Reglas:
   if (!text) throw new Error('Gemini devolvió una respuesta vacía.')
 
   const parsed = extractJson(text)
-  const sanitized = sanitizeOutput(parsed, cartelera)
+  const sanitized = sanitizeOutput(parsed, cartelera, enrichedById, deterministicTrampas)
 
   const finalData = {
     actualizadoEn: clock.nowIso,
