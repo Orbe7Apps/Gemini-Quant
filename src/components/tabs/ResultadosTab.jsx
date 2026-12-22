@@ -69,18 +69,15 @@ function evaluateSelection(sel, scoreInfo) {
   const hasLocal = matchesToken(localName, localShort)
   const hasVisit = matchesToken(visitName, visitShort)
 
-  // BTTS / Ambos anotan
   if (m.includes('btts') || m.includes('ambos anotan')) {
     return h > 0 && a > 0
       ? { status: 'win', label: 'Se dio' }
       : { status: 'loss', label: 'No se dio' }
   }
 
-  // Más de / Over X.5
   const overMatch = m.match(/(?:más de|mas de|over|\+)\s*(\d+(?:\.\d+)?)/)
   const underMatch = m.match(/(?:menos de|under)\s*(\d+(?:\.\d+)?)/)
 
-  // Combinada "Gana + Más de 1.5 goles"
   if ((m.includes('gana') || m.includes('a ganar')) && (m.includes('más de') || m.includes('mas de') || m.includes('over')) && overMatch) {
     const line = Number(overMatch[1])
     const sideWin = hasVisit && !hasLocal ? a > h : h > a
@@ -89,7 +86,6 @@ function evaluateSelection(sel, scoreInfo) {
       : { status: 'loss', label: 'No se dio' }
   }
 
-  // Doble oportunidad 1X / X2
   if (m.includes('1x')) {
     const ok = h >= a
     if ((m.includes('más de') || m.includes('mas de') || m.includes('over')) && overMatch) {
@@ -109,14 +105,12 @@ function evaluateSelection(sel, scoreInfo) {
     return ok ? { status: 'win', label: 'Se dio' } : { status: 'loss', label: 'No se dio' }
   }
 
-  // DNB (Empate No Acción)
   if (m.includes('dnb') || m.includes('empate no acci')) {
     if (h === a) return { status: 'push', label: 'Reembolso' }
     const sideWin = hasVisit && !hasLocal ? a > h : h > a
     return sideWin ? { status: 'win', label: 'Se dio' } : { status: 'loss', label: 'No se dio' }
   }
 
-  // Totales puros Over / Under
   if (overMatch && !m.includes('córner') && !m.includes('corner') && !m.includes('tarjeta') && !hasLocal && !hasVisit) {
     const line = Number(overMatch[1])
     if (line >= 150 && scoreInfo.deporte === 'nba') {
@@ -136,7 +130,6 @@ function evaluateSelection(sel, scoreInfo) {
     }
   }
 
-  // Spread / Hándicap (ej. "San Antonio Spurs -1.5 (1H)", "Miami Heat -7.5", "Wizards +4.5")
   const spreadMatch = m.match(/([+-]\d+(?:\.\d+)?)/)
   if (spreadMatch && (hasLocal || hasVisit) && !m.includes('más de') && !m.includes('mas de') && !m.includes('menos de')) {
     const line = Number(spreadMatch[1])
@@ -157,7 +150,6 @@ function evaluateSelection(sel, scoreInfo) {
     }
   }
 
-  // ML / Gana directo (1H o partido completo)
   if (isFirstHalf && (m.includes('ml') || m.includes('gana') || m.includes('a ganar'))) {
     if (!has1H) return { status: 'manual', label: `Final ${h}-${a} (sin 1H)` }
     const pickIsAway = hasVisit && !hasLocal
@@ -223,13 +215,13 @@ function LegBadge({ evaluation }) {
     )
   }
   return (
-    <span className="inline-flex items-center gap-1 rounded-full border border-slate-600/70 bg-slate-800 px-2.5 py-0.5 text-[10.5px] font-semibold text-slate-300">
+    <span className="inline-flex items-center gap-1 rounded-full border border-white/12 bg-white/6 px-2.5 py-0.5 text-[10.5px] font-semibold text-slate-300">
       <Clock className="h-3.5 w-3.5" /> {label}
     </span>
   )
 }
 
-function TicketResultCard({ title, barClass, borderClass, titleTextClass = 'text-white', ticket, scoresMap, bankroll }) {
+function TicketResultCard({ title, ticket, scoresMap, bankroll }) {
   if (!ticket?.selecciones?.length) return null
   const units = Number(ticket.unidades) || 0
   const montoBs = bankroll * 0.01 * units
@@ -239,30 +231,42 @@ function TicketResultCard({ title, barClass, borderClass, titleTextClass = 'text
 
   const statePillClass =
     ticketState.key === 'win'
-      ? 'bg-emerald-500/90 text-white'
+      ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/35'
       : ticketState.key === 'loss'
-        ? 'bg-rose-600/90 text-white'
+        ? 'bg-rose-500/20 text-rose-300 border border-rose-400/35'
         : ticketState.key === 'live'
-          ? 'bg-[#07131F]/90 text-[#38BDF8] border border-[#00C8FF]/50'
-          : 'gq-dark-pill text-white'
+          ? 'bg-[#00C8FF]/15 text-[#7DD3FC] border border-[#38BDF8]/35'
+          : 'gq-dark-pill text-slate-200'
+
+  const dotClass =
+    ticketState.key === 'win'
+      ? 'bg-emerald-400 shadow-[0_0_8px_#34D399]'
+      : ticketState.key === 'loss'
+        ? 'bg-rose-400 shadow-[0_0_8px_#FB7185]'
+        : ticketState.key === 'live'
+          ? 'bg-[#38BDF8] shadow-[0_0_8px_#38BDF8]'
+          : 'bg-slate-400'
 
   return (
-    <section className={`gq-card overflow-hidden rounded-2xl border ${borderClass}`}>
-      <div className={`flex flex-nowrap items-center justify-between gap-2 px-3 py-2.5 sm:px-4 ${barClass}`}>
-        <div className="min-w-0">
-          <h3 className={`truncate text-xs font-extrabold uppercase tracking-wide sm:text-sm ${titleTextClass}`}>
-            {title}
-          </h3>
-          <p className={`whitespace-nowrap text-[10.5px] font-mono-num opacity-85 ${titleTextClass}`}>
-            {units.toFixed(2)} U · {formatBs(montoBs)}
-          </p>
+    <section className="gq-card overflow-hidden rounded-[22px]">
+      <div className="flex flex-nowrap items-center justify-between gap-2 px-4 pt-4 pb-2.5 sm:px-5">
+        <div className="flex min-w-0 items-center gap-2.5">
+          <span className={`h-2.5 w-2.5 shrink-0 rounded-full ${dotClass}`} />
+          <div className="min-w-0">
+            <h3 className="truncate text-[13px] font-bold tracking-tight text-white sm:text-sm">
+              {title}
+            </h3>
+            <p className="whitespace-nowrap text-[10.5px] font-mono-num text-slate-400">
+              {units.toFixed(2)} U · {formatBs(montoBs)}
+            </p>
+          </div>
         </div>
-        <span className={`shrink-0 whitespace-nowrap rounded-full px-2.5 py-1 text-[10.5px] font-extrabold uppercase tracking-wide sm:px-3 sm:text-[11px] ${statePillClass}`}>
+        <span className={`shrink-0 whitespace-nowrap rounded-full px-2.5 py-1 text-[10.5px] font-bold tracking-wide sm:px-3 sm:text-[11px] ${statePillClass}`}>
           {ticketState.label}
         </span>
       </div>
 
-      <div className="divide-y divide-slate-700/45 bg-[#0E1F30]/95">
+      <div className="divide-y divide-white/6 px-2 pb-2 sm:px-3">
         {ticket.selecciones.map((sel, idx) => {
           const score = scoresMap.get(sel.partidoId)
           const ev = evals[idx]
@@ -270,14 +274,14 @@ function TicketResultCard({ title, barClass, borderClass, titleTextClass = 'text
           return (
             <div
               key={`${sel.partidoId}-${idx}`}
-              className="flex flex-col gap-2 px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
+              className="flex flex-col gap-2 px-2.5 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-3"
             >
               <div className="flex items-center gap-3 min-w-0">
                 <MatchupBadges local={sel.local} visitante={sel.visitante} size="sm" />
                 <div className="min-w-0">
-                  <p className="text-sm font-semibold text-white">
+                  <p className="text-[13.5px] font-semibold text-white">
                     {sel.mercado}{' '}
-                    <span className="font-normal text-slate-300/85">
+                    <span className="font-normal text-slate-400">
                       ({sel.local?.nombre} vs {sel.visitante?.nombre})
                     </span>
                   </p>
@@ -392,9 +396,9 @@ export function ResultadosTab({ bankroll }) {
     <div className="mx-auto max-w-4xl space-y-4">
       <div className="flex flex-col items-center gap-2.5 text-center sm:flex-row sm:items-center sm:justify-between sm:text-left">
         <div>
-          <h2 className="flex items-center justify-center gap-2 text-lg font-extrabold uppercase tracking-wide text-white sm:justify-start sm:text-xl">
-            <CalendarDays className="h-5 w-5 text-[#00C8FF]" />
-            Resultados de Parleys
+          <h2 className="flex items-center justify-center gap-2 text-xl font-bold tracking-tight text-white sm:justify-start sm:text-2xl">
+            <CalendarDays className="h-5 w-5 text-[#38BDF8]" />
+            Resultados
           </h2>
         </div>
 
@@ -403,10 +407,10 @@ export function ResultadosTab({ bankroll }) {
             <select
               value={selectedFecha}
               onChange={(e) => setSelectedFecha(e.target.value)}
-              className="font-mono-num rounded-xl border border-slate-700 bg-[#0E1F30] px-3 py-2 text-xs font-bold text-white outline-none focus:border-[#00C8FF]"
+              className="font-mono-num rounded-full border border-white/12 bg-white/6 px-3.5 py-2 text-xs font-semibold text-white outline-none backdrop-blur-xl focus:border-[#38BDF8]"
             >
               {historial.map((h) => (
-                <option key={h.fecha} value={h.fecha}>
+                <option key={h.fecha} value={h.fecha} className="bg-[#0B1426] text-white">
                   {h.fecha} {h.auditado ? '· Auditado' : '· En seguimiento'}
                 </option>
               ))}
@@ -415,7 +419,7 @@ export function ResultadosTab({ bankroll }) {
           <button
             onClick={() => fetchScores(selectedFecha)}
             disabled={loadingScores || !selectedFecha}
-            className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-slate-700 bg-[#0E1F30] px-3 text-xs font-semibold text-slate-200 transition hover:border-[#00C8FF]/50 hover:text-[#00C8FF] disabled:opacity-50"
+            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-white/12 bg-white/6 px-3.5 text-xs font-semibold text-slate-200 backdrop-blur-xl transition hover:border-[#38BDF8]/40 hover:text-[#7DD3FC] disabled:opacity-50"
             title="Refrescar marcadores reales desde ESPN"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${loadingScores ? 'animate-spin' : ''}`} />
@@ -425,90 +429,32 @@ export function ResultadosTab({ bankroll }) {
       </div>
 
       {loading ? (
-        <div className="gq-card flex h-48 items-center justify-center gap-2 rounded-2xl text-xs text-slate-400">
-          <Loader2 className="h-4 w-4 animate-spin text-[#00C8FF]" />
+        <div className="gq-card flex h-48 items-center justify-center gap-2 rounded-[22px] text-xs text-slate-400">
+          <Loader2 className="h-4 w-4 animate-spin text-[#38BDF8]" />
           Cargando historial de boletos…
         </div>
       ) : !snapshot ? (
-        <div className="gq-card rounded-2xl p-6 text-center text-xs text-slate-400">
+        <div className="gq-card rounded-[22px] p-6 text-center text-xs text-slate-400">
           Todavía no hay boletos guardados en el historial. Se guardarán automáticamente en cada corrida del script.
         </div>
       ) : (
         <>
-          <div className="flex items-center justify-center gap-2 rounded-xl border border-[#00C8FF]/30 bg-[#00C8FF]/8 px-3.5 py-2 text-center text-[11px] text-slate-200 sm:justify-start sm:text-left">
-            <Info className="h-3.5 w-3.5 shrink-0 text-[#00C8FF]" />
+          <div className="flex items-center justify-center gap-2 rounded-2xl border border-[#38BDF8]/20 bg-[#00C8FF]/8 px-3.5 py-2 text-center text-[11px] text-slate-200 backdrop-blur-xl sm:justify-start sm:text-left">
+            <Info className="h-3.5 w-3.5 shrink-0 text-[#38BDF8]" />
             <span>
               Boletos del <strong className="font-mono-num text-white">{snapshot.fecha}</strong> · Validado en vivo con ESPN.
             </span>
           </div>
 
           <div className="space-y-4">
-            <TicketResultCard
-              title="Fútbol · Doble Segura"
-              barClass="bg-gradient-to-r from-[#00B4FF] via-[#00C8FF] to-[#0EA5E9]"
-              borderClass="border-[#00C8FF]/55"
-              ticket={snapshot.futbol?.dobleSegura}
-              scoresMap={scoresMap}
-              bankroll={bankroll}
-            />
-            <TicketResultCard
-              title="Fútbol · Combinada 1"
-              barClass="bg-gradient-to-r from-[#16A34A] via-[#22C55E] to-[#16A34A]"
-              borderClass="border-[#22C55E]/55"
-              ticket={snapshot.futbol?.combinada1}
-              scoresMap={scoresMap}
-              bankroll={bankroll}
-            />
-            <TicketResultCard
-              title="Fútbol · Combinada 2"
-              barClass="bg-gradient-to-r from-[#F59E0B] via-[#FBBF24] to-[#F59E0B]"
-              borderClass="border-[#F59E0B]/60"
-              titleTextClass="text-[#07131F]"
-              ticket={snapshot.futbol?.combinada2}
-              scoresMap={scoresMap}
-              bankroll={bankroll}
-            />
-            <TicketResultCard
-              title="NBA · Doble Segura"
-              barClass="bg-gradient-to-r from-[#00B4FF] via-[#00C8FF] to-[#0EA5E9]"
-              borderClass="border-[#00C8FF]/55"
-              ticket={snapshot.nba?.dobleSegura}
-              scoresMap={scoresMap}
-              bankroll={bankroll}
-            />
-            <TicketResultCard
-              title="NBA · Combinada 1"
-              barClass="bg-gradient-to-r from-[#16A34A] via-[#22C55E] to-[#16A34A]"
-              borderClass="border-[#22C55E]/55"
-              ticket={snapshot.nba?.combinada1}
-              scoresMap={scoresMap}
-              bankroll={bankroll}
-            />
-            <TicketResultCard
-              title="NBA · Combinada 2"
-              barClass="bg-gradient-to-r from-[#F59E0B] via-[#FBBF24] to-[#F59E0B]"
-              borderClass="border-[#F59E0B]/60"
-              titleTextClass="text-[#07131F]"
-              ticket={snapshot.nba?.combinada2}
-              scoresMap={scoresMap}
-              bankroll={bankroll}
-            />
-            <TicketResultCard
-              title={`Parley Soñador · ${snapshot.parleySonador?.cintillo || 'MULTI-DEPORTE'}`}
-              barClass="bg-gradient-to-r from-[#7C3AED] via-[#8B5CF6] to-[#9333EA]"
-              borderClass="border-[#9333EA]/60"
-              ticket={snapshot.parleySonador}
-              scoresMap={scoresMap}
-              bankroll={bankroll}
-            />
-            <TicketResultCard
-              title="Parley Combinado · SGP (Alto Riesgo)"
-              barClass="bg-gradient-to-r from-[#E11D48] via-[#F43F5E] to-[#BE123C]"
-              borderClass="border-[#F43F5E]/60"
-              ticket={snapshot.parleySonadorCombinado}
-              scoresMap={scoresMap}
-              bankroll={bankroll}
-            />
+            <TicketResultCard title="Fútbol · Doble Segura" ticket={snapshot.futbol?.dobleSegura} scoresMap={scoresMap} bankroll={bankroll} />
+            <TicketResultCard title="Fútbol · Combinada 1" ticket={snapshot.futbol?.combinada1} scoresMap={scoresMap} bankroll={bankroll} />
+            <TicketResultCard title="Fútbol · Combinada 2" ticket={snapshot.futbol?.combinada2} scoresMap={scoresMap} bankroll={bankroll} />
+            <TicketResultCard title="NBA · Doble Segura" ticket={snapshot.nba?.dobleSegura} scoresMap={scoresMap} bankroll={bankroll} />
+            <TicketResultCard title="NBA · Combinada 1" ticket={snapshot.nba?.combinada1} scoresMap={scoresMap} bankroll={bankroll} />
+            <TicketResultCard title="NBA · Combinada 2" ticket={snapshot.nba?.combinada2} scoresMap={scoresMap} bankroll={bankroll} />
+            <TicketResultCard title={`Parley Soñador · ${snapshot.parleySonador?.cintillo || 'MULTI-DEPORTE'}`} ticket={snapshot.parleySonador} scoresMap={scoresMap} bankroll={bankroll} />
+            <TicketResultCard title="Parley Combinado · SGP (Alto Riesgo)" ticket={snapshot.parleySonadorCombinado} scoresMap={scoresMap} bankroll={bankroll} />
           </div>
         </>
       )}
