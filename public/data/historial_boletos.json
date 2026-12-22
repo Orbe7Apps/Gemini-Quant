@@ -1,1 +1,822 @@
-[{"fecha":"2026-12-21","auditado":false,"actualizadoEn":"2026-12-21T20:01:53.089Z","futbol":{"dobleSegura":{"titulo":"Doble Segura · 2 Jugadas","subtitulo":"Máxima fiabilidad en ligas europeas","unidades":1,"unidadesUnSoloDeporte":1.5,"probConjunta":66.3,"selecciones":[{"partidoId":"futbol-401885362","liga":"Primeira Liga","local":{"nombre":"FC Famalicao","corto":"FCF","color":"#FFFFFF","secundario":"#183760","logo":"https://a.espncdn.com/i/teamlogos/soccer/500/12698.png","record":"4-5-5"},"visitante":{"nombre":"FC Porto","corto":"FCP","color":"#0000DD","secundario":"#FFA000","logo":"https://a.espncdn.com/i/teamlogos/soccer/500/437.png","record":"13-1-0"},"mercado":"X2","probabilidad":85,"nota":"FC Porto lidera la Primeira Liga con récord dominante de 13-1-0 y apenas 9 goles encajados, visitando a un Famalicao irregular (4-5-5)."},{"partidoId":"futbol-401882765","liga":"LaLiga","local":{"nombre":"Athletic","corto":"ATH","color":"#C8142F","secundario":"#000000","logo":"https://a.espncdn.com/i/teamlogos/soccer/500/93.png","record":"6-6-4"},"visitante":{"nombre":"Betis","corto":"BET","color":"#288A00","secundario":"#0A422D","logo":"https://a.espncdn.com/i/teamlogos/soccer/500/244.png","record":"9-4-3"},"mercado":"Más de 1.5 goles","probabilidad":78,"nota":"Athletic (26 GF) y Betis (28 GF) promedian excelentes registros ofensivos en LaLiga con dinámicas recientes muy fluidas de cara al arco."}]},"combinada1":{"titulo":"Combinada 1 · La Más Segura","subtitulo":"Apuesta combinada con base estadística sólida","unidades":0.5,"unidadesUnSoloDeporte":1,"probConjunta":66.3,"selecciones":[{"partidoId":"futbol-401885362","liga":"Primeira Liga","local":{"nombre":"FC Famalicao","corto":"FCF","color":"#FFFFFF","secundario":"#183760","logo":"https://a.espncdn.com/i/teamlogos/soccer/500/12698.png","record":"4-5-5"},"visitante":{"nombre":"FC Porto","corto":"FCP","color":"#0000DD","secundario":"#FFA000","logo":"https://a.espncdn.com/i/teamlogos/soccer/500/437.png","record":"13-1-0"},"mercado":"X2","probabilidad":85,"nota":"El invicto visitante de Porto y su solidez defensiva aseguran al menos el empate ante Famalicao."},{"partidoId":"futbol-401882765","liga":"LaLiga","local":{"nombre":"Athletic","corto":"ATH","color":"#C8142F","secundario":"#000000","logo":"https://a.espncdn.com/i/teamlogos/soccer/500/93.png","record":"6-6-4"},"visitante":{"nombre":"Betis","corto":"BET","color":"#288A00","secundario":"#0A422D","logo":"https://a.espncdn.com/i/teamlogos/soccer/500/244.png","record":"9-4-3"},"mercado":"Más de 1.5 goles","probabilidad":78,"nota":"Choque directo en San Mamés con tendencia anotadora alta en los últimos duelos de ambos."}]},"combinada2":{"titulo":"Combinada 2 · Mejor Pago","subtitulo":"Búsqueda de mayor valor con cuotas superiores","unidades":0.25,"unidadesUnSoloDeporte":0.5,"probConjunta":58.5,"selecciones":[{"partidoId":"futbol-401885362","liga":"Primeira Liga","local":{"nombre":"FC Famalicao","corto":"FCF","color":"#FFFFFF","secundario":"#183760","logo":"https://a.espncdn.com/i/teamlogos/soccer/500/12698.png","record":"4-5-5"},"visitante":{"nombre":"FC Porto","corto":"FCP","color":"#0000DD","secundario":"#FFA000","logo":"https://a.espncdn.com/i/teamlogos/soccer/500/437.png","record":"13-1-0"},"mercado":"Gana FC Porto","probabilidad":76,"nota":"Porto es superior en todas las líneas frente a un Famalicao que viene de caer 3-0."},{"partidoId":"futbol-401882765","liga":"LaLiga","local":{"nombre":"Athletic","corto":"ATH","color":"#C8142F","secundario":"#000000","logo":"https://a.espncdn.com/i/teamlogos/soccer/500/93.png","record":"6-6-4"},"visitante":{"nombre":"Betis","corto":"BET","color":"#288A00","secundario":"#0A422D","logo":"https://a.espncdn.com/i/teamlogos/soccer/500/244.png","record":"9-4-3"},"mercado":"1X","probabilidad":77,"nota":"Athletic como local mantiene una estructura competitiva sólida que dificulta la derrota."}]}},"nba":{"dobleSegura":{"titulo":"Doble Segura · 2 Jugadas","subtitulo":"Selecciones NBA con menor exposición al riesgo","unidades":0.75,"unidadesUnSoloDeporte":1.5,"probConjunta":64.8,"selecciones":[{"partidoId":"nba-401910166","liga":"NBA","local":{"nombre":"Spurs","corto":"SA","color":"#000000","secundario":"#C4CED4","logo":"https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png","record":"24-6"},"visitante":{"nombre":"Bucks","corto":"MIL","color":"#00471B","secundario":"#EEE1C6","logo":"https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mil.png","record":"5-25"},"mercado":"San Antonio Spurs -1.5 (1H)","probabilidad":82,"nota":"Spurs (24-6) domina en casa pero juega en B2B sin Wembanyama; la línea de 1ra Mitad previene el desgaste del último cuarto frente a los Bucks (5-25)."},{"partidoId":"nba-401910167","liga":"NBA","local":{"nombre":"Lakers","corto":"LAL","color":"#552583","secundario":"#FDB927","logo":"https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lal.png","record":"22-6"},"visitante":{"nombre":"Pacers","corto":"IND","color":"#0C2340","secundario":"#FFD520","logo":"https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ind.png","record":"12-16"},"mercado":"Los Angeles Lakers -5.5 (1H)","probabilidad":79,"nota":"Lakers (22-6) recibe a unos Pacers en B2B y sin Tyrese Haliburton; ventaja clara al descanso."}]},"combinada1":{"titulo":"Combinada 1 · La Más Segura","subtitulo":"Combinado de favoritos sólidos con resguardo de 1H","unidades":0.5,"unidadesUnSoloDeporte":1,"probConjunta":64.8,"selecciones":[{"partidoId":"nba-401910166","liga":"NBA","local":{"nombre":"Spurs","corto":"SA","color":"#000000","secundario":"#C4CED4","logo":"https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png","record":"24-6"},"visitante":{"nombre":"Bucks","corto":"MIL","color":"#00471B","secundario":"#EEE1C6","logo":"https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mil.png","record":"5-25"},"mercado":"San Antonio Spurs -1.5 (1H)","probabilidad":82,"nota":"Superioridad abrumadora de San Antonio en la primera mitad ante un Milwaukee diezmado."},{"partidoId":"nba-401910167","liga":"NBA","local":{"nombre":"Lakers","corto":"LAL","color":"#552583","secundario":"#FDB927","logo":"https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lal.png","record":"22-6"},"visitante":{"nombre":"Pacers","corto":"IND","color":"#0C2340","secundario":"#FFD520","logo":"https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ind.png","record":"12-16"},"mercado":"Los Angeles Lakers -5.5 (1H)","probabilidad":79,"nota":"Los Pacers sufren el factor B2B y la baja de su armador estrella desde el inicio."}]},"combinada2":{"titulo":"Combinada 2 · Mejor Pago","subtitulo":"Cuotas elevadas con análisis de contextos complejos","unidades":0.25,"unidadesUnSoloDeporte":0.5,"probConjunta":55.5,"selecciones":[{"partidoId":"nba-401910163","liga":"NBA","local":{"nombre":"Heat","corto":"MIA","color":"#98002E","secundario":"#000000","logo":"https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mia.png","record":"19-9"},"visitante":{"nombre":"Bulls","corto":"CHI","color":"#CE1141","secundario":"#000000","logo":"https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/chi.png","record":"12-16"},"mercado":"Miami Heat -7.5","probabilidad":74,"nota":"Heat con marca de 19-9 y 8-2 en sus últimos 10 recibe a unos Bulls con vulnerabilidad defensiva fuera de casa (118.9 puntos permitidos)."},{"partidoId":"nba-401910168","liga":"NBA","local":{"nombre":"Clippers","corto":"LAC","color":"#12173F","secundario":"#C8102E","logo":"https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lac.png","record":"5-22"},"visitante":{"nombre":"Nuggets","corto":"DEN","color":"#0E2240","secundario":"#FEC524","logo":"https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/den.png","record":"14-12"},"mercado":"Denver Nuggets -5.5 (1H)","probabilidad":75,"nota":"Nuggets visita a unos Clippers en B2B con racha negativa de 7 derrotas al hilo."}]}},"parleySonador":{"cintillo":"COMBINADO MULTI-DEPORTE","subtitulo":"Correlación positiva, cero relleno · Tope estricto de banca","unidades":0.25,"selecciones":[{"partidoId":"futbol-401885362","deporte":"Fútbol","liga":"Primeira Liga","local":{"nombre":"FC Famalicao","corto":"FCF","color":"#FFFFFF","secundario":"#183760","logo":"https://a.espncdn.com/i/teamlogos/soccer/500/12698.png","record":"4-5-5"},"visitante":{"nombre":"FC Porto","corto":"FCP","color":"#0000DD","secundario":"#FFA000","logo":"https://a.espncdn.com/i/teamlogos/soccer/500/437.png","record":"13-1-0"},"mercado":"X2","probabilidad":85},{"partidoId":"futbol-401882765","deporte":"Fútbol","liga":"LaLiga","local":{"nombre":"Athletic","corto":"ATH","color":"#C8142F","secundario":"#000000","logo":"https://a.espncdn.com/i/teamlogos/soccer/500/93.png","record":"6-6-4"},"visitante":{"nombre":"Betis","corto":"BET","color":"#288A00","secundario":"#0A422D","logo":"https://a.espncdn.com/i/teamlogos/soccer/500/244.png","record":"9-4-3"},"mercado":"Más de 1.5 goles","probabilidad":78},{"partidoId":"nba-401910166","deporte":"NBA","liga":"NBA","local":{"nombre":"Spurs","corto":"SA","color":"#000000","secundario":"#C4CED4","logo":"https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png","record":"24-6"},"visitante":{"nombre":"Bucks","corto":"MIL","color":"#00471B","secundario":"#EEE1C6","logo":"https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mil.png","record":"5-25"},"mercado":"San Antonio Spurs -1.5 (1H)","probabilidad":82},{"partidoId":"nba-401910167","deporte":"NBA","liga":"NBA","local":{"nombre":"Lakers","corto":"LAL","color":"#552583","secundario":"#FDB927","logo":"https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lal.png","record":"22-6"},"visitante":{"nombre":"Pacers","corto":"IND","color":"#0C2340","secundario":"#FFD520","logo":"https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ind.png","record":"12-16"},"mercado":"Los Angeles Lakers -5.5 (1H)","probabilidad":79},{"partidoId":"nba-401910163","deporte":"NBA","liga":"NBA","local":{"nombre":"Heat","corto":"MIA","color":"#98002E","secundario":"#000000","logo":"https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mia.png","record":"19-9"},"visitante":{"nombre":"Bulls","corto":"CHI","color":"#CE1141","secundario":"#000000","logo":"https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/chi.png","record":"12-16"},"mercado":"Miami Heat -7.5","probabilidad":74},{"partidoId":"nba-401910168","deporte":"NBA","liga":"NBA","local":{"nombre":"Clippers","corto":"LAC","color":"#12173F","secundario":"#C8102E","logo":"https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lac.png","record":"5-22"},"visitante":{"nombre":"Nuggets","corto":"DEN","color":"#0E2240","secundario":"#FEC524","logo":"https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/den.png","record":"14-12"},"mercado":"Denver Nuggets -5.5 (1H)","probabilidad":75}]}}]
+[
+  {
+    "fecha": "2026-12-22",
+    "auditado": false,
+    "actualizadoEn": "2026-12-22T11:25:11.613Z",
+    "futbol": {
+      "dobleSegura": {
+        "titulo": "Doble Segura · 2 Jugadas",
+        "subtitulo": "Selecciones protegidas en Primeira Liga evitando el hándicap -1.5.",
+        "unidades": 1,
+        "unidadesUnSoloDeporte": 1.5,
+        "probConjunta": 60,
+        "selecciones": [
+          {
+            "partidoId": "futbol-401885363",
+            "liga": "Primeira Liga",
+            "local": {
+              "nombre": "Braga",
+              "corto": "SCB",
+              "color": "#DE1F26",
+              "secundario": "#2B6A36",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
+              "record": "6-3-5"
+            },
+            "visitante": {
+              "nombre": "Académico",
+              "corto": "ACV",
+              "color": "#000000",
+              "secundario": "#C60000",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21607.png",
+              "record": "6-3-5"
+            },
+            "mercado": "1X",
+            "probabilidad": 75,
+            "nota": "Braga llega con 5 días de descanso tras vencer en Conference League y posee una ofensiva liderada por P. Víctor (6 goles). Académico de Viseu muestra un pobre registro visitante y acumula empates recientes en liga.",
+            "riesgo": "Braga sufre de altibajos defensivos (17 goles en contra) y el riesgo de fatiga por doble competición podría frenar su dominio ante un rival en bloque bajo.",
+            "edge": "El mercado ofrece Braga -1.5 pero el riesgo de victoria por la mínima o empate táctico hace que la doble oportunidad 1X sea muy superior al hándicap directo."
+          },
+          {
+            "partidoId": "futbol-401885358",
+            "liga": "Primeira Liga",
+            "local": {
+              "nombre": "Sporting",
+              "corto": "SCP",
+              "color": "#008127",
+              "secundario": "#FFFFFF",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2250.png",
+              "record": "9-3-2"
+            },
+            "visitante": {
+              "nombre": "Estoril",
+              "corto": "EPF",
+              "color": "#FFEA01",
+              "secundario": "#293DC2",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12216.png",
+              "record": "1-3-9"
+            },
+            "mercado": "1X",
+            "probabilidad": 80,
+            "nota": "Sporting CP es el colosal líder local con 9 victorias en 14 juegos y 31 goles anotados, destacando L. Suárez con 9 tantos. Estoril tiene una pésima racha a domicilio con récord de 1-3-9.",
+            "riesgo": "La rotación estimada por doble competición y el desgaste de la Taca de Portugal podrían relajar el ritmo del local en la segunda mitad.",
+            "edge": "Con una cuota abrumadora para Sporting (-550), la protección 1X asegura el boleto ante cualquier sorpresa defensiva aislada del visitante."
+          }
+        ]
+      },
+      "combinada1": {
+        "titulo": "Combinada 1 · La Más Segura",
+        "subtitulo": "Apuesta combinada de máxima solidez en Portugal.",
+        "unidades": 0.5,
+        "unidadesUnSoloDeporte": 1,
+        "probConjunta": 80,
+        "selecciones": [
+          {
+            "partidoId": "futbol-401885358",
+            "liga": "Primeira Liga",
+            "local": {
+              "nombre": "Sporting",
+              "corto": "SCP",
+              "color": "#008127",
+              "secundario": "#FFFFFF",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2250.png",
+              "record": "9-3-2"
+            },
+            "visitante": {
+              "nombre": "Estoril",
+              "corto": "EPF",
+              "color": "#FFEA01",
+              "secundario": "#293DC2",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12216.png",
+              "record": "1-3-9"
+            },
+            "mercado": "1X",
+            "probabilidad": 80,
+            "nota": "Sporting CP domina la tabla con 30 puntos y recibe a un Estoril que apenas suma 8 goles en toda la temporada. La diferencia de +16 en gol diferencia respalda la localía.",
+            "riesgo": "Exceso de confianza del líder o planteamiento ultradefensivo de Estoril buscando rascar un empate sin goles.",
+            "edge": "Elimina el riesgo de un tropiezo sorpresivo cubriendo el empate con la localía más sólida del torneo."
+          }
+        ]
+      },
+      "combinada2": {
+        "titulo": "Combinada 2 · Mejor Pago",
+        "subtitulo": "Búsqueda de rentabilidad con mercados combinados.",
+        "unidades": 0.25,
+        "unidadesUnSoloDeporte": 0.5,
+        "probConjunta": 74,
+        "selecciones": [
+          {
+            "partidoId": "futbol-401885363",
+            "liga": "Primeira Liga",
+            "local": {
+              "nombre": "Braga",
+              "corto": "SCB",
+              "color": "#DE1F26",
+              "secundario": "#2B6A36",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
+              "record": "6-3-5"
+            },
+            "visitante": {
+              "nombre": "Académico",
+              "corto": "ACV",
+              "color": "#000000",
+              "secundario": "#C60000",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21607.png",
+              "record": "6-3-5"
+            },
+            "mercado": "Más de 1.5 goles",
+            "probabilidad": 74,
+            "nota": "Braga promedia partidos abiertos con 19 goles a favor y 17 en contra, mientras que Académico registra cifras similares en su línea defensiva.",
+            "riesgo": "Un partido cerrado donde el Braga decida especular con la ventaja mínima tras el desgaste europeo.",
+            "edge": "La línea de 2.5 goles tiene cuotas altas, pero bajar el umbral a más de 1.5 captura el volumen ofensivo habitual de los locales."
+          }
+        ]
+      }
+    },
+    "nba": {
+      "dobleSegura": {
+        "titulo": "Doble Segura · 2 Jugadas",
+        "subtitulo": "Selecciones respaldadas por análisis de rotación y bajas clave en NBA.",
+        "unidades": 0.75,
+        "unidadesUnSoloDeporte": 1.5,
+        "probConjunta": 47.6,
+        "selecciones": [
+          {
+            "partidoId": "nba-401910169",
+            "liga": "NBA",
+            "local": {
+              "nombre": "Wizards",
+              "corto": "WSH",
+              "color": "#E31837",
+              "secundario": "#002B5C",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/wsh.png",
+              "record": "10-19"
+            },
+            "visitante": {
+              "nombre": "Raptors",
+              "corto": "TOR",
+              "color": "#D91244",
+              "secundario": "#000000",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/tor.png",
+              "record": "12-16"
+            },
+            "mercado": "Wizards +4.5 (Alternativo)",
+            "probabilidad": 68,
+            "nota": "Toronto Raptors visita Washington con ausencias muy pesadas como Scottie Barnes y Kawhi Leonard, limitando drásticamente su potencial ofensivo. Los Wizards cuentan con A. Davis (24.7 pts) para sostener el pulso en casa.",
+            "riesgo": "La irregularidad defensiva de Washington (115.2 puntos permitidos por juego) puede regalar rachas largas al rival si no controlan el rebote.",
+            "edge": "El spread de -1.5 es ajustado, por lo que asegurar puntos adicionales a favor de los Wizards cubre cualquier cierre apretado en clutch time."
+          },
+          {
+            "partidoId": "nba-401910171",
+            "liga": "NBA",
+            "local": {
+              "nombre": "Warriors",
+              "corto": "GS",
+              "color": "#FDB927",
+              "secundario": "#1D428A",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/gs.png",
+              "record": "15-13"
+            },
+            "visitante": {
+              "nombre": "Mavericks",
+              "corto": "DAL",
+              "color": "#0064B1",
+              "secundario": "#BBC4CA",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/dal.png",
+              "record": "16-11"
+            },
+            "mercado": "Warriors ML",
+            "probabilidad": 70,
+            "nota": "Golden State mantiene un impresionante registro local de 10-2 y recibe a unos Mavericks que, a pesar de C. Flagg, sufren jugando fuera de casa (6-6).",
+            "riesgo": "Las dudas físicas en el banquillo de Golden State (posibles ausencias de Al Horford y Draymond Green) restan veteranía en la rotación.",
+            "edge": "Ganar en casa es el pilar de los Warriors; evitar el hándicap corto y apostar al triunfo simple (ML) reduce la varianza."
+          }
+        ]
+      },
+      "combinada1": {
+        "titulo": "Combinada 1 · La Más Segura",
+        "subtitulo": "Selección NBA de alta fiabilidad.",
+        "unidades": 0.5,
+        "unidadesUnSoloDeporte": 1,
+        "probConjunta": 78,
+        "selecciones": [
+          {
+            "partidoId": "nba-401910171",
+            "liga": "NBA",
+            "local": {
+              "nombre": "Warriors",
+              "corto": "GS",
+              "color": "#FDB927",
+              "secundario": "#1D428A",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/gs.png",
+              "record": "15-13"
+            },
+            "visitante": {
+              "nombre": "Mavericks",
+              "corto": "DAL",
+              "color": "#0064B1",
+              "secundario": "#BBC4CA",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/dal.png",
+              "record": "16-11"
+            },
+            "mercado": "Warriors +6.5",
+            "probabilidad": 78,
+            "nota": "Con un récord en casa de 10-2, Golden State es sumamente fiable en su feudo ante rivales de conferencia.",
+            "riesgo": "Una noche desacertada en el tiro exterior de tres puntos que mantenga a Dallas en la pelea hasta el final.",
+            "edge": "Ampliar el margen a +6.5 absorbe cualquier cierre de partido decidido por tiros libres o canastas finales."
+          }
+        ]
+      },
+      "combinada2": {
+        "titulo": "Combinada 2 · Mejor Pago",
+        "subtitulo": "Apuesta combinada con mayor valor en el mercado de puntos y ganadores.",
+        "unidades": 0.25,
+        "unidadesUnSoloDeporte": 0.5,
+        "probConjunta": 0,
+        "selecciones": []
+      }
+    },
+    "parleySonador": {
+      "cintillo": "COMBINADO MULTI-DEPORTE",
+      "subtitulo": "Correlación positiva, cero relleno · Tope estricto de banca",
+      "unidades": 0.25,
+      "selecciones": [
+        {
+          "partidoId": "futbol-401885363",
+          "deporte": "Fútbol",
+          "liga": "Primeira Liga",
+          "local": {
+            "nombre": "Braga",
+            "corto": "SCB",
+            "color": "#DE1F26",
+            "secundario": "#2B6A36",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
+            "record": "6-3-5"
+          },
+          "visitante": {
+            "nombre": "Académico",
+            "corto": "ACV",
+            "color": "#000000",
+            "secundario": "#C60000",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21607.png",
+            "record": "6-3-5"
+          },
+          "mercado": "1X",
+          "probabilidad": 75
+        },
+        {
+          "partidoId": "futbol-401885358",
+          "deporte": "Fútbol",
+          "liga": "Primeira Liga",
+          "local": {
+            "nombre": "Sporting",
+            "corto": "SCP",
+            "color": "#008127",
+            "secundario": "#FFFFFF",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2250.png",
+            "record": "9-3-2"
+          },
+          "visitante": {
+            "nombre": "Estoril",
+            "corto": "EPF",
+            "color": "#FFEA01",
+            "secundario": "#293DC2",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12216.png",
+            "record": "1-3-9"
+          },
+          "mercado": "1X",
+          "probabilidad": 80
+        },
+        {
+          "partidoId": "nba-401910169",
+          "deporte": "NBA",
+          "liga": "NBA",
+          "local": {
+            "nombre": "Wizards",
+            "corto": "WSH",
+            "color": "#E31837",
+            "secundario": "#002B5C",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/wsh.png",
+            "record": "10-19"
+          },
+          "visitante": {
+            "nombre": "Raptors",
+            "corto": "TOR",
+            "color": "#D91244",
+            "secundario": "#000000",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/tor.png",
+            "record": "12-16"
+          },
+          "mercado": "Wizards +4.5",
+          "probabilidad": 68
+        },
+        {
+          "partidoId": "nba-401910171",
+          "deporte": "NBA",
+          "liga": "NBA",
+          "local": {
+            "nombre": "Warriors",
+            "corto": "GS",
+            "color": "#FDB927",
+            "secundario": "#1D428A",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/gs.png",
+            "record": "15-13"
+          },
+          "visitante": {
+            "nombre": "Mavericks",
+            "corto": "DAL",
+            "color": "#0064B1",
+            "secundario": "#BBC4CA",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/dal.png",
+            "record": "16-11"
+          },
+          "mercado": "Warriors ML",
+          "probabilidad": 70
+        }
+      ]
+    }
+  },
+  {
+    "fecha": "2026-12-21",
+    "auditado": true,
+    "actualizadoEn": "2026-12-21T20:01:53.089Z",
+    "futbol": {
+      "dobleSegura": {
+        "titulo": "Doble Segura · 2 Jugadas",
+        "subtitulo": "Máxima fiabilidad en ligas europeas",
+        "unidades": 1,
+        "unidadesUnSoloDeporte": 1.5,
+        "probConjunta": 66.3,
+        "selecciones": [
+          {
+            "partidoId": "futbol-401885362",
+            "liga": "Primeira Liga",
+            "local": {
+              "nombre": "FC Famalicao",
+              "corto": "FCF",
+              "color": "#FFFFFF",
+              "secundario": "#183760",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12698.png",
+              "record": "4-5-5"
+            },
+            "visitante": {
+              "nombre": "FC Porto",
+              "corto": "FCP",
+              "color": "#0000DD",
+              "secundario": "#FFA000",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/437.png",
+              "record": "13-1-0"
+            },
+            "mercado": "X2",
+            "probabilidad": 85,
+            "nota": "FC Porto lidera la Primeira Liga con récord dominante de 13-1-0 y apenas 9 goles encajados, visitando a un Famalicao irregular (4-5-5)."
+          },
+          {
+            "partidoId": "futbol-401882765",
+            "liga": "LaLiga",
+            "local": {
+              "nombre": "Athletic",
+              "corto": "ATH",
+              "color": "#C8142F",
+              "secundario": "#000000",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/93.png",
+              "record": "6-6-4"
+            },
+            "visitante": {
+              "nombre": "Betis",
+              "corto": "BET",
+              "color": "#288A00",
+              "secundario": "#0A422D",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/244.png",
+              "record": "9-4-3"
+            },
+            "mercado": "Más de 1.5 goles",
+            "probabilidad": 78,
+            "nota": "Athletic (26 GF) y Betis (28 GF) promedian excelentes registros ofensivos en LaLiga con dinámicas recientes muy fluidas de cara al arco."
+          }
+        ]
+      },
+      "combinada1": {
+        "titulo": "Combinada 1 · La Más Segura",
+        "subtitulo": "Apuesta combinada con base estadística sólida",
+        "unidades": 0.5,
+        "unidadesUnSoloDeporte": 1,
+        "probConjunta": 66.3,
+        "selecciones": [
+          {
+            "partidoId": "futbol-401885362",
+            "liga": "Primeira Liga",
+            "local": {
+              "nombre": "FC Famalicao",
+              "corto": "FCF",
+              "color": "#FFFFFF",
+              "secundario": "#183760",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12698.png",
+              "record": "4-5-5"
+            },
+            "visitante": {
+              "nombre": "FC Porto",
+              "corto": "FCP",
+              "color": "#0000DD",
+              "secundario": "#FFA000",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/437.png",
+              "record": "13-1-0"
+            },
+            "mercado": "X2",
+            "probabilidad": 85,
+            "nota": "El invicto visitante de Porto y su solidez defensiva aseguran al menos el empate ante Famalicao."
+          },
+          {
+            "partidoId": "futbol-401882765",
+            "liga": "LaLiga",
+            "local": {
+              "nombre": "Athletic",
+              "corto": "ATH",
+              "color": "#C8142F",
+              "secundario": "#000000",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/93.png",
+              "record": "6-6-4"
+            },
+            "visitante": {
+              "nombre": "Betis",
+              "corto": "BET",
+              "color": "#288A00",
+              "secundario": "#0A422D",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/244.png",
+              "record": "9-4-3"
+            },
+            "mercado": "Más de 1.5 goles",
+            "probabilidad": 78,
+            "nota": "Choque directo en San Mamés con tendencia anotadora alta en los últimos duelos de ambos."
+          }
+        ]
+      },
+      "combinada2": {
+        "titulo": "Combinada 2 · Mejor Pago",
+        "subtitulo": "Búsqueda de mayor valor con cuotas superiores",
+        "unidades": 0.25,
+        "unidadesUnSoloDeporte": 0.5,
+        "probConjunta": 58.5,
+        "selecciones": [
+          {
+            "partidoId": "futbol-401885362",
+            "liga": "Primeira Liga",
+            "local": {
+              "nombre": "FC Famalicao",
+              "corto": "FCF",
+              "color": "#FFFFFF",
+              "secundario": "#183760",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12698.png",
+              "record": "4-5-5"
+            },
+            "visitante": {
+              "nombre": "FC Porto",
+              "corto": "FCP",
+              "color": "#0000DD",
+              "secundario": "#FFA000",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/437.png",
+              "record": "13-1-0"
+            },
+            "mercado": "Gana FC Porto",
+            "probabilidad": 76,
+            "nota": "Porto es superior en todas las líneas frente a un Famalicao que viene de caer 3-0."
+          },
+          {
+            "partidoId": "futbol-401882765",
+            "liga": "LaLiga",
+            "local": {
+              "nombre": "Athletic",
+              "corto": "ATH",
+              "color": "#C8142F",
+              "secundario": "#000000",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/93.png",
+              "record": "6-6-4"
+            },
+            "visitante": {
+              "nombre": "Betis",
+              "corto": "BET",
+              "color": "#288A00",
+              "secundario": "#0A422D",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/244.png",
+              "record": "9-4-3"
+            },
+            "mercado": "1X",
+            "probabilidad": 77,
+            "nota": "Athletic como local mantiene una estructura competitiva sólida que dificulta la derrota."
+          }
+        ]
+      }
+    },
+    "nba": {
+      "dobleSegura": {
+        "titulo": "Doble Segura · 2 Jugadas",
+        "subtitulo": "Selecciones NBA con menor exposición al riesgo",
+        "unidades": 0.75,
+        "unidadesUnSoloDeporte": 1.5,
+        "probConjunta": 64.8,
+        "selecciones": [
+          {
+            "partidoId": "nba-401910166",
+            "liga": "NBA",
+            "local": {
+              "nombre": "Spurs",
+              "corto": "SA",
+              "color": "#000000",
+              "secundario": "#C4CED4",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
+              "record": "24-6"
+            },
+            "visitante": {
+              "nombre": "Bucks",
+              "corto": "MIL",
+              "color": "#00471B",
+              "secundario": "#EEE1C6",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mil.png",
+              "record": "5-25"
+            },
+            "mercado": "San Antonio Spurs -1.5 (1H)",
+            "probabilidad": 82,
+            "nota": "Spurs (24-6) domina en casa pero juega en B2B sin Wembanyama; la línea de 1ra Mitad previene el desgaste del último cuarto frente a los Bucks (5-25)."
+          },
+          {
+            "partidoId": "nba-401910167",
+            "liga": "NBA",
+            "local": {
+              "nombre": "Lakers",
+              "corto": "LAL",
+              "color": "#552583",
+              "secundario": "#FDB927",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lal.png",
+              "record": "22-6"
+            },
+            "visitante": {
+              "nombre": "Pacers",
+              "corto": "IND",
+              "color": "#0C2340",
+              "secundario": "#FFD520",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ind.png",
+              "record": "12-16"
+            },
+            "mercado": "Los Angeles Lakers -5.5 (1H)",
+            "probabilidad": 79,
+            "nota": "Lakers (22-6) recibe a unos Pacers en B2B y sin Tyrese Haliburton; ventaja clara al descanso."
+          }
+        ]
+      },
+      "combinada1": {
+        "titulo": "Combinada 1 · La Más Segura",
+        "subtitulo": "Combinado de favoritos sólidos con resguardo de 1H",
+        "unidades": 0.5,
+        "unidadesUnSoloDeporte": 1,
+        "probConjunta": 64.8,
+        "selecciones": [
+          {
+            "partidoId": "nba-401910166",
+            "liga": "NBA",
+            "local": {
+              "nombre": "Spurs",
+              "corto": "SA",
+              "color": "#000000",
+              "secundario": "#C4CED4",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
+              "record": "24-6"
+            },
+            "visitante": {
+              "nombre": "Bucks",
+              "corto": "MIL",
+              "color": "#00471B",
+              "secundario": "#EEE1C6",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mil.png",
+              "record": "5-25"
+            },
+            "mercado": "San Antonio Spurs -1.5 (1H)",
+            "probabilidad": 82,
+            "nota": "Superioridad abrumadora de San Antonio en la primera mitad ante un Milwaukee diezmado."
+          },
+          {
+            "partidoId": "nba-401910167",
+            "liga": "NBA",
+            "local": {
+              "nombre": "Lakers",
+              "corto": "LAL",
+              "color": "#552583",
+              "secundario": "#FDB927",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lal.png",
+              "record": "22-6"
+            },
+            "visitante": {
+              "nombre": "Pacers",
+              "corto": "IND",
+              "color": "#0C2340",
+              "secundario": "#FFD520",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ind.png",
+              "record": "12-16"
+            },
+            "mercado": "Los Angeles Lakers -5.5 (1H)",
+            "probabilidad": 79,
+            "nota": "Los Pacers sufren el factor B2B y la baja de su armador estrella desde el inicio."
+          }
+        ]
+      },
+      "combinada2": {
+        "titulo": "Combinada 2 · Mejor Pago",
+        "subtitulo": "Cuotas elevadas con análisis de contextos complejos",
+        "unidades": 0.25,
+        "unidadesUnSoloDeporte": 0.5,
+        "probConjunta": 55.5,
+        "selecciones": [
+          {
+            "partidoId": "nba-401910163",
+            "liga": "NBA",
+            "local": {
+              "nombre": "Heat",
+              "corto": "MIA",
+              "color": "#98002E",
+              "secundario": "#000000",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mia.png",
+              "record": "19-9"
+            },
+            "visitante": {
+              "nombre": "Bulls",
+              "corto": "CHI",
+              "color": "#CE1141",
+              "secundario": "#000000",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/chi.png",
+              "record": "12-16"
+            },
+            "mercado": "Miami Heat -7.5",
+            "probabilidad": 74,
+            "nota": "Heat con marca de 19-9 y 8-2 en sus últimos 10 recibe a unos Bulls con vulnerabilidad defensiva fuera de casa (118.9 puntos permitidos)."
+          },
+          {
+            "partidoId": "nba-401910168",
+            "liga": "NBA",
+            "local": {
+              "nombre": "Clippers",
+              "corto": "LAC",
+              "color": "#12173F",
+              "secundario": "#C8102E",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lac.png",
+              "record": "5-22"
+            },
+            "visitante": {
+              "nombre": "Nuggets",
+              "corto": "DEN",
+              "color": "#0E2240",
+              "secundario": "#FEC524",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/den.png",
+              "record": "14-12"
+            },
+            "mercado": "Denver Nuggets -5.5 (1H)",
+            "probabilidad": 75,
+            "nota": "Nuggets visita a unos Clippers en B2B con racha negativa de 7 derrotas al hilo."
+          }
+        ]
+      }
+    },
+    "parleySonador": {
+      "cintillo": "COMBINADO MULTI-DEPORTE",
+      "subtitulo": "Correlación positiva, cero relleno · Tope estricto de banca",
+      "unidades": 0.25,
+      "selecciones": [
+        {
+          "partidoId": "futbol-401885362",
+          "deporte": "Fútbol",
+          "liga": "Primeira Liga",
+          "local": {
+            "nombre": "FC Famalicao",
+            "corto": "FCF",
+            "color": "#FFFFFF",
+            "secundario": "#183760",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12698.png",
+            "record": "4-5-5"
+          },
+          "visitante": {
+            "nombre": "FC Porto",
+            "corto": "FCP",
+            "color": "#0000DD",
+            "secundario": "#FFA000",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/437.png",
+            "record": "13-1-0"
+          },
+          "mercado": "X2",
+          "probabilidad": 85
+        },
+        {
+          "partidoId": "futbol-401882765",
+          "deporte": "Fútbol",
+          "liga": "LaLiga",
+          "local": {
+            "nombre": "Athletic",
+            "corto": "ATH",
+            "color": "#C8142F",
+            "secundario": "#000000",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/93.png",
+            "record": "6-6-4"
+          },
+          "visitante": {
+            "nombre": "Betis",
+            "corto": "BET",
+            "color": "#288A00",
+            "secundario": "#0A422D",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/244.png",
+            "record": "9-4-3"
+          },
+          "mercado": "Más de 1.5 goles",
+          "probabilidad": 78
+        },
+        {
+          "partidoId": "nba-401910166",
+          "deporte": "NBA",
+          "liga": "NBA",
+          "local": {
+            "nombre": "Spurs",
+            "corto": "SA",
+            "color": "#000000",
+            "secundario": "#C4CED4",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
+            "record": "24-6"
+          },
+          "visitante": {
+            "nombre": "Bucks",
+            "corto": "MIL",
+            "color": "#00471B",
+            "secundario": "#EEE1C6",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mil.png",
+            "record": "5-25"
+          },
+          "mercado": "San Antonio Spurs -1.5 (1H)",
+          "probabilidad": 82
+        },
+        {
+          "partidoId": "nba-401910167",
+          "deporte": "NBA",
+          "liga": "NBA",
+          "local": {
+            "nombre": "Lakers",
+            "corto": "LAL",
+            "color": "#552583",
+            "secundario": "#FDB927",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lal.png",
+            "record": "22-6"
+          },
+          "visitante": {
+            "nombre": "Pacers",
+            "corto": "IND",
+            "color": "#0C2340",
+            "secundario": "#FFD520",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ind.png",
+            "record": "12-16"
+          },
+          "mercado": "Los Angeles Lakers -5.5 (1H)",
+          "probabilidad": 79
+        },
+        {
+          "partidoId": "nba-401910163",
+          "deporte": "NBA",
+          "liga": "NBA",
+          "local": {
+            "nombre": "Heat",
+            "corto": "MIA",
+            "color": "#98002E",
+            "secundario": "#000000",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mia.png",
+            "record": "19-9"
+          },
+          "visitante": {
+            "nombre": "Bulls",
+            "corto": "CHI",
+            "color": "#CE1141",
+            "secundario": "#000000",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/chi.png",
+            "record": "12-16"
+          },
+          "mercado": "Miami Heat -7.5",
+          "probabilidad": 74
+        },
+        {
+          "partidoId": "nba-401910168",
+          "deporte": "NBA",
+          "liga": "NBA",
+          "local": {
+            "nombre": "Clippers",
+            "corto": "LAC",
+            "color": "#12173F",
+            "secundario": "#C8102E",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lac.png",
+            "record": "5-22"
+          },
+          "visitante": {
+            "nombre": "Nuggets",
+            "corto": "DEN",
+            "color": "#0E2240",
+            "secundario": "#FEC524",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/den.png",
+            "record": "14-12"
+          },
+          "mercado": "Denver Nuggets -5.5 (1H)",
+          "probabilidad": 75
+        }
+      ]
+    }
+  }
+]
