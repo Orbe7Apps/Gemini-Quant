@@ -123,7 +123,7 @@ export default function App() {
         activeTab={activeTab}
       />
 
-      <nav className="hidden border-b border-slate-800/80 bg-[#0A1624]/80 md:block">
+      <nav className="hidden border-b border-white/8 bg-[#060B17]/40 backdrop-blur-xl md:block">
         <div className="gq-scrollbar mx-auto flex max-w-7xl justify-center gap-1.5 overflow-x-auto px-4 py-2.5 sm:px-6">
           {TABS.map((tab) => {
             const Icon = tab.icon
@@ -149,7 +149,7 @@ export default function App() {
         </div>
       </nav>
 
-      <main className="mx-auto w-full max-w-7xl flex-1 px-3 py-4 pb-24 sm:px-6 sm:py-5 md:pb-6">
+      <main className="mx-auto w-full max-w-7xl flex-1 px-3.5 py-3.5 pb-28 sm:px-6 sm:py-5 md:pb-6">
         {error && (
           <div className="mb-4 rounded-xl border border-[#F43F5E]/40 bg-[#F43F5E]/10 px-4 py-3 text-xs text-rose-200">
             {error}
@@ -163,18 +163,13 @@ export default function App() {
         ) : data ? (
           <>
             {data.cicloActual && (
-              <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-800/80 bg-[#0E1F33]/60 px-3.5 py-2 text-[11px] text-slate-300">
-                <div className="flex items-center gap-2">
-                  <Info className="h-3.5 w-3.5 text-[#00C8FF] shrink-0" />
-                  <span>
-                    <strong className="text-white">Ciclo:</strong> {data.cicloActual}
-                  </span>
+              <div className="mb-3.5 flex items-center justify-center gap-2 text-center text-[11px] text-slate-400 sm:justify-between sm:text-left">
+                <div className="inline-flex items-center gap-1.5 truncate">
+                  <Info className="h-3 w-3 shrink-0 text-[#38BDF8]/80" />
+                  <span className="truncate">{data.cicloActual}</span>
                 </div>
-                <span className="text-slate-400">
-                  Modo activo:{' '}
-                  <strong className="text-[#00C8FF]">
-                    {modoExposicion === 'unico' ? '1 Deporte (3.35 U)' : 'Dividida (3.60 U)'}
-                  </strong>
+                <span className="hidden shrink-0 rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 font-mono-num text-[10.5px] text-slate-300 sm:inline">
+                  {modoExposicion === 'unico' ? '1 Deporte · 3.35 U' : 'Dividida · 3.60 U'}
                 </span>
               </div>
             )}
@@ -244,7 +239,7 @@ export default function App() {
         onClose={() => setSelectedMatchId(null)}
       />
 
-      <footer className="border-t border-slate-800/80 bg-[#0A1624]/80 px-4 py-3 pb-24 text-center text-[11px] text-slate-500 md:pb-3">
+      <footer className="border-t border-white/8 bg-[#060B17]/30 px-4 py-3 pb-28 text-center text-[11px] text-slate-500 md:pb-3">
         Gemini Quant · Unidad base 1% · Solo con fines informativos.
       </footer>
 

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { RefreshCw, Wallet, Check, Pencil } from 'lucide-react'
+import { RefreshCw, Check, Pencil } from 'lucide-react'
 import { Logo } from './Logo'
 import { formatBs } from '../utils/format'
 
@@ -8,7 +8,6 @@ export function Header({
   onBankrollChange,
   onReload,
   loading,
-  actualizadoEn,
   activeTab,
 }) {
   const [editing, setEditing] = useState(false)
@@ -32,92 +31,75 @@ export function Header({
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-cyan-500/20 bg-[#0A1624]/92 pt-[env(safe-area-inset-top)] backdrop-blur-md">
-      <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2.5 px-3 py-2.5 sm:flex-row sm:flex-wrap sm:gap-3 sm:px-6 sm:py-3">
-        <div className="flex items-center justify-center gap-2.5 sm:justify-start sm:gap-3">
-          <Logo sport={logoSport} size={42} />
-          <div>
-            <div className="flex items-center gap-2">
-              <h1 className="text-lg font-extrabold tracking-wider text-white sm:text-xl">
-                GEMINI <span className="text-[#00C8FF]">QUANT</span>
-              </h1>
-              <span className="hidden rounded-full border border-[#00C8FF]/30 bg-[#00C8FF]/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#00C8FF] sm:inline-flex">
-                VET · UTC-4
-              </span>
-            </div>
-            <p className="text-[11px] text-slate-400">Inteligencia cuantitativa</p>
+    <header className="sticky top-0 z-40 border-b border-white/8 bg-[#060B17]/65 pt-[env(safe-area-inset-top)] backdrop-blur-2xl">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3.5 py-2.5 sm:px-6 sm:py-3">
+        <div className="flex min-w-0 items-center gap-2.5">
+          <Logo sport={logoSport} size={34} />
+          <div className="min-w-0 leading-tight">
+            <h1 className="truncate text-[16px] font-bold tracking-tight text-white sm:text-lg">
+              Gemini <span className="text-[#38BDF8]">Quant</span>
+            </h1>
+            <p className="hidden text-[10.5px] text-slate-400 sm:block">
+              Inteligencia cuantitativa · 1 U = {formatBs(unit)}
+            </p>
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-end sm:gap-3">
-          <div className="flex items-center gap-2 rounded-xl border border-slate-700/80 bg-[#0E1F33] px-3 py-1.5">
-            <Wallet className="h-4 w-4 text-[#00C8FF] shrink-0" />
-            <div className="flex flex-col leading-tight">
-              <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
-                Bankroll
-              </span>
-              {editing ? (
-                <div className="flex items-center gap-1">
-                  <input
-                    type="number"
-                    min="1"
-                    step="any"
-                    value={draft}
-                    onChange={(e) => setDraft(e.target.value)}
-                    onBlur={commitDraft}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter') commitDraft()
-                      if (e.key === 'Escape') {
-                        setDraft(String(bankroll))
-                        setEditing(false)
-                      }
-                    }}
-                    autoFocus
-                    className="font-mono-num w-24 rounded bg-[#0A1624] px-1.5 py-0.5 text-base font-bold text-white outline-none ring-1 ring-[#00C8FF]"
-                  />
-                  <button
-                    onMouseDown={(e) => e.preventDefault()}
-                    onClick={commitDraft}
-                    className="rounded p-0.5 text-emerald-400 hover:bg-emerald-500/15"
-                    aria-label="Guardar bankroll"
-                  >
-                    <Check className="h-3.5 w-3.5" />
-                  </button>
-                </div>
-              ) : (
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
+          <div className="flex items-center gap-1.5 rounded-full border border-white/12 bg-white/6 px-3 py-1.5 backdrop-blur-xl">
+            {editing ? (
+              <div className="flex items-center gap-1">
+                <input
+                  type="number"
+                  min="1"
+                  step="any"
+                  value={draft}
+                  onChange={(e) => setDraft(e.target.value)}
+                  onBlur={commitDraft}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') commitDraft()
+                    if (e.key === 'Escape') {
+                      setDraft(String(bankroll))
+                      setEditing(false)
+                    }
+                  }}
+                  autoFocus
+                  className="font-mono-num w-24 rounded-lg bg-black/40 px-2 py-0.5 text-base font-bold text-white outline-none ring-1 ring-[#38BDF8]"
+                />
                 <button
-                  onClick={() => setEditing(true)}
-                  className="group flex items-center gap-1.5 text-left"
-                  title="Toca para editar tu bankroll"
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={commitDraft}
+                  className="rounded-full p-0.5 text-emerald-400 hover:bg-emerald-500/15"
+                  aria-label="Guardar bankroll"
                 >
-                  <span className="font-mono-num text-sm font-bold text-white">
-                    {formatBs(bankroll)}
-                  </span>
-                  <Pencil className="h-3 w-3 text-slate-500 transition group-hover:text-[#00C8FF]" />
+                  <Check className="h-3.5 w-3.5" />
                 </button>
-              )}
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2 rounded-xl border border-[#00C8FF]/30 bg-[#00C8FF]/10 px-3 py-1.5">
-            <div className="flex flex-col leading-tight">
-              <span className="text-[10px] font-semibold uppercase tracking-wider text-[#00C8FF]/90">
-                1 Unidad (1%)
-              </span>
-              <span className="font-mono-num text-sm font-extrabold text-[#00C8FF]">
-                {formatBs(unit)}
-              </span>
-            </div>
+              </div>
+            ) : (
+              <button
+                onClick={() => setEditing(true)}
+                className="group flex items-center gap-1.5 text-left"
+                title={`1 Unidad = ${formatBs(unit)} · Toca para editar`}
+              >
+                <span className="font-mono-num text-[12.5px] font-bold text-white sm:text-sm">
+                  {formatBs(bankroll)}
+                </span>
+                <span className="hidden rounded-full bg-[#38BDF8]/15 px-1.5 py-0.5 font-mono-num text-[10px] font-semibold text-[#7DD3FC] sm:inline">
+                  1U: {formatBs(unit)}
+                </span>
+                <Pencil className="h-3 w-3 text-slate-400 transition group-hover:text-[#38BDF8]" />
+              </button>
+            )}
           </div>
 
           <button
             onClick={onReload}
             disabled={loading}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-700/80 bg-[#0E1F33] text-slate-300 transition hover:border-[#00C8FF]/50 hover:text-[#00C8FF] disabled:opacity-50"
-            title="Recargar datos de /data/jornada.json"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/12 bg-white/6 text-slate-200 backdrop-blur-xl transition hover:border-[#38BDF8]/40 hover:text-[#38BDF8] disabled:opacity-50 sm:h-9 sm:w-9"
+            title="Recargar datos de la jornada"
             aria-label="Recargar jornada"
           >
-            <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin text-[#00C8FF]' : ''}`} />
+            <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin text-[#38BDF8]' : ''}`} />
           </button>
         </div>
       </div>
