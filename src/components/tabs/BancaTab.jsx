@@ -68,7 +68,7 @@ export function BancaTab({ bankroll, modoExposicion, onModoChange }) {
 
   return (
     <div className="grid min-w-0 gap-4 lg:grid-cols-2">
-      <section className="gq-card min-w-0 overflow-hidden rounded-2xl p-3.5 sm:p-5">
+      <section className="gq-card min-w-0 overflow-hidden rounded-[22px] p-4 sm:p-5">
         <div className="flex flex-col items-center gap-2.5 text-center sm:flex-row sm:items-center sm:justify-between sm:text-left">
           <div className="min-w-0">
             <h2 className="flex items-center justify-center gap-2 whitespace-nowrap text-base font-extrabold text-white sm:justify-start">
@@ -80,23 +80,23 @@ export function BancaTab({ bankroll, modoExposicion, onModoChange }) {
             </p>
           </div>
 
-          <div className="inline-flex w-fit flex-nowrap self-center rounded-xl border border-slate-700 bg-[#0A1624] p-1 sm:self-auto">
+          <div className="inline-flex w-fit flex-nowrap self-center rounded-full border border-white/12 bg-white/5 p-1 backdrop-blur-xl sm:self-auto">
             <button
               onClick={() => onModoChange('unico')}
-              className={`whitespace-nowrap rounded-lg px-2.5 py-1 text-[11px] font-semibold transition sm:text-xs ${
+              className={`whitespace-nowrap rounded-full px-3 py-1 text-[11px] font-semibold transition sm:text-xs ${
                 modoExposicion === 'unico'
-                  ? 'bg-[#00C8FF] text-[#0A1624]'
-                  : 'text-slate-300 hover:text-white'
+                  ? 'bg-[#00C8FF]/22 text-[#7DD3FC] ring-1 ring-[#38BDF8]/35'
+                  : 'text-slate-400 hover:text-white'
               }`}
             >
               1 Deporte (3.35 U)
             </button>
             <button
               onClick={() => onModoChange('dividida')}
-              className={`whitespace-nowrap rounded-lg px-2.5 py-1 text-[11px] font-semibold transition sm:text-xs ${
+              className={`whitespace-nowrap rounded-full px-3 py-1 text-[11px] font-semibold transition sm:text-xs ${
                 modoExposicion === 'dividida'
-                  ? 'bg-[#00C8FF] text-[#0A1624]'
-                  : 'text-slate-300 hover:text-white'
+                  ? 'bg-[#00C8FF]/22 text-[#7DD3FC] ring-1 ring-[#38BDF8]/35'
+                  : 'text-slate-400 hover:text-white'
               }`}
             >
               Dividida (3.60 U)
@@ -104,7 +104,7 @@ export function BancaTab({ bankroll, modoExposicion, onModoChange }) {
           </div>
         </div>
 
-        <div className="mt-4 divide-y divide-slate-800/80 rounded-xl border border-slate-800 bg-[#0A1624]/60">
+        <div className="mt-4 divide-y divide-white/6 rounded-2xl border border-white/8 bg-black/20">
           {rows.map((r) => (
             <div key={r.label} className="flex items-center justify-between gap-2 px-3 py-2.5 text-xs sm:px-3.5 sm:text-sm">
               <div className="flex min-w-0 items-center gap-2">
@@ -119,7 +119,7 @@ export function BancaTab({ bankroll, modoExposicion, onModoChange }) {
               </div>
             </div>
           ))}
-          <div className="flex items-center justify-between gap-2 bg-[#0E1F33]/80 px-3 py-3 text-xs font-bold sm:px-3.5 sm:text-sm">
+          <div className="flex items-center justify-between gap-2 bg-white/[0.05] px-3 py-3 text-xs font-bold sm:px-3.5 sm:text-sm">
             <span className="whitespace-nowrap text-white">Exposición Total Diaria</span>
             <div className="flex shrink-0 items-center gap-2 whitespace-nowrap font-mono-num sm:gap-3">
               <span className="text-[11px] text-[#00C8FF] sm:text-xs">{totalU.toFixed(2)} U</span>
@@ -131,7 +131,7 @@ export function BancaTab({ bankroll, modoExposicion, onModoChange }) {
         </div>
       </section>
 
-      <section className="gq-card min-w-0 overflow-hidden rounded-2xl p-3.5 sm:p-5">
+      <section className="gq-card min-w-0 overflow-hidden rounded-[22px] p-4 sm:p-5">
         <div className="flex flex-col items-center text-center sm:items-start sm:text-left">
           <h2 className="flex items-center justify-center gap-2 text-base font-extrabold text-white sm:justify-start">
             <Calculator className="h-4.5 w-4.5 shrink-0 text-[#00C8FF]" />
@@ -152,7 +152,7 @@ export function BancaTab({ bankroll, modoExposicion, onModoChange }) {
               value={cuotaA}
               onChange={(e) => setCuotaA(e.target.value)}
               placeholder="-110 o +150"
-              className="font-mono-num mt-1 w-full rounded-xl border border-slate-700 bg-[#0A1624] px-3 py-2 text-base font-bold text-white outline-none focus:border-[#00C8FF]"
+              className="font-mono-num mt-1 w-full rounded-xl border border-white/12 bg-white/5 px-3 py-2 text-base font-bold text-white outline-none backdrop-blur-xl focus:border-[#38BDF8]"
             />
           </label>
 
@@ -165,7 +165,7 @@ export function BancaTab({ bankroll, modoExposicion, onModoChange }) {
               value={cuotaB}
               onChange={(e) => setCuotaB(e.target.value)}
               placeholder="-110 o -170"
-              className="font-mono-num mt-1 w-full rounded-xl border border-slate-700 bg-[#0A1624] px-3 py-2 text-base font-bold text-white outline-none focus:border-[#00C8FF]"
+              className="font-mono-num mt-1 w-full rounded-xl border border-white/12 bg-white/5 px-3 py-2 text-base font-bold text-white outline-none backdrop-blur-xl focus:border-[#38BDF8]"
             />
           </label>
 
@@ -180,7 +180,7 @@ export function BancaTab({ bankroll, modoExposicion, onModoChange }) {
               step="0.5"
               value={probReal}
               onChange={(e) => setProbReal(e.target.value)}
-              className="font-mono-num mt-1 w-full rounded-xl border border-slate-700 bg-[#0A1624] px-3 py-2 text-base font-bold text-white outline-none focus:border-[#00C8FF]"
+              className="font-mono-num mt-1 w-full rounded-xl border border-white/12 bg-white/5 px-3 py-2 text-base font-bold text-white outline-none backdrop-blur-xl focus:border-[#38BDF8]"
             />
           </label>
         </div>
@@ -188,7 +188,7 @@ export function BancaTab({ bankroll, modoExposicion, onModoChange }) {
         {calc ? (
           <div className="mt-4 space-y-3">
             <div className="grid gap-2.5 sm:grid-cols-3">
-              <div className="rounded-xl border border-slate-800 bg-[#0A1624]/70 p-3">
+              <div className="rounded-2xl border border-white/8 bg-black/20 p-3">
                 <p className="text-[10px] font-semibold uppercase text-slate-400">Implícita Lado A</p>
                 <p className="font-mono-num mt-0.5 text-lg font-extrabold text-white">
                   {formatPct(calc.impA)}
@@ -197,14 +197,14 @@ export function BancaTab({ bankroll, modoExposicion, onModoChange }) {
                   Dec: {calc.decA?.toFixed(2)}
                 </p>
               </div>
-              <div className="rounded-xl border border-slate-800 bg-[#0A1624]/70 p-3">
+              <div className="rounded-2xl border border-white/8 bg-black/20 p-3">
                 <p className="text-[10px] font-semibold uppercase text-slate-400">Margen (Vig)</p>
                 <p className="font-mono-num mt-0.5 text-lg font-extrabold text-amber-400">
                   {formatPct(calc.vig, 2)}
                 </p>
                 <p className="text-[10px] text-slate-500">Comisión de la casa</p>
               </div>
-              <div className="rounded-xl border border-slate-800 bg-[#0A1624]/70 p-3">
+              <div className="rounded-2xl border border-white/8 bg-black/20 p-3">
                 <p className="text-[10px] font-semibold uppercase text-slate-400">Prob. Justa A / B</p>
                 <p className="font-mono-num mt-0.5 text-sm font-extrabold text-[#00C8FF]">
                   {formatPct(calc.fairA)} / {formatPct(calc.fairB)}
@@ -254,7 +254,7 @@ export function BancaTab({ bankroll, modoExposicion, onModoChange }) {
             )}
           </div>
         ) : (
-          <p className="mt-4 rounded-xl border border-slate-800 bg-[#0A1624]/60 p-3 text-xs text-slate-400">
+          <p className="mt-4 rounded-xl border border-white/8 bg-black/20 p-3 text-xs text-slate-400">
             Ingresa cuotas americanas válidas (distintas de 0), por ejemplo <code className="text-[#00C8FF]">-115</code> y <code className="text-[#00C8FF]">-105</code>.
           </p>
         )}

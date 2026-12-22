@@ -89,14 +89,14 @@ export function AgendaTab() {
 
         <div className="grid gap-3 md:grid-cols-2">
           {SCHEDULE.map((s) => (
-            <div key={s.horaVet} className={`gq-card rounded-2xl border p-4 ${s.color.split(' ')[0]}`}>
+            <div key={s.horaVet} className="gq-card rounded-[22px] p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className={`font-mono-num text-base font-extrabold ${s.color.split(' ')[1]}`}>
                   {s.horaVet}
                 </span>
                 <div className="flex items-center gap-1.5 text-[10px] font-mono-num text-slate-400">
-                  <span className="rounded bg-slate-800 px-1.5 py-0.5">{s.utc}</span>
-                  <span className="rounded bg-[#0A1624] px-1.5 py-0.5 border border-slate-700">
+                  <span className="rounded-full border border-white/10 bg-white/6 px-2 py-0.5">{s.utc}</span>
+                  <span className="rounded-full border border-white/10 bg-black/25 px-2 py-0.5">
                     {s.cron}
                   </span>
                 </div>
@@ -108,7 +108,7 @@ export function AgendaTab() {
         </div>
       </section>
 
-      <section className="gq-card rounded-2xl p-5">
+      <section className="gq-card rounded-[22px] p-4 sm:p-5">
         <div className="flex items-center justify-between gap-2 mb-3">
           <div className="flex items-center gap-2">
             <ShieldCheck className="h-5 w-5 text-emerald-400" />
@@ -130,7 +130,7 @@ export function AgendaTab() {
           {CHECKLIST.map((item, idx) => (
             <div
               key={item.titulo}
-              className="flex items-start gap-3 rounded-xl border border-slate-800 bg-[#0A1624]/70 p-3.5"
+              className="flex items-start gap-3 rounded-2xl border border-white/8 bg-black/20 p-3.5"
             >
               <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#00C8FF]" />
               <div>
