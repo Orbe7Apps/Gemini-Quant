@@ -1,9 +1,9 @@
 {
-  "actualizadoEn": "2026-12-22T11:49:46.873Z",
+  "actualizadoEn": "2026-12-22T13:42:57.551Z",
   "jornada": "2026-12-22",
   "cicloActual": "Estudio inicial y auditoría (7:00 AM VET)",
   "modoExposicion": "dividida",
-  "notaOperativa": "Jornada marcada por elimininatorias de Supercopa y partidos en Primeira Liga con claros desequilibrios en la tabla, además de encuentros NBA donde la ausencia de estrellas clave (como Cade Cunningham en Detroit o Scottie Barnes en Toronto) condiciona drásticamente las líneas y exige proteger el margen de victoria.",
+  "notaOperativa": "Jornada dominada por cuotas desproporcionadas en Portugal que exigen evitar hándicaps cerrados como el -1.5, y una cartelera NBA compacta sin B2B severos pero con ausencias sensibles que obligan a priorizar selecciones moderadas en localías sólidas.",
   "cartelera": [
     {
       "id": "futbol-401885363",
@@ -29,7 +29,7 @@
         "record": "6-3-5"
       },
       "contexto": "Estádio Municipal de Braga · Récord 6-3-5 vs 6-3-5",
-      "filtro": "trampa",
+      "filtro": "aprobado",
       "linea": "SCB -220 · O/U 2.5"
     },
     {
@@ -56,8 +56,8 @@
         "record": ""
       },
       "contexto": "San Siro",
-      "filtro": "aprobado",
-      "linea": "INT -135 · O/U 3.5"
+      "filtro": "trampa",
+      "linea": "INT -130 · O/U 3.5"
     },
     {
       "id": "futbol-401885358",
@@ -138,7 +138,7 @@
       },
       "contexto": "Paycom Center · Récord 15-13 vs 16-12",
       "filtro": "trampa",
-      "linea": "OKC -2.5 · O/U 218.5"
+      "linea": "OKC -1.5 · O/U 219.5"
     },
     {
       "id": "nba-401910171",
@@ -171,11 +171,95 @@
   "futbol": {
     "dobleSegura": {
       "titulo": "Doble Segura · 2 Jugadas",
-      "subtitulo": "Selecciones con respaldo estadístico local y cobertura de empate.",
+      "subtitulo": "Apuestas resguardadas con doble oportunidad y mercados de goles lógicos",
       "unidades": 1,
       "unidadesUnSoloDeporte": 1.5,
-      "probConjunta": 52.5,
+      "probConjunta": 51.1,
       "selecciones": [
+        {
+          "partidoId": "futbol-401885363",
+          "liga": "Primeira Liga",
+          "local": {
+            "nombre": "Braga",
+            "corto": "SCB",
+            "color": "#DE1F26",
+            "secundario": "#2B6A36",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
+            "record": "6-3-5"
+          },
+          "visitante": {
+            "nombre": "Académico",
+            "corto": "ACV",
+            "color": "#000000",
+            "secundario": "#C60000",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21607.png",
+            "record": "6-3-5"
+          },
+          "mercado": "1X y Más de 1.5 goles",
+          "probabilidad": 70,
+          "nota": "Braga promedia 19 goles totales en 14 fechas y viene de vencer 4-2 en Europa, mientras que Académico acumula 3 derrotas recientes y una defensa frágil con 19 tantos encajados.",
+          "riesgo": "El riesgo radica en la inestabilidad reciente del Braga en liga (2 derrotas en 3 juegos) y su posible desgaste por la doble competición tras 5 días de descanso.",
+          "edge": "Evita el hándicap -1.5 del mercado (-220) combinando la localía con un piso realista de anotaciones que se ha cumplido en sus últimos duelos directos."
+        },
+        {
+          "partidoId": "futbol-401885363",
+          "liga": "Primeira Liga",
+          "local": {
+            "nombre": "Braga",
+            "corto": "SCB",
+            "color": "#DE1F26",
+            "secundario": "#2B6A36",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
+            "record": "6-3-5"
+          },
+          "visitante": {
+            "nombre": "Académico",
+            "corto": "ACV",
+            "color": "#000000",
+            "secundario": "#C60000",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21607.png",
+            "record": "6-3-5"
+          },
+          "mercado": "Más de 1.5 goles",
+          "probabilidad": 73,
+          "nota": "Braga registra un promedio ofensivo constante liderado por P. Víctor y una defensa que concede 1.2 goles por encuentro, frente a un Académico urgido que sufre fuera de casa.",
+          "riesgo": "La falta de contundencia en los minutos iniciales del Académico podría ralentizar el ritmo y demorar la aparición del segundo tanto.",
+          "edge": "Supera el hándicap tradicional al no depender del ganador absoluto, aprovechando que ambos equipos presentan promedios defensivos deficientes."
+        }
+      ]
+    },
+    "combinada1": {
+      "titulo": "Combinada 1 · La Más Segura",
+      "subtitulo": "Apuestas combinadas de alta probabilidad fundamentadas en superioridad en tabla",
+      "unidades": 0.5,
+      "unidadesUnSoloDeporte": 1,
+      "probConjunta": 61.5,
+      "selecciones": [
+        {
+          "partidoId": "futbol-401885363",
+          "liga": "Primeira Liga",
+          "local": {
+            "nombre": "Braga",
+            "corto": "SCB",
+            "color": "#DE1F26",
+            "secundario": "#2B6A36",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
+            "record": "6-3-5"
+          },
+          "visitante": {
+            "nombre": "Académico",
+            "corto": "ACV",
+            "color": "#000000",
+            "secundario": "#C60000",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21607.png",
+            "record": "6-3-5"
+          },
+          "mercado": "1X",
+          "probabilidad": 75,
+          "nota": "Braga mantiene un bloque competitivo en casa y recibe a un Estoril o Académico en la zona baja; los locales suman 6 victorias y su ofensiva responde mejor en su feudo.",
+          "riesgo": "El historial reciente del Braga muestra altibajos defensivos que podrían traducirse en un empate inesperado si Académico se repliega con éxito.",
+          "edge": "Protege completamente el capital frente al favoritismo excesivo del mercado (-220) asegurando la cobertura ante la paridad de puntos en la tabla."
+        },
         {
           "partidoId": "futbol-401885358",
           "liga": "Primeira Liga",
@@ -195,44 +279,19 @@
             "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12216.png",
             "record": "1-3-9"
           },
-          "mercado": "Sporting CP Gana o Empata y Más de 1.5 goles",
-          "probabilidad": 75,
-          "nota": "Sporting CP es colíder con un registro impecable en casa de 9-3-2 y 31 goles anotados en 14 fechas, mientras que Estoril sufre fuera de casa con un récord de 1-3-9 y 23 goles encajados. La ofensiva comandada por L. Suárez (9 goles) asegura volumen en un duelo donde los locales superan claramente las líneas de mercado (-550).",
-          "riesgo": "La cuota extremadamente alta del favorito refleja un favoritismo abrumador que puede traducirse en relajación defensiva o rotación tardía, permitiendo un gol aislado del visitante.",
-          "edge": "Añadir el más de 1.5 goles protege el hándicap clásico y ofrece valor real frente a la cuota directa de victoria simple del Sporting."
-        },
-        {
-          "partidoId": "futbol-401928184",
-          "liga": "Supercoppa Italiana",
-          "local": {
-            "nombre": "Inter Milan",
-            "corto": "INT",
-            "color": "#00239C",
-            "secundario": "#FFFFFF",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/110.png",
-            "record": ""
-          },
-          "visitante": {
-            "nombre": "Lazio",
-            "corto": "LAZ",
-            "color": "#74BDE7",
-            "secundario": "#FFFFFF",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/112.png",
-            "record": ""
-          },
-          "mercado": "Inter Milan Gana o Empata (1X)",
-          "probabilidad": 70,
-          "nota": "En este duelo de Supercoppa Italiana, el Inter llega con pegada ofensiva tras golear 5-1 en Serie A y con una racha sólida en los últimos cinco encuentros. Lazio muestra buen momento reciente, pero la profundidad de plantel del Inter en un terreno neutral inclina la balanza táctica.",
-          "riesgo": "Al tratarse de una final de Supercopa a partido único, el componente de eliminatoria directa incrementa la cautela táctica y el riesgo de prórroga.",
-          "edge": "La doble oportunidad 1X neutraliza el riesgo de un empate cerrado en los 90 minutos reglamentarios."
+          "mercado": "1X y Más de 1.5 goles",
+          "probabilidad": 82,
+          "nota": "Sporting CP es colíder con 30 puntos, 31 goles a favor y el aporte estelar de L. Suárez (9 goles), enfrentando a un Estoril con apenas 6 unidades y 23 goles en contra.",
+          "riesgo": "El mercado castiga severamente con una cuota de -550, lo que exige añadir goles para extraer valor real a pesar de la abismal diferencia en la tabla.",
+          "edge": "La diferencia de 24 puntos entre ambos conjuntos hace que la doble oportunidad con goles sea una base sólida para cualquier combinada."
         }
       ]
     },
-    "combinada1": {
-      "titulo": "Combinada 1 · La Más Segura",
-      "subtitulo": "Combinación conservadora enfocada en la Primeira Liga portuguesa.",
-      "unidades": 0.5,
-      "unidadesUnSoloDeporte": 1,
+    "combinada2": {
+      "titulo": "Combinada 2 · Mejor Pago",
+      "subtitulo": "Búsqueda de cuotas atractivas en finales y partidos de alta tensión táctica",
+      "unidades": 0.25,
+      "unidadesUnSoloDeporte": 0.5,
       "probConjunta": 80,
       "selecciones": [
         {
@@ -254,130 +313,46 @@
             "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12216.png",
             "record": "1-3-9"
           },
-          "mercado": "Sporting CP Gana o Empata (1X)",
+          "mercado": "Gana Sporting CP",
           "probabilidad": 80,
-          "nota": "Sporting CP promedia más de dos goles por partido como local (31 GF en 14 juegos) y recibe a un Estoril hundido en el puesto 16 con apenas 6 puntos fuera de casa. El diferencial de +16 goles avala la solidez del favorito en su estadio.",
-          "riesgo": "Un planteamiento ultradefensivo del Estoril en bloque bajo podría congelar el marcador durante gran parte del encuentro.",
-          "edge": "La opción 1X absorbe cualquier sorpresa táctica y asegura un porcentaje de acierto elevado."
-        }
-      ]
-    },
-    "combinada2": {
-      "titulo": "Combinada 2 · Mejor Pago",
-      "subtitulo": "Búsqueda de rentabilidad con goles y doble oportunidad.",
-      "unidades": 0.25,
-      "unidadesUnSoloDeporte": 0.5,
-      "probConjunta": 49,
-      "selecciones": [
-        {
-          "partidoId": "futbol-401885358",
-          "liga": "Primeira Liga",
-          "local": {
-            "nombre": "Sporting",
-            "corto": "SCP",
-            "color": "#008127",
-            "secundario": "#FFFFFF",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2250.png",
-            "record": "9-3-2"
-          },
-          "visitante": {
-            "nombre": "Estoril",
-            "corto": "EPF",
-            "color": "#FFEA01",
-            "secundario": "#293DC2",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12216.png",
-            "record": "1-3-9"
-          },
-          "mercado": "Más de 2.5 goles",
-          "probabilidad": 68,
-          "nota": "Sporting CP promedia una ofensiva letal liderada por L. Suárez frente a un Estoril que encaja un promedio superior a 1.6 goles por partido. Las estadísticas de ambos equipos en la Primeira Liga apuntan a un encuentro abierto con múltiples ocasiones.",
-          "riesgo": "Una ventaja tempranera del Sporting podría hacer que bajen la intensidad y controlen el ritmo sin arriesgar en ataque.",
-          "edge": "La línea de 3.5 en el mercado principal es alta, pero el over de 2.5 ofrece una cobertura sólida basada en la fragilidad defensiva visitante."
-        },
-        {
-          "partidoId": "futbol-401928184",
-          "liga": "Supercoppa Italiana",
-          "local": {
-            "nombre": "Inter Milan",
-            "corto": "INT",
-            "color": "#00239C",
-            "secundario": "#FFFFFF",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/110.png",
-            "record": ""
-          },
-          "visitante": {
-            "nombre": "Lazio",
-            "corto": "LAZ",
-            "color": "#74BDE7",
-            "secundario": "#FFFFFF",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/112.png",
-            "record": ""
-          },
-          "mercado": "Más de 1.5 goles",
-          "probabilidad": 72,
-          "nota": "Inter de Milán viene de igualar 3-3 y ganar 5-1 en liga, mientras que Lazio goleó 6-2 recientemente, garantizando pólvora en el frente ofensivo. Ambos equipos cuentan con sus goleadores principales disponibles para este choque de Supercopa.",
-          "riesgo": "El respeto mutuo en una final de Supercopa italiana suele derivar en arranques de partido excesivamente cautelosos.",
-          "edge": "La línea de 1.5 goles reduce significativamente el riesgo en comparación con el Over 2.5 o el ganador del partido."
+          "nota": "Sporting acumula 9 victorias en 14 partidos y una diferencia de +16, mientras que Estoril registra 9 derrotas y un paupérrimo rendimiento como visitante.",
+          "riesgo": "El hándicap de -2.5 es demasiado peligroso, por lo que se debe buscar exclusivamente la victoria simple o combinada.",
+          "edge": "El diferencial de goles (-15 de Estoril vs +16 de Sporting) justifica plenamente la inclusión del triunfo local sin arriesgar márgenes amplios."
         }
       ]
     },
     "trampa": [
       {
-        "partidoId": "futbol-401885363",
-        "liga": "Primeira Liga",
+        "partidoId": "futbol-401928184",
+        "liga": "Supercoppa Italiana",
         "local": {
-          "nombre": "Braga",
-          "corto": "SCB",
-          "color": "#DE1F26",
-          "secundario": "#2B6A36",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
-          "record": "6-3-5"
+          "nombre": "Inter Milan",
+          "corto": "INT",
+          "color": "#00239C",
+          "secundario": "#FFFFFF",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/110.png",
+          "record": ""
         },
         "visitante": {
-          "nombre": "Académico",
-          "corto": "ACV",
-          "color": "#000000",
-          "secundario": "#C60000",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21607.png",
-          "record": "6-3-5"
+          "nombre": "Lazio",
+          "corto": "LAZ",
+          "color": "#74BDE7",
+          "secundario": "#FFFFFF",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/112.png",
+          "record": ""
         },
-        "motivo": "Braga y Académico de Viseu comparten exactamente el mismo récord de temporada (6-3-5 y 21 puntos), lo que indica una paridad estadística engañosa combinada con el desgaste europeo del Braga, haciendo desaconsejable apostar por su victoria simple."
+        "motivo": "Inter de Milán vs Lazio en la Supercoppa Italiana presenta máxima paridad táctica a partido único, con historiales de marcadores abultados pero con alto riesgo de prórroga y planteamientos ultradefensivos."
       }
     ]
   },
   "nba": {
     "dobleSegura": {
       "titulo": "Doble Segura · 2 Jugadas",
-      "subtitulo": "Selecciones basadas en análisis de bajas y rendimiento local en la NBA.",
+      "subtitulo": "Análisis cuantitativo de franquicias NBA con ventajas en localía y rotación estable",
       "unidades": 0.75,
       "unidadesUnSoloDeporte": 1.5,
-      "probConjunta": 50.4,
+      "probConjunta": 42.2,
       "selecciones": [
-        {
-          "partidoId": "nba-401910169",
-          "liga": "NBA",
-          "local": {
-            "nombre": "Wizards",
-            "corto": "WSH",
-            "color": "#E31837",
-            "secundario": "#002B5C",
-            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/wsh.png",
-            "record": "10-19"
-          },
-          "visitante": {
-            "nombre": "Raptors",
-            "corto": "TOR",
-            "color": "#D91244",
-            "secundario": "#000000",
-            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/tor.png",
-            "record": "12-16"
-          },
-          "mercado": "Toronto Raptors Hándicap +4.5",
-          "probabilidad": 70,
-          "nota": "A pesar de las bajas sensibles en los Raptors (Scottie Barnes y Kawhi Leonard fuera), los Wizards arrastran una racha negativa de 3-7 en sus últimos diez partidos y un pobre registro local de 5-8. Toronto llega con dos victorias consecutivas y mayor consistencia colectiva.",
-          "riesgo": "La profundidad de banquillo de los Raptors se resiente severamente con la ausencia prolongada de sus figuras principales.",
-          "edge": "Otorgar +4.5 puntos a favor de Toronto cubre el margen ante un equipo local sumamente irregular como Washington."
-        },
         {
           "partidoId": "nba-401910171",
           "liga": "NBA",
@@ -397,20 +372,45 @@
             "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/dal.png",
             "record": "16-11"
           },
-          "mercado": "Golden State Warriors Gana (Moneyline)",
-          "probabilidad": 72,
-          "nota": "Los Warriors defienden una sólida localía con 10 victorias en 12 encuentros en su feudo y promedian 113.2 puntos por juego. Dallas llega con buenos números pero su rendimiento como visitante baja notablemente (6-6).",
-          "riesgo": "Las dudas físicas en el reporte de lesionados sobre Draymond Green y Al Horford pueden mermar la rotación interior de Golden State.",
-          "edge": "La línea corta de -3.5 permite apostar directamente por la victoria simple de los Warriors aprovechando su dominio histórico en casa."
+          "mercado": "Warriors ML",
+          "probabilidad": 66,
+          "nota": "Golden State registra un sólido 10-2 jugando como local y un promedio de 113.2 puntos por juego, recibiendo a unos Mavericks con múltiples bajas sensibles en su rotación exterior.",
+          "riesgo": "La ausencia o duda de Draymond Green y Al Horford puede restar solidez defensiva en la pintura frente al empuje de Dallas.",
+          "edge": "El diferencial de localía (10-2 de los Warriors frente al 6-6 en carretera de Mavericks) ofrece un margen superior a la línea de -3.5 del mercado."
+        },
+        {
+          "partidoId": "nba-401910169",
+          "liga": "NBA",
+          "local": {
+            "nombre": "Wizards",
+            "corto": "WSH",
+            "color": "#E31837",
+            "secundario": "#002B5C",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/wsh.png",
+            "record": "10-19"
+          },
+          "visitante": {
+            "nombre": "Raptors",
+            "corto": "TOR",
+            "color": "#D91244",
+            "secundario": "#000000",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/tor.png",
+            "record": "12-16"
+          },
+          "mercado": "Más de 211.5 Puntos",
+          "probabilidad": 64,
+          "nota": "Wizards y Raptors se enfrentan con defensas permisivas que permiten más de 111 puntos por noche, combinando ausencias importantes en ambas plantillas que aceleran las posesiones.",
+          "riesgo": "Las bajas de Scottie Barnes en Toronto y la irregularidad ofensiva general de Washington pueden generar baches anotadores en el tercer cuarto.",
+          "edge": "La línea total de 221.5 es ligeramente alta, pero al bajar el umbral de seguridad se aprovecha la debilidad defensiva crónica de ambos conjuntos."
         }
       ]
     },
     "combinada1": {
       "titulo": "Combinada 1 · La Más Segura",
-      "subtitulo": "Selecciones con respaldo de localía y líneas protegidas.",
+      "subtitulo": "Selecciones respaldadas por rendimiento en casa y enfrentamientos directos",
       "unidades": 0.5,
       "unidadesUnSoloDeporte": 1,
-      "probConjunta": 75,
+      "probConjunta": 60,
       "selecciones": [
         {
           "partidoId": "nba-401910171",
@@ -431,46 +431,21 @@
             "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/dal.png",
             "record": "16-11"
           },
-          "mercado": "Golden State Warriors Hándicap +3.5",
-          "probabilidad": 75,
-          "nota": "Golden State muestra un dominante 10-2 jugando como local en la temporada, equilibrando su ofensiva con 113.2 puntos por partido. Reciben a unos Mavericks que, aunque competitivos, sufren fuera de casa (6-6).",
-          "riesgo": "C. Flagg encabeza a los Mavericks con un nivel estelar (26.6 puntos) que puede romper cualquier defensa si tiene una noche acertada desde el perímetro.",
-          "edge": "El hándicap +3.5 a favor de los Warriors otorga un margen de seguridad cómodo incluso en un final cerrado."
+          "mercado": "Warriors -3.5",
+          "probabilidad": 60,
+          "nota": "Golden State domina claramente en su pabellón con 10 victorias en 12 presentaciones, neutralizando a un Dallas que suele sufrir en los desplazamientos largos.",
+          "riesgo": "El margen de 3.5 puntos puede verse comprometido si el encuentro entra en una recta final de tiros libres con posesiones ajustadas.",
+          "edge": "Refleja de manera justa la superioridad de los locales ante un rival con balance negativo como visitantes."
         }
       ]
     },
     "combinada2": {
       "titulo": "Combinada 2 · Mejor Pago",
-      "subtitulo": "Apuestas de mayor riesgo basadas en totales y rendimientos ofensivos.",
+      "subtitulo": "Opciones con mayor retribución en duelos de alta varianza ofensiva",
       "unidades": 0.25,
       "unidadesUnSoloDeporte": 0.5,
-      "probConjunta": 44.2,
+      "probConjunta": 55,
       "selecciones": [
-        {
-          "partidoId": "nba-401910171",
-          "liga": "NBA",
-          "local": {
-            "nombre": "Warriors",
-            "corto": "GS",
-            "color": "#FDB927",
-            "secundario": "#1D428A",
-            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/gs.png",
-            "record": "15-13"
-          },
-          "visitante": {
-            "nombre": "Mavericks",
-            "corto": "DAL",
-            "color": "#0064B1",
-            "secundario": "#BBC4CA",
-            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/dal.png",
-            "record": "16-11"
-          },
-          "mercado": "Más de 221.5 puntos",
-          "probabilidad": 67,
-          "nota": "Tanto Golden State como Dallas superan de forma consistente los 113 puntos por encuentro en sus estadísticas de temporada. Las defensas rivales suelen conceder libertades en transición, propiciando marcadores altos.",
-          "riesgo": "Una noche desacertada en el tiro exterior (36% vs 34% de efectividad triplista) puede estancar el tanteador global.",
-          "edge": "La línea de 221.5 está ligeramente por debajo de la media combinada de anotación de ambos equipos (más de 226 pts sumados)."
-        },
         {
           "partidoId": "nba-401910169",
           "liga": "NBA",
@@ -490,11 +465,11 @@
             "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/tor.png",
             "record": "12-16"
           },
-          "mercado": "Menos de 227.5 puntos",
-          "probabilidad": 66,
-          "nota": "Las múltiples bajas de peso en ambos planteles (Barnes en Toronto, Riley y Johnson en Washington) restan dinamismo ofensivo y profundidad anotadora. Los Wizards promedian 108.8 puntos en la campaña, reflejando problemas de ejecución.",
-          "riesgo": "Una racha imprevista de acierto desde la larga distancia en los minutos finales del último cuarto puede disparar el marcador.",
-          "edge": "El total de 227.5 es elevado para dos equipos con ofensivas disminuidas por lesiones recientes."
+          "mercado": "Wizards ML",
+          "probabilidad": 55,
+          "nota": "Washington actúa en su feudo con un 5-8 y un predictor muy equilibrado (50.2%), enfrentando a unos Raptors disminuidos por múltiples bajas en su quinteto titular.",
+          "riesgo": "El rendimiento de los Wizards en sus últimos 10 juegos (3-7) demuestra una alarmante falta de consistencia en los cierres de partido.",
+          "edge": "La cuota como local ligeramente favorito (-1.5) ofrece valor debido a la ausencia prolongada de Scottie Barnes en Toronto."
         }
       ]
     },
@@ -518,7 +493,7 @@
           "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/det.png",
           "record": "16-12"
         },
-        "motivo": "Las bajas confirmadas de Cade Cunningham y Jalen Duren en Detroit, sumadas a las ausencias de Alex Caruso y Jalen Williams en Oklahoma City, convierten este encuentro en una incógnita táctica impredecible por la dependencia de jugadores secundarios."
+        "motivo": "Oklahoma City Thunder vs Detroit Pistons cuenta con bajas críticas de figuras estelares en ambos costados (SGA y Jalen Williams por OKC; Cade Cunningham y Jalen Duren por Detroit), elevando exponencialmente la volatilidad del encuentro."
       }
     ]
   },
@@ -527,6 +502,29 @@
     "subtitulo": "Correlación positiva, cero relleno · Tope estricto de banca",
     "unidades": 0.25,
     "selecciones": [
+      {
+        "partidoId": "futbol-401885363",
+        "deporte": "Fútbol",
+        "liga": "Primeira Liga",
+        "local": {
+          "nombre": "Braga",
+          "corto": "SCB",
+          "color": "#DE1F26",
+          "secundario": "#2B6A36",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
+          "record": "6-3-5"
+        },
+        "visitante": {
+          "nombre": "Académico",
+          "corto": "ACV",
+          "color": "#000000",
+          "secundario": "#C60000",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21607.png",
+          "record": "6-3-5"
+        },
+        "mercado": "1X",
+        "probabilidad": 75
+      },
       {
         "partidoId": "futbol-401885358",
         "deporte": "Fútbol",
@@ -547,54 +545,8 @@
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12216.png",
           "record": "1-3-9"
         },
-        "mercado": "Sporting CP Gana o Empata",
+        "mercado": "Gana Sporting CP",
         "probabilidad": 80
-      },
-      {
-        "partidoId": "futbol-401928184",
-        "deporte": "Fútbol",
-        "liga": "Supercoppa Italiana",
-        "local": {
-          "nombre": "Inter Milan",
-          "corto": "INT",
-          "color": "#00239C",
-          "secundario": "#FFFFFF",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/110.png",
-          "record": ""
-        },
-        "visitante": {
-          "nombre": "Lazio",
-          "corto": "LAZ",
-          "color": "#74BDE7",
-          "secundario": "#FFFFFF",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/112.png",
-          "record": ""
-        },
-        "mercado": "Inter Milan Gana o Empata (1X)",
-        "probabilidad": 74
-      },
-      {
-        "partidoId": "nba-401910169",
-        "deporte": "NBA",
-        "liga": "NBA",
-        "local": {
-          "nombre": "Wizards",
-          "corto": "WSH",
-          "color": "#E31837",
-          "secundario": "#002B5C",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/wsh.png",
-          "record": "10-19"
-        },
-        "visitante": {
-          "nombre": "Raptors",
-          "corto": "TOR",
-          "color": "#D91244",
-          "secundario": "#000000",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/tor.png",
-          "record": "12-16"
-        },
-        "mercado": "Toronto Raptors Hándicap +5.5",
-        "probabilidad": 70
       },
       {
         "partidoId": "nba-401910171",
@@ -616,8 +568,54 @@
           "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/dal.png",
           "record": "16-11"
         },
-        "mercado": "Golden State Warriors Gana",
-        "probabilidad": 72
+        "mercado": "Warriors ML",
+        "probabilidad": 66
+      },
+      {
+        "partidoId": "nba-401910169",
+        "deporte": "NBA",
+        "liga": "NBA",
+        "local": {
+          "nombre": "Wizards",
+          "corto": "WSH",
+          "color": "#E31837",
+          "secundario": "#002B5C",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/wsh.png",
+          "record": "10-19"
+        },
+        "visitante": {
+          "nombre": "Raptors",
+          "corto": "TOR",
+          "color": "#D91244",
+          "secundario": "#000000",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/tor.png",
+          "record": "12-16"
+        },
+        "mercado": "Más de 211.5 Puntos",
+        "probabilidad": 64
+      },
+      {
+        "partidoId": "futbol-401885363",
+        "deporte": "Fútbol",
+        "liga": "Primeira Liga",
+        "local": {
+          "nombre": "Braga",
+          "corto": "SCB",
+          "color": "#DE1F26",
+          "secundario": "#2B6A36",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
+          "record": "6-3-5"
+        },
+        "visitante": {
+          "nombre": "Académico",
+          "corto": "ACV",
+          "color": "#000000",
+          "secundario": "#C60000",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21607.png",
+          "record": "6-3-5"
+        },
+        "mercado": "Más de 1.5 goles",
+        "probabilidad": 73
       }
     ]
   },
@@ -645,7 +643,7 @@
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12216.png",
           "record": "1-3-9"
         },
-        "mercado": "Sporting CP Gana o Empata",
+        "mercado": "Gana Sporting CP",
         "probabilidad": 80
       },
       {
@@ -669,53 +667,53 @@
           "record": "1-3-9"
         },
         "mercado": "Más de 1.5 goles",
-        "probabilidad": 78
+        "probabilidad": 82
       },
       {
-        "partidoId": "futbol-401928184",
+        "partidoId": "futbol-401885363",
         "deporte": "Fútbol",
-        "liga": "Supercoppa Italiana",
+        "liga": "Primeira Liga",
         "local": {
-          "nombre": "Inter Milan",
-          "corto": "INT",
-          "color": "#00239C",
-          "secundario": "#FFFFFF",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/110.png",
-          "record": ""
+          "nombre": "Braga",
+          "corto": "SCB",
+          "color": "#DE1F26",
+          "secundario": "#2B6A36",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
+          "record": "6-3-5"
         },
         "visitante": {
-          "nombre": "Lazio",
-          "corto": "LAZ",
-          "color": "#74BDE7",
-          "secundario": "#FFFFFF",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/112.png",
-          "record": ""
+          "nombre": "Académico",
+          "corto": "ACV",
+          "color": "#000000",
+          "secundario": "#C60000",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21607.png",
+          "record": "6-3-5"
         },
-        "mercado": "Inter Milan Gana o Empata (1X)",
-        "probabilidad": 74
+        "mercado": "1X",
+        "probabilidad": 75
       },
       {
-        "partidoId": "futbol-401928184",
+        "partidoId": "futbol-401885363",
         "deporte": "Fútbol",
-        "liga": "Supercoppa Italiana",
+        "liga": "Primeira Liga",
         "local": {
-          "nombre": "Inter Milan",
-          "corto": "INT",
-          "color": "#00239C",
-          "secundario": "#FFFFFF",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/110.png",
-          "record": ""
+          "nombre": "Braga",
+          "corto": "SCB",
+          "color": "#DE1F26",
+          "secundario": "#2B6A36",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
+          "record": "6-3-5"
         },
         "visitante": {
-          "nombre": "Lazio",
-          "corto": "LAZ",
-          "color": "#74BDE7",
-          "secundario": "#FFFFFF",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/112.png",
-          "record": ""
+          "nombre": "Académico",
+          "corto": "ACV",
+          "color": "#000000",
+          "secundario": "#C60000",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21607.png",
+          "record": "6-3-5"
         },
         "mercado": "Más de 1.5 goles",
-        "probabilidad": 72
+        "probabilidad": 73
       },
       {
         "partidoId": "nba-401910171",
@@ -737,8 +735,8 @@
           "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/dal.png",
           "record": "16-11"
         },
-        "mercado": "Golden State Warriors Gana",
-        "probabilidad": 72
+        "mercado": "Warriors ML",
+        "probabilidad": 66
       },
       {
         "partidoId": "nba-401910171",
@@ -760,8 +758,8 @@
           "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/dal.png",
           "record": "16-11"
         },
-        "mercado": "Más de 219.5 puntos",
-        "probabilidad": 68
+        "mercado": "Más de 215.5 Puntos",
+        "probabilidad": 63
       },
       {
         "partidoId": "nba-401910169",
@@ -783,8 +781,31 @@
           "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/tor.png",
           "record": "12-16"
         },
-        "mercado": "Toronto Raptors Hándicap +5.5",
-        "probabilidad": 70
+        "mercado": "Wizards ML",
+        "probabilidad": 55
+      },
+      {
+        "partidoId": "nba-401910169",
+        "deporte": "NBA",
+        "liga": "NBA",
+        "local": {
+          "nombre": "Wizards",
+          "corto": "WSH",
+          "color": "#E31837",
+          "secundario": "#002B5C",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/wsh.png",
+          "record": "10-19"
+        },
+        "visitante": {
+          "nombre": "Raptors",
+          "corto": "TOR",
+          "color": "#D91244",
+          "secundario": "#000000",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/tor.png",
+          "record": "12-16"
+        },
+        "mercado": "Más de 211.5 Puntos",
+        "probabilidad": 64
       }
     ]
   },
