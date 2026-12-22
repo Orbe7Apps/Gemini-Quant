@@ -40,6 +40,7 @@ const TABS = [
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('cartelera')
+  const [tabExiting, setTabExiting] = useState(false)
   const [bankroll, setBankroll] = useState(() => {
     try {
       const saved = Number(localStorage.getItem(BANKROLL_KEY))
@@ -100,6 +101,15 @@ export default function App() {
     fetchJornada()
   }, [fetchJornada])
 
+  const handleSelectTab = useCallback((nextTab) => {
+    if (nextTab === activeTab) return
+    setTabExiting(true)
+    window.setTimeout(() => {
+      setActiveTab(nextTab)
+      setTabExiting(false)
+    }, 130)
+  }, [activeTab])
+
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' })
   }, [activeTab])
@@ -132,7 +142,7 @@ export default function App() {
             return (
               <button
                 key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
+                onClick={() => handleSelectTab(tab.id)}
                 className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition ${
                   active
                     ? isSonador
@@ -174,7 +184,7 @@ export default function App() {
               </div>
             )}
 
-            <div key={activeTab} className="gq-fade-up">
+            <div key={activeTab} className={tabExiting ? 'gq-fade-out' : 'gq-fade-up'}>
               {activeTab === 'cartelera' && (
                 <CarteleraTab
                   cartelera={data.cartelera}
@@ -243,7 +253,7 @@ export default function App() {
         Gemini Quant · Unidad base 1% · Solo con fines informativos.
       </footer>
 
-      <MobileNav activeTab={activeTab} onSelectTab={setActiveTab} />
+      <MobileNav activeTab={activeTab} onSelectTab={handleSelectTab} />
     </div>
   )
 }

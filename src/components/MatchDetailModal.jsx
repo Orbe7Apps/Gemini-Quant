@@ -34,10 +34,91 @@ function parseStatNum(raw) {
   return Number.isFinite(n) ? Math.abs(n) : null
 }
 
+function parseGamesPlayed(recordStr) {
+  if (!recordStr || typeof recordStr !== 'string') return null
+  const nums = recordStr.trim().split('-').map(Number)
+  if (nums.some((n) => !Number.isFinite(n))) return null
+  const total = nums.reduce((a, b) => a + b, 0)
+  return total > 0 ? total : null
+}
+
+function buildStatsWithAverages(match, liveStats, local, visitante) {
+  const base = Array.isArray(liveStats?.stats) ? [...liveStats.stats] : []
+  if (!match) return base
+  const gL = parseGamesPlayed(local?.record)
+  const gV = parseGamesPlayed(visitante?.record)
+  const findStat = (name) => base.find((s) => s.name === name)
+
+  if (match.deporte === 'futbol') {
+    const gf = findStat('totalGoals')
+    const gc = findStat('goalsConceded')
+    const gfL = gf ? parseStatNum(gf.home) : null
+    const gfV = gf ? parseStatNum(gf.away) : null
+    const gcL = gc ? parseStatNum(gc.home) : null
+    const gcV = gc ? parseStatNum(gc.away) : null
+    if (gf && gL && gV && gfL !== null && gfV !== null) {
+      base.unshift({
+        name: 'avgGoalsFor',
+        label: 'Prom. goles favor / PJ',
+        home: (gfL / gL).toFixed(2),
+        away: (gfV / gV).toFixed(2),
+      })
+    }
+    if (gc && gL && gV && gcL !== null && gcV !== null) {
+      base.splice(1, 0, {
+        name: 'avgGoalsAgainst',
+        label: 'Prom. goles contra / PJ',
+        home: (gcL / gL).toFixed(2),
+        away: (gcV / gV).toFixed(2),
+      })
+    }
+    if (gfL !== null && gcL !== null && gfV !== null && gcV !== null && gL && gV) {
+      base.splice(2, 0, {
+        name: 'avgTotalGoals',
+        label: 'Prom. goles totales / PJ',
+        home: ((gfL + gcL) / gL).toFixed(2),
+        away: ((gfV + gcV) / gV).toFixed(2),
+      })
+    }
+  } else if (match.deporte === 'nba') {
+    const pf = findStat('avgPoints')
+    const pc = findStat('avgPointsAgainst')
+    const pfL = pf ? parseStatNum(pf.home) : null
+    const pfV = pf ? parseStatNum(pf.away) : null
+    const pcL = pc ? parseStatNum(pc.home) : null
+    const pcV = pc ? parseStatNum(pc.away) : null
+    if (pfL !== null && pcL !== null && pfV !== null && pcV !== null) {
+      base.push({
+        name: 'avgTotalPts',
+        label: 'Prom. pts totales / PJ',
+        home: (pfL + pcL).toFixed(1),
+        away: (pfV + pcV).toFixed(1),
+      })
+      base.push({
+        name: 'avgNetDiff',
+        label: 'Diferencial prom. / PJ',
+        home: `${pfL - pcL >= 0 ? '+' : ''}${(pfL - pcL).toFixed(1)}`,
+        away: `${pfV - pcV >= 0 ? '+' : ''}${(pfV - pcV).toFixed(1)}`,
+      })
+    }
+  }
+  return base
+}
+
 export function MatchDetailModal({ open, onClose, partidoId, data }) {
   const [liveStats, setLiveStats] = useState(null)
   const [statsLoading, setStatsLoading] = useState(false)
   const [modalTab, setModalTab] = useState('resumen')
+  const [modalTabExiting, setModalTabExiting] = useState(false)
+
+  const switchModalTab = (next) => {
+    if (next === modalTab) return
+    setModalTabExiting(true)
+    window.setTimeout(() => {
+      setModalTab(next)
+      setModalTabExiting(false)
+    }, 110)
+  }
 
   const match = data?.cartelera?.find((m) => m.id === partidoId) || null
   const picks = []
@@ -148,7 +229,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data }) {
               <button
                 key={t.id}
                 type="button"
-                onClick={() => setModalTab(t.id)}
+                onClick={() => switchModalTab(t.id)}
                 className={`rounded-full py-1 text-[11px] font-semibold transition ${
                   modalTab === t.id
                     ? 'bg-[#00C8FF]/22 text-[#7DD3FC] ring-1 ring-[#38BDF8]/35'
@@ -163,7 +244,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data }) {
 
         <div className="space-y-3 p-3.5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
           {modalTab === 'resumen' && (
-            <div className="gq-fade-up space-y-2.5">
+            <div className={modalTabExiting ? 'gq-fade-out space-y-2.5' : 'gq-fade-up space-y-2.5'}>
               {liveStats?.odds && (liveStats.odds.details || liveStats.odds.overUnder !== null) && (
                 <div className="grid grid-cols-3 gap-1.5">
                   <div className="rounded-2xl border border-white/8 bg-white/[0.035] px-2.5 py-2 text-center">
@@ -241,7 +322,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data }) {
           )}
 
           {modalTab === 'stats' && (
-            <div className="gq-fade-up space-y-2.5">
+            <div className={modalTabExiting ? 'gq-fade-out space-y-2.5' : 'gq-fade-up space-y-2.5'}>
               {statsLoading ? (
                 <div className="space-y-2.5 rounded-2xl border border-white/8 bg-white/[0.035] p-3.5">
                   <div className="flex items-center justify-between text-[11px] font-semibold text-[#7DD3FC]">
@@ -270,32 +351,37 @@ export function MatchDetailModal({ open, onClose, partidoId, data }) {
                     </div>
                   )}
 
-                  {liveStats.stats.length > 0 && (
-                    <div className="space-y-2 rounded-2xl border border-white/8 bg-white/[0.035] p-3">
-                      {liveStats.stats.map((st) => {
-                        const hVal = parseStatNum(st.home)
-                        const aVal = parseStatNum(st.away)
-                        const sum = hVal !== null && aVal !== null && hVal + aVal > 0 ? hVal + aVal : null
-                        const hPct = sum ? (hVal / sum) * 100 : 50
-                        const aPct = sum ? (aVal / sum) * 100 : 50
-                        return (
-                          <div key={st.name} className="space-y-1">
-                            <div className="flex items-center justify-between text-[11px]">
-                              <span className="font-mono-num font-bold text-[#7DD3FC]">{st.home}</span>
-                              <span className="text-[10px] font-medium text-slate-400">{st.label}</span>
-                              <span className="font-mono-num font-bold text-amber-300">{st.away}</span>
-                            </div>
-                            {sum !== null && (
-                              <div className="flex h-1.5 w-full overflow-hidden rounded-full bg-white/8 gap-0.5">
-                                <div className="rounded-l-full bg-gradient-to-r from-[#0284C7]/60 to-[#38BDF8]" style={{ width: `${hPct}%` }} />
-                                <div className="rounded-r-full bg-gradient-to-r from-[#F59E0B] to-[#D97706]/60" style={{ width: `${aPct}%` }} />
+                  {(() => {
+                    const statsRows = buildStatsWithAverages(match, liveStats, local, visitante)
+                    if (statsRows.length === 0) return null
+                    return (
+                      <div className="space-y-2 rounded-2xl border border-white/8 bg-white/[0.035] p-3">
+                        <p className="text-[9.5px] font-bold uppercase tracking-wider text-slate-400">Comparativa y promedios</p>
+                        {statsRows.map((st) => {
+                          const hVal = parseStatNum(st.home)
+                          const aVal = parseStatNum(st.away)
+                          const sum = hVal !== null && aVal !== null && hVal + aVal > 0 ? hVal + aVal : null
+                          const hPct = sum ? (hVal / sum) * 100 : 50
+                          const aPct = sum ? (aVal / sum) * 100 : 50
+                          return (
+                            <div key={st.name} className="space-y-1">
+                              <div className="flex items-center justify-between text-[11px]">
+                                <span className="font-mono-num font-bold text-[#7DD3FC]">{st.home}</span>
+                                <span className="text-[10px] font-medium text-slate-400">{st.label}</span>
+                                <span className="font-mono-num font-bold text-amber-300">{st.away}</span>
                               </div>
-                            )}
-                          </div>
-                        )
-                      })}
-                    </div>
-                  )}
+                              {sum !== null && (
+                                <div className="flex h-1.5 w-full overflow-hidden rounded-full bg-white/8 gap-0.5">
+                                  <div className="rounded-l-full bg-gradient-to-r from-[#0284C7]/60 to-[#38BDF8]" style={{ width: `${hPct}%` }} />
+                                  <div className="rounded-r-full bg-gradient-to-r from-[#F59E0B] to-[#D97706]/60" style={{ width: `${aPct}%` }} />
+                                </div>
+                              )}
+                            </div>
+                          )
+                        })}
+                      </div>
+                    )
+                  })()}
 
                   {liveStats.lastFive.length > 0 && (
                     <div className="grid gap-2 sm:grid-cols-2">
@@ -336,7 +422,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data }) {
           )}
 
           {modalTab === 'bajas' && (
-            <div className="gq-fade-up space-y-2.5">
+            <div className={modalTabExiting ? 'gq-fade-out space-y-2.5' : 'gq-fade-up space-y-2.5'}>
               {statsLoading ? (
                 <div className="space-y-2 rounded-2xl border border-white/8 bg-white/[0.035] p-3.5">
                   <div className="gq-skeleton h-6 rounded-xl" />

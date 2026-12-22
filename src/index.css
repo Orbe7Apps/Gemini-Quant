@@ -134,8 +134,24 @@ body {
   100% { transform: translateX(250%); }
 }
 
+@keyframes gqFadeOut {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
 .gq-fade-up {
-  animation: gqFadeUp 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: gqFadeUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.gq-fade-out {
+  animation: gqFadeOut 0.13s ease-in both;
+  pointer-events: none;
 }
 
 .gq-modal-in {
