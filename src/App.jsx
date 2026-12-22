@@ -168,7 +168,6 @@ export default function App() {
         bankroll={bankroll}
         onBankrollChange={handleBankrollChange}
         onReload={fetchJornada}
-        onOpenSettings={() => setSettingsOpen(true)}
         loading={loading}
         actualizadoEn={data?.actualizadoEn}
         activeTab={activeTab}
