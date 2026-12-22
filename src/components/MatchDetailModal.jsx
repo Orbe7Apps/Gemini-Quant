@@ -110,6 +110,16 @@ export function MatchDetailModal({ open, onClose, partidoId, data }) {
   const [statsLoading, setStatsLoading] = useState(false)
   const [modalTab, setModalTab] = useState('resumen')
   const [modalTabExiting, setModalTabExiting] = useState(false)
+  const [closing, setClosing] = useState(false)
+
+  const handleClose = () => {
+    if (closing) return
+    setClosing(true)
+    window.setTimeout(() => {
+      setClosing(false)
+      onClose()
+    }, 220)
+  }
 
   const switchModalTab = (next) => {
     if (next === modalTab) return
@@ -143,7 +153,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data }) {
 
   useEffect(() => {
     if (!open) return
-    const onKey = (e) => { if (e.key === 'Escape') onClose() }
+    const onKey = (e) => { if (e.key === 'Escape') handleClose() }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [open, onClose])
@@ -164,13 +174,13 @@ export function MatchDetailModal({ open, onClose, partidoId, data }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-black/55 p-0 backdrop-blur-md sm:items-center sm:p-4"
-      onClick={onClose}
+      className={`fixed inset-0 z-50 flex items-end justify-center bg-black/55 p-0 backdrop-blur-md sm:items-center sm:p-4 ${closing ? 'gq-backdrop-out' : 'gq-backdrop-in'}`}
+      onClick={handleClose}
       role="dialog"
       aria-modal="true"
     >
       <div
-        className="gq-scrollbar gq-modal-in relative max-h-[76vh] w-full max-w-xl overflow-y-auto overflow-x-hidden rounded-t-[28px] border border-white/14 bg-gradient-to-b from-[#0E182B]/86 to-[#070D1B]/92 shadow-[0_-12px_60px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-2xl sm:max-h-[82vh] sm:rounded-[26px]"
+        className={`gq-scrollbar relative max-h-[76vh] w-full max-w-xl overflow-y-auto overflow-x-hidden rounded-t-[28px] border border-white/14 bg-gradient-to-b from-[#0E182B]/86 to-[#070D1B]/92 shadow-[0_-12px_60px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-2xl sm:max-h-[82vh] sm:rounded-[26px] ${closing ? 'gq-modal-out' : 'gq-modal-in'}`}
         onClick={(e) => e.stopPropagation()}
       >
         <div className="sticky top-0 z-10 border-b border-white/8 bg-[#0B1426]/80 px-4 pt-2.5 pb-2.5 backdrop-blur-2xl">
@@ -188,7 +198,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data }) {
               )}
             </div>
             <button
-              onClick={onClose}
+              onClick={handleClose}
               className="shrink-0 rounded-full border border-white/12 bg-white/[0.07] p-1 text-slate-200 transition hover:bg-white/15"
               aria-label="Cerrar desglose"
             >

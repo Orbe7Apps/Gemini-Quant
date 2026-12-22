@@ -76,11 +76,10 @@ body {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
-/* Animaciones fluidas */
 @keyframes gqFadeUp {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(16px);
   }
   to {
     opacity: 1;
@@ -91,23 +90,55 @@ body {
 @keyframes gqModalIn {
   from {
     opacity: 0;
-    transform: translateY(14px) scale(0.97);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-@keyframes gqSheetIn {
-  from {
-    opacity: 0.4;
     transform: translateY(100%);
   }
   to {
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+@keyframes gqModalOut {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+}
+
+@keyframes gqSheetIn {
+  from {
+    opacity: 0.6;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gqSheetOut {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0.3;
+    transform: translateY(100%);
+  }
+}
+
+@keyframes gqBackdropIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes gqBackdropOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
 }
 
 @keyframes gqGlowPulse {
@@ -146,20 +177,39 @@ body {
 }
 
 .gq-fade-up {
-  animation: gqFadeUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: gqFadeUp 0.32s cubic-bezier(0.32, 0.72, 0, 1) both;
 }
 
 .gq-fade-out {
-  animation: gqFadeOut 0.13s ease-in both;
+  animation: gqFadeOut 0.16s ease-in both;
   pointer-events: none;
 }
 
 .gq-modal-in {
-  animation: gqModalIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: gqModalIn 0.32s cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+.gq-modal-out {
+  animation: gqModalOut 0.22s cubic-bezier(0.32, 0, 0.67, 0) both;
+  pointer-events: none;
 }
 
 .gq-sheet-in {
-  animation: gqSheetIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: gqSheetIn 0.32s cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+.gq-sheet-out {
+  animation: gqSheetOut 0.22s cubic-bezier(0.32, 0, 0.67, 0) both;
+  pointer-events: none;
+}
+
+.gq-backdrop-in {
+  animation: gqBackdropIn 0.22s ease-out both;
+}
+
+.gq-backdrop-out {
+  animation: gqBackdropOut 0.2s ease-in both;
+  pointer-events: none;
 }
 
 .gq-pulse-glow {
@@ -183,7 +233,11 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .gq-fade-up,
+  .gq-fade-out,
   .gq-modal-in,
+  .gq-modal-out,
+  .gq-sheet-in,
+  .gq-sheet-out,
   .gq-pulse-glow,
   .gq-bar-grow {
     animation: none !important;

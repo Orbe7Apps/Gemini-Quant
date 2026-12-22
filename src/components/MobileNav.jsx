@@ -30,26 +30,35 @@ const MORE_TABS = [
 
 export function MobileNav({ activeTab, onSelectTab }) {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [menuClosing, setMenuClosing] = useState(false)
   const isMoreActive = MORE_TABS.some((t) => t.id === activeTab)
+
+  const closeMenu = () => {
+    if (!menuOpen || menuClosing) return
+    setMenuClosing(true)
+    window.setTimeout(() => {
+      setMenuOpen(false)
+      setMenuClosing(false)
+    }, 220)
+  }
 
   const handleSelect = (id) => {
     onSelectTab(id)
-    setMenuOpen(false)
+    closeMenu()
   }
 
   return (
     <>
-      {/* Sheet deslizable desde abajo para el botón "+" / Más */}
       {menuOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-end bg-black/70 backdrop-blur-xs md:hidden"
-          onClick={() => setMenuOpen(false)}
+          className={`fixed inset-0 z-50 flex items-end bg-black/70 backdrop-blur-xs md:hidden ${menuClosing ? 'gq-backdrop-out' : 'gq-backdrop-in'}`}
+          onClick={closeMenu}
           role="dialog"
           aria-modal="true"
           aria-label="Más secciones"
         >
           <div
-            className="gq-sheet-in w-full rounded-t-[28px] border-t border-white/15 bg-[#080F1E]/92 px-4 pt-3 pb-[max(1.5rem,env(safe-area-inset-bottom))] backdrop-blur-2xl shadow-[0_-20px_60px_rgba(0,0,0,0.65)]"
+            className={`w-full rounded-t-[28px] border-t border-white/15 bg-[#080F1E]/92 px-4 pt-3 pb-[max(1.5rem,env(safe-area-inset-bottom))] backdrop-blur-2xl shadow-[0_-20px_60px_rgba(0,0,0,0.65)] ${menuClosing ? 'gq-sheet-out' : 'gq-sheet-in'}`}
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-slate-600/80" />
@@ -59,7 +68,7 @@ export function MobileNav({ activeTab, onSelectTab }) {
               </span>
               <button
                 type="button"
-                onClick={() => setMenuOpen(false)}
+                onClick={closeMenu}
                 className="rounded-full border border-white/12 bg-white/8 p-1.5 text-slate-200"
                 aria-label="Cerrar menú"
               >
@@ -98,7 +107,6 @@ export function MobileNav({ activeTab, onSelectTab }) {
         </div>
       )}
 
-      {/* Barra inferior flotante estilo Minimal Glass iOS */}
       <nav
         className="pointer-events-none fixed inset-x-0 bottom-0 z-40 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:hidden"
         aria-label="Navegación móvil"
@@ -129,7 +137,7 @@ export function MobileNav({ activeTab, onSelectTab }) {
 
           <button
             type="button"
-            onClick={() => setMenuOpen((v) => !v)}
+            onClick={() => (menuOpen ? closeMenu() : setMenuOpen(true))}
             className={`flex flex-col items-center justify-center gap-0.5 rounded-full py-1.5 text-[10px] font-semibold transition ${
               menuOpen || isMoreActive
                 ? 'bg-[#00C8FF]/20 text-[#7DD3FC] ring-1 ring-[#38BDF8]/35'
