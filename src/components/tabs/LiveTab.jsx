@@ -63,7 +63,8 @@ export function LiveTab({ cartelera, onSelectMatch }) {
   const [aiCache, setAiCache] = useState({})
   const [aiLoadingId, setAiLoadingId] = useState(null)
 
-  const liveAiEndpoint = import.meta.env?.VITE_LIVE_AI_URL || ''
+  const liveAiEndpoint =
+    import.meta.env?.VITE_LIVE_AI_URL || 'https://homninhiimgcpkbqbycg.supabase.co/functions/v1/live-ai'
 
   const scanLive = useCallback(async () => {
     setRefreshing(true)
@@ -139,8 +140,8 @@ export function LiveTab({ cartelera, onSelectMatch }) {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ prompt, matchId: match.id }),
         })
-        if (!res.ok) throw new Error(`HTTP ${res.status}`)
-        const json = await res.json()
+        const json = await res.json().catch(() => ({}))
+        if (!res.ok) throw new Error(json.error || `HTTP ${res.status}`)
         setAiCache((prev) => ({
           ...prev,
           [match.id]: { ts: Date.now(), text: json.analysis || json.text || 'Sin respuesta.' },
