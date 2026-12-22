@@ -162,26 +162,26 @@ body {
   padding-bottom: 0.5rem;
 }
 
-/* Animaciones fluidas y suaves */
+/* Animaciones fluidas y suaves (sin scale en tabs para evitar tirones de blur en iOS) */
 @keyframes gqFadeUp {
   from {
     opacity: 0;
-    transform: translateY(14px) scale(0.992);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
   }
 }
 
 @keyframes gqFadeOut {
   from {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
   }
   to {
     opacity: 0;
-    transform: translateY(-6px) scale(0.992);
+    transform: translateY(-4px);
   }
 }
 

@@ -27,10 +27,12 @@ const SPORT_GROUPS = [
 export function ParleySonadorTab({ sonador, sonadorCombinado, bankroll, trampaIds, onSelectMatch }) {
   const [viewMode, setViewMode] = useState('estandar')
   const [modeExiting, setModeExiting] = useState(false)
+  const [hasSwitchedMode, setHasSwitchedMode] = useState(false)
   const [comboSport, setComboSport] = useState('todos')
 
   const switchMode = (next) => {
     if (next === viewMode) return
+    setHasSwitchedMode(true)
     setModeExiting(true)
     window.setTimeout(() => {
       setViewMode(next)
@@ -193,8 +195,8 @@ export function ParleySonadorTab({ sonador, sonadorCombinado, bankroll, trampaId
         </div>
       </div>
 
-      {/* Contenido con transición de entrada/salida */}
-      <div className={modeExiting ? 'gq-fade-out space-y-3.5' : 'gq-stagger space-y-3.5'}>
+      {/* Contenido con transición solo al alternar Estándar vs SGP (evita doble animación al entrar) */}
+      <div className={modeExiting ? 'gq-fade-out space-y-3.5' : hasSwitchedMode ? 'gq-fade-up space-y-3.5' : 'space-y-3.5'}>
         {!isCombo ? (
           <>
             <div className="flex flex-wrap items-center justify-center gap-4 rounded-full border border-white/8 bg-white/[0.03] px-4 py-2 text-[10.5px] font-medium text-slate-300 backdrop-blur-xl">

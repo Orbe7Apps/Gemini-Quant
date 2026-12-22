@@ -166,7 +166,7 @@ export function SportTicketsView({ title, shortSport, subtitle, icon, data, bank
         </span>
       </div>
 
-      <div className="gq-stagger space-y-4">
+      <div className="space-y-4">
         <TicketCard
           ticket={data.dobleSegura}
           shortTitle={`Doble Segura · ${shortSport || title}`}
