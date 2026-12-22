@@ -367,13 +367,29 @@ export function CalibracionTab({ calibracion }) {
           <div className="h-72 w-full p-4">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={marketData} margin={{ top: 20, right: 8, left: -18, bottom: 4 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.12)" vertical={false} />
-                <XAxis dataKey="etiqueta" interval={0} angle={-28} textAnchor="end" height={48} tick={{ fill: '#CBD5E1', fontSize: 9 }} axisLine={{ stroke: 'rgba(148,163,184,0.22)' }} tickLine={false} />
+                <defs>
+                  <linearGradient id="gqBarFutbol" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="#38BDF8" stopOpacity={0.95} />
+                    <stop offset="100%" stopColor="#0284C7" stopOpacity={0.35} />
+                  </linearGradient>
+                  <linearGradient id="gqBarNba" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="#4ADE80" stopOpacity={0.95} />
+                    <stop offset="100%" stopColor="#16A34A" stopOpacity={0.35} />
+                  </linearGradient>
+                  <linearGradient id="gqBarLvbp" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="#FBBF24" stopOpacity={0.95} />
+                    <stop offset="100%" stopColor="#D97706" stopOpacity={0.35} />
+                  </linearGradient>
+                </defs>
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" vertical={false} />
+                <XAxis dataKey="etiqueta" interval={0} angle={-28} textAnchor="end" height={48} tick={{ fill: '#CBD5E1', fontSize: 9 }} axisLine={{ stroke: 'rgba(255,255,255,0.08)' }} tickLine={false} />
                 <YAxis domain={[0, 100]} tick={{ fill: '#94A3B8', fontSize: 10 }} axisLine={false} tickLine={false} tickFormatter={(v) => `${v}%`} />
-                <ReferenceLine y={60} stroke="#CBD5E1" strokeDasharray="4 4" strokeOpacity={0.7} />
-                <Tooltip contentStyle={tooltipStyle} itemStyle={tooltipItemStyle} labelStyle={tooltipLabelStyle} cursor={{ fill: 'rgba(0, 200, 255, 0.06)' }} formatter={(v, _, props) => [`${v}% (${props.payload.muestra} jugadas)`, props.payload.deporte]} />
-                <Bar dataKey="acierto" radius={[7, 7, 0, 0]} maxBarSize={36} isAnimationActive={false}>
-                  {marketData.map((entry, idx) => (<Cell key={`cell-${idx}`} fill={SPORT_COLORS[entry.deporte] || '#00C8FF'} />))}
+                <ReferenceLine y={60} stroke="#7DD3FC" strokeDasharray="4 4" strokeOpacity={0.55} />
+                <Tooltip contentStyle={tooltipStyle} itemStyle={tooltipItemStyle} labelStyle={tooltipLabelStyle} cursor={{ fill: 'rgba(255, 255, 255, 0.04)' }} formatter={(v, _, props) => [`${v}% (${props.payload.muestra} jugadas)`, props.payload.deporte]} />
+                <Bar dataKey="acierto" radius={[8, 8, 2, 2]} maxBarSize={34} isAnimationActive={false}>
+                  {marketData.map((entry, idx) => (
+                    <Cell key={`cell-${idx}`} fill={entry.deporte === 'Fútbol' ? 'url(#gqBarFutbol)' : entry.deporte === 'NBA' ? 'url(#gqBarNba)' : 'url(#gqBarLvbp)'} />
+                  ))}
                   <LabelList dataKey="acierto" position="top" formatter={(v) => `${v}%`} style={{ fill: '#E2E8F0', fontSize: 9.5, fontWeight: 700 }} />
                 </Bar>
               </BarChart>
@@ -422,12 +438,13 @@ export function CalibracionTab({ calibracion }) {
               <AreaChart data={calibracion.evolucionBankroll} margin={{ top: 12, right: 16, left: 4, bottom: 0 }}>
                 <defs>
                   <linearGradient id="gqBankrollGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#00C8FF" stopOpacity={0.44} />
-                    <stop offset="95%" stopColor="#00C8FF" stopOpacity={0.02} />
+                    <stop offset="0%" stopColor="#38BDF8" stopOpacity={0.34} />
+                    <stop offset="65%" stopColor="#818CF8" stopOpacity={0.1} />
+                    <stop offset="100%" stopColor="#38BDF8" stopOpacity={0} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.12)" vertical={false} />
-                <XAxis dataKey="fecha" tick={{ fill: '#CBD5E1', fontSize: 10 }} axisLine={{ stroke: 'rgba(148,163,184,0.22)' }} tickLine={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" vertical={false} />
+                <XAxis dataKey="fecha" tick={{ fill: '#CBD5E1', fontSize: 10 }} axisLine={{ stroke: 'rgba(255,255,255,0.08)' }} tickLine={false} />
                 <YAxis tick={{ fill: '#94A3B8', fontSize: 10 }} axisLine={false} tickLine={false} domain={['dataMin - 250', 'dataMax + 250']} tickFormatter={(v) => `${(v / 1000).toFixed(1)}k`} />
                 {kpis.inicial > 0 && (<ReferenceLine y={kpis.inicial} stroke="#94A3B8" strokeDasharray="4 4" label={{ value: `Inicio ${formatBs(kpis.inicial)}`, position: 'insideBottomRight', fill: '#94A3B8', fontSize: 10 }} />)}
                 <Tooltip contentStyle={tooltipStyle} itemStyle={tooltipItemStyle} labelStyle={tooltipLabelStyle} formatter={(v, _, props) => [`${formatBs(Number(v))} (${props.payload.unidades?.toFixed?.(1) ?? '—'} U)`, 'Bankroll']} />
@@ -448,13 +465,23 @@ export function CalibracionTab({ calibracion }) {
           <div className="h-64 w-full p-4">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={bankrollDeltaSeries} margin={{ top: 14, right: 6, left: -22, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.12)" vertical={false} />
-                <XAxis dataKey="fecha" tick={{ fill: '#CBD5E1', fontSize: 10 }} axisLine={{ stroke: 'rgba(148,163,184,0.22)' }} tickLine={false} />
+                <defs>
+                  <linearGradient id="gqDeltaPos" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="#4ADE80" stopOpacity={0.95} />
+                    <stop offset="100%" stopColor="#16A34A" stopOpacity={0.35} />
+                  </linearGradient>
+                  <linearGradient id="gqDeltaNeg" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="#FB7185" stopOpacity={0.95} />
+                    <stop offset="100%" stopColor="#E11D48" stopOpacity={0.35} />
+                  </linearGradient>
+                </defs>
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" vertical={false} />
+                <XAxis dataKey="fecha" tick={{ fill: '#CBD5E1', fontSize: 10 }} axisLine={{ stroke: 'rgba(255,255,255,0.08)' }} tickLine={false} />
                 <YAxis tick={{ fill: '#94A3B8', fontSize: 10 }} axisLine={false} tickLine={false} />
-                <ReferenceLine y={0} stroke="#64748B" />
+                <ReferenceLine y={0} stroke="rgba(255,255,255,0.18)" />
                 <Tooltip contentStyle={tooltipStyle} itemStyle={tooltipItemStyle} labelStyle={tooltipLabelStyle} formatter={(v) => [`${Number(v) >= 0 ? '+' : ''}${v} U`, 'Cambio']} />
-                <Bar dataKey="delta" radius={[5, 5, 0, 0]} maxBarSize={30} animationDuration={850}>
-                  {bankrollDeltaSeries.map((entry, i) => (<Cell key={`d-${i}`} fill={entry.delta >= 0 ? '#22C55E' : '#F43F5E'} />))}
+                <Bar dataKey="delta" radius={[6, 6, 2, 2]} maxBarSize={28} isAnimationActive={false}>
+                  {bankrollDeltaSeries.map((entry, i) => (<Cell key={`d-${i}`} fill={entry.delta >= 0 ? 'url(#gqDeltaPos)' : 'url(#gqDeltaNeg)'} />))}
                 </Bar>
               </BarChart>
             </ResponsiveContainer>
