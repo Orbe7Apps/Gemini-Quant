@@ -82,7 +82,8 @@ Deno.serve(async (req) => {
         contents: [{ role: 'user', parts: [{ text: prompt }] }],
         generationConfig: {
           temperature: 0,
-          maxOutputTokens: 340,
+          maxOutputTokens: 1024,
+          thinkingConfig: { thinkingBudget: 0 },
         },
       }),
     })
@@ -97,8 +98,11 @@ Deno.serve(async (req) => {
 
     const data = await resp.json()
     const analysis =
-      data?.candidates?.[0]?.content?.parts?.map((p: { text?: string }) => p.text || '').join('').trim() ||
-      'Sin respuesta de Gemini.'
+      data?.candidates?.[0]?.content?.parts
+        ?.filter((p: { thought?: boolean; text?: string }) => !p.thought && p.text)
+        .map((p: { text?: string }) => p.text || '')
+        .join('')
+        .trim() || 'Sin respuesta de Gemini.'
 
     if (matchId) {
       cache.set(matchId, { ts: Date.now(), analysis })
