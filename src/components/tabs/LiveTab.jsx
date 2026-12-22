@@ -206,7 +206,7 @@ export function LiveTab({ cartelera, onSelectMatch }) {
       <div className="flex items-start gap-2.5 rounded-2xl border border-white/8 bg-white/[0.03] px-3.5 py-2.5 text-[11px] text-slate-300 backdrop-blur-xl">
         <Radio className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#38BDF8]" />
         <p className="leading-snug">
-          Las señales de cada partido se calculan en código con métricas reales de ESPN (<strong className="text-white">0 tokens</strong>). Toca <strong className="text-white">Segunda opinión IA</strong> para analizar un momento clave bajo demanda.
+          Las señales de cada partido se calculan en código con métricas reales de ESPN (<strong className="text-white">0 tokens</strong>). Toca <strong className="text-white">Consultar con IA</strong> para analizar un momento clave bajo demanda.
         </p>
       </div>
 
@@ -301,7 +301,7 @@ export function LiveTab({ cartelera, onSelectMatch }) {
                     ))
                   )}
 
-                  {/* Botón Segunda Opinión IA (bajo demanda) */}
+                  {/* Botón Consultar con IA (bajo demanda) */}
                   <div className="flex items-center justify-between gap-2 pt-1">
                     <span className="inline-flex items-center gap-1 text-[10px] text-slate-400">
                       <AlertTriangle className="h-3 w-3 text-amber-400/80" />
@@ -321,7 +321,7 @@ export function LiveTab({ cartelera, onSelectMatch }) {
                       ) : liveAiEndpoint ? (
                         <>
                           <Sparkles className="h-3.5 w-3.5" />
-                          {aiLoadingId === match.id ? 'Analizando…' : 'Segunda opinión IA'}
+                          {aiLoadingId === match.id ? 'Analizando…' : 'Consultar con IA'}
                         </>
                       ) : (
                         <>
