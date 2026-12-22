@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react'
+import React, { useMemo, useState } from 'react'
 import { AlertTriangle, Flame } from 'lucide-react'
 import { MatchupBadges } from '../TeamBadge'
 import { formatBs, formatPct, getTrafficLight } from '../../utils/format'
@@ -31,6 +31,7 @@ const SPORT_GROUPS = [
 ]
 
 export function ParleySonadorTab({ sonador, sonadorCombinado, bankroll, trampaIds, onSelectMatch }) {
+  const [comboSport, setComboSport] = useState('todos')
   const units = Math.min(0.25, Number(sonador.unidades) || 0.25)
   const montoBs = bankroll * 0.01 * units
 
@@ -40,14 +41,40 @@ export function ParleySonadorTab({ sonador, sonadorCombinado, bankroll, trampaId
     ? sonadorCombinado.selecciones
     : []
 
-  const { comboProbConjunta, comboHasTrampa, comboByMatch } = useMemo(() => {
-    const product = comboSels.reduce(
+  const availableComboSports = useMemo(() => {
+    const sports = new Set()
+    for (const sel of comboSels) {
+      const d = String(sel.deporte || '').toLowerCase()
+      if (d.includes('fút') || d.includes('fut')) sports.add('futbol')
+      else if (d.includes('nba')) sports.add('nba')
+      else if (d.includes('lvbp') || d.includes('mlb')) sports.add('lvbp')
+    }
+    const opts = [{ id: 'todos', label: 'Combinado' }]
+    if (sports.has('futbol')) opts.push({ id: 'futbol', label: 'Fútbol' })
+    if (sports.has('nba')) opts.push({ id: 'nba', label: 'NBA' })
+    if (sports.has('lvbp')) opts.push({ id: 'lvbp', label: 'LVBP' })
+    return opts
+  }, [comboSels])
+
+  const { filteredComboSels, comboProbConjunta, comboHasTrampa, comboByMatch } = useMemo(() => {
+    const activeSport = availableComboSports.some((o) => o.id === comboSport)
+      ? comboSport
+      : 'todos'
+    const filtered = comboSels.filter((sel) => {
+      if (activeSport === 'todos') return true
+      const d = String(sel.deporte || '').toLowerCase()
+      if (activeSport === 'futbol') return d.includes('fút') || d.includes('fut')
+      if (activeSport === 'nba') return d.includes('nba')
+      if (activeSport === 'lvbp') return d.includes('lvbp') || d.includes('mlb')
+      return true
+    })
+    const product = filtered.reduce(
       (acc, sel) => acc * (Number(sel.probabilidad) / 100),
       1,
     )
-    const conflict = comboSels.some((sel) => trampaIds.has(sel.partidoId))
+    const conflict = filtered.some((sel) => trampaIds.has(sel.partidoId))
     const byMatch = new Map()
-    for (const sel of comboSels) {
+    for (const sel of filtered) {
       if (!byMatch.has(sel.partidoId)) {
         byMatch.set(sel.partidoId, {
           partidoId: sel.partidoId,
@@ -61,11 +88,12 @@ export function ParleySonadorTab({ sonador, sonadorCombinado, bankroll, trampaId
       byMatch.get(sel.partidoId).picks.push(sel)
     }
     return {
-      comboProbConjunta: comboSels.length > 0 ? product * 100 : 0,
+      filteredComboSels: filtered,
+      comboProbConjunta: filtered.length > 0 ? product * 100 : 0,
       comboHasTrampa: conflict,
       comboByMatch: Array.from(byMatch.values()),
     }
-  }, [comboSels, trampaIds])
+  }, [comboSels, comboSport, availableComboSports, trampaIds])
 
   const { probConjunta, hasTrampaConflict, grouped } = useMemo(() => {
     const product = sonador.selecciones.reduce(
@@ -215,7 +243,7 @@ export function ParleySonadorTab({ sonador, sonadorCombinado, bankroll, trampaId
               </span>
             </h3>
             <p className="text-xs text-slate-400">
-              {comboSels.length > 0 ? (
+              {filteredComboSels.length > 0 ? (
                 <>
                   Prob. conjunta:{' '}
                   <strong className="font-mono-num text-rose-300">
@@ -232,6 +260,28 @@ export function ParleySonadorTab({ sonador, sonadorCombinado, bankroll, trampaId
             {comboUnits.toFixed(2)} U · {formatBs(comboMontoBs)}
           </div>
         </div>
+
+        {/* Selector por deporte: Combinado o solo un deporte */}
+        {availableComboSports.length > 1 && (
+          <div className="flex justify-center">
+            <div className="inline-flex flex-nowrap rounded-xl border border-[#F43F5E]/35 bg-[#0E1F30] p-1">
+              {availableComboSports.map((opt) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => setComboSport(opt.id)}
+                  className={`whitespace-nowrap rounded-lg px-3 py-1 text-xs font-semibold transition ${
+                    comboSport === opt.id
+                      ? 'bg-[#F43F5E] text-white'
+                      : 'text-slate-300 hover:text-white'
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
 
         {/* Aviso obligatorio de riesgo aumentado */}
         <div className="flex items-start gap-2.5 rounded-xl border border-amber-500/45 bg-amber-500/12 px-4 py-3 text-xs text-amber-100">
@@ -258,7 +308,7 @@ export function ParleySonadorTab({ sonador, sonadorCombinado, bankroll, trampaId
                 COMBINADAS DEL MISMO PARTIDO · SGP
               </span>
               <span className="gq-dark-pill shrink-0 whitespace-nowrap font-mono-num rounded-full px-2.5 py-0.5 text-[10px] font-extrabold text-white sm:px-3 sm:text-[11px]">
-                {comboSels.length} PATAS · {comboByMatch.length} JUEGOS
+                {filteredComboSels.length} PATAS · {comboByMatch.length} JUEGOS
               </span>
             </div>
 
