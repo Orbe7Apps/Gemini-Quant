@@ -105,12 +105,13 @@ function buildStatsWithAverages(match, liveStats, local, visitante) {
   return base
 }
 
-export function MatchDetailModal({ open, onClose, partidoId, data }) {
+export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'suave' }) {
   const [liveStats, setLiveStats] = useState(null)
   const [statsLoading, setStatsLoading] = useState(false)
   const [modalTab, setModalTab] = useState('resumen')
   const [modalTabExiting, setModalTabExiting] = useState(false)
   const [closing, setClosing] = useState(false)
+  const closeMs = motion === 'reducida' ? 20 : motion === 'rapida' ? 165 : 295
 
   const handleClose = () => {
     if (closing) return
@@ -118,9 +119,8 @@ export function MatchDetailModal({ open, onClose, partidoId, data }) {
     window.setTimeout(() => {
       setClosing(false)
       onClose()
-    }, 220)
+    }, closeMs)
   }
-
   const switchModalTab = (next) => {
     if (next === modalTab) return
     setModalTabExiting(true)
@@ -183,6 +183,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data }) {
         className={`gq-scrollbar relative max-h-[76vh] w-full max-w-xl overflow-y-auto overflow-x-hidden rounded-t-[28px] border border-white/14 bg-gradient-to-b from-[#0E182B]/86 to-[#070D1B]/92 shadow-[0_-12px_60px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-2xl sm:max-h-[82vh] sm:rounded-[26px] ${closing ? 'gq-modal-out' : 'gq-modal-in'}`}
         onClick={(e) => e.stopPropagation()}
       >
+        {/* Header compacto glass */}
         <div className="sticky top-0 z-10 border-b border-white/8 bg-[#0B1426]/80 px-4 pt-2.5 pb-2.5 backdrop-blur-2xl">
           <div className="mx-auto mb-2 h-1 w-9 rounded-full bg-white/20 sm:hidden" />
           <div className="flex items-center justify-between gap-2">
@@ -206,6 +207,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data }) {
             </button>
           </div>
 
+          {/* Matchup ultra compacto dentro del mismo ritmo visual */}
           <div className="mt-2.5 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 rounded-2xl border border-white/8 bg-white/[0.035] px-2.5 py-2">
             <div className="flex min-w-0 items-center gap-2">
               <TeamBadge team={local} size="sm" />
@@ -230,6 +232,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data }) {
             </div>
           </div>
 
+          {/* Pestañas compactas pill glass */}
           <div className="mt-2.5 grid grid-cols-3 gap-1 rounded-full border border-white/10 bg-white/[0.04] p-0.5">
             {[
               { id: 'resumen', label: 'Resumen' },
@@ -252,6 +255,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data }) {
           </div>
         </div>
 
+        {/* Contenido compacto y respirable */}
         <div className="space-y-3 p-3.5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
           {modalTab === 'resumen' && (
             <div className={modalTabExiting ? 'gq-fade-out space-y-2.5' : 'gq-fade-up space-y-2.5'}>
@@ -361,6 +365,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data }) {
                     </div>
                   )}
 
+                  {/* Comparativa visual en barras enfrentadas Minimal Glass */}
                   {(() => {
                     const statsRows = buildStatsWithAverages(match, liveStats, local, visitante)
                     if (statsRows.length === 0) return null

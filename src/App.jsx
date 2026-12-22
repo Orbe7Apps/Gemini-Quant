@@ -15,6 +15,7 @@ import { Header } from './components/Header'
 import { MobileNav } from './components/MobileNav'
 import { SportTicketsView } from './components/TicketSection'
 import { MatchDetailModal } from './components/MatchDetailModal'
+import { AjustesSheet } from './components/AjustesSheet'
 import { CarteleraTab } from './components/tabs/CarteleraTab'
 import { ParleySonadorTab } from './components/tabs/ParleySonadorTab'
 import { BancaTab } from './components/tabs/BancaTab'
@@ -25,6 +26,15 @@ import { AgendaTab } from './components/tabs/AgendaTab'
 
 const BANKROLL_KEY = 'gemini_quant_bankroll_v1'
 const MODO_KEY = 'gemini_quant_modo_v1'
+const PREFS_KEY = 'gemini_quant_prefs_v1'
+
+const DEFAULT_PREFS = {
+  accent: 'cyan',
+  numFont: 'outfit',
+  motion: 'suave',
+  density: 'comoda',
+  showNoteMobile: true,
+}
 
 const TABS = [
   { id: 'cartelera', label: 'Cartelera (VET)', icon: Calendar },
@@ -61,6 +71,36 @@ export default function App() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
   const [selectedMatchId, setSelectedMatchId] = useState(null)
+  const [settingsOpen, setSettingsOpen] = useState(false)
+  const [prefs, setPrefs] = useState(() => {
+    try {
+      const raw = JSON.parse(localStorage.getItem(PREFS_KEY) || 'null')
+      return raw && typeof raw === 'object' ? { ...DEFAULT_PREFS, ...raw } : DEFAULT_PREFS
+    } catch {
+      return DEFAULT_PREFS
+    }
+  })
+
+  useEffect(() => {
+    const root = document.documentElement
+    root.dataset.accent = prefs.accent
+    root.dataset.numfont = prefs.numFont
+    root.dataset.motion = prefs.motion
+    root.dataset.density = prefs.density
+    try {
+      localStorage.setItem(PREFS_KEY, JSON.stringify(prefs))
+    } catch {
+      // Ignorar si localStorage no está disponible
+    }
+  }, [prefs])
+
+  const handlePrefsChange = useCallback((patch) => {
+    setPrefs((prev) => ({ ...prev, ...patch }))
+  }, [])
+
+  const handleResetPrefs = useCallback(() => {
+    setPrefs(DEFAULT_PREFS)
+  }, [])
 
   const handleBankrollChange = useCallback((value) => {
     setBankroll(value)
@@ -128,6 +168,7 @@ export default function App() {
         bankroll={bankroll}
         onBankrollChange={handleBankrollChange}
         onReload={fetchJornada}
+        onOpenSettings={() => setSettingsOpen(true)}
         loading={loading}
         actualizadoEn={data?.actualizadoEn}
         activeTab={activeTab}
@@ -199,6 +240,7 @@ export default function App() {
                   data={data.futbol}
                   bankroll={bankroll}
                   modoExposicion={modoExposicion}
+                  showNoteMobile={prefs.showNoteMobile}
                   onSelectMatch={setSelectedMatchId}
                 />
               )}
@@ -210,6 +252,7 @@ export default function App() {
                   data={data.nba}
                   bankroll={bankroll}
                   modoExposicion={modoExposicion}
+                  showNoteMobile={prefs.showNoteMobile}
                   onSelectMatch={setSelectedMatchId}
                 />
               )}
@@ -246,14 +289,32 @@ export default function App() {
         open={Boolean(selectedMatchId)}
         partidoId={selectedMatchId}
         data={data}
+        motion={prefs.motion}
         onClose={() => setSelectedMatchId(null)}
+      />
+
+      <AjustesSheet
+        open={settingsOpen}
+        onClose={() => setSettingsOpen(false)}
+        prefs={prefs}
+        onPrefsChange={handlePrefsChange}
+        onResetPrefs={handleResetPrefs}
+        bankroll={bankroll}
+        onBankrollChange={handleBankrollChange}
+        modoExposicion={modoExposicion}
+        onModoChange={handleModoChange}
       />
 
       <footer className="border-t border-white/8 bg-[#060B17]/30 px-4 py-3 pb-28 text-center text-[11px] text-slate-500 md:pb-3">
         Gemini Quant · Unidad base 1% · Solo con fines informativos.
       </footer>
 
-      <MobileNav activeTab={activeTab} onSelectTab={handleSelectTab} />
+      <MobileNav
+        activeTab={activeTab}
+        onSelectTab={handleSelectTab}
+        onOpenSettings={() => setSettingsOpen(true)}
+        motion={prefs.motion}
+      />
     </div>
   )
 }

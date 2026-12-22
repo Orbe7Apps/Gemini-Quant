@@ -30,7 +30,7 @@ const BLOCK_STYLES = {
   },
 }
 
-function TicketCard({ ticket, variant, bankroll, useSingleSportUnits, shortTitle, onSelectMatch }) {
+function TicketCard({ ticket, variant, bankroll, useSingleSportUnits, shortTitle, showNoteMobile = true, onSelectMatch }) {
   const style = BLOCK_STYLES[variant]
   const units = useSingleSportUnits ? ticket.unidadesUnSoloDeporte : ticket.unidades
   const montoBs = bankroll * 0.01 * units
@@ -60,7 +60,7 @@ function TicketCard({ ticket, variant, bankroll, useSingleSportUnits, shortTitle
               key={`${sel.partidoId}-${idx}`}
               type="button"
               onClick={() => onSelectMatch?.(sel.partidoId)}
-              className="flex w-full cursor-pointer flex-col gap-2 rounded-2xl px-2.5 py-3 text-left transition hover:bg-white/6 active:scale-[0.99] sm:px-3 sm:py-3.5"
+              className="gq-ticket-row flex w-full cursor-pointer flex-col gap-2 rounded-2xl px-2.5 py-3 text-left transition hover:bg-white/6 active:scale-[0.99] sm:px-3 sm:py-3.5"
             >
               <div className="flex w-full items-center justify-between gap-3">
                 <div className="flex min-w-0 items-center gap-3">
@@ -73,7 +73,7 @@ function TicketCard({ ticket, variant, bankroll, useSingleSportUnits, shortTitle
                       {sel.local.nombre} vs {sel.visitante.nombre}
                     </p>
                     {sel.nota && (
-                      <p className="mt-0.5 line-clamp-1 text-[11px] leading-relaxed text-slate-400/85 sm:line-clamp-none sm:text-[11.5px]">
+                      <p className={`mt-0.5 text-[11px] leading-relaxed text-slate-400/85 sm:text-[11.5px] ${showNoteMobile ? 'line-clamp-1 sm:line-clamp-none' : 'hidden sm:block'}`}>
                         {sel.nota}
                       </p>
                     )}
@@ -111,7 +111,7 @@ function TicketCard({ ticket, variant, bankroll, useSingleSportUnits, shortTitle
   )
 }
 
-export function SportTicketsView({ title, shortSport, subtitle, icon, data, bankroll, modoExposicion, onSelectMatch }) {
+export function SportTicketsView({ title, shortSport, subtitle, icon, data, bankroll, modoExposicion, showNoteMobile = true, onSelectMatch }) {
   const useSingleSportUnits = modoExposicion === 'unico'
   const totalU =
     (useSingleSportUnits
@@ -173,6 +173,7 @@ export function SportTicketsView({ title, shortSport, subtitle, icon, data, bank
           variant="doble"
           bankroll={bankroll}
           useSingleSportUnits={useSingleSportUnits}
+          showNoteMobile={showNoteMobile}
           onSelectMatch={onSelectMatch}
         />
         <TicketCard
@@ -181,6 +182,7 @@ export function SportTicketsView({ title, shortSport, subtitle, icon, data, bank
           variant="comb1"
           bankroll={bankroll}
           useSingleSportUnits={useSingleSportUnits}
+          showNoteMobile={showNoteMobile}
           onSelectMatch={onSelectMatch}
         />
         <TicketCard
@@ -189,6 +191,7 @@ export function SportTicketsView({ title, shortSport, subtitle, icon, data, bank
           variant="comb2"
           bankroll={bankroll}
           useSingleSportUnits={useSingleSportUnits}
+          showNoteMobile={showNoteMobile}
           onSelectMatch={onSelectMatch}
         />
 

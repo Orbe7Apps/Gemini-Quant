@@ -10,6 +10,7 @@ import {
   BarChart3,
   BookOpen,
   CalendarClock,
+  Settings,
 } from 'lucide-react'
 import { SoccerBallIcon } from './Icons'
 
@@ -28,10 +29,11 @@ const MORE_TABS = [
   { id: 'agenda', label: 'Agenda', desc: 'Horarios VET y checklist Anti-Escudo', icon: CalendarClock, color: 'text-cyan-300 bg-cyan-500/15 border-cyan-500/35' },
 ]
 
-export function MobileNav({ activeTab, onSelectTab }) {
+export function MobileNav({ activeTab, onSelectTab, onOpenSettings, motion = 'suave' }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const [menuClosing, setMenuClosing] = useState(false)
   const isMoreActive = MORE_TABS.some((t) => t.id === activeTab)
+  const closeMs = motion === 'reducida' ? 20 : motion === 'rapida' ? 165 : 295
 
   const closeMenu = () => {
     if (!menuOpen || menuClosing) return
@@ -39,12 +41,17 @@ export function MobileNav({ activeTab, onSelectTab }) {
     window.setTimeout(() => {
       setMenuOpen(false)
       setMenuClosing(false)
-    }, 220)
+    }, closeMs)
   }
 
   const handleSelect = (id) => {
     onSelectTab(id)
     closeMenu()
+  }
+
+  const handleOpenSettings = () => {
+    closeMenu()
+    window.setTimeout(() => onOpenSettings?.(), Math.min(180, closeMs))
   }
 
   return (
@@ -103,6 +110,20 @@ export function MobileNav({ activeTab, onSelectTab }) {
                   </button>
                 )
               })}
+
+              <button
+                type="button"
+                onClick={handleOpenSettings}
+                className="flex w-full items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.06] px-3.5 py-3 text-left text-slate-200 backdrop-blur-xl transition active:scale-[0.99]"
+              >
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-white">
+                  <Settings className="h-4.5 w-4.5" />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="text-sm font-bold text-white leading-tight">Ajustes</p>
+                  <p className="truncate text-[11px] text-slate-400">Colores, tipografía de números y animaciones</p>
+                </div>
+              </button>
             </div>
           </div>
         </div>

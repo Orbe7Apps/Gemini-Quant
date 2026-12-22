@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { RefreshCw, Check, Pencil } from 'lucide-react'
+import { RefreshCw, Check, Pencil, Settings } from 'lucide-react'
 import { Logo } from './Logo'
 import { formatBs } from '../utils/format'
 
@@ -7,6 +7,7 @@ export function Header({
   bankroll,
   onBankrollChange,
   onReload,
+  onOpenSettings,
   loading,
   activeTab,
 }) {
@@ -95,11 +96,20 @@ export function Header({
           <button
             onClick={onReload}
             disabled={loading}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/12 bg-white/6 text-slate-200 backdrop-blur-xl transition hover:border-[#38BDF8]/40 hover:text-[#38BDF8] disabled:opacity-50 sm:h-9 sm:w-9"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/12 bg-white/6 text-slate-200 backdrop-blur-xl transition hover:border-white/30 hover:text-white disabled:opacity-50 sm:h-9 sm:w-9"
             title="Recargar datos de la jornada"
             aria-label="Recargar jornada"
           >
-            <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin text-[#38BDF8]' : ''}`} />
+            <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} style={loading ? { color: 'var(--gq-accent-light)' } : undefined} />
+          </button>
+
+          <button
+            onClick={onOpenSettings}
+            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/12 bg-white/6 text-slate-200 backdrop-blur-xl transition hover:border-white/30 hover:text-white sm:h-9 sm:w-9"
+            title="Ajustes y apariencia"
+            aria-label="Abrir ajustes"
+          >
+            <Settings className="h-3.5 w-3.5" />
           </button>
         </div>
       </div>

@@ -17,6 +17,84 @@
 :root {
   color-scheme: dark;
   -webkit-text-size-adjust: 100%;
+
+  /* Tema de color activo (editable desde Ajustes) */
+  --gq-accent: #00C8FF;
+  --gq-accent-light: #7DD3FC;
+  --gq-accent-rgb: 0, 200, 255;
+  --gq-accent-2-rgb: 56, 189, 248;
+
+  /* Tipografía de números (editable desde Ajustes) */
+  --font-num: 'Outfit', 'Inter', system-ui, sans-serif;
+
+  /* Curvas y duraciones suaves */
+  --gq-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --gq-ease-in: cubic-bezier(0.4, 0, 0.2, 1);
+  --gq-modal-dur: 0.44s;
+  --gq-sheet-dur: 0.42s;
+  --gq-close-dur: 0.3s;
+  --gq-fade-dur: 0.38s;
+  --gq-backdrop-dur: 0.34s;
+}
+
+[data-accent="emerald"] {
+  --gq-accent: #10B981;
+  --gq-accent-light: #6EE7B7;
+  --gq-accent-rgb: 16, 185, 129;
+  --gq-accent-2-rgb: 52, 211, 153;
+}
+
+[data-accent="violet"] {
+  --gq-accent: #8B5CF6;
+  --gq-accent-light: #C4B5FD;
+  --gq-accent-rgb: 139, 92, 246;
+  --gq-accent-2-rgb: 167, 139, 250;
+}
+
+[data-accent="amber"] {
+  --gq-accent: #F59E0B;
+  --gq-accent-light: #FCD34D;
+  --gq-accent-rgb: 245, 158, 11;
+  --gq-accent-2-rgb: 251, 191, 36;
+}
+
+[data-accent="rose"] {
+  --gq-accent: #F43F5E;
+  --gq-accent-light: #FDA4AF;
+  --gq-accent-rgb: 244, 63, 94;
+  --gq-accent-2-rgb: 251, 113, 133;
+}
+
+[data-numfont="outfit"] {
+  --font-num: 'Outfit', 'Inter', system-ui, sans-serif;
+}
+
+[data-numfont="jakarta"] {
+  --font-num: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+}
+
+[data-numfont="inter"] {
+  --font-num: 'Inter', system-ui, sans-serif;
+}
+
+[data-numfont="mono"] {
+  --font-num: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+[data-motion="rapida"] {
+  --gq-modal-dur: 0.24s;
+  --gq-sheet-dur: 0.22s;
+  --gq-close-dur: 0.16s;
+  --gq-fade-dur: 0.2s;
+  --gq-backdrop-dur: 0.18s;
+}
+
+[data-motion="reducida"] {
+  --gq-modal-dur: 0.01s;
+  --gq-sheet-dur: 0.01s;
+  --gq-close-dur: 0.01s;
+  --gq-fade-dur: 0.01s;
+  --gq-backdrop-dur: 0.01s;
 }
 
 html, body {
@@ -32,17 +110,19 @@ body {
   font-family: var(--font-sans);
   background-color: #060B17;
   background-image:
-    radial-gradient(ellipse 80% 45% at 50% -10%, rgba(0, 200, 255, 0.16), transparent 68%),
-    radial-gradient(circle at 8% 32%, rgba(56, 189, 248, 0.09), transparent 38%),
+    radial-gradient(ellipse 80% 45% at 50% -10%, rgba(var(--gq-accent-rgb), 0.16), transparent 68%),
+    radial-gradient(circle at 8% 32%, rgba(var(--gq-accent-2-rgb), 0.09), transparent 38%),
     radial-gradient(circle at 94% 68%, rgba(124, 58, 237, 0.11), transparent 44%),
     linear-gradient(180deg, #060B17 0%, #091225 50%, #060A16 100%);
   background-attachment: fixed;
   min-height: 100vh;
+  transition: background-image 0.35s ease;
 }
 
 .font-mono-num {
-  font-family: var(--font-mono);
+  font-family: var(--font-num);
   font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
 }
 
 .gq-card {
@@ -51,7 +131,7 @@ body {
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.09);
   backdrop-filter: blur(22px) saturate(140%);
   -webkit-backdrop-filter: blur(22px) saturate(140%);
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease;
+  transition: transform 0.28s var(--gq-ease-out), border-color 0.24s ease, box-shadow 0.24s ease;
 }
 
 .gq-card-hover:hover {
@@ -61,11 +141,11 @@ body {
 }
 
 .gq-pill-glow {
-  background: rgba(0, 200, 255, 0.12);
-  border: 1px solid rgba(0, 200, 255, 0.35);
+  background: rgba(var(--gq-accent-rgb), 0.12);
+  border: 1px solid rgba(var(--gq-accent-rgb), 0.36);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 0 18px rgba(var(--gq-accent-rgb), 0.1);
 }
 
 .gq-dark-pill {
@@ -76,43 +156,60 @@ body {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
-/* Animaciones fluidas */
+/* Densidad compacta opcional */
+[data-density="compacta"] .gq-ticket-row {
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+/* Animaciones fluidas y suaves */
 @keyframes gqFadeUp {
   from {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(14px) scale(0.992);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes gqFadeOut {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.992);
   }
 }
 
 @keyframes gqModalIn {
   from {
     opacity: 0;
-    transform: translateY(100%);
+    transform: translateY(48px) scale(0.97);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
   }
 }
 
 @keyframes gqModalOut {
   from {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
   }
   to {
     opacity: 0;
-    transform: translateY(100%);
+    transform: translateY(44px) scale(0.975);
   }
 }
 
 @keyframes gqSheetIn {
   from {
-    opacity: 0.6;
+    opacity: 0.4;
     transform: translateY(100%);
   }
   to {
@@ -127,27 +224,39 @@ body {
     transform: translateY(0);
   }
   to {
-    opacity: 0.3;
+    opacity: 0.25;
     transform: translateY(100%);
   }
 }
 
 @keyframes gqBackdropIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+    backdrop-filter: blur(0px);
+  }
+  to {
+    opacity: 1;
+    backdrop-filter: blur(10px);
+  }
 }
 
 @keyframes gqBackdropOut {
-  from { opacity: 1; }
-  to { opacity: 0; }
+  from {
+    opacity: 1;
+    backdrop-filter: blur(10px);
+  }
+  to {
+    opacity: 0;
+    backdrop-filter: blur(0px);
+  }
 }
 
 @keyframes gqGlowPulse {
   0%, 100% {
-    box-shadow: 0 0 12px rgba(0, 200, 255, 0.22);
+    box-shadow: 0 0 12px rgba(var(--gq-accent-rgb), 0.22);
   }
   50% {
-    box-shadow: 0 0 22px rgba(0, 200, 255, 0.48);
+    box-shadow: 0 0 22px rgba(var(--gq-accent-rgb), 0.48);
   }
 }
 
@@ -166,50 +275,57 @@ body {
   100% { transform: translateX(250%); }
 }
 
-@keyframes gqFadeOut {
-  from {
+@keyframes gqLivePing {
+  0%, 100% {
     opacity: 1;
-    transform: translateY(0);
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(var(--gq-accent-rgb), 0.55);
   }
-  to {
-    opacity: 0;
-    transform: translateY(-6px);
+  50% {
+    opacity: 0.85;
+    transform: scale(1.1);
+    box-shadow: 0 0 0 4px rgba(var(--gq-accent-rgb), 0);
   }
 }
 
 .gq-fade-up {
-  animation: gqFadeUp 0.32s cubic-bezier(0.32, 0.72, 0, 1) both;
+  animation: gqFadeUp var(--gq-fade-dur) var(--gq-ease-out) both;
+  will-change: transform, opacity;
 }
 
 .gq-fade-out {
-  animation: gqFadeOut 0.16s ease-in both;
+  animation: gqFadeOut 0.16s var(--gq-ease-in) both;
   pointer-events: none;
 }
 
 .gq-modal-in {
-  animation: gqModalIn 0.32s cubic-bezier(0.32, 0.72, 0, 1) both;
+  animation: gqModalIn var(--gq-modal-dur) var(--gq-ease-out) both;
+  will-change: transform, opacity;
 }
 
 .gq-modal-out {
-  animation: gqModalOut 0.22s cubic-bezier(0.32, 0, 0.67, 0) both;
+  animation: gqModalOut var(--gq-close-dur) var(--gq-ease-in) both;
   pointer-events: none;
+  will-change: transform, opacity;
 }
 
 .gq-sheet-in {
-  animation: gqSheetIn 0.32s cubic-bezier(0.32, 0.72, 0, 1) both;
+  animation: gqSheetIn var(--gq-sheet-dur) var(--gq-ease-out) both;
+  will-change: transform, opacity;
 }
 
 .gq-sheet-out {
-  animation: gqSheetOut 0.22s cubic-bezier(0.32, 0, 0.67, 0) both;
+  animation: gqSheetOut var(--gq-close-dur) var(--gq-ease-in) both;
   pointer-events: none;
+  will-change: transform, opacity;
 }
 
 .gq-backdrop-in {
-  animation: gqBackdropIn 0.22s ease-out both;
+  animation: gqBackdropIn var(--gq-backdrop-dur) ease-out both;
 }
 
 .gq-backdrop-out {
-  animation: gqBackdropOut 0.2s ease-in both;
+  animation: gqBackdropOut var(--gq-close-dur) ease-in both;
   pointer-events: none;
 }
 
@@ -219,11 +335,11 @@ body {
 
 .gq-bar-grow {
   transform-origin: left center;
-  animation: gqBarGrow 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: gqBarGrow 0.72s var(--gq-ease-out) both;
 }
 
 .gq-skeleton {
-  background: linear-gradient(90deg, rgba(14, 31, 48, 0.85) 25%, rgba(0, 200, 255, 0.14) 50%, rgba(14, 31, 48, 0.85) 75%);
+  background: linear-gradient(90deg, rgba(14, 31, 48, 0.85) 25%, rgba(var(--gq-accent-rgb), 0.14) 50%, rgba(14, 31, 48, 0.85) 75%);
   background-size: 200% 100%;
   animation: gqShimmer 1.35s ease-in-out infinite;
 }
@@ -233,35 +349,33 @@ body {
 }
 
 .gq-stagger > * {
-  animation: gqFadeUp 0.34s cubic-bezier(0.32, 0.72, 0, 1) both;
+  animation: gqFadeUp var(--gq-fade-dur) var(--gq-ease-out) both;
 }
 .gq-stagger > *:nth-child(1) { animation-delay: 0ms; }
-.gq-stagger > *:nth-child(2) { animation-delay: 45ms; }
-.gq-stagger > *:nth-child(3) { animation-delay: 90ms; }
-.gq-stagger > *:nth-child(4) { animation-delay: 135ms; }
-.gq-stagger > *:nth-child(5) { animation-delay: 180ms; }
-.gq-stagger > *:nth-child(6) { animation-delay: 225ms; }
-
-@keyframes gqLivePing {
-  0%, 100% {
-    opacity: 1;
-    transform: scale(1);
-    box-shadow: 0 0 0 0 rgba(0, 200, 255, 0.55);
-  }
-  50% {
-    opacity: 0.85;
-    transform: scale(1.1);
-    box-shadow: 0 0 0 4px rgba(0, 200, 255, 0);
-  }
-}
+.gq-stagger > *:nth-child(2) { animation-delay: 50ms; }
+.gq-stagger > *:nth-child(3) { animation-delay: 100ms; }
+.gq-stagger > *:nth-child(4) { animation-delay: 150ms; }
+.gq-stagger > *:nth-child(5) { animation-delay: 200ms; }
+.gq-stagger > *:nth-child(6) { animation-delay: 250ms; }
 
 .gq-live-dot {
   animation: gqLivePing 1.8s ease-in-out infinite;
 }
 
+[data-motion="reducida"] .gq-fade-up,
+[data-motion="reducida"] .gq-modal-in,
+[data-motion="reducida"] .gq-sheet-in,
+[data-motion="reducida"] .gq-pulse-glow,
+[data-motion="reducida"] .gq-bar-grow,
+[data-motion="reducida"] .gq-stagger > *,
+[data-motion="reducida"] .gq-live-dot {
+  animation: none !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .gq-fade-up,
   .gq-modal-in,
+  .gq-sheet-in,
   .gq-pulse-glow,
   .gq-bar-grow,
   .gq-stagger > *,
@@ -283,10 +397,10 @@ body {
 }
 
 .gq-scrollbar::-webkit-scrollbar-thumb {
-  background: rgba(0, 200, 255, 0.28);
+  background: rgba(var(--gq-accent-rgb), 0.28);
   border-radius: 9999px;
 }
 
 .gq-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: rgba(0, 200, 255, 0.48);
+  background: rgba(var(--gq-accent-rgb), 0.48);
 }
