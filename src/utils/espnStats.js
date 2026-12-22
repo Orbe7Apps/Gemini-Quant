@@ -39,8 +39,32 @@ const STAT_LABELS = {
   threePointFieldGoalPct: 'Triples %',
 }
 
+const LEADER_LABELS = {
+  Matches: 'Partidos',
+  Goals: 'Goles',
+  Assists: 'Asistencias',
+  'Total Shots': 'Tiros totales',
+  'Shots on Target': 'Tiros al arco',
+  Points: 'Puntos',
+  Rebounds: 'Rebotes',
+  Steals: 'Robos',
+  Blocks: 'Tapones',
+}
+
+const INJURY_STATUS = {
+  Out: 'Baja',
+  'Day-To-Day': 'Día a día',
+  Questionable: 'Cuestionable',
+  Doubtful: 'En duda',
+  Probable: 'Probable',
+  Injured: 'Lesionado',
+}
+
 const cache = new Map()
-const mapResultLetter = (ch) => { const u = String(ch || '').toUpperCase(); return u === 'W' ? 'G' : u === 'L' ? 'P' : u === 'D' ? 'E' : u }
+const mapResultLetter = (ch) => {
+  const u = String(ch || '').toUpperCase()
+  return u === 'W' ? 'G' : u === 'L' ? 'P' : u === 'D' ? 'E' : u
+}
 
 export async function fetchMatchDetails(partidoId, liga, localCorto, visitanteCorto) {
   if (!partidoId || !liga) return null
@@ -61,12 +85,19 @@ export async function fetchMatchDetails(partidoId, liga, localCorto, visitanteCo
   const formVisita = awayHeader?.form ? awayHeader.form.split('').map(mapResultLetter) : []
 
   const boxTeams = j.boxscore?.teams || []
-  const matchTeamBox = (header, corto) => boxTeams.find((b) => (header?.id && b.team?.id === header.id) || (corto && b.team?.abbreviation?.toUpperCase() === corto.toUpperCase()))
+  const matchTeamBox = (header, corto) =>
+    boxTeams.find(
+      (b) =>
+        (header?.id && b.team?.id === header.id) ||
+        (corto && b.team?.abbreviation?.toUpperCase() === corto.toUpperCase()),
+    )
   const homeBox = matchTeamBox(homeHeader, localCorto) || boxTeams[1] || boxTeams[0]
   const awayBox = matchTeamBox(awayHeader, visitanteCorto) || boxTeams[0] || boxTeams[1]
 
   const statsMap = new Map()
-  ;(homeBox?.statistics || []).forEach((s) => statsMap.set(s.name, { name: s.name, label: STAT_LABELS[s.name] || s.label || s.name, home: s.displayValue, away: '—' }))
+  ;(homeBox?.statistics || []).forEach((s) =>
+    statsMap.set(s.name, { name: s.name, label: STAT_LABELS[s.name] || s.label || s.name, home: s.displayValue, away: '—' }),
+  )
   ;(awayBox?.statistics || []).forEach((s) => {
     const ex = statsMap.get(s.name)
     if (ex) ex.away = s.displayValue
@@ -74,35 +105,73 @@ export async function fetchMatchDetails(partidoId, liga, localCorto, visitanteCo
   })
 
   const priorityOrder = ['streak', 'Last Ten Games', 'avgPoints', 'avgPointsAgainst', 'totalGoals', 'goalsConceded', 'goalDifference', 'goalAssists', 'possessionPct', 'shotsOnTarget']
-  const stats = Array.from(statsMap.values()).sort((a, b) => {
-    const ia = priorityOrder.indexOf(a.name); const ib = priorityOrder.indexOf(b.name)
-    if (ia === -1 && ib === -1) return 0
-    if (ia === -1) return 1
-    if (ib === -1) return -1
-    return ia - ib
-  }).slice(0, 6)
+  const stats = Array.from(statsMap.values())
+    .sort((a, b) => {
+      const ia = priorityOrder.indexOf(a.name)
+      const ib = priorityOrder.indexOf(b.name)
+      if (ia === -1 && ib === -1) return 0
+      if (ia === -1) return 1
+      if (ib === -1) return -1
+      return ia - ib
+    })
+    .slice(0, 6)
 
   const predictor = j.predictor?.homeTeam?.gameProjection
-    ? { home: Number(j.predictor.homeTeam.gameProjection), away: Number(j.predictor.awayTeam?.gameProjection ?? 100 - Number(j.predictor.homeTeam.gameProjection)) }
+    ? {
+        home: Number(j.predictor.homeTeam.gameProjection),
+        away: Number(j.predictor.awayTeam?.gameProjection ?? 100 - Number(j.predictor.homeTeam.gameProjection)),
+      }
     : null
 
-  const injuries = (j.injuries || []).map((g) => ({
-    team: g.team?.shortDisplayName || g.team?.displayName || 'Equipo',
-    items: (g.injuries || []).slice(0, 5).map((item) => ({ name: item.athlete?.displayName || 'Jugador', status: item.status || 'En duda', detail: item.details?.type || item.shortComment || '' })),
-  })).filter((g) => g.items.length > 0)
+  const injuries = (j.injuries || [])
+    .map((g) => ({
+      team: g.team?.shortDisplayName || g.team?.displayName || 'Equipo',
+      items: (g.injuries || []).slice(0, 5).map((item) => ({
+        name: item.athlete?.displayName || 'Jugador',
+        status: INJURY_STATUS[item.status] || item.status || 'En duda',
+        detail: item.details?.type || item.shortComment || '',
+      })),
+    }))
+    .filter((g) => g.items.length > 0)
 
-  const leaders = (j.leaders || []).map((g) => ({
-    team: g.team?.shortDisplayName || g.team?.displayName || 'Equipo',
-    items: (g.leaders || []).slice(0, 3).map((cat) => { const top = cat.leaders?.[0]; return { category: cat.displayName || cat.name, player: top?.athlete?.shortName || top?.athlete?.displayName || '—', value: top?.displayValue || '' } }),
-  })).filter((g) => g.items.length > 0)
+  const leaders = (j.leaders || [])
+    .map((g) => ({
+      team: g.team?.shortDisplayName || g.team?.displayName || 'Equipo',
+      items: (g.leaders || []).slice(0, 3).map((cat) => {
+        const top = cat.leaders?.[0]
+        const rawCat = cat.displayName || cat.name
+        return {
+          category: LEADER_LABELS[rawCat] || rawCat,
+          player: top?.athlete?.shortName || top?.athlete?.displayName || '—',
+          value: top?.displayValue || '',
+        }
+      }),
+    }))
+    .filter((g) => g.items.length > 0)
 
-  const lastFive = (j.lastFiveGames || []).map((entry) => ({
-    team: entry.team?.shortDisplayName || entry.team?.displayName || 'Equipo',
-    games: (entry.events || []).slice(0, 5).map((ev) => ({ opponent: ev.opponent?.abbreviation || ev.opponent?.shortDisplayName || 'Rival', score: ev.score || '', result: mapResultLetter(ev.gameResult || ''), homeAway: ev.atVs === '@' ? 'V' : 'L' })),
-  })).filter((g) => g.games.length > 0)
+  const lastFive = (j.lastFiveGames || [])
+    .map((entry) => ({
+      team: entry.team?.shortDisplayName || entry.team?.displayName || 'Equipo',
+      games: (entry.events || []).slice(0, 5).map((ev) => ({
+        opponent: ev.opponent?.abbreviation || ev.opponent?.shortDisplayName || 'Rival',
+        score: ev.score || '',
+        result: mapResultLetter(ev.gameResult || ''),
+        homeAway: ev.atVs === '@' ? 'V' : 'L',
+      })),
+    }))
+    .filter((g) => g.games.length > 0)
 
   const pc = j.pickcenter?.[0] || null
-  const odds = pc ? { provider: pc.provider?.name || 'Referencia', details: pc.details || '', spread: pc.spread ?? null, overUnder: pc.overUnder ?? null, overOdds: pc.overOdds ?? null, underOdds: pc.underOdds ?? null } : null
+  const odds = pc
+    ? {
+        provider: pc.provider?.name || 'Referencia',
+        details: pc.details || '',
+        spread: pc.spread ?? null,
+        overUnder: pc.overUnder ?? null,
+        overOdds: pc.overOdds ?? null,
+        underOdds: pc.underOdds ?? null,
+      }
+    : null
 
   const findRank = (header, corto) => {
     for (const g of j.standings?.groups || []) {
@@ -119,7 +188,20 @@ export async function fetchMatchDetails(partidoId, liga, localCorto, visitanteCo
     return null
   }
 
-  const parsed = { stats, predictor, odds, homeRank: findRank(homeHeader, localCorto), awayRank: findRank(awayHeader, visitanteCorto), formLocal, formVisita, injuries, leaders, lastFive, homeRecords: (homeHeader?.record || []).map((r) => r.summary).filter(Boolean), awayRecords: (awayHeader?.record || []).map((r) => r.summary).filter(Boolean) }
+  const parsed = {
+    stats,
+    predictor,
+    odds,
+    homeRank: findRank(homeHeader, localCorto),
+    awayRank: findRank(awayHeader, visitanteCorto),
+    formLocal,
+    formVisita,
+    injuries,
+    leaders,
+    lastFive,
+    homeRecords: (homeHeader?.record || []).map((r) => r.summary).filter(Boolean),
+    awayRecords: (awayHeader?.record || []).map((r) => r.summary).filter(Boolean),
+  }
   cache.set(cacheKey, parsed)
   return parsed
 }

@@ -46,12 +46,17 @@ function TicketCard({ ticket, variant, bankroll, useSingleSportUnits, shortTitle
           {shortTitle || ticket.titulo}
         </h3>
         <span className={`gq-dark-pill shrink-0 whitespace-nowrap font-mono-num rounded-full px-2.5 py-0.5 text-[10.5px] font-extrabold sm:px-3 sm:py-1 sm:text-xs ${style.pillText}`}>
-          {Number.isInteger(units * 2) ? units.toFixed(1) : units.toFixed(2)} U · {formatBs(montoBs)}
+          {units.toFixed(2)} U · {formatBs(montoBs)}
         </span>
       </div>
 
       <div className="divide-y divide-slate-700/45 bg-[#0E1F30]/95">
-        {ticket.selecciones.map((sel, idx) => (
+        {ticket.selecciones.length === 0 ? (
+          <p className="px-4 py-5 text-center text-xs text-slate-400">
+            Sin jugadas de valor en este boleto tras aplicar los filtros de calidad.
+          </p>
+        ) : (
+          ticket.selecciones.map((sel, idx) => (
           <button
             key={`${sel.partidoId}-${idx}`}
             type="button"
@@ -79,7 +84,8 @@ function TicketCard({ ticket, variant, bankroll, useSingleSportUnits, shortTitle
               <span className="text-[11px] font-semibold text-slate-400">Ver ›</span>
             </div>
           </button>
-        ))}
+          ))
+        )}
       </div>
 
       <div className="flex items-center justify-between gap-2 border-t border-slate-800/80 bg-[#081523] px-4 py-2 text-[11px] text-slate-400">

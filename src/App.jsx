@@ -173,7 +173,7 @@ export default function App() {
                 <span className="text-slate-400">
                   Modo activo:{' '}
                   <strong className="text-[#00C8FF]">
-                    {modoExposicion === 'unico' ? '1 Deporte (3.25 U)' : 'Dividida (3.50 U)'}
+                    {modoExposicion === 'unico' ? '1 Deporte (3.35 U)' : 'Dividida (3.60 U)'}
                   </strong>
                 </span>
               </div>

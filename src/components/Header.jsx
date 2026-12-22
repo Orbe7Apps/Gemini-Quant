@@ -73,7 +73,7 @@ export function Header({
                       }
                     }}
                     autoFocus
-                    className="font-mono-num w-24 rounded bg-[#0A1624] px-1.5 py-0.5 text-sm font-bold text-white outline-none ring-1 ring-[#00C8FF]"
+                    className="font-mono-num w-24 rounded bg-[#0A1624] px-1.5 py-0.5 text-base font-bold text-white outline-none ring-1 ring-[#00C8FF]"
                   />
                   <button
                     onMouseDown={(e) => e.preventDefault()}
