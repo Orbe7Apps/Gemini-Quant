@@ -36,9 +36,12 @@ export function registrarBoletosJornada(historial, jornadaData) {
       combinada2: jornadaData.nba?.combinada2 || null,
     },
     parleySonador: jornadaData.parleySonador || null,
+    parleySonadorCombinado: jornadaData.parleySonadorCombinado || null,
   }
   if (exists >= 0) {
-    if (!historial[exists].auditado) historial[exists] = snapshot
+    if (!historial[exists].auditado) {
+      historial[exists] = snapshot
+    }
   } else {
     historial.unshift(snapshot)
   }
@@ -55,6 +58,7 @@ function collectPartidoIds(snapshot) {
   addTicket(snapshot.nba?.combinada1)
   addTicket(snapshot.nba?.combinada2)
   addTicket(snapshot.parleySonador)
+  addTicket(snapshot.parleySonadorCombinado)
   return ids
 }
 
@@ -64,7 +68,9 @@ async function fetchScoresForDate(fechaIso, feeds) {
   await Promise.all(
     feeds.map(async (feed) => {
       try {
-        const res = await fetch(`${feed.url}?dates=${fechaCompacta}`, { headers: { 'User-Agent': 'GeminiQuant/1.0' } })
+        const res = await fetch(`${feed.url}?dates=${fechaCompacta}`, {
+          headers: { 'User-Agent': 'GeminiQuant/1.0' },
+        })
         if (!res.ok) return
         const json = await res.json()
         for (const ev of json.events || []) {
@@ -73,23 +79,43 @@ async function fetchScoresForDate(fechaIso, feeds) {
           const home = comp.competitors.find((c) => c.homeAway === 'home') || comp.competitors[0]
           const away = comp.competitors.find((c) => c.homeAway === 'away') || comp.competitors[1]
           const id = `${feed.deporte}-${ev.id}`
+          const h1 =
+            feed.deporte === 'nba' && Array.isArray(home.linescores) && home.linescores.length >= 2
+              ? home.linescores.slice(0, 2).reduce((sum, q) => sum + Number(q?.value || 0), 0)
+              : null
+          const a1 =
+            feed.deporte === 'nba' && Array.isArray(away.linescores) && away.linescores.length >= 2
+              ? away.linescores.slice(0, 2).reduce((sum, q) => sum + Number(q?.value || 0), 0)
+              : null
           scores.set(id, {
-            id, deporte: feed.deporte, liga: feed.liga,
+            id,
+            deporte: feed.deporte,
+            liga: feed.liga,
             state: ev.status?.type?.state || 'pre',
             local: home.team?.shortDisplayName || home.team?.displayName || 'Local',
             visitante: away.team?.shortDisplayName || away.team?.displayName || 'Visitante',
-            scoreLocal: home.score ?? null, scoreVisitante: away.score ?? null,
+            scoreLocal: home.score ?? null,
+            scoreVisitante: away.score ?? null,
+            firstHalfLocal: h1,
+            firstHalfVisitante: a1,
           })
         }
-      } catch {}
+      } catch {
+        // Ignorar fallo de feed individual
+      }
     }),
   )
   return scores
 }
 
 function extractJson(text) {
-  const cleaned = text.replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/```\s*$/i, '').trim()
-  const first = cleaned.indexOf('{'); const last = cleaned.lastIndexOf('}')
+  const cleaned = text
+    .replace(/^```json\s*/i, '')
+    .replace(/^```\s*/i, '')
+    .replace(/```\s*$/i, '')
+    .trim()
+  const first = cleaned.indexOf('{')
+  const last = cleaned.lastIndexOf('}')
   if (first === -1 || last === -1) throw new Error('Respuesta de auditoría sin JSON válido.')
   return JSON.parse(cleaned.slice(first, last + 1))
 }
@@ -102,16 +128,25 @@ export async function auditarPendientes({ historial, calibracion, feeds, fechaHo
   const auditoriasExistentes = new Set((calibracion.auditorias || []).map((a) => a.fecha))
 
   for (const snapshot of pendientes) {
-    if (auditoriasExistentes.has(snapshot.fecha)) { snapshot.auditado = true; continue }
+    if (auditoriasExistentes.has(snapshot.fecha)) {
+      snapshot.auditado = true
+      continue
+    }
     const ids = collectPartidoIds(snapshot)
-    if (ids.size === 0) { snapshot.auditado = true; continue }
+    if (ids.size === 0) {
+      snapshot.auditado = true
+      continue
+    }
 
     const scoresMap = await fetchScoresForDate(snapshot.fecha, feeds)
     const resultados = []
     let todosFinalizados = true
     for (const id of ids) {
       const r = scoresMap.get(id)
-      if (!r || r.state !== 'post') { todosFinalizados = false; break }
+      if (!r || r.state !== 'post') {
+        todosFinalizados = false
+        break
+      }
       resultados.push(r)
     }
     if (!todosFinalizados) {
@@ -119,12 +154,55 @@ export async function auditarPendientes({ historial, calibracion, feeds, fechaHo
       continue
     }
 
-    const prompt = `Eres el auditor post-jornada de Gemini Quant. Evalúa EXACTAMENTE con estos marcadores oficiales FINALIZADOS si cada boleto acertó o falló. NO inventes datos.\n\nMarcadores oficiales (${snapshot.fecha}):\n${JSON.stringify(resultados, null, 2)}\n\nBoletos:\n${JSON.stringify({ futbol: { dobleSegura: snapshot.futbol?.dobleSegura?.selecciones, combinada1: snapshot.futbol?.combinada1?.selecciones, combinada2: snapshot.futbol?.combinada2?.selecciones }, nba: { dobleSegura: snapshot.nba?.dobleSegura?.selecciones, combinada1: snapshot.nba?.combinada1?.selecciones, combinada2: snapshot.nba?.combinada2?.selecciones }, parleySonador: snapshot.parleySonador?.selecciones }, null, 2)}\n\nDevuelve EXCLUSIVAMENTE JSON válido:\n{\n  "fecha": "${snapshot.fecha}",\n  "deporte": "Fútbol + NBA",\n  "dobleSegura": "Acertada / Fallada (detalle corto)",\n  "combinada1": "Acertada / Fallada (detalle corto)",\n  "combinada2": "Acertada / Fallada (detalle corto)",\n  "sonador": "Acertada / Fallada (X/Y patas)",\n  "ajuste": "Una frase clara explicando qué falló o qué funcionó y qué ajustar mañana."\n}`
+    const prompt = `
+Eres el auditor post-jornada de Gemini Quant.
+Evalúa EXACTAMENTE con estos marcadores oficiales FINALIZADOS si cada boleto acertó o falló. NO inventes datos.
+- Para jugadas "1H" / "1ra Mitad" en NBA, USA EXACTAMENTE "firstHalfLocal" y "firstHalfVisitante" (Q1+Q2).
+- Para spreads/hándicaps, calcula margen del equipo elegido + línea (ej. -1.5 exige ganar por 2+).
+
+Marcadores oficiales (${snapshot.fecha}):
+${JSON.stringify(resultados, null, 2)}
+
+Boletos:
+${JSON.stringify(
+  {
+    futbol: {
+      dobleSegura: snapshot.futbol?.dobleSegura?.selecciones,
+      combinada1: snapshot.futbol?.combinada1?.selecciones,
+      combinada2: snapshot.futbol?.combinada2?.selecciones,
+    },
+    nba: {
+      dobleSegura: snapshot.nba?.dobleSegura?.selecciones,
+      combinada1: snapshot.nba?.combinada1?.selecciones,
+      combinada2: snapshot.nba?.combinada2?.selecciones,
+    },
+    parleySonador: snapshot.parleySonador?.selecciones,
+    parleySonadorCombinado: snapshot.parleySonadorCombinado?.selecciones,
+  },
+  null,
+  2,
+)}
+
+Devuelve EXCLUSIVAMENTE JSON válido:
+{
+  "fecha": "${snapshot.fecha}",
+  "deporte": "Fútbol + NBA",
+  "dobleSegura": "Acertada / Fallada (detalle corto)",
+  "combinada1": "Acertada / Fallada (detalle corto)",
+  "combinada2": "Acertada / Fallada (detalle corto)",
+  "sonador": "Acertada / Fallada (X/Y patas)",
+  "ajuste": "Una frase clara explicando qué falló o qué funcionó y qué ajustar mañana."
+}
+`.trim()
 
     const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`
     const res = await fetch(endpoint, {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { temperature: 0.1, responseMimeType: 'application/json' } }),
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: [{ role: 'user', parts: [{ text: prompt }] }],
+        generationConfig: { temperature: 0.1, responseMimeType: 'application/json' },
+      }),
     })
     if (!res.ok) continue
     const payload = await res.json()
