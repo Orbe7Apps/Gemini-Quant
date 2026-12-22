@@ -1,15 +1,13 @@
-name: Actualizar Gemini Quant
+name: Actualizar Apex Quant
 
 on:
   schedule:
     # 7:00 AM VET (11:00 UTC) - Estudio inicial, auditoría y cartelera oficial
     - cron: '0 11 * * *'
-    # 12:00 PM VET (16:00 UTC) - Revisión previa Fútbol Europeo (rotación, bajas y líneas)
-    - cron: '0 16 * * *'
-    # 4:30 PM VET (20:30 UTC) - Parte médico vespertino NBA
-    - cron: '30 20 * * *'
-    # 9:00 PM VET (01:00 UTC) - Auditoría post-jornada y calibración
-    - cron: '0 1 * * *'
+    # 6:00 PM VET (22:00 UTC) - Parte médico vespertino NBA
+    - cron: '0 22 * * *'
+    # 11:30 PM VET (03:30 UTC) - Auditoría post-jornada y calibración
+    - cron: '30 3 * * *'
   workflow_dispatch:
 
 permissions:

@@ -7,29 +7,21 @@ const SCHEDULE = [
     utc: '11:00 UTC',
     cron: '0 11 * * *',
     titulo: 'Estudio Inicial, Auditoría y Cartelera Oficial',
-    desc: 'Audita la jornada anterior, alimenta lecciones previas, descarga calendario real de ESPN (Fútbol Europa y NBA) y genera los primeros boletos.',
+    desc: 'Audita la jornada anterior, alimenta lecciones previas, descarga calendario real de ESPN (Fútbol Europa y NBA) y genera los boletos oficiales.',
     color: 'border-[#00C8FF]/45 text-[#00C8FF]',
   },
   {
-    horaVet: '12:00 PM VET',
-    utc: '16:00 UTC',
-    cron: '0 16 * * *',
-    titulo: 'Revisión Previa · Fútbol Europeo',
-    desc: 'Revisa bajas reportadas, líneas actualizadas y estimación de rotación por tipo de competición (liga, copa o torneo UEFA) y días de descanso.',
-    color: 'border-[#16A34A]/45 text-emerald-400',
-  },
-  {
-    horaVet: '4:30 PM VET',
-    utc: '20:30 UTC',
-    cron: '30 20 * * *',
+    horaVet: '6:00 PM VET',
+    utc: '22:00 UTC',
+    cron: '0 22 * * *',
     titulo: 'Parte Médico Vespertino · NBA',
-    desc: 'Actualiza el reporte de bajas/day-to-day, detecta equipos en B2B o calendario apretado y ajusta líneas numéricas o totales.',
+    desc: 'Actualiza el reporte de bajas/day-to-day, detecta equipos en B2B o calendario apretado y ajusta líneas antes de los juegos nocturnos.',
     color: 'border-[#F59E0B]/45 text-amber-400',
   },
   {
-    horaVet: '9:00 PM VET',
-    utc: '01:00 UTC',
-    cron: '0 1 * * *',
+    horaVet: '11:30 PM VET',
+    utc: '03:30 UTC',
+    cron: '30 3 * * *',
     titulo: 'Auditoría Post-Jornada y Calibración',
     desc: 'Evalúa únicamente juegos finalizados en hora VET, mide acierto por mercado y actualiza la evolución del bankroll.',
     color: 'border-[#7C3AED]/55 text-purple-300',
@@ -82,12 +74,12 @@ export function AgendaTab() {
               Programaciones Diarias Oficiales (VET / UTC-4)
             </h2>
             <p className="text-xs text-slate-400">
-              Ejecución automática vía GitHub Actions en 4 ventanas clave del día.
+              Ejecución automática vía GitHub Actions en 3 ventanas clave del día.
             </p>
           </div>
         </div>
 
-        <div className="grid gap-3 md:grid-cols-2">
+        <div className="grid gap-3 md:grid-cols-3">
           {SCHEDULE.map((s) => (
             <div key={s.horaVet} className="gq-card rounded-[22px] p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
