@@ -501,6 +501,14 @@ export function ResultadosTab({ bankroll }) {
               scoresMap={scoresMap}
               bankroll={bankroll}
             />
+            <TicketResultCard
+              title="Parley Combinado · SGP (Alto Riesgo)"
+              barClass="bg-gradient-to-r from-[#E11D48] via-[#F43F5E] to-[#BE123C]"
+              borderClass="border-[#F43F5E]/60"
+              ticket={snapshot.parleySonadorCombinado}
+              scoresMap={scoresMap}
+              bankroll={bankroll}
+            />
           </div>
         </>
       )}
