@@ -40,7 +40,7 @@ Nunca pongas tu clave dentro de `src/` ni en el frontend.
 4. Opcional: en la pestaña **Variables**, puedes crear `GEMINI_MODEL` (por defecto usa `gemini-3.5-flash-lite`).
 
 El workflow `.github/workflows/actualizar-quant.yml` correrá automáticamente en hora Venezuela (**VET / UTC-4**):
-- **6:00 AM VET** (`0 10 * * *`): Estudio inicial y cartelera oficial.
-- **10:00 AM VET** (`0 14 * * *`): Validación de onces titulares en Fútbol Europeo.
+- **7:00 AM VET** (`0 11 * * *`): Estudio inicial, auditoría y cartelera oficial.
+- **12:00 PM VET** (`0 16 * * *`): Revisión previa Fútbol Europeo (rotación, bajas y líneas).
 - **4:30 PM VET** (`30 20 * * *`): Parte médico vespertino de la NBA.
 - **9:00 PM VET** (`0 1 * * *`): Auditoría post-jornada, calibración y evolución del bankroll.
