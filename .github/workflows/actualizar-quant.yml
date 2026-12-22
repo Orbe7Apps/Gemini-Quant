@@ -41,7 +41,7 @@ jobs:
       - name: Ejecutar análisis cuantitativo con Gemini
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-flash-latest' }}
         run: node scripts/actualizar_jornada.mjs
 
       - name: Guardar cambios en public/data/
