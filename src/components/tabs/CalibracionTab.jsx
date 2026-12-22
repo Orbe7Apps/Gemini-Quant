@@ -169,6 +169,24 @@ export function CalibracionTab({ calibracion }) {
     const aciertosRound = Math.round(aciertosEst)
     const fallosRound = Math.max(0, totalMuestra - aciertosRound)
 
+    // Anti-Escudo calculado desde radarDeportes según filtro activo
+    const radarRow = (calibracion.radarDeportes || []).find((r) =>
+      String(r.metrica || '').toLowerCase().includes('anti-escudo'),
+    )
+    let antiEscudoPct = null
+    if (radarRow) {
+      if (filtro !== 'Todos' && Number.isFinite(Number(radarRow[filtro]))) {
+        antiEscudoPct = Number(radarRow[filtro])
+      } else {
+        const vals = ['Fútbol', 'NBA', 'LVBP']
+          .map((k) => Number(radarRow[k]))
+          .filter((v) => Number.isFinite(v))
+        if (vals.length > 0) {
+          antiEscudoPct = vals.reduce((a, b) => a + b, 0) / vals.length
+        }
+      }
+    }
+
     return {
       totalMuestra,
       aciertoGlobal,
@@ -179,8 +197,9 @@ export function CalibracionTab({ calibracion }) {
       unidadesNetas,
       aciertosRound,
       fallosRound,
+      antiEscudoPct,
     }
-  }, [marketData, calibracion.evolucionBankroll])
+  }, [marketData, calibracion.evolucionBankroll, calibracion.radarDeportes, filtro])
 
   const donutData = useMemo(() => {
     return [
@@ -353,9 +372,11 @@ export function CalibracionTab({ calibracion }) {
             <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
           </div>
           <p className="font-mono-num mt-1 text-2xl font-extrabold text-emerald-300">
-            85%
+            {kpis.antiEscudoPct !== null ? `${Math.round(kpis.antiEscudoPct)}%` : '—'}
           </p>
-          <p className="text-[10px] text-slate-400">Disciplina promedio</p>
+          <p className="text-[10px] text-slate-400">
+            {filtro === 'Todos' ? 'Disciplina promedio' : `Disciplina ${filtro}`}
+          </p>
         </div>
       </div>
 
@@ -502,7 +523,7 @@ export function CalibracionTab({ calibracion }) {
               <BarChart3 className="h-3.5 w-3.5 text-[#7DD3FC]" />
               Acierto por Mercado (%)
             </h3>
-            <div className="flex items-center gap-2.5 text-[10px] font-bold text-white/95">
+            <div className="flex flex-wrap items-center gap-2.5 text-[10px] font-bold text-white/95">
               <span className="inline-flex items-center gap-1">
                 <span className="h-2 w-2 rounded-full bg-[#00C8FF] ring-1 ring-white/50" /> Fútbol
               </span>
@@ -512,7 +533,7 @@ export function CalibracionTab({ calibracion }) {
               <span className="inline-flex items-center gap-1">
                 <span className="h-2 w-2 rounded-full bg-[#F59E0B] ring-1 ring-white/50" /> LVBP
               </span>
-              <span className="hidden sm:inline-flex items-center gap-1 text-slate-100/90">
+              <span className="inline-flex items-center gap-1 text-slate-100/90">
                 <span className="h-0.5 w-3 border-t border-dashed border-white/80" /> Meta 60%
               </span>
             </div>
