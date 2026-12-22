@@ -23,11 +23,12 @@ Aplica el MISMO rigor estricto del motor pre-partido:
 - Si teníamos un pick pre-partido, evalúa si conviene MANTENER, CUBRIR o NO TOCAR nada extra.
 - Si el partido tiene ruido o poco volumen, responde siempre NO TOCAR. Nunca fuerces una jugada.
 
-Responde siempre en español, directo, corto y práctico usando EXACTAMENTE este formato:
+Responde siempre en español, directo, profesional y usando EXACTAMENTE este formato (una línea por punto):
 1) Veredicto: JUGAR / MANTENER / CUBRIR / ESPERAR / NO TOCAR
-2) Mercado: [mercado concreto o "Ninguno"]
+2) Mercado: [mercado exacto recomendado o "Ninguno"]
 3) Prob. estimada: [XX% o "—"] · Confianza: [Alta / Media / Baja]
-4) Razón y riesgo: [1–2 líneas concretas citando los números reales]`
+4) Razón: [1–2 líneas concretas citando marcador, minuto y métricas reales]
+5) Riesgo: [1 línea clara con el principal riesgo a vigilar]`
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') {
@@ -53,6 +54,7 @@ Deno.serve(async (req) => {
     const body = await req.json()
     const prompt = String(body?.prompt || '').trim()
     const matchId = String(body?.matchId || '').trim()
+    const force = Boolean(body?.force)
 
     if (!prompt) {
       return new Response(JSON.stringify({ error: 'Falta el prompt del partido.' }), {
@@ -61,7 +63,7 @@ Deno.serve(async (req) => {
       })
     }
 
-    if (matchId) {
+    if (matchId && !force) {
       const hit = cache.get(matchId)
       if (hit && Date.now() - hit.ts < CACHE_TTL_MS) {
         return new Response(JSON.stringify({ analysis: hit.analysis, cached: true }), {

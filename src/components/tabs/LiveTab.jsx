@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback, useMemo } from 'react'
-import { Radio, RefreshCw, Sparkles, Copy, Check, Clock, ChevronRight, AlertTriangle } from 'lucide-react'
+import { Radio, RefreshCw, Sparkles, Copy, Check, Clock, ChevronRight, AlertTriangle, ShieldAlert, TrendingUp } from 'lucide-react'
 import { MatchupBadges } from '../TeamBadge'
 import { fetchMatchDetails } from '../../utils/espnStats'
 import { generateLiveSignals, buildLiveAiPrompt } from '../../utils/liveSignals'
@@ -55,6 +55,155 @@ function getTodayCompactVet() {
   }
 }
 
+function parseAiResponse(raw) {
+  const text = String(raw || '').trim()
+  const pick = (re) => {
+    const m = text.match(re)
+    return m ? m[1].trim() : ''
+  }
+
+  const veredicto = pick(/1\)\s*Veredicto:\s*([^\n]+)/i)
+  const mercado = pick(/2\)\s*Mercado:\s*([^\n]+)/i)
+  const probConf = pick(/3\)\s*Prob\.?\s*estimada:\s*([^\n]+)/i)
+  const razonRiesgo = pick(/4\)\s*Raz[oó]n(?:\s*y\s*riesgo)?:\s*([^\n]+)/i)
+  const riesgo = pick(/5\)\s*Riesgo:\s*([^\n]+)/i)
+
+  const probMatch = probConf.match(/(\d{1,3})\s*%/)
+  const probNum = probMatch ? Math.min(99, Math.max(1, Number(probMatch[1]))) : null
+  const confMatch = probConf.match(/Confianza:\s*([A-Za-zÁÉÍÓÚáéíóú]+)/i)
+  const confianza = confMatch ? confMatch[1] : ''
+
+  const upper = veredicto.toUpperCase()
+  let tone = 'slate'
+  if (upper.includes('JUGAR')) tone = 'emerald'
+  else if (upper.includes('MANTENER')) tone = 'cyan'
+  else if (upper.includes('CUBRIR') || upper.includes('ESPERAR')) tone = 'amber'
+  else if (upper.includes('NO TOCAR')) tone = 'rose'
+
+  const parsed = Boolean(veredicto || mercado || razonRiesgo)
+  return { parsed, veredicto, mercado, probNum, confianza, razon: razonRiesgo, riesgo, tone, raw: text }
+}
+
+const VEREDICTO_STYLES = {
+  emerald: {
+    card: 'border-emerald-400/28 bg-emerald-500/[0.07]',
+    pill: 'border-emerald-400/40 bg-emerald-500/20 text-emerald-200',
+    dot: 'bg-emerald-400 shadow-[0_0_10px_#34D399]',
+    bar: 'from-emerald-600 via-emerald-400 to-teal-300',
+  },
+  cyan: {
+    card: 'border-[#38BDF8]/30 bg-[#00C8FF]/[0.07]',
+    pill: 'border-[#38BDF8]/40 bg-[#00C8FF]/20 text-[#BAE6FD]',
+    dot: 'bg-[#38BDF8] shadow-[0_0_10px_#38BDF8]',
+    bar: 'from-[#0284C7] via-[#00C8FF] to-[#7DD3FC]',
+  },
+  amber: {
+    card: 'border-amber-400/28 bg-amber-500/[0.07]',
+    pill: 'border-amber-400/40 bg-amber-500/20 text-amber-200',
+    dot: 'bg-amber-400 shadow-[0_0_10px_#FBBF24]',
+    bar: 'from-amber-600 via-amber-400 to-yellow-200',
+  },
+  rose: {
+    card: 'border-rose-400/30 bg-rose-500/[0.08]',
+    pill: 'border-rose-400/40 bg-rose-500/20 text-rose-200',
+    dot: 'bg-rose-400 shadow-[0_0_10px_#FB7185]',
+    bar: 'from-rose-600 to-rose-400',
+  },
+  slate: {
+    card: 'border-purple-400/25 bg-purple-500/[0.08]',
+    pill: 'border-purple-400/35 bg-purple-500/20 text-purple-100',
+    dot: 'bg-purple-400 shadow-[0_0_10px_#C084FC]',
+    bar: 'from-purple-600 to-purple-300',
+  },
+}
+
+function AiAnalysisCard({ entry, onRefresh, loading }) {
+  const parsed = parseAiResponse(entry.text)
+  const st = VEREDICTO_STYLES[parsed.tone] || VEREDICTO_STYLES.slate
+  const minsAgo = Math.max(0, Math.floor((Date.now() - entry.ts) / 60000))
+
+  if (!parsed.parsed) {
+    return (
+      <div className="gq-fade-up space-y-2 rounded-2xl border border-purple-400/25 bg-purple-500/[0.08] p-3.5 text-[11.5px] leading-relaxed text-purple-100">
+        <p className="whitespace-pre-line">{parsed.raw}</p>
+      </div>
+    )
+  }
+
+  return (
+    <div className={`gq-fade-up space-y-2.5 rounded-2xl border p-3.5 backdrop-blur-xl ${st.card}`}>
+      <div className="flex items-center justify-between gap-2">
+        <span className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[10.5px] font-extrabold uppercase tracking-wider ${st.pill}`}>
+          <span className={`h-2 w-2 rounded-full ${st.dot}`} />
+          {parsed.veredicto}
+        </span>
+
+        {parsed.confianza && (
+          <span className="font-mono-num rounded-full border border-white/12 bg-black/25 px-2.5 py-0.5 text-[10px] font-bold text-slate-200">
+            Confianza {parsed.confianza}
+          </span>
+        )}
+      </div>
+
+      {parsed.mercado && (
+        <div className="rounded-xl border border-white/10 bg-black/25 px-3 py-2">
+          <p className="text-[9.5px] font-bold uppercase tracking-wider text-slate-400">
+            Mercado recomendado
+          </p>
+          <p className="mt-0.5 text-[13.5px] font-bold leading-snug text-white">
+            {parsed.mercado}
+          </p>
+          {parsed.probNum !== null && (
+            <div className="mt-2 space-y-1">
+              <div className="flex items-center justify-between text-[10px]">
+                <span className="inline-flex items-center gap-1 text-slate-400">
+                  <TrendingUp className="h-3 w-3" /> Probabilidad estimada
+                </span>
+                <span className="font-mono-num font-bold text-white">{parsed.probNum}%</span>
+              </div>
+              <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
+                <div
+                  className={`gq-bar-grow h-full rounded-full bg-gradient-to-r ${st.bar}`}
+                  style={{ width: `${parsed.probNum}%` }}
+                />
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {parsed.razon && (
+        <p className="text-[11.5px] leading-relaxed text-slate-100/95">
+          {parsed.razon}
+        </p>
+      )}
+
+      {parsed.riesgo && (
+        <div className="flex items-start gap-2 rounded-xl border border-amber-400/20 bg-amber-500/[0.07] px-2.5 py-2 text-[11px] leading-snug text-amber-100/95">
+          <ShieldAlert className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-300" />
+          <span><strong className="text-amber-300">Riesgo:</strong> {parsed.riesgo}</span>
+        </div>
+      )}
+
+      <div className="flex items-center justify-between border-t border-white/8 pt-2 text-[10px] text-slate-400">
+        <span className="inline-flex items-center gap-1">
+          <Sparkles className="h-3 w-3 text-purple-300" />
+          IA · {minsAgo === 0 ? 'ahora mismo' : `hace ${minsAgo} min`}
+        </span>
+        <button
+          type="button"
+          onClick={onRefresh}
+          disabled={loading}
+          className="inline-flex items-center gap-1 rounded-full border border-white/12 bg-white/[0.05] px-2 py-0.5 font-semibold text-slate-200 transition hover:bg-white/12 disabled:opacity-50"
+        >
+          <RefreshCw className={`h-2.5 w-2.5 ${loading ? 'animate-spin' : ''}`} />
+          Reanalizar
+        </button>
+      </div>
+    </div>
+  )
+}
+
 export function LiveTab({ cartelera, appData, onSelectMatch }) {
   const [liveMap, setLiveMap] = useState(new Map())
   const [detailsMap, setDetailsMap] = useState(new Map())
@@ -71,8 +220,8 @@ export function LiveTab({ cartelera, appData, onSelectMatch }) {
     }
     const start = Date.now()
     const t = window.setInterval(() => {
-      setAiElapsed(((Date.now() - start) / 1000))
-    }, 150)
+      setAiElapsed((Date.now() - start) / 1000)
+    }, 100)
     return () => window.clearInterval(t)
   }, [aiLoadingId])
 
@@ -138,7 +287,7 @@ export function LiveTab({ cartelera, appData, onSelectMatch }) {
     })
   }, [cartelera, liveMap])
 
-  const handleAiOpinion = async (match, det, signals) => {
+  const handleAiOpinion = async (match, det, signals, force = false) => {
     const prePicks = []
     if (appData) {
       const collect = (t, label) =>
@@ -167,21 +316,21 @@ export function LiveTab({ cartelera, appData, onSelectMatch }) {
       trampaMotivo: trampa?.motivo || null,
       recentLessons,
     })
-    const cached = aiCache[match.id]
-    if (cached && Date.now() - cached.ts < 5 * 60 * 1000) {
-      return
-    }
 
     if (liveAiEndpoint) {
       setAiLoadingId(match.id)
+      const startedAt = Date.now()
       try {
         const res = await fetch(liveAiEndpoint, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ prompt, matchId: match.id }),
+          body: JSON.stringify({ prompt, matchId: match.id, force }),
         })
         const json = await res.json().catch(() => ({}))
         if (!res.ok) throw new Error(json.error || `HTTP ${res.status}`)
+        // Mínimo visual de 600ms para que la animación siempre se aprecie suave
+        const elapsed = Date.now() - startedAt
+        if (elapsed < 600) await new Promise((r) => window.setTimeout(r, 600 - elapsed))
         setAiCache((prev) => ({
           ...prev,
           [match.id]: { ts: Date.now(), text: json.analysis || json.text || 'Sin respuesta.' },
@@ -189,7 +338,7 @@ export function LiveTab({ cartelera, appData, onSelectMatch }) {
       } catch (err) {
         setAiCache((prev) => ({
           ...prev,
-          [match.id]: { ts: Date.now(), text: `No se pudo consultar la IA (${err.message}). Copia el prompt y consúltalo manualmente.` },
+          [match.id]: { ts: Date.now(), text: `No se pudo consultar la IA (${err.message}).` },
         }))
       } finally {
         setAiLoadingId(null)
@@ -246,7 +395,7 @@ export function LiveTab({ cartelera, appData, onSelectMatch }) {
       <div className="flex items-start gap-2.5 rounded-2xl border border-white/8 bg-white/[0.03] px-3.5 py-2.5 text-[11px] text-slate-300 backdrop-blur-xl">
         <Radio className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#38BDF8]" />
         <p className="leading-snug">
-          Las señales de cada partido se calculan en código con métricas reales de ESPN (<strong className="text-white">0 tokens</strong>). Toca <strong className="text-white">Consultar con IA</strong> para analizar un momento clave bajo demanda.
+          Las señales de cada partido se calculan en código con métricas reales de ESPN (<strong className="text-white">0 tokens</strong>). Toca <strong className="text-white">Consultar con IA</strong> para un veredicto profesional en vivo bajo demanda.
         </p>
       </div>
 
@@ -267,6 +416,7 @@ export function LiveTab({ cartelera, appData, onSelectMatch }) {
             const scoreA = det?.live?.scoreAway ?? '0'
             const clock = det?.live?.detail || liveMap.get(match.id)?.detail || 'En vivo'
             const aiEntry = aiCache[match.id]
+            const isThinking = aiLoadingId === match.id
 
             return (
               <section key={match.id} className="gq-card overflow-hidden rounded-[22px]">
@@ -349,9 +499,9 @@ export function LiveTab({ cartelera, appData, onSelectMatch }) {
                     </span>
                     <button
                       type="button"
-                      onClick={() => handleAiOpinion(match, det, signals)}
-                      disabled={aiLoadingId === match.id}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-purple-400/35 bg-purple-500/18 px-3 py-1.5 text-[11px] font-semibold text-purple-100 transition hover:bg-purple-500/28 disabled:opacity-50"
+                      onClick={() => handleAiOpinion(match, det, signals, Boolean(aiEntry))}
+                      disabled={isThinking}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-purple-400/40 bg-purple-500/20 px-3.5 py-1.5 text-[11px] font-semibold text-purple-100 shadow-[0_0_16px_rgba(168,85,247,0.18)] transition hover:bg-purple-500/30 active:scale-[0.97] disabled:opacity-65"
                     >
                       {copiedId === match.id ? (
                         <>
@@ -360,8 +510,8 @@ export function LiveTab({ cartelera, appData, onSelectMatch }) {
                         </>
                       ) : liveAiEndpoint ? (
                         <>
-                          <Sparkles className="h-3.5 w-3.5" />
-                          {aiLoadingId === match.id ? 'Analizando…' : 'Consultar con IA'}
+                          <Sparkles className={`h-3.5 w-3.5 ${isThinking ? 'animate-spin' : ''}`} />
+                          {isThinking ? 'Analizando…' : 'Consultar con IA'}
                         </>
                       ) : (
                         <>
@@ -372,37 +522,59 @@ export function LiveTab({ cartelera, appData, onSelectMatch }) {
                     </button>
                   </div>
 
-                  {aiLoadingId === match.id && (
-                    <div className="gq-fade-up space-y-2 rounded-2xl border border-purple-400/25 bg-purple-500/[0.08] px-3.5 py-3">
-                      <div className="flex items-center justify-between gap-2 text-[11px]">
-                        <div className="flex items-center gap-2 font-semibold text-purple-100">
-                          <span className="inline-flex items-center gap-1" aria-hidden="true">
-                            <span className="h-1.5 w-1.5 rounded-full bg-purple-300 animate-bounce [animation-delay:0ms]" />
-                            <span className="h-1.5 w-1.5 rounded-full bg-purple-300 animate-bounce [animation-delay:140ms]" />
-                            <span className="h-1.5 w-1.5 rounded-full bg-purple-300 animate-bounce [animation-delay:280ms]" />
+                  {/* Tarjeta animada de pensamiento IA */}
+                  {isThinking && (
+                    <div className="gq-fade-up space-y-2.5 rounded-2xl border border-purple-400/30 bg-gradient-to-br from-purple-500/[0.14] via-purple-500/[0.06] to-black/20 p-3.5 backdrop-blur-xl">
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="flex items-center gap-2.5">
+                          <span className="flex h-7 w-7 items-center justify-center rounded-full border border-purple-300/35 bg-purple-500/25 shadow-[0_0_14px_rgba(168,85,247,0.4)]">
+                            <Sparkles className="h-3.5 w-3.5 animate-pulse text-purple-100" />
                           </span>
-                          <span>
-                            {aiElapsed < 1.5
-                              ? 'Leyendo stats en vivo…'
-                              : aiElapsed < 3.2
-                                ? 'Aplicando filtro Anti-Trampa…'
-                                : 'Evaluando valor y riesgo…'}
-                          </span>
+                          <div>
+                            <p className="text-[12px] font-bold text-white leading-tight">
+                              {aiElapsed < 1.2
+                                ? 'Leyendo stats en vivo…'
+                                : aiElapsed < 2.6
+                                  ? 'Aplicando Anti-Trampa…'
+                                  : 'Evaluando valor (-350)…'}
+                            </p>
+                            <p className="font-mono-num text-[10px] text-purple-200/80">
+                              {aiElapsed.toFixed(1)}s · estimado ~2–5 s
+                            </p>
+                          </div>
                         </div>
-                        <span className="font-mono-num shrink-0 text-[10px] font-semibold text-purple-200/80">
-                          {aiElapsed.toFixed(1)}s · ~2–5 s
+                        <span className="inline-flex items-center gap-1 pr-1" aria-hidden="true">
+                          <span className="h-1.5 w-1.5 rounded-full bg-purple-200 animate-bounce [animation-delay:0ms]" />
+                          <span className="h-1.5 w-1.5 rounded-full bg-purple-300 animate-bounce [animation-delay:140ms]" />
+                          <span className="h-1.5 w-1.5 rounded-full bg-purple-400 animate-bounce [animation-delay:280ms]" />
                         </span>
                       </div>
-                      <div className="h-[3px] w-full overflow-hidden rounded-full bg-white/10">
-                        <div className="gq-scan-bar h-full w-2/5 rounded-full bg-gradient-to-r from-transparent via-purple-400 to-transparent" />
+
+                      <div className="grid grid-cols-3 gap-1.5 text-center text-[9.5px] font-semibold">
+                        <span className={`rounded-full border px-2 py-0.5 transition ${aiElapsed >= 0 ? 'border-purple-300/40 bg-purple-400/20 text-purple-100' : 'border-white/10 text-slate-500'}`}>
+                          1. Stats
+                        </span>
+                        <span className={`rounded-full border px-2 py-0.5 transition ${aiElapsed >= 1.2 ? 'border-purple-300/40 bg-purple-400/20 text-purple-100' : 'border-white/10 text-slate-500'}`}>
+                          2. Filtros
+                        </span>
+                        <span className={`rounded-full border px-2 py-0.5 transition ${aiElapsed >= 2.6 ? 'border-purple-300/40 bg-purple-400/20 text-purple-100' : 'border-white/10 text-slate-500'}`}>
+                          3. Valor
+                        </span>
+                      </div>
+
+                      <div className="h-1 w-full overflow-hidden rounded-full bg-white/10">
+                        <div className="gq-scan-bar h-full w-2/5 rounded-full bg-gradient-to-r from-transparent via-purple-300 to-transparent" />
                       </div>
                     </div>
                   )}
 
-                  {aiEntry && aiLoadingId !== match.id && (
-                    <div className="gq-fade-up whitespace-pre-line rounded-xl border border-purple-400/25 bg-purple-500/[0.08] px-3 py-2.5 text-[11px] leading-relaxed text-purple-100">
-                      {aiEntry.text}
-                    </div>
+                  {/* Tarjeta visual estructurada con el análisis */}
+                  {aiEntry && !isThinking && (
+                    <AiAnalysisCard
+                      entry={aiEntry}
+                      loading={isThinking}
+                      onRefresh={() => handleAiOpinion(match, det, signals, true)}
+                    />
                   )}
                 </div>
               </section>
