@@ -319,7 +319,6 @@ export function LiveTab({ cartelera, appData, onSelectMatch }) {
 
     if (liveAiEndpoint) {
       setAiLoadingId(match.id)
-      const startedAt = Date.now()
       try {
         const res = await fetch(liveAiEndpoint, {
           method: 'POST',
@@ -328,9 +327,6 @@ export function LiveTab({ cartelera, appData, onSelectMatch }) {
         })
         const json = await res.json().catch(() => ({}))
         if (!res.ok) throw new Error(json.error || `HTTP ${res.status}`)
-        // Mínimo visual de 600ms para que la animación siempre se aprecie suave
-        const elapsed = Date.now() - startedAt
-        if (elapsed < 600) await new Promise((r) => window.setTimeout(r, 600 - elapsed))
         setAiCache((prev) => ({
           ...prev,
           [match.id]: { ts: Date.now(), text: json.analysis || json.text || 'Sin respuesta.' },
@@ -539,7 +535,7 @@ export function LiveTab({ cartelera, appData, onSelectMatch }) {
                                   : 'Evaluando valor (-350)…'}
                             </p>
                             <p className="font-mono-num text-[10px] text-purple-200/80">
-                              {aiElapsed.toFixed(1)}s · estimado ~2–5 s
+                              {aiElapsed.toFixed(1)}s · estimado ~1–3 s
                             </p>
                           </div>
                         </div>
