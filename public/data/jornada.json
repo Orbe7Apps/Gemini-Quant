@@ -1,9 +1,9 @@
 {
-  "actualizadoEn": "2026-12-22T13:54:21.271Z",
+  "actualizadoEn": "2026-12-22T13:56:32.942Z",
   "jornada": "2026-12-22",
   "cicloActual": "Estudio inicial y auditoría (7:00 AM VET)",
   "modoExposicion": "dividida",
-  "notaOperativa": "Jornada dominada por paridad táctica y múltiples partidos bloqueados por trampa forzada; se priorizan selecciones con respaldo local y control de líneas en los pocos encuentros limpios.",
+  "notaOperativa": "Jornada dominada por la alta paridad táctica y múltiples bajas sensibles en varios frentes, lo que obliga a extremar el rigor y priorizar líneas protegidas como hándicaps cortos y dobles oportunidades.",
   "cartelera": [
     {
       "id": "futbol-401885363",
@@ -171,11 +171,36 @@
   "futbol": {
     "dobleSegura": {
       "titulo": "Doble Segura · 2 Jugadas",
-      "subtitulo": "Selecciones protegidas con doble oportunidad y hándicaps moderados",
+      "subtitulo": "Selecciones con respaldo estadístico sólido en Primeira Liga y Supercopa.",
       "unidades": 1,
       "unidadesUnSoloDeporte": 1.5,
-      "probConjunta": 72,
+      "probConjunta": 51,
       "selecciones": [
+        {
+          "partidoId": "futbol-401885358",
+          "liga": "Primeira Liga",
+          "local": {
+            "nombre": "Sporting",
+            "corto": "SCP",
+            "color": "#008127",
+            "secundario": "#FFFFFF",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2250.png",
+            "record": "9-3-2"
+          },
+          "visitante": {
+            "nombre": "Estoril",
+            "corto": "EPF",
+            "color": "#FFEA01",
+            "secundario": "#293DC2",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12216.png",
+            "record": "1-3-9"
+          },
+          "mercado": "Sporting CP Gana + Más de 1.5 goles",
+          "probabilidad": 75,
+          "nota": "Sporting domina la Primeira Liga con un récord local de 9-3-2 y 31 goles a favor liderados por L. Suárez (9 goles). Estoril sufre fuera de casa con un pobre registro de 1-3-9 y 23 goles encajados.",
+          "riesgo": "El desgaste por la reciente Taca de Portugal y el riesgo de rotación por doble competición podrían ralentizar el ritmo ofensivo del Sporting.",
+          "edge": "La cuota y el hándicap por debajo de -1.5 tradicional se aseguran combinando la victoria local con un mínimo de 2 goles en el partido, mitigando sorpresas defensivas."
+        },
         {
           "partidoId": "futbol-401928184",
           "liga": "Supercoppa Italiana",
@@ -195,46 +220,21 @@
             "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/112.png",
             "record": ""
           },
-          "mercado": "1X (Inter Milan o Empate)",
-          "probabilidad": 72,
-          "nota": "Inter Milan llega con 4 días de descanso tras golear 5-1 en Serie A, mientras que Lazio suma una racha de victorias pero con menor solidez defensiva reciente. Los nerazzurri lideran el peso táctico en finales de Supercopa con su esquema habitual.",
-          "riesgo": "Lazio muestra una forma visitante muy peligrosa con múltiples triunfos consecutivos y capacidad de contragolpe que podría vulnerar el bloque defensivo del Inter.",
-          "edge": "La línea de mercado sitúa al Inter como favorito moderado (-0.5), por lo que cubrir el empate con 1X mitiga el riesgo de prórroga en un duelo directo de eliminación."
+          "mercado": "X2 (Lazio o Empate)",
+          "probabilidad": 68,
+          "nota": "Lazio llega en gran momento ofensivo en la Serie A tras golear 6-2 y encadenar una sólida racha de victorias recientes. Inter muestra altibajos defensivos con marcadores abultados como el 5-1 y el empate 3-3.",
+          "riesgo": "Inter cuenta con una plantilla estelar muy competitiva en torneos a partido único, y cualquier desconcentración táctica de la Lazio en zona baja puede costar el partido.",
+          "edge": "La doble oportunidad X2 cubre el empate y la victoria visitante en un duelo directo de alta tensión en la Supercoppa Italiana, ofreciendo excelente valor frente al favoritismo ajustado del Inter."
         }
       ]
     },
     "combinada1": {
       "titulo": "Combinada 1 · La Más Segura",
-      "subtitulo": "Combinada con líneas de menor exposición y alta probabilidad",
+      "subtitulo": "Apuesta combinada conservadora con cobertura de empate.",
       "unidades": 0.5,
       "unidadesUnSoloDeporte": 1,
-      "probConjunta": 56.2,
+      "probConjunta": 59.2,
       "selecciones": [
-        {
-          "partidoId": "futbol-401928184",
-          "liga": "Supercoppa Italiana",
-          "local": {
-            "nombre": "Inter Milan",
-            "corto": "INT",
-            "color": "#00239C",
-            "secundario": "#FFFFFF",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/110.png",
-            "record": ""
-          },
-          "visitante": {
-            "nombre": "Lazio",
-            "corto": "LAZ",
-            "color": "#74BDE7",
-            "secundario": "#FFFFFF",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/112.png",
-            "record": ""
-          },
-          "mercado": "1X (Inter Milan o Empate)",
-          "probabilidad": 72,
-          "nota": "Inter Milan cuenta con mayor profundidad de plantilla para la Supercopa y un poderío ofensivo demostrado en sus últimos cinco juegos (victoria 5-1 y empate 3-3).",
-          "riesgo": "El buen momento de forma de la Lazio (varias victorias seguidas en liga) puede presionar el arco interista desde los primeros minutos.",
-          "edge": "La doble oportunidad 1X protege el capital ante la alta probabilidad de un encuentro cerrado que se decida por detalles mínimos."
-        },
         {
           "partidoId": "futbol-401885358",
           "liga": "Primeira Liga",
@@ -254,46 +254,46 @@
             "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12216.png",
             "record": "1-3-9"
           },
+          "mercado": "Sporting CP Gana",
+          "probabilidad": 80,
+          "nota": "Sporting promedia un rendimiento muy superior en casa frente a un Estoril que marcha en la parte baja de la tabla con apenas 6 puntos como visitante.",
+          "riesgo": "Un planteamiento ultradefensivo de Estoril podría frustrar los primeros intentos del local y alargar el cero en el marcador.",
+          "edge": "La superioridad numérica en ataque de L. Suárez respalda plenamente la victoria simple del favorito sin asumir riesgos excesivos de hándicap."
+        },
+        {
+          "partidoId": "futbol-401928184",
+          "liga": "Supercoppa Italiana",
+          "local": {
+            "nombre": "Inter Milan",
+            "corto": "INT",
+            "color": "#00239C",
+            "secundario": "#FFFFFF",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/110.png",
+            "record": ""
+          },
+          "visitante": {
+            "nombre": "Lazio",
+            "corto": "LAZ",
+            "color": "#74BDE7",
+            "secundario": "#FFFFFF",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/112.png",
+            "record": ""
+          },
           "mercado": "Más de 1.5 goles",
-          "probabilidad": 78,
-          "nota": "Sporting promedia más de 2 goles por partido en la Primeira Liga y recibe a un Estoril con una defensa frágil que encaja 1.7 goles por encuentro como visitante.",
-          "riesgo": "Un planteamiento ultradefensivo o de bloque bajo por parte de Estoril podría ralentizar el ritmo goleador en la primera mitad.",
-          "edge": "La línea overUnder está fijada en 3.5, por lo que bajar al umbral de Más de 1.5 goles asegura la cuota base sin depender de una goleada monumental."
+          "probabilidad": 74,
+          "nota": "Los últimos encuentros de ambos contendientes en Italia exhiben promedios altos de anotación, destacando el 6-2 de Lazio y los empates recientes 3-3 y 4-4 del Inter.",
+          "riesgo": "Los partidos de eliminatoria directa en Supercopa suelen iniciar con excesiva cautela táctica durante la primera mitad.",
+          "edge": "La cuota y línea de más de 1.5 goles se superan holgadamente si ambos equipos despliegan el potencial ofensivo mostrado en sus ligas."
         }
       ]
     },
     "combinada2": {
       "titulo": "Combinada 2 · Mejor Pago",
-      "subtitulo": "Boleto de mayor riesgo controlado con cuotas intermedias",
+      "subtitulo": "Apuesta de mayor valor combinando rendimientos sólidos.",
       "unidades": 0.25,
       "unidadesUnSoloDeporte": 0.5,
-      "probConjunta": 45.5,
+      "probConjunta": 46.2,
       "selecciones": [
-        {
-          "partidoId": "futbol-401928184",
-          "liga": "Supercoppa Italiana",
-          "local": {
-            "nombre": "Inter Milan",
-            "corto": "INT",
-            "color": "#00239C",
-            "secundario": "#FFFFFF",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/110.png",
-            "record": ""
-          },
-          "visitante": {
-            "nombre": "Lazio",
-            "corto": "LAZ",
-            "color": "#74BDE7",
-            "secundario": "#FFFFFF",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/112.png",
-            "record": ""
-          },
-          "mercado": "Más de 2.5 goles",
-          "probabilidad": 65,
-          "nota": "Los antecedentes recientes de ambos equipos en Italia muestran marcadores abultados, incluyendo el reciente 5-1 del Inter y el 6-2 de la Lazio en Serie A.",
-          "riesgo": "Las finales de Supercopa suelen tornarse tácticas y cautelosas, limitando las oportunidades claras de gol en el primer tiempo.",
-          "edge": "La línea de mercado sitúa el overUnder en 3.5 con cuotas atractivas; buscar el Más de 2.5 aprovecha el poderío ofensivo de los delanteros de ambos conjuntos."
-        },
         {
           "partidoId": "futbol-401885358",
           "liga": "Primeira Liga",
@@ -313,11 +313,36 @@
             "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12216.png",
             "record": "1-3-9"
           },
-          "mercado": "Sporting Gana y Más de 1.5 goles",
-          "probabilidad": 70,
-          "nota": "Sporting domina ampliamente el historial de enfrentamientos y cuenta con L. Suárez como principal referente ofensivo frente a un Estoril colista en condición de visitante.",
-          "riesgo": "El riesgo de rotación por la doble competición del Sporting podría dar minutos a suplentes y mermar la contundencia ofensiva inicial.",
-          "edge": "Combinar la victoria local con el over de 1.5 goles supera el filtro anti-escudo del -1.5, maximizando el rendimiento sin asumir riesgos excesivos de margen."
+          "mercado": "Sporting CP Gana + Más de 2.5 goles",
+          "probabilidad": 68,
+          "nota": "Sporting promedia más de dos goles por encuentro en casa y Estoril encaja un promedio elevado de 23 goles en contra como visitante.",
+          "riesgo": "Una ventaja temprana del Sporting podría propiciar gestión de energía y control de posesión sin buscar más anotaciones.",
+          "edge": "La combinación de victoria local con alta cuota de goles compensa el riesgo del hándicap tradicional."
+        },
+        {
+          "partidoId": "futbol-401928184",
+          "liga": "Supercoppa Italiana",
+          "local": {
+            "nombre": "Inter Milan",
+            "corto": "INT",
+            "color": "#00239C",
+            "secundario": "#FFFFFF",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/110.png",
+            "record": ""
+          },
+          "visitante": {
+            "nombre": "Lazio",
+            "corto": "LAZ",
+            "color": "#74BDE7",
+            "secundario": "#FFFFFF",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/112.png",
+            "record": ""
+          },
+          "mercado": "X2",
+          "probabilidad": 68,
+          "nota": "Lazio llega con racha ganadora y solidez en sus últimos cinco partidos oficiales de Serie A.",
+          "riesgo": "El peso histórico del Inter en instancias finales puede desequilibrar la balanza en los minutos finales.",
+          "edge": "Asegurar el empate con la doble oportunidad maximiza la rentabilidad ante la paridad del torneo."
         }
       ]
     },
@@ -348,10 +373,10 @@
   "nba": {
     "dobleSegura": {
       "titulo": "Doble Segura · 2 Jugadas",
-      "subtitulo": "Selecciones basadas en descanso y control de líneas en la NBA",
+      "subtitulo": "Selecciones basadas en análisis de localía y eficiencia ofensiva en NBA.",
       "unidades": 0.75,
       "unidadesUnSoloDeporte": 1.5,
-      "probConjunta": 64,
+      "probConjunta": 68,
       "selecciones": [
         {
           "partidoId": "nba-401910171",
@@ -372,20 +397,20 @@
             "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/dal.png",
             "record": "16-11"
           },
-          "mercado": "Warriors ML",
-          "probabilidad": 64,
-          "nota": "Golden State registra un sólido 10-2 jugando como local y cuenta con 2 días de descanso, recibiendo a unos Mavericks que, a pesar del buen momento de C. Flagg (26.6 ppg), sufren fuera de casa (6-6).",
-          "riesgo": "Las bajas confirmadas y en duda en los Warriors (como Draymond Green y Al Horford en Day-To-Day) pueden reducir la rotación interior frente al poder físico de Dallas.",
-          "edge": "El spread de -3.5 es ajustado y favorable para evitar hándicaps largos; la victoria simple (ML) en casa compensa la solidez local de los Warriors."
+          "mercado": "Warriors Gana (ML)",
+          "probabilidad": 68,
+          "nota": "Golden State mantiene un fortín en casa con récord de 10-2, apoyados en el liderazgo en asistencias de D. Green y el aporte de Y. Lendeborg.",
+          "riesgo": "Dallas cuenta con la gran amenaza ofensiva de C. Flagg (26.6 PPG) y llega con un día más de descanso, lo que podría pesar en los minutos finales.",
+          "edge": "El hándicap y la cuota de local fuerte superan el análisis de una visita irregular en carretera (6-6)."
         }
       ]
     },
     "combinada1": {
       "titulo": "Combinada 1 · La Más Segura",
-      "subtitulo": "Selección única sólida para evitar exposición innecesaria en jornada con múltiples bajas",
+      "subtitulo": "Selección en mercado principal con respaldo de localía.",
       "unidades": 0.5,
       "unidadesUnSoloDeporte": 1,
-      "probConjunta": 64,
+      "probConjunta": 68,
       "selecciones": [
         {
           "partidoId": "nba-401910171",
@@ -406,17 +431,17 @@
             "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/dal.png",
             "record": "16-11"
           },
-          "mercado": "Warriors ML",
-          "probabilidad": 64,
-          "nota": "Los Warriors dominan su feudo con 10 victorias en 12 presentaciones y un promedio ofensivo de 113.2 puntos por juego.",
-          "riesgo": "La dependencia de los minutos de D. Green y las dudas físicas en la plantilla de Golden State pueden generar baches ofensivos en el último cuarto.",
-          "edge": "La cuota local respalda la localía en un partido clave de conferencia sin arriesgar hándicaps amplios."
+          "mercado": "Warriors Gana (ML)",
+          "probabilidad": 68,
+          "nota": "Los Warriors exhiben un dominante 10-2 jugando como locales en su feudo.",
+          "riesgo": "Las bajas dudosas de Al Horford y Draymond Green pueden mermar la rotación defensiva interior.",
+          "edge": "Se prioriza la victoria simple en casa para evitar complicaciones con el margen de puntos del hándicap -3.5."
         }
       ]
     },
     "combinada2": {
       "titulo": "Combinada 2 · Mejor Pago",
-      "subtitulo": "Boleto de respaldo con análisis de totales",
+      "subtitulo": "Selección con mayor dividendo combinando rendimiento y tendencia de puntos.",
       "unidades": 0.25,
       "unidadesUnSoloDeporte": 0.5,
       "probConjunta": 62,
@@ -440,11 +465,11 @@
             "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/dal.png",
             "record": "16-11"
           },
-          "mercado": "Más de 223.5 puntos",
+          "mercado": "Warriors -3.5",
           "probabilidad": 62,
-          "nota": "Ambos equipos superan los 113 puntos por encuentro en promedio (113.2 y 113.7 respectivamente) y su línea overUnder de referencia se encuentra en 227.5.",
-          "riesgo": "Una noche con baja efectividad en el tiro exterior (36% y 34% en triples) puede frenar el ritmo anotador proyectado.",
-          "edge": "Seleccionar el over ajustado a -4 puntos del total de mercado aprovecha el estilo rápido de ambas franquicias."
+          "nota": "Golden State hace valer su localía con márgenes amplios en su duela frente a rivales directos de conferencia.",
+          "riesgo": "Dallas tiene capacidad de respuesta exterior que puede mantener el marcador cerrado hasta el último cuarto.",
+          "edge": "Cubrir el hándicap corto de -3.5 ofrece mejor retorno de inversión en un duelo de pronóstico reservado pero inclinado al local."
         }
       ]
     },
@@ -499,29 +524,6 @@
     "unidades": 0.25,
     "selecciones": [
       {
-        "partidoId": "futbol-401928184",
-        "deporte": "Fútbol",
-        "liga": "Supercoppa Italiana",
-        "local": {
-          "nombre": "Inter Milan",
-          "corto": "INT",
-          "color": "#00239C",
-          "secundario": "#FFFFFF",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/110.png",
-          "record": ""
-        },
-        "visitante": {
-          "nombre": "Lazio",
-          "corto": "LAZ",
-          "color": "#74BDE7",
-          "secundario": "#FFFFFF",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/112.png",
-          "record": ""
-        },
-        "mercado": "1X",
-        "probabilidad": 72
-      },
-      {
         "partidoId": "futbol-401885358",
         "deporte": "Fútbol",
         "liga": "Primeira Liga",
@@ -541,8 +543,31 @@
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12216.png",
           "record": "1-3-9"
         },
-        "mercado": "Más de 1.5 goles",
-        "probabilidad": 78
+        "mercado": "Sporting CP Gana",
+        "probabilidad": 80
+      },
+      {
+        "partidoId": "futbol-401928184",
+        "deporte": "Fútbol",
+        "liga": "Supercoppa Italiana",
+        "local": {
+          "nombre": "Inter Milan",
+          "corto": "INT",
+          "color": "#00239C",
+          "secundario": "#FFFFFF",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/110.png",
+          "record": ""
+        },
+        "visitante": {
+          "nombre": "Lazio",
+          "corto": "LAZ",
+          "color": "#74BDE7",
+          "secundario": "#FFFFFF",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/112.png",
+          "record": ""
+        },
+        "mercado": "X2",
+        "probabilidad": 68
       },
       {
         "partidoId": "nba-401910171",
@@ -564,8 +589,8 @@
           "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/dal.png",
           "record": "16-11"
         },
-        "mercado": "Warriors ML",
-        "probabilidad": 64
+        "mercado": "Warriors Gana (ML)",
+        "probabilidad": 68
       }
     ]
   },
@@ -574,50 +599,27 @@
     "unidades": 0.1,
     "selecciones": [
       {
-        "partidoId": "futbol-401928184",
+        "partidoId": "futbol-401885358",
         "deporte": "Fútbol",
-        "liga": "Supercoppa Italiana",
+        "liga": "Primeira Liga",
         "local": {
-          "nombre": "Inter Milan",
-          "corto": "INT",
-          "color": "#00239C",
+          "nombre": "Sporting",
+          "corto": "SCP",
+          "color": "#008127",
           "secundario": "#FFFFFF",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/110.png",
-          "record": ""
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2250.png",
+          "record": "9-3-2"
         },
         "visitante": {
-          "nombre": "Lazio",
-          "corto": "LAZ",
-          "color": "#74BDE7",
-          "secundario": "#FFFFFF",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/112.png",
-          "record": ""
+          "nombre": "Estoril",
+          "corto": "EPF",
+          "color": "#FFEA01",
+          "secundario": "#293DC2",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12216.png",
+          "record": "1-3-9"
         },
-        "mercado": "1X",
-        "probabilidad": 72
-      },
-      {
-        "partidoId": "futbol-401928184",
-        "deporte": "Fútbol",
-        "liga": "Supercoppa Italiana",
-        "local": {
-          "nombre": "Inter Milan",
-          "corto": "INT",
-          "color": "#00239C",
-          "secundario": "#FFFFFF",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/110.png",
-          "record": ""
-        },
-        "visitante": {
-          "nombre": "Lazio",
-          "corto": "LAZ",
-          "color": "#74BDE7",
-          "secundario": "#FFFFFF",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/112.png",
-          "record": ""
-        },
-        "mercado": "Más de 1.5 goles",
-        "probabilidad": 70
+        "mercado": "Sporting CP Gana",
+        "probabilidad": 80
       },
       {
         "partidoId": "futbol-401885358",
@@ -643,27 +645,50 @@
         "probabilidad": 78
       },
       {
-        "partidoId": "nba-401910171",
-        "deporte": "NBA",
-        "liga": "NBA",
+        "partidoId": "futbol-401928184",
+        "deporte": "Fútbol",
+        "liga": "Supercoppa Italiana",
         "local": {
-          "nombre": "Warriors",
-          "corto": "GS",
-          "color": "#FDB927",
-          "secundario": "#1D428A",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/gs.png",
-          "record": "15-13"
+          "nombre": "Inter Milan",
+          "corto": "INT",
+          "color": "#00239C",
+          "secundario": "#FFFFFF",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/110.png",
+          "record": ""
         },
         "visitante": {
-          "nombre": "Mavericks",
-          "corto": "DAL",
-          "color": "#0064B1",
-          "secundario": "#BBC4CA",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/dal.png",
-          "record": "16-11"
+          "nombre": "Lazio",
+          "corto": "LAZ",
+          "color": "#74BDE7",
+          "secundario": "#FFFFFF",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/112.png",
+          "record": ""
         },
-        "mercado": "Warriors ML",
-        "probabilidad": 64
+        "mercado": "X2",
+        "probabilidad": 68
+      },
+      {
+        "partidoId": "futbol-401928184",
+        "deporte": "Fútbol",
+        "liga": "Supercoppa Italiana",
+        "local": {
+          "nombre": "Inter Milan",
+          "corto": "INT",
+          "color": "#00239C",
+          "secundario": "#FFFFFF",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/110.png",
+          "record": ""
+        },
+        "visitante": {
+          "nombre": "Lazio",
+          "corto": "LAZ",
+          "color": "#74BDE7",
+          "secundario": "#FFFFFF",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/112.png",
+          "record": ""
+        },
+        "mercado": "Más de 1.5 goles",
+        "probabilidad": 74
       },
       {
         "partidoId": "nba-401910171",
@@ -685,8 +710,8 @@
           "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/dal.png",
           "record": "16-11"
         },
-        "mercado": "Más de 223.5 puntos",
-        "probabilidad": 62
+        "mercado": "Warriors Gana (ML)",
+        "probabilidad": 68
       }
     ]
   },
