@@ -55,7 +55,7 @@ function getTodayCompactVet() {
   }
 }
 
-export function LiveTab({ cartelera, onSelectMatch }) {
+export function LiveTab({ cartelera, appData, onSelectMatch }) {
   const [liveMap, setLiveMap] = useState(new Map())
   const [detailsMap, setDetailsMap] = useState(new Map())
   const [refreshing, setRefreshing] = useState(false)
@@ -126,7 +126,34 @@ export function LiveTab({ cartelera, onSelectMatch }) {
   }, [cartelera, liveMap])
 
   const handleAiOpinion = async (match, det, signals) => {
-    const prompt = buildLiveAiPrompt(match, det, signals)
+    const prePicks = []
+    if (appData) {
+      const collect = (t, label) =>
+        t?.selecciones?.forEach((s) => {
+          if (s.partidoId === match.id) prePicks.push({ ...s, boleto: label })
+        })
+      collect(appData.futbol?.dobleSegura, 'Fútbol · Doble Segura')
+      collect(appData.futbol?.combinada1, 'Fútbol · Comb. 1')
+      collect(appData.futbol?.combinada2, 'Fútbol · Comb. 2')
+      collect(appData.nba?.dobleSegura, 'NBA · Doble Segura')
+      collect(appData.nba?.combinada1, 'NBA · Comb. 1')
+      collect(appData.nba?.combinada2, 'NBA · Comb. 2')
+      collect(appData.parleySonador, 'Soñador')
+    }
+    const trampa =
+      appData?.futbol?.trampa?.find((t) => t.partidoId === match.id) ||
+      appData?.nba?.trampa?.find((t) => t.partidoId === match.id) ||
+      null
+    const recentLessons = (appData?.calibracion?.auditorias || [])
+      .slice(0, 2)
+      .map((a) => a.ajuste)
+      .filter(Boolean)
+
+    const prompt = buildLiveAiPrompt(match, det, signals, {
+      prePicks,
+      trampaMotivo: trampa?.motivo || null,
+      recentLessons,
+    })
     const cached = aiCache[match.id]
     if (cached && Date.now() - cached.ts < 5 * 60 * 1000) {
       return
@@ -333,7 +360,7 @@ export function LiveTab({ cartelera, onSelectMatch }) {
                   </div>
 
                   {aiEntry && (
-                    <div className="rounded-xl border border-purple-400/25 bg-purple-500/[0.08] px-3 py-2 text-[11px] leading-relaxed text-purple-100">
+                    <div className="whitespace-pre-line rounded-xl border border-purple-400/25 bg-purple-500/[0.08] px-3 py-2.5 text-[11px] leading-relaxed text-purple-100">
                       {aiEntry.text}
                     </div>
                   )}

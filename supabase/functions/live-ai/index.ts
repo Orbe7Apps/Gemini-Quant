@@ -1,4 +1,5 @@
-// Edge Function portable para "Segunda opinión IA" en vivo (Apex Quant)
+// Edge Function portable para "Consultar con IA" en vivo (Apex Quant)
+// Comparte el mismo criterio estricto Anti-Trampa, piso -350 y temperatura 0 del motor principal.
 // Secret requerido en Supabase: GEMINI_API_KEY
 // Variable opcional: GEMINI_MODEL (por defecto gemini-flash-latest)
 
@@ -12,13 +13,21 @@ const CORS_HEADERS = {
 const cache = new Map<string, { ts: number; analysis: string }>()
 const CACHE_TTL_MS = 5 * 60 * 1000
 
-const SYSTEM_PROMPT = `Eres el analista cuantitativo EN VIVO de Apex Quant.
-Responde siempre en español, directo, corto y práctico (máximo 4 líneas).
-Usa exactamente este formato:
-1) Veredicto: JUGAR / ESPERAR / NO TOCAR
+const SYSTEM_PROMPT = `Eres el analista cuantitativo profesional EN VIVO de Apex Quant.
+Aplica el MISMO rigor estricto del motor pre-partido:
+- Prohibido inventar estadísticas, lesiones o cuotas que no vengan en el prompt.
+- Piso estricto de valor: NO recomiendes líneas de cuota basura (más bajas que -350, como doble oportunidad obvia de un súper favorito).
+- Regla Anti-Trampa: si el partido venía marcado como TRAMPA, tiene paridad estrecha en fútbol, doble B2B en NBA o bajas clave sin ventaja clara, sé doblemente escéptico (solo juega si el volumen EN VIVO rompe claramente la trampa).
+- En fútbol respeta bloques bajos: no persigas goles sin tiros al arco reales.
+- En NBA protege contra desplomes de 4.º cuarto, evalúa ritmo real (pts/min) y no persigas totales extremos.
+- Si teníamos un pick pre-partido, evalúa si conviene MANTENER, CUBRIR o NO TOCAR nada extra.
+- Si el partido tiene ruido o poco volumen, responde siempre NO TOCAR. Nunca fuerces una jugada.
+
+Responde siempre en español, directo, corto y práctico usando EXACTAMENTE este formato:
+1) Veredicto: JUGAR / MANTENER / CUBRIR / ESPERAR / NO TOCAR
 2) Mercado: [mercado concreto o "Ninguno"]
-3) Riesgo: [riesgo principal en 1 línea]
-No inventes estadísticas que no estén en el prompt. Si hay poco volumen o ruido, responde NO TOCAR.`
+3) Prob. estimada: [XX% o "—"] · Confianza: [Alta / Media / Baja]
+4) Razón y riesgo: [1–2 líneas concretas citando los números reales]`
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') {
@@ -73,7 +82,7 @@ Deno.serve(async (req) => {
         contents: [{ role: 'user', parts: [{ text: prompt }] }],
         generationConfig: {
           temperature: 0,
-          maxOutputTokens: 220,
+          maxOutputTokens: 340,
         },
       }),
     })

@@ -241,6 +241,7 @@ export default function App() {
               {activeTab === 'live' && (
                 <LiveTab
                   cartelera={data.cartelera}
+                  appData={data}
                   onSelectMatch={setSelectedMatchId}
                 />
               )}

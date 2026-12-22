@@ -201,30 +201,56 @@ export function generateLiveSignals(match, liveStats) {
   return signals.sort((a, b) => b.confianza - a.confianza)
 }
 
-export function buildLiveAiPrompt(match, liveStats, signals) {
+export function buildLiveAiPrompt(match, liveStats, signals, extra = {}) {
   const h = match.local?.nombre || 'Local'
   const a = match.visitante?.nombre || 'Visita'
+  const recH = match.local?.record ? ` (${match.local.record})` : ''
+  const recA = match.visitante?.record ? ` (${match.visitante.record})` : ''
   const score = `${liveStats?.live?.scoreHome ?? 0}-${liveStats?.live?.scoreAway ?? 0}`
   const clock = liveStats?.live?.detail || 'En curso'
+  const periodsTxt = (liveStats?.live?.periods || [])
+    .map((p) => `${p.label}: ${p.home}-${p.away}`)
+    .join(', ')
   const statsTxt = (liveStats?.stats || [])
     .map((s) => `${s.label}: ${s.home} vs ${s.away}`)
     .join(' | ')
   const eventsTxt = (liveStats?.keyEvents || [])
     .map((e) => `${e.minute} ${e.label} ${e.player} (${e.teamName})`)
     .join(', ')
+  const injuriesTxt = (liveStats?.injuries || [])
+    .map((g) => `${g.team}: ${g.items.slice(0, 3).map((i) => `${i.name} (${i.status})`).join(', ')}`)
+    .join(' | ')
   const sigTxt = (signals || [])
     .map((s) => `${s.mercado} (${s.confianza}%)`)
     .join('; ')
+  const b2bTxt = [
+    match.b2bLocal ? `${h} en B2B` : null,
+    match.b2bVisita ? `${a} en B2B` : null,
+  ]
+    .filter(Boolean)
+    .join(' · ')
+  const prePicksTxt = (extra.prePicks || [])
+    .map((p) => `${p.boleto}: ${p.mercado} (${p.probabilidad}%)`)
+    .join('; ')
+  const trampaTxt = extra.trampaMotivo
+    ? `BLOQUEADO COMO TRAMPA PRE-PARTIDO: ${extra.trampaMotivo}`
+    : null
+  const lessonsTxt = (extra.recentLessons || []).slice(0, 2).join(' / ')
 
   return [
-    `Analiza EN VIVO (Apex Quant) este partido y dime la mejor jugada de valor ahora mismo (o si NO TOCAR):`,
-    `- Partido: ${h} vs ${a} (${match.liga})`,
+    `Analiza EN VIVO (Apex Quant) aplicando el mismo criterio estricto Anti-Trampa y piso -350 del motor principal:`,
+    `- Partido: ${h}${recH} vs ${a}${recA} (${match.liga})`,
     `- Marcador actual: ${score} · ${clock}`,
+    periodsTxt ? `- Parciales: ${periodsTxt}` : null,
     liveStats?.odds?.details ? `- Línea pre-partido: ${liveStats.odds.details} | O/U: ${liveStats.odds.overUnder ?? 'N/D'}` : null,
+    b2bTxt ? `- Fatiga: ${b2bTxt}` : null,
+    trampaTxt ? `- Alerta previa: ${trampaTxt}` : null,
+    prePicksTxt ? `- Pick(s) pre-partido: ${prePicksTxt}` : null,
+    injuriesTxt ? `- Bajas reportadas: ${injuriesTxt}` : null,
     statsTxt ? `- Estadísticas live: ${statsTxt}` : null,
     eventsTxt ? `- Eventos clave: ${eventsTxt}` : null,
     sigTxt ? `- Señales automáticas: ${sigTxt}` : null,
-    `Responde corto: 1) Veredicto (Jugar / Esperar / No tocar), 2) Mercado exacto recomendado, 3) Riesgo principal en 1 línea.`,
+    lessonsTxt ? `- Lecciones recientes de auditoría: ${lessonsTxt}` : null,
   ]
     .filter(Boolean)
     .join('\n')
