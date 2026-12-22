@@ -138,7 +138,7 @@ export function CarteleraTab({ cartelera, onSelectMatch }) {
   return (
     <div className="mx-auto max-w-4xl space-y-4">
       <div className="flex flex-col items-center gap-3 text-center sm:flex-row sm:items-center sm:justify-between sm:text-left">
-        <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-start">
+        <div className="flex min-h-[30px] flex-wrap items-center justify-center gap-2 sm:justify-start">
           <h2 className="text-xl font-bold tracking-tight text-white sm:text-2xl">
             Cartelera
           </h2>
@@ -210,11 +210,14 @@ export function CarteleraTab({ cartelera, onSelectMatch }) {
         </div>
       </div>
 
-      {refreshing && (
-        <div className="h-[2px] w-full overflow-hidden rounded-full bg-white/[0.06]">
-          <div className="gq-scan-bar h-full w-2/5 rounded-full bg-gradient-to-r from-transparent via-[#38BDF8] to-transparent" />
-        </div>
-      )}
+      {/* Barra de progreso en espacio fijo (sin saltar el layout al actualizar) */}
+      <div className="relative !mt-2 h-[2px] w-full overflow-hidden rounded-full bg-transparent">
+        <div
+          className={`gq-scan-bar h-full w-2/5 rounded-full bg-gradient-to-r from-transparent via-[#38BDF8] to-transparent transition-opacity duration-200 ${
+            refreshing ? 'opacity-100' : 'opacity-0'
+          }`}
+        />
+      </div>
 
       {filtered.length === 0 && (
         <div className="gq-card rounded-2xl border border-slate-700/60 px-4 py-10 text-center">
@@ -227,7 +230,7 @@ export function CarteleraTab({ cartelera, onSelectMatch }) {
         </div>
       )}
 
-      <div className="gq-stagger space-y-4">
+      <div className="space-y-4 !mt-2.5">
       {GROUPS.map((group) => {
         if (deporteFiltro !== 'todos' && deporteFiltro !== group.key) return null
         const items = filtered.filter((p) => p.deporte === group.key)
