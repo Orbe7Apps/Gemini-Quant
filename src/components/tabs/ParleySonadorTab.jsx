@@ -243,12 +243,13 @@ export function ParleySonadorTab({ sonador, sonadorCombinado, bankroll, trampaId
               </span>
             </h3>
             <p className="text-xs text-slate-400">
-              {filteredComboSels.length > 0 ? (
+              {comboSels.length > 0 ? (
                 <>
-                  Prob. conjunta:{' '}
+                  Prob. conjunta estimada:{' '}
                   <strong className="font-mono-num text-rose-300">
                     {formatPct(comboProbConjunta)}
                   </strong>
+                  <span className="ml-1 text-[10px] text-slate-500">(patas correlacionadas)</span>
                 </>
               ) : (
                 'Pendiente del próximo ciclo automático'
@@ -308,7 +309,7 @@ export function ParleySonadorTab({ sonador, sonadorCombinado, bankroll, trampaId
                 COMBINADAS DEL MISMO PARTIDO · SGP
               </span>
               <span className="gq-dark-pill shrink-0 whitespace-nowrap font-mono-num rounded-full px-2.5 py-0.5 text-[10px] font-extrabold text-white sm:px-3 sm:text-[11px]">
-                {filteredComboSels.length} PATAS · {comboByMatch.length} JUEGOS
+                {filteredComboSels.length} {filteredComboSels.length === 1 ? 'PATA' : 'PATAS'} · {comboByMatch.length} {comboByMatch.length === 1 ? 'JUEGO' : 'JUEGOS'}
               </span>
             </div>
 
