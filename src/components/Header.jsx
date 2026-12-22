@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { RefreshCw, Check, Pencil } from 'lucide-react'
+import { RefreshCw, Check, Pencil, Settings } from 'lucide-react'
 import { Logo } from './Logo'
 import { formatBs } from '../utils/format'
 
@@ -7,6 +7,7 @@ export function Header({
   bankroll,
   onBankrollChange,
   onReload,
+  onOpenSettings,
   loading,
   activeTab,
 }) {
@@ -100,6 +101,16 @@ export function Header({
             aria-label="Recargar jornada"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} style={loading ? { color: 'var(--gq-accent-light)' } : undefined} />
+          </button>
+
+          <button
+            type="button"
+            onClick={onOpenSettings}
+            className="hidden h-9 w-9 items-center justify-center rounded-full border border-white/12 bg-white/6 text-slate-200 backdrop-blur-xl transition hover:border-white/30 hover:text-white md:inline-flex"
+            title="Ajustes y apariencia"
+            aria-label="Abrir ajustes"
+          >
+            <Settings className="h-4 w-4" />
           </button>
         </div>
       </div>

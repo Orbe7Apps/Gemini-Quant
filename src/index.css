@@ -58,11 +58,11 @@
   --gq-accent-2-rgb: 251, 191, 36;
 }
 
-[data-accent="rose"] {
-  --gq-accent: #F43F5E;
-  --gq-accent-light: #FDA4AF;
-  --gq-accent-rgb: 244, 63, 94;
-  --gq-accent-2-rgb: 251, 113, 133;
+[data-accent="red"] {
+  --gq-accent: #EF4444;
+  --gq-accent-light: #FCA5A5;
+  --gq-accent-rgb: 239, 68, 68;
+  --gq-accent-2-rgb: 248, 113, 113;
 }
 
 [data-numfont="outfit"] {

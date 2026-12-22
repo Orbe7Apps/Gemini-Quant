@@ -90,10 +90,7 @@ export function MobileNav({ activeTab, onSelectTab, onOpenSettings, motion = 'su
                 onClick={handleOpenSettings}
                 className="flex w-full items-center gap-3 rounded-2xl border border-white/14 bg-white/[0.075] px-3.5 py-3 text-left text-white backdrop-blur-xl transition active:scale-[0.99]"
               >
-                <span
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/20"
-                  style={{ backgroundColor: 'rgba(var(--gq-accent-rgb), 0.16)', color: 'var(--gq-accent-light)' }}
-                >
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-slate-200">
                   <Settings className="h-4.5 w-4.5" />
                 </span>
                 <div className="min-w-0 flex-1">

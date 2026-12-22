@@ -6,7 +6,7 @@ const ACCENT_OPTIONS = [
   { id: 'emerald', label: 'Verde', swatch: '#10B981' },
   { id: 'violet', label: 'Violeta', swatch: '#8B5CF6' },
   { id: 'amber', label: 'Ámbar', swatch: '#F59E0B' },
-  { id: 'rose', label: 'Rosa', swatch: '#F43F5E' },
+  { id: 'red', label: 'Rojo', swatch: '#EF4444' },
 ]
 
 const NUMFONT_OPTIONS = [
@@ -103,10 +103,7 @@ export function AjustesSheet({
           <div className="mx-auto mb-2.5 h-1 w-10 rounded-full bg-white/20 sm:hidden" />
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <span
-                className="flex h-8 w-8 items-center justify-center rounded-xl border border-white/12"
-                style={{ backgroundColor: 'rgba(var(--gq-accent-rgb), 0.14)', color: 'var(--gq-accent-light)' }}
-              >
+              <span className="flex h-8 w-8 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-slate-200">
                 <Sliders className="h-4 w-4" />
               </span>
               <div>

@@ -75,7 +75,10 @@ export default function App() {
   const [prefs, setPrefs] = useState(() => {
     try {
       const raw = JSON.parse(localStorage.getItem(PREFS_KEY) || 'null')
-      return raw && typeof raw === 'object' ? { ...DEFAULT_PREFS, ...raw } : DEFAULT_PREFS
+      if (!raw || typeof raw !== 'object') return DEFAULT_PREFS
+      const merged = { ...DEFAULT_PREFS, ...raw }
+      if (merged.accent === 'rose') merged.accent = 'red'
+      return merged
     } catch {
       return DEFAULT_PREFS
     }
@@ -168,6 +171,7 @@ export default function App() {
         bankroll={bankroll}
         onBankrollChange={handleBankrollChange}
         onReload={fetchJornada}
+        onOpenSettings={() => setSettingsOpen(true)}
         loading={loading}
         actualizadoEn={data?.actualizadoEn}
         activeTab={activeTab}
