@@ -166,7 +166,15 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
       .then((res) => { if (!cancelled) setLiveStats(res) })
       .catch(() => { if (!cancelled) setLiveStats(null) })
       .finally(() => { if (!cancelled) setStatsLoading(false) })
-    return () => { cancelled = true }
+    const timer = window.setInterval(() => {
+      fetchMatchDetails(partidoId, liga, local?.corto, visitante?.corto, { force: true })
+        .then((res) => {
+          if (!cancelled && res && res.live?.state === 'in') setLiveStats(res)
+          else if (!cancelled && res && res.live?.state === 'post') setLiveStats(res)
+        })
+        .catch(() => {})
+    }, 30000)
+    return () => { cancelled = true; window.clearInterval(timer) }
   }, [open, partidoId, liga, local?.corto, visitante?.corto])
 
   if (!open || !partidoId || !data) return null
@@ -219,7 +227,25 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                 </div>
               </div>
             </div>
-            <span className="text-[10px] font-bold uppercase text-slate-500">vs</span>
+            {liveStats?.live && (liveStats.live.state === 'in' || liveStats.live.state === 'post') && liveStats.live.scoreHome !== null && liveStats.live.scoreAway !== null ? (
+              <div className="flex flex-col items-center px-1">
+                <span className="font-mono-num whitespace-nowrap text-[16px] font-extrabold leading-none text-white">
+                  {liveStats.live.scoreHome} - {liveStats.live.scoreAway}
+                </span>
+                <span
+                  className={`mt-1 inline-flex items-center gap-1 whitespace-nowrap rounded-full px-1.5 py-0.5 text-[9px] font-bold ${
+                    liveStats.live.state === 'in'
+                      ? 'bg-[#00C8FF]/18 text-[#7DD3FC]'
+                      : 'bg-white/10 text-slate-300'
+                  }`}
+                >
+                  {liveStats.live.state === 'in' && <span className="gq-live-dot h-1.5 w-1.5 rounded-full bg-[#38BDF8]" />}
+                  {liveStats.live.detail || (liveStats.live.state === 'in' ? 'En vivo' : 'Final')}
+                </span>
+              </div>
+            ) : (
+              <span className="text-[10px] font-bold uppercase text-slate-500">vs</span>
+            )}
             <div className="flex min-w-0 items-center justify-end gap-2 text-right">
               <div className="min-w-0">
                 <p className="truncate text-[12.5px] font-bold leading-tight text-white">{visitante?.nombre}</p>
@@ -259,6 +285,23 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
         <div className="space-y-3 p-3.5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
           {modalTab === 'resumen' && (
             <div className={modalTabExiting ? 'gq-fade-out space-y-2.5' : 'gq-fade-up space-y-2.5'}>
+              {liveStats?.live?.periods?.length > 0 && (
+                <div className="rounded-2xl border border-white/8 bg-white/[0.035] px-3 py-2">
+                  <div className="flex items-center justify-between text-[9.5px] font-bold uppercase tracking-wider text-slate-400">
+                    <span>Parciales</span>
+                    <span>{liveStats.live.state === 'in' ? 'En vivo · auto 30s' : 'Final'}</span>
+                  </div>
+                  <div className="mt-1.5 grid gap-1.5" style={{ gridTemplateColumns: `repeat(${liveStats.live.periods.length}, minmax(0, 1fr))` }}>
+                    {liveStats.live.periods.map((pd) => (
+                      <div key={pd.label} className="rounded-xl border border-white/6 bg-black/25 px-1.5 py-1 text-center">
+                        <p className="text-[9px] font-semibold text-slate-400">{pd.label}</p>
+                        <p className="font-mono-num text-[11px] font-bold text-white">{pd.home}-{pd.away}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
               {liveStats?.odds && (liveStats.odds.details || liveStats.odds.overUnder !== null) && (
                 <div className="grid grid-cols-3 gap-1.5">
                   <div className="rounded-2xl border border-white/8 bg-white/[0.035] px-2.5 py-2 text-center">
@@ -371,7 +414,17 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                     if (statsRows.length === 0) return null
                     return (
                       <div className="space-y-2 rounded-2xl border border-white/8 bg-white/[0.035] p-3">
-                        <p className="text-[9.5px] font-bold uppercase tracking-wider text-slate-400">Comparativa y promedios</p>
+                        <div className="flex items-center justify-between">
+                          <p className="text-[9.5px] font-bold uppercase tracking-wider text-slate-400">
+                            {liveStats?.live?.state === 'in' ? 'Estadísticas en vivo' : liveStats?.live?.state === 'post' ? 'Estadísticas finales' : 'Comparativa y promedios'}
+                          </p>
+                          {liveStats?.live?.state === 'in' && (
+                            <span className="inline-flex items-center gap-1 text-[9.5px] font-semibold text-[#7DD3FC]">
+                              <span className="gq-live-dot h-1.5 w-1.5 rounded-full bg-[#38BDF8]" />
+                              auto 30s
+                            </span>
+                          )}
+                        </div>
                         {statsRows.map((st) => {
                           const hVal = parseStatNum(st.home)
                           const aVal = parseStatNum(st.away)

@@ -30,13 +30,26 @@ const STAT_LABELS = {
   goalsConceded: 'Goles en contra',
   goalAssists: 'Asistencias',
   shotsOnTarget: 'Tiros al arco',
+  totalShots: 'Tiros totales',
   possessionPct: 'Posesión %',
+  wonCorners: 'Córners',
+  foulsCommitted: 'Faltas',
+  yellowCards: 'T. amarillas',
+  redCards: 'T. rojas',
+  saves: 'Atajadas',
   streak: 'Racha actual',
   'Last Ten Games': 'Últimos 10',
   avgPoints: 'Pts a favor / juego',
   avgPointsAgainst: 'Pts en contra / juego',
   fieldGoalPct: 'TC %',
   threePointFieldGoalPct: 'Triples %',
+  freeThrowPct: 'TL %',
+  totalRebounds: 'Rebotes',
+  rebounds: 'Rebotes',
+  assists: 'Asistencias',
+  turnovers: 'Pérdidas',
+  steals: 'Robos',
+  blocks: 'Tapones',
 }
 
 const LEADER_LABELS = {
@@ -66,21 +79,44 @@ const mapResultLetter = (ch) => {
   return u === 'W' ? 'G' : u === 'L' ? 'P' : u === 'D' ? 'E' : u
 }
 
-export async function fetchMatchDetails(partidoId, liga, localCorto, visitanteCorto) {
+export async function fetchMatchDetails(partidoId, liga, localCorto, visitanteCorto, opts = {}) {
   if (!partidoId || !liga) return null
   const mapping = LEAGUE_SLUGS[liga]
   const eventId = String(partidoId).split('-').pop()
   if (!mapping || !/^\d+$/.test(eventId)) return null
   const cacheKey = `${mapping.slug}-${eventId}`
-  if (cache.has(cacheKey)) return cache.get(cacheKey)
+  const cached = cache.get(cacheKey)
+  if (!opts.force && cached) {
+    const ttl = cached.data?.live?.state === 'in' ? 25000 : cached.data?.live?.state === 'post' ? 600000 : 90000
+    if (Date.now() - cached.ts < ttl) return cached.data
+  }
 
   const res = await fetch(`https://site.api.espn.com/apis/site/v2/sports/${mapping.sport}/${mapping.slug}/summary?event=${eventId}`)
   if (!res.ok) throw new Error(`HTTP ${res.status}`)
   const j = await res.json()
 
-  const headerComps = j.header?.competitions?.[0]?.competitors || []
+  const headerComp = j.header?.competitions?.[0] || {}
+  const headerComps = headerComp.competitors || []
   const homeHeader = headerComps.find((c) => c.homeAway === 'home') || headerComps[0]
   const awayHeader = headerComps.find((c) => c.homeAway === 'away') || headerComps[1]
+  const statusType = headerComp.status?.type || {}
+  const state = statusType.state || 'pre'
+  const detail = statusType.shortDetail || statusType.detail || ''
+  const scoreHome = homeHeader?.score !== undefined && homeHeader?.score !== '' ? String(homeHeader.score) : null
+  const scoreAway = awayHeader?.score !== undefined && awayHeader?.score !== '' ? String(awayHeader.score) : null
+  const homeLines = Array.isArray(homeHeader?.linescores) ? homeHeader.linescores : []
+  const awayLines = Array.isArray(awayHeader?.linescores) ? awayHeader.linescores : []
+  const maxPeriods = Math.max(homeLines.length, awayLines.length)
+  const periods = []
+  for (let i = 0; i < maxPeriods; i++) {
+    const label = mapping.sport === 'basketball' ? (i < 4 ? `Q${i + 1}` : `TE${i - 3}`) : `${i + 1}T`
+    periods.push({
+      label,
+      home: homeLines[i]?.displayValue ?? String(homeLines[i]?.value ?? '—'),
+      away: awayLines[i]?.displayValue ?? String(awayLines[i]?.value ?? '—'),
+    })
+  }
+  const live = { state, detail, scoreHome, scoreAway, periods }
   const formLocal = homeHeader?.form ? homeHeader.form.split('').map(mapResultLetter) : []
   const formVisita = awayHeader?.form ? awayHeader.form.split('').map(mapResultLetter) : []
 
@@ -104,7 +140,10 @@ export async function fetchMatchDetails(partidoId, liga, localCorto, visitanteCo
     else statsMap.set(s.name, { name: s.name, label: STAT_LABELS[s.name] || s.label || s.name, home: '—', away: s.displayValue })
   })
 
-  const priorityOrder = ['streak', 'Last Ten Games', 'avgPoints', 'avgPointsAgainst', 'totalGoals', 'goalsConceded', 'goalDifference', 'goalAssists', 'possessionPct', 'shotsOnTarget']
+  const isLiveOrFinal = state === 'in' || state === 'post'
+  const priorityOrder = isLiveOrFinal
+    ? ['possessionPct', 'shotsOnTarget', 'totalShots', 'wonCorners', 'foulsCommitted', 'yellowCards', 'redCards', 'saves', 'fieldGoalPct', 'threePointFieldGoalPct', 'freeThrowPct', 'totalRebounds', 'rebounds', 'assists', 'turnovers', 'steals', 'blocks']
+    : ['streak', 'Last Ten Games', 'avgPoints', 'avgPointsAgainst', 'totalGoals', 'goalsConceded', 'goalDifference', 'goalAssists', 'possessionPct', 'shotsOnTarget']
   const stats = Array.from(statsMap.values())
     .sort((a, b) => {
       const ia = priorityOrder.indexOf(a.name)
@@ -114,7 +153,7 @@ export async function fetchMatchDetails(partidoId, liga, localCorto, visitanteCo
       if (ib === -1) return -1
       return ia - ib
     })
-    .slice(0, 6)
+    .slice(0, isLiveOrFinal ? 8 : 6)
 
   const predictor = j.predictor?.homeTeam?.gameProjection
     ? {
@@ -189,6 +228,7 @@ export async function fetchMatchDetails(partidoId, liga, localCorto, visitanteCo
   }
 
   const parsed = {
+    live,
     stats,
     predictor,
     odds,
@@ -202,6 +242,6 @@ export async function fetchMatchDetails(partidoId, liga, localCorto, visitanteCo
     homeRecords: (homeHeader?.record || []).map((r) => r.summary).filter(Boolean),
     awayRecords: (awayHeader?.record || []).map((r) => r.summary).filter(Boolean),
   }
-  cache.set(cacheKey, parsed)
+  cache.set(cacheKey, { ts: Date.now(), data: parsed })
   return parsed
 }
