@@ -76,6 +76,7 @@ body {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
+/* Animaciones fluidas */
 @keyframes gqFadeUp {
   from {
     opacity: 0;
@@ -231,15 +232,40 @@ body {
   animation: gqScan 1.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
+.gq-stagger > * {
+  animation: gqFadeUp 0.34s cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+.gq-stagger > *:nth-child(1) { animation-delay: 0ms; }
+.gq-stagger > *:nth-child(2) { animation-delay: 45ms; }
+.gq-stagger > *:nth-child(3) { animation-delay: 90ms; }
+.gq-stagger > *:nth-child(4) { animation-delay: 135ms; }
+.gq-stagger > *:nth-child(5) { animation-delay: 180ms; }
+.gq-stagger > *:nth-child(6) { animation-delay: 225ms; }
+
+@keyframes gqLivePing {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(0, 200, 255, 0.55);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.1);
+    box-shadow: 0 0 0 4px rgba(0, 200, 255, 0);
+  }
+}
+
+.gq-live-dot {
+  animation: gqLivePing 1.8s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .gq-fade-up,
-  .gq-fade-out,
   .gq-modal-in,
-  .gq-modal-out,
-  .gq-sheet-in,
-  .gq-sheet-out,
   .gq-pulse-glow,
-  .gq-bar-grow {
+  .gq-bar-grow,
+  .gq-stagger > *,
+  .gq-live-dot {
     animation: none !important;
   }
   .gq-card-hover:hover {

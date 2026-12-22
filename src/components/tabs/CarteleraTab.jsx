@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useEffect, useCallback } from 'react'
-import { ShieldAlert, Filter, Lock, CheckCircle2, Radio, RefreshCw } from 'lucide-react'
+import { ShieldAlert, Filter, CheckCircle2, RefreshCw } from 'lucide-react'
 import { MatchupBadges } from '../TeamBadge'
 
 const GROUPS = [
@@ -123,6 +123,18 @@ export function CarteleraTab({ cartelera, onSelectMatch }) {
     [enrichedCartelera],
   )
 
+  const filterCounts = useMemo(() => {
+    const base = soloPrepartido
+      ? enrichedCartelera.filter((p) => p.estado === 'pre-partido')
+      : enrichedCartelera
+    return {
+      todos: base.length,
+      futbol: base.filter((p) => p.deporte === 'futbol').length,
+      nba: base.filter((p) => p.deporte === 'nba').length,
+      lvbp: base.filter((p) => p.deporte === 'lvbp').length,
+    }
+  }, [enrichedCartelera, soloPrepartido])
+
   return (
     <div className="mx-auto max-w-4xl space-y-4">
       <div className="flex flex-col items-center gap-3 text-center sm:flex-row sm:items-center sm:justify-between sm:text-left">
@@ -131,8 +143,8 @@ export function CarteleraTab({ cartelera, onSelectMatch }) {
             Cartelera
           </h2>
           {liveCount > 0 && (
-            <span className="inline-flex items-center gap-1 rounded-full border border-[#38BDF8]/35 bg-[#00C8FF]/15 px-2.5 py-0.5 text-[10.5px] font-semibold text-[#7DD3FC]">
-              <Radio className="h-3 w-3 animate-pulse" />
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#38BDF8]/35 bg-[#00C8FF]/15 px-2.5 py-0.5 text-[10.5px] font-semibold text-[#7DD3FC]">
+              <span className="gq-live-dot h-1.5 w-1.5 rounded-full bg-[#38BDF8]" />
               {liveCount} en vivo
             </span>
           )}
@@ -145,19 +157,32 @@ export function CarteleraTab({ cartelera, onSelectMatch }) {
               { id: 'futbol', label: 'Fútbol' },
               { id: 'nba', label: 'NBA' },
               { id: 'lvbp', label: 'LVBP' },
-            ].map((item) => (
-              <button
-                key={item.id}
-                onClick={() => setDeporteFiltro(item.id)}
-                className={`whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] font-semibold transition sm:px-3 sm:text-xs ${
-                  deporteFiltro === item.id
-                    ? 'bg-[#00C8FF]/22 text-[#7DD3FC] ring-1 ring-[#38BDF8]/35'
-                    : 'text-slate-400 hover:text-white'
-                }`}
-              >
-                {item.label}
-              </button>
-            ))}
+            ].map((item) => {
+              const count = filterCounts[item.id] ?? 0
+              const active = deporteFiltro === item.id
+              return (
+                <button
+                  key={item.id}
+                  onClick={() => setDeporteFiltro(item.id)}
+                  className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-1 text-[11px] font-semibold transition sm:px-3 sm:text-xs ${
+                    active
+                      ? 'bg-[#00C8FF]/22 text-[#7DD3FC] ring-1 ring-[#38BDF8]/35'
+                      : count === 0
+                        ? 'text-slate-500 hover:text-slate-300'
+                        : 'text-slate-400 hover:text-white'
+                  }`}
+                >
+                  <span>{item.label}</span>
+                  <span
+                    className={`font-mono-num text-[9.5px] ${
+                      active ? 'text-[#7DD3FC]/90' : 'text-slate-500'
+                    }`}
+                  >
+                    {count}
+                  </span>
+                </button>
+              )
+            })}
           </div>
 
           <button
@@ -185,6 +210,12 @@ export function CarteleraTab({ cartelera, onSelectMatch }) {
         </div>
       </div>
 
+      {refreshing && (
+        <div className="h-[2px] w-full overflow-hidden rounded-full bg-white/[0.06]">
+          <div className="gq-scan-bar h-full w-2/5 rounded-full bg-gradient-to-r from-transparent via-[#38BDF8] to-transparent" />
+        </div>
+      )}
+
       {filtered.length === 0 && (
         <div className="gq-card rounded-2xl border border-slate-700/60 px-4 py-10 text-center">
           <p className="text-sm font-semibold text-slate-200">
@@ -196,6 +227,7 @@ export function CarteleraTab({ cartelera, onSelectMatch }) {
         </div>
       )}
 
+      <div className="gq-stagger space-y-4">
       {GROUPS.map((group) => {
         if (deporteFiltro !== 'todos' && deporteFiltro !== group.key) return null
         const items = filtered.filter((p) => p.deporte === group.key)
@@ -256,8 +288,8 @@ export function CarteleraTab({ cartelera, onSelectMatch }) {
                             </span>
                           )}
                           {isLive && (
-                            <span className="inline-flex items-center gap-0.5 rounded-full border border-[#38BDF8]/30 bg-[#00C8FF]/15 px-1.5 py-0.2 text-[9.5px] font-semibold text-[#7DD3FC]">
-                              <Lock className="h-2.5 w-2.5" /> En vivo
+                            <span className="inline-flex items-center gap-1 rounded-full border border-[#38BDF8]/35 bg-[#00C8FF]/15 px-1.5 py-0.2 text-[9.5px] font-semibold text-[#7DD3FC]">
+                              <span className="gq-live-dot h-1.5 w-1.5 rounded-full bg-[#38BDF8]" /> En vivo
                             </span>
                           )}
                           {isFinal && (
@@ -272,10 +304,10 @@ export function CarteleraTab({ cartelera, onSelectMatch }) {
                     <div className="flex shrink-0 items-center gap-1.5">
                       {hasScore ? (
                         <span
-                          className={`font-mono-num rounded-full px-2.5 py-0.5 text-[11.5px] font-bold ${
+                          className={`font-mono-num rounded-full border px-2.5 py-0.5 text-[11.5px] font-bold ${
                             isLive
-                              ? 'bg-[#00C8FF]/20 text-[#7DD3FC]'
-                              : 'bg-white/10 text-slate-200'
+                              ? 'border-[#38BDF8]/35 bg-[#00C8FF]/18 text-[#7DD3FC] shadow-[0_0_12px_rgba(0,200,255,0.2)]'
+                              : 'border-white/12 bg-white/8 text-slate-200'
                           }`}
                         >
                           {match.scoreLocal}-{match.scoreVisitante}
@@ -294,6 +326,7 @@ export function CarteleraTab({ cartelera, onSelectMatch }) {
           </section>
         )
       })}
+      </div>
     </div>
   )
 }

@@ -49,6 +49,7 @@ export function MobileNav({ activeTab, onSelectTab }) {
 
   return (
     <>
+      {/* Sheet deslizable desde abajo para el botón "+" / Más */}
       {menuOpen && (
         <div
           className={`fixed inset-0 z-50 flex items-end bg-black/70 backdrop-blur-xs md:hidden ${menuClosing ? 'gq-backdrop-out' : 'gq-backdrop-in'}`}
@@ -107,48 +108,68 @@ export function MobileNav({ activeTab, onSelectTab }) {
         </div>
       )}
 
+      {/* Barra inferior flotante estilo Minimal Glass iOS con indicador deslizante */}
       <nav
         className="pointer-events-none fixed inset-x-0 bottom-0 z-40 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:hidden"
         aria-label="Navegación móvil"
       >
-        <div className="pointer-events-auto mx-auto grid max-w-md grid-cols-5 gap-1 rounded-full border border-white/14 bg-[#0B1426]/72 p-1.5 shadow-[0_12px_40px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-2xl">
-          {PRIMARY_TABS.map((tab) => {
-            const Icon = tab.icon
-            const active = activeTab === tab.id
-            const isPurple = tab.accent === 'purple'
+        <div className="pointer-events-auto relative mx-auto max-w-md rounded-full border border-white/14 bg-[#0B1426]/76 p-1.5 shadow-[0_12px_40px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-2xl">
+          {(() => {
+            const primaryIdx = PRIMARY_TABS.findIndex((t) => t.id === activeTab)
+            const activeIndex = menuOpen || isMoreActive ? 4 : primaryIdx >= 0 ? primaryIdx : 0
+            const isPurpleActive = !menuOpen && !isMoreActive && PRIMARY_TABS[activeIndex]?.accent === 'purple'
             return (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => handleSelect(tab.id)}
-                className={`flex flex-col items-center justify-center gap-0.5 rounded-full py-1.5 text-[10px] font-semibold transition ${
-                  active
-                    ? isPurple
-                      ? 'bg-[#7C3AED]/30 text-purple-100 ring-1 ring-purple-400/35'
-                      : 'bg-[#00C8FF]/20 text-[#7DD3FC] ring-1 ring-[#38BDF8]/35'
-                    : 'text-slate-400 active:scale-95'
-                }`}
-              >
-                <Icon className="h-[18px] w-[18px]" />
-                <span className="leading-none">{tab.label}</span>
-              </button>
-            )
-          })}
+              <div className="relative grid grid-cols-5">
+                <span
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute inset-y-0 left-0 w-1/5 rounded-full transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] ${
+                    isPurpleActive
+                      ? 'bg-[#7C3AED]/32 ring-1 ring-purple-400/40 shadow-[0_0_16px_rgba(124,58,237,0.3)]'
+                      : 'bg-[#00C8FF]/20 ring-1 ring-[#38BDF8]/35 shadow-[0_0_16px_rgba(0,200,255,0.22)]'
+                  }`}
+                  style={{ transform: `translateX(${activeIndex * 100}%)` }}
+                />
 
-          <button
-            type="button"
-            onClick={() => (menuOpen ? closeMenu() : setMenuOpen(true))}
-            className={`flex flex-col items-center justify-center gap-0.5 rounded-full py-1.5 text-[10px] font-semibold transition ${
-              menuOpen || isMoreActive
-                ? 'bg-[#00C8FF]/20 text-[#7DD3FC] ring-1 ring-[#38BDF8]/35'
-                : 'text-slate-400 active:scale-95'
-            }`}
-            aria-expanded={menuOpen}
-            aria-label="Abrir más opciones"
-          >
-            <Plus className={`h-[18px] w-[18px] transition-transform ${menuOpen ? 'rotate-45' : ''}`} />
-            <span className="leading-none">Más</span>
-          </button>
+                {PRIMARY_TABS.map((tab) => {
+                  const Icon = tab.icon
+                  const active = !menuOpen && !isMoreActive && activeTab === tab.id
+                  const isPurple = tab.accent === 'purple'
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => handleSelect(tab.id)}
+                      className={`relative z-10 flex flex-col items-center justify-center gap-0.5 rounded-full py-1.5 text-[10px] font-semibold transition-colors duration-200 ${
+                        active
+                          ? isPurple
+                            ? 'text-purple-100'
+                            : 'text-[#7DD3FC]'
+                          : 'text-slate-400 active:scale-95'
+                      }`}
+                    >
+                      <Icon className="h-[18px] w-[18px]" />
+                      <span className="leading-none">{tab.label}</span>
+                    </button>
+                  )
+                })}
+
+                <button
+                  type="button"
+                  onClick={() => (menuOpen ? closeMenu() : setMenuOpen(true))}
+                  className={`relative z-10 flex flex-col items-center justify-center gap-0.5 rounded-full py-1.5 text-[10px] font-semibold transition-colors duration-200 ${
+                    menuOpen || isMoreActive
+                      ? 'text-[#7DD3FC]'
+                      : 'text-slate-400 active:scale-95'
+                  }`}
+                  aria-expanded={menuOpen}
+                  aria-label="Abrir más opciones"
+                >
+                  <Plus className={`h-[18px] w-[18px] transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] ${menuOpen ? 'rotate-45' : ''}`} />
+                  <span className="leading-none">Más</span>
+                </button>
+              </div>
+            )
+          })()}
         </div>
       </nav>
     </>

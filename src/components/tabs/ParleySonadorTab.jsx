@@ -124,6 +124,7 @@ export function ParleySonadorTab({ sonador, sonadorCombinado, bankroll, trampaId
 
   return (
     <div className="mx-auto max-w-4xl space-y-3.5">
+      {/* Encabezado unificado y selector Estándar vs SGP */}
       <div className="flex flex-col items-center gap-3 text-center sm:flex-row sm:items-center sm:justify-between sm:text-left">
         <div>
           <h2 className="text-xl font-bold tracking-tight text-white sm:text-2xl">
@@ -155,36 +156,45 @@ export function ParleySonadorTab({ sonador, sonadorCombinado, bankroll, trampaId
         </div>
       </div>
 
+      {/* Selector compacto con indicador deslizante */}
       <div className="flex justify-center">
-        <div className="inline-grid w-full max-w-sm grid-cols-2 gap-1 rounded-full border border-white/12 bg-white/[0.05] p-1 backdrop-blur-xl">
-          <button
-            type="button"
-            onClick={() => switchMode('estandar')}
-            className={`inline-flex items-center justify-center gap-1.5 rounded-full py-1.5 text-[11.5px] font-semibold transition ${
-              !isCombo
-                ? 'bg-purple-500/28 text-purple-100 ring-1 ring-purple-400/40'
-                : 'text-slate-400 hover:text-white'
-            }`}
-          >
-            <Sparkles className="h-3.5 w-3.5" />
-            Estándar ({units.toFixed(2)} U)
-          </button>
-          <button
-            type="button"
-            onClick={() => switchMode('sgp')}
-            className={`inline-flex items-center justify-center gap-1.5 rounded-full py-1.5 text-[11.5px] font-semibold transition ${
-              isCombo
-                ? 'bg-rose-500/30 text-rose-100 ring-1 ring-rose-400/40'
-                : 'text-slate-400 hover:text-white'
-            }`}
-          >
-            <Flame className="h-3.5 w-3.5" />
-            SGP ({comboUnits.toFixed(2)} U)
-          </button>
+        <div className="w-full max-w-sm rounded-full border border-white/12 bg-white/[0.05] p-1 backdrop-blur-xl">
+          <div className="relative grid grid-cols-2">
+            <span
+              aria-hidden="true"
+              className={`pointer-events-none absolute inset-y-0 left-0 w-1/2 rounded-full transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] ${
+                isCombo
+                  ? 'bg-rose-500/30 ring-1 ring-rose-400/40 shadow-[0_0_16px_rgba(244,63,94,0.28)]'
+                  : 'bg-purple-500/28 ring-1 ring-purple-400/40 shadow-[0_0_16px_rgba(168,85,247,0.28)]'
+              }`}
+              style={{ transform: `translateX(${isCombo ? 100 : 0}%)` }}
+            />
+            <button
+              type="button"
+              onClick={() => switchMode('estandar')}
+              className={`relative z-10 inline-flex items-center justify-center gap-1.5 rounded-full py-1.5 text-[11.5px] font-semibold transition-colors duration-200 ${
+                !isCombo ? 'text-purple-100' : 'text-slate-400 hover:text-white'
+              }`}
+            >
+              <Sparkles className="h-3.5 w-3.5" />
+              Estándar ({units.toFixed(2)} U)
+            </button>
+            <button
+              type="button"
+              onClick={() => switchMode('sgp')}
+              className={`relative z-10 inline-flex items-center justify-center gap-1.5 rounded-full py-1.5 text-[11.5px] font-semibold transition-colors duration-200 ${
+                isCombo ? 'text-rose-100' : 'text-slate-400 hover:text-white'
+              }`}
+            >
+              <Flame className="h-3.5 w-3.5" />
+              SGP ({comboUnits.toFixed(2)} U)
+            </button>
+          </div>
         </div>
       </div>
 
-      <div className={modeExiting ? 'gq-fade-out space-y-3.5' : 'gq-fade-up space-y-3.5'}>
+      {/* Contenido con transición de entrada/salida */}
+      <div className={modeExiting ? 'gq-fade-out space-y-3.5' : 'gq-stagger space-y-3.5'}>
         {!isCombo ? (
           <>
             <div className="flex flex-wrap items-center justify-center gap-4 rounded-full border border-white/8 bg-white/[0.03] px-4 py-2 text-[10.5px] font-medium text-slate-300 backdrop-blur-xl">

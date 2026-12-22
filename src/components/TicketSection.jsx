@@ -8,21 +8,25 @@ const BLOCK_STYLES = {
     dot: 'bg-[#38BDF8] shadow-[0_0_10px_#38BDF8]',
     accentText: 'text-[#7DD3FC]',
     probBg: 'bg-[#38BDF8]/12 border-[#38BDF8]/25 text-[#7DD3FC]',
+    bar: 'from-[#0284C7] via-[#00C8FF] to-[#7DD3FC]',
   },
   comb1: {
     dot: 'bg-emerald-400 shadow-[0_0_10px_#34D399]',
     accentText: 'text-emerald-300',
     probBg: 'bg-emerald-400/12 border-emerald-400/25 text-emerald-300',
+    bar: 'from-emerald-600 via-emerald-400 to-teal-300',
   },
   comb2: {
     dot: 'bg-amber-400 shadow-[0_0_10px_#FBBF24]',
     accentText: 'text-amber-300',
     probBg: 'bg-amber-400/12 border-amber-400/25 text-amber-300',
+    bar: 'from-amber-600 via-amber-400 to-yellow-200',
   },
   trampa: {
     dot: 'bg-rose-400 shadow-[0_0_10px_#FB7185]',
     accentText: 'text-rose-300',
     probBg: 'bg-rose-400/12 border-rose-400/25 text-rose-300',
+    bar: 'from-rose-600 to-rose-400',
   },
 }
 
@@ -56,32 +60,41 @@ function TicketCard({ ticket, variant, bankroll, useSingleSportUnits, shortTitle
               key={`${sel.partidoId}-${idx}`}
               type="button"
               onClick={() => onSelectMatch?.(sel.partidoId)}
-              className="flex w-full cursor-pointer items-center justify-between gap-3 rounded-2xl px-2.5 py-3 text-left transition hover:bg-white/6 active:scale-[0.99] sm:px-3 sm:py-3.5"
+              className="flex w-full cursor-pointer flex-col gap-2 rounded-2xl px-2.5 py-3 text-left transition hover:bg-white/6 active:scale-[0.99] sm:px-3 sm:py-3.5"
             >
-              <div className="flex min-w-0 items-center gap-3">
-                <MatchupBadges local={sel.local} visitante={sel.visitante} size="md" />
-                <div className="min-w-0">
-                  <p className="text-[14px] font-semibold leading-snug text-white sm:text-[15px]">
-                    {sel.mercado}
-                  </p>
-                  <p className="truncate text-[11.5px] text-slate-400">
-                    {sel.local.nombre} vs {sel.visitante.nombre}
-                  </p>
-                  {sel.nota && (
-                    <p className="mt-1 hidden text-[11.5px] leading-relaxed text-slate-400/90 sm:block">
-                      {sel.nota}
+              <div className="flex w-full items-center justify-between gap-3">
+                <div className="flex min-w-0 items-center gap-3">
+                  <MatchupBadges local={sel.local} visitante={sel.visitante} size="md" />
+                  <div className="min-w-0">
+                    <p className="text-[14px] font-semibold leading-snug text-white sm:text-[15px]">
+                      {sel.mercado}
                     </p>
-                  )}
+                    <p className="truncate text-[11.5px] text-slate-400">
+                      {sel.local.nombre} vs {sel.visitante.nombre}
+                    </p>
+                    {sel.nota && (
+                      <p className="mt-0.5 line-clamp-1 text-[11px] leading-relaxed text-slate-400/85 sm:line-clamp-none sm:text-[11.5px]">
+                        {sel.nota}
+                      </p>
+                    )}
+                  </div>
+                </div>
+
+                <div className="flex shrink-0 items-center gap-1.5">
+                  <span
+                    className={`font-mono-num rounded-full border px-2.5 py-1 text-[12px] font-bold ${style.probBg}`}
+                  >
+                    {sel.probabilidad}%
+                  </span>
+                  <ChevronRight className="h-4 w-4 text-slate-500" />
                 </div>
               </div>
 
-              <div className="flex shrink-0 items-center gap-1.5">
-                <span
-                  className={`font-mono-num rounded-full border px-2.5 py-1 text-[12px] font-bold ${style.probBg}`}
-                >
-                  {sel.probabilidad}%
-                </span>
-                <ChevronRight className="h-4 w-4 text-slate-500" />
+              <div className="h-[3px] w-full overflow-hidden rounded-full bg-white/[0.06]">
+                <div
+                  className={`gq-bar-grow h-full rounded-full bg-gradient-to-r ${style.bar}`}
+                  style={{ width: `${Math.max(0, Math.min(100, Number(sel.probabilidad) || 0))}%` }}
+                />
               </div>
             </button>
           ))
@@ -111,8 +124,14 @@ export function SportTicketsView({ title, shortSport, subtitle, icon, data, bank
       ? data.combinada2.unidadesUnSoloDeporte
       : data.combinada2.unidades)
 
+  const totalPicks =
+    data.dobleSegura.selecciones.length +
+    data.combinada1.selecciones.length +
+    data.combinada2.selecciones.length
+  const totalTrampas = data.trampa.length
+
   return (
-    <div className="mx-auto max-w-4xl space-y-4">
+    <div className="mx-auto max-w-4xl space-y-3.5">
       <div className="flex items-center justify-between gap-3 px-0.5">
         <div className="min-w-0">
           <h2 className="flex items-center gap-2 text-xl font-bold tracking-tight text-white sm:text-2xl">
@@ -130,7 +149,24 @@ export function SportTicketsView({ title, shortSport, subtitle, icon, data, bank
         </div>
       </div>
 
-      <div className="space-y-4">
+      {/* Tira compacta de resumen de la jornada */}
+      <div className="flex flex-wrap items-center justify-center gap-2 rounded-full border border-white/8 bg-white/[0.03] px-3.5 py-1.5 text-[11px] font-medium text-slate-300 backdrop-blur-xl sm:justify-start">
+        <span className="inline-flex items-center gap-1.5">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#38BDF8]" />
+          <strong className="font-mono-num text-white">{totalPicks}</strong> {totalPicks === 1 ? 'jugada' : 'jugadas'}
+        </span>
+        <span className="text-white/15">•</span>
+        <span className="inline-flex items-center gap-1.5">
+          <span className="h-1.5 w-1.5 rounded-full bg-rose-400" />
+          <strong className="font-mono-num text-rose-200">{totalTrampas}</strong> {totalTrampas === 1 ? 'trampa' : 'trampas'}
+        </span>
+        <span className="text-white/15">•</span>
+        <span className="inline-flex items-center gap-1.5 text-slate-400">
+          Modo <strong className="text-slate-200">{useSingleSportUnits ? '1 Deporte' : 'Dividida'}</strong>
+        </span>
+      </div>
+
+      <div className="gq-stagger space-y-4">
         <TicketCard
           ticket={data.dobleSegura}
           shortTitle={`Doble Segura · ${shortSport || title}`}
