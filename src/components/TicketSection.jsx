@@ -141,7 +141,7 @@ export function SportTicketsView({ title, shortSport, subtitle, icon, data, bank
         />
         <TicketCard
           ticket={data.combinada1}
-          shortTitle="Combinada 1 · La Más Segura"
+          shortTitle="Combinada 1 · Segura"
           variant="comb1"
           bankroll={bankroll}
           useSingleSportUnits={useSingleSportUnits}

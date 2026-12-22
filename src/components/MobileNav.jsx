@@ -54,13 +54,13 @@ export function MobileNav({ activeTab, onSelectTab }) {
           >
             <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-slate-600/80" />
             <div className="mb-3 flex items-center justify-between px-1">
-              <span className="text-xs font-extrabold uppercase tracking-wider text-slate-300">
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-300">
                 Más secciones
               </span>
               <button
                 type="button"
                 onClick={() => setMenuOpen(false)}
-                className="rounded-lg bg-slate-800/80 p-1.5 text-slate-300"
+                className="rounded-full border border-white/12 bg-white/8 p-1.5 text-slate-200"
                 aria-label="Cerrar menú"
               >
                 <X className="h-4 w-4" />
@@ -76,10 +76,10 @@ export function MobileNav({ activeTab, onSelectTab }) {
                     key={tab.id}
                     type="button"
                     onClick={() => handleSelect(tab.id)}
-                    className={`flex w-full items-center gap-3 rounded-2xl border px-3.5 py-3 text-left transition ${
+                    className={`flex w-full items-center gap-3 rounded-2xl border px-3.5 py-3 text-left backdrop-blur-xl transition ${
                       active
-                        ? 'border-[#00C8FF]/60 bg-[#00C8FF]/12 text-white'
-                        : 'border-slate-800 bg-[#0E1F30]/90 text-slate-200 active:scale-[0.99]'
+                        ? 'border-[#38BDF8]/35 bg-[#00C8FF]/12 text-white'
+                        : 'border-white/8 bg-white/[0.045] text-slate-200 active:scale-[0.99]'
                     }`}
                   >
                     <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border ${tab.color}`}>
