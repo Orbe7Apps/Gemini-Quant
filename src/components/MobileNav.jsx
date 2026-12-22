@@ -11,6 +11,7 @@ import {
   BookOpen,
   CalendarClock,
   Settings,
+  Radio,
 } from 'lucide-react'
 import { SoccerBallIcon } from './Icons'
 
@@ -22,6 +23,7 @@ const PRIMARY_TABS = [
 ]
 
 const MORE_TABS = [
+  { id: 'live', label: 'Apuestas Live', desc: 'Señales tácticas en vivo cada 30s + IA bajo demanda', icon: Radio, color: 'text-rose-300 bg-rose-500/15 border-rose-500/35' },
   { id: 'resultados', label: 'Resultados', desc: 'Parleys de días anteriores y marcadores', icon: CheckCheck, color: 'text-emerald-400 bg-emerald-500/15 border-emerald-500/35' },
   { id: 'banca', label: 'Banca / +EV', desc: 'Asignación en U y calculadora de cuotas', icon: Calculator, color: 'text-[#38BDF8] bg-[#00C8FF]/15 border-[#00C8FF]/35' },
   { id: 'calibracion', label: 'Calibración', desc: 'Gráficos, donut y % de acierto', icon: BarChart3, color: 'text-purple-300 bg-purple-500/15 border-purple-500/35' },

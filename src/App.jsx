@@ -9,6 +9,7 @@ import {
   CalendarClock,
   CheckCheck,
   Info,
+  Radio,
 } from 'lucide-react'
 import { SoccerBallIcon } from './components/Icons'
 import { Header } from './components/Header'
@@ -23,6 +24,7 @@ import { CalibracionTab } from './components/tabs/CalibracionTab'
 import { ResultadosTab } from './components/tabs/ResultadosTab'
 import { SiglasTab } from './components/tabs/SiglasTab'
 import { AgendaTab } from './components/tabs/AgendaTab'
+import { LiveTab } from './components/tabs/LiveTab'
 
 const BANKROLL_KEY = 'gemini_quant_bankroll_v1'
 const MODO_KEY = 'gemini_quant_modo_v1'
@@ -38,6 +40,7 @@ const DEFAULT_PREFS = {
 
 const TABS = [
   { id: 'cartelera', label: 'Cartelera (VET)', icon: Calendar },
+  { id: 'live', label: 'Apuestas Live', icon: Radio },
   { id: 'futbol', label: 'Fútbol Europeo', icon: SoccerBallIcon },
   { id: 'nba', label: 'NBA (Basket)', icon: Dribbble },
   { id: 'sonador', label: 'Parley Soñador', icon: Sparkles },
@@ -231,6 +234,12 @@ export default function App() {
             <div key={activeTab} className={tabExiting ? 'gq-fade-out' : 'gq-fade-up'}>
               {activeTab === 'cartelera' && (
                 <CarteleraTab
+                  cartelera={data.cartelera}
+                  onSelectMatch={setSelectedMatchId}
+                />
+              )}
+              {activeTab === 'live' && (
+                <LiveTab
                   cartelera={data.cartelera}
                   onSelectMatch={setSelectedMatchId}
                 />
