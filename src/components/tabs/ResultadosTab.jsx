@@ -52,7 +52,22 @@ function evaluateSelection(sel, scoreInfo) {
   const m = String(sel.mercado || '').toLowerCase()
   const localName = String(sel.local?.nombre || '').toLowerCase()
   const visitName = String(sel.visitante?.nombre || '').toLowerCase()
+  const localShort = String(sel.local?.corto || '').toLowerCase()
+  const visitShort = String(sel.visitante?.corto || '').toLowerCase()
   const total = h + a
+
+  const isFirstHalf = m.includes('1h') || m.includes('1ra mitad') || m.includes('primera mitad')
+  const h1 = scoreInfo.firstHalfLocal
+  const a1 = scoreInfo.firstHalfVisitante
+  const has1H = Number.isFinite(h1) && Number.isFinite(a1)
+
+  const matchesToken = (full, short) => {
+    if (full && m.includes(full)) return true
+    if (short && new RegExp(`\\b${short.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(m)) return true
+    return false
+  }
+  const hasLocal = matchesToken(localName, localShort)
+  const hasVisit = matchesToken(visitName, visitShort)
 
   // BTTS / Ambos anotan
   if (m.includes('btts') || m.includes('ambos anotan')) {
@@ -64,11 +79,9 @@ function evaluateSelection(sel, scoreInfo) {
   // Más de / Over X.5
   const overMatch = m.match(/(?:más de|mas de|over|\+)\s*(\d+(?:\.\d+)?)/)
   const underMatch = m.match(/(?:menos de|under)\s*(\d+(?:\.\d+)?)/)
-  const hasLocal = localName && m.includes(localName)
-  const hasVisit = visitName && m.includes(visitName)
 
   // Combinada "Gana + Más de 1.5 goles"
-  if ((m.includes('gana') || m.includes('a ganar')) && overMatch) {
+  if ((m.includes('gana') || m.includes('a ganar')) && (m.includes('más de') || m.includes('mas de') || m.includes('over')) && overMatch) {
     const line = Number(overMatch[1])
     const sideWin = hasVisit && !hasLocal ? a > h : h > a
     return sideWin && total > line
@@ -79,7 +92,7 @@ function evaluateSelection(sel, scoreInfo) {
   // Doble oportunidad 1X / X2
   if (m.includes('1x')) {
     const ok = h >= a
-    if (overMatch) {
+    if ((m.includes('más de') || m.includes('mas de') || m.includes('over')) && overMatch) {
       return ok && total > Number(overMatch[1])
         ? { status: 'win', label: 'Se dio' }
         : { status: 'loss', label: 'No se dio' }
@@ -88,7 +101,7 @@ function evaluateSelection(sel, scoreInfo) {
   }
   if (m.includes('x2')) {
     const ok = a >= h
-    if (overMatch) {
+    if ((m.includes('más de') || m.includes('mas de') || m.includes('over')) && overMatch) {
       return ok && total > Number(overMatch[1])
         ? { status: 'win', label: 'Se dio' }
         : { status: 'loss', label: 'No se dio' }
@@ -104,7 +117,7 @@ function evaluateSelection(sel, scoreInfo) {
   }
 
   // Totales puros Over / Under
-  if (overMatch && !m.includes('córner') && !m.includes('corner') && !m.includes('tarjeta')) {
+  if (overMatch && !m.includes('córner') && !m.includes('corner') && !m.includes('tarjeta') && !hasLocal && !hasVisit) {
     const line = Number(overMatch[1])
     if (line >= 150 && scoreInfo.deporte === 'nba') {
       return total > line ? { status: 'win', label: 'Se dio' } : { status: 'loss', label: 'No se dio' }
@@ -123,9 +136,41 @@ function evaluateSelection(sel, scoreInfo) {
     }
   }
 
-  // ML / Gana directo (en 1H no hay marcador de medio tiempo en el scoreboard básico)
-  if (m.includes('1h') || m.includes('1ra mitad')) {
-    return { status: 'manual', label: `Final ${h}-${a} (revisar 1H)` }
+  // Spread / Hándicap (ej. "San Antonio Spurs -1.5 (1H)", "Miami Heat -7.5", "Wizards +4.5")
+  const spreadMatch = m.match(/([+-]\d+(?:\.\d+)?)/)
+  if (spreadMatch && (hasLocal || hasVisit) && !m.includes('más de') && !m.includes('mas de') && !m.includes('menos de')) {
+    const line = Number(spreadMatch[1])
+    if (Number.isFinite(line) && Math.abs(line) < 60) {
+      if (isFirstHalf) {
+        if (!has1H) return { status: 'manual', label: `Final ${h}-${a} (sin 1H)` }
+        const pickIsAway = hasVisit && !hasLocal
+        const margin = (pickIsAway ? a1 - h1 : h1 - a1) + line
+        if (margin > 0) return { status: 'win', label: 'Se dio' }
+        if (margin < 0) return { status: 'loss', label: 'No se dio' }
+        return { status: 'push', label: 'Reembolso' }
+      }
+      const pickIsAway = hasVisit && !hasLocal
+      const margin = (pickIsAway ? a - h : h - a) + line
+      if (margin > 0) return { status: 'win', label: 'Se dio' }
+      if (margin < 0) return { status: 'loss', label: 'No se dio' }
+      return { status: 'push', label: 'Reembolso' }
+    }
+  }
+
+  // ML / Gana directo (1H o partido completo)
+  if (isFirstHalf && (m.includes('ml') || m.includes('gana') || m.includes('a ganar'))) {
+    if (!has1H) return { status: 'manual', label: `Final ${h}-${a} (sin 1H)` }
+    const pickIsAway = hasVisit && !hasLocal
+    const diff = pickIsAway ? a1 - h1 : h1 - a1
+    if (diff > 0) return { status: 'win', label: 'Se dio' }
+    if (diff < 0) return { status: 'loss', label: 'No se dio' }
+    return { status: 'push', label: 'Reembolso' }
+  }
+
+  if (isFirstHalf) {
+    return has1H
+      ? { status: 'manual', label: `1H ${h1}-${a1} · Final ${h}-${a}` }
+      : { status: 'manual', label: `Final ${h}-${a} (revisar 1H)` }
   }
 
   if (m.includes('ml') || m.includes('gana') || m.includes('a ganar')) {
@@ -240,7 +285,11 @@ function TicketResultCard({ title, barClass, borderClass, titleTextClass = 'text
                     {sel.liga}{' '}
                     {hasScore ? (
                       <span className="font-mono-num font-bold text-slate-200">
-                        · Marcador: {score.scoreLocal} - {score.scoreVisitante}
+                        {String(sel.mercado || '').toLowerCase().includes('1h') &&
+                        Number.isFinite(score.firstHalfLocal) &&
+                        Number.isFinite(score.firstHalfVisitante)
+                          ? `· 1H: ${score.firstHalfLocal} - ${score.firstHalfVisitante} · Final: ${score.scoreLocal} - ${score.scoreVisitante}`
+                          : `· Marcador: ${score.scoreLocal} - ${score.scoreVisitante}`}
                       </span>
                     ) : (
                       <span>· Pendiente de marcador oficial</span>
@@ -304,11 +353,21 @@ export function ResultadosTab({ bankroll }) {
             if (!c?.competitors) continue
             const h = c.competitors.find((x) => x.homeAway === 'home') || c.competitors[0]
             const a = c.competitors.find((x) => x.homeAway === 'away') || c.competitors[1]
+            const h1 =
+              f.deporte === 'nba' && Array.isArray(h.linescores) && h.linescores.length >= 2
+                ? h.linescores.slice(0, 2).reduce((sum, q) => sum + Number(q?.value || 0), 0)
+                : null
+            const a1 =
+              f.deporte === 'nba' && Array.isArray(a.linescores) && a.linescores.length >= 2
+                ? a.linescores.slice(0, 2).reduce((sum, q) => sum + Number(q?.value || 0), 0)
+                : null
             map.set(`${f.deporte}-${ev.id}`, {
               deporte: f.deporte,
               state: ev.status?.type?.state || 'pre',
               scoreLocal: h.score ?? null,
               scoreVisitante: a.score ?? null,
+              firstHalfLocal: h1,
+              firstHalfVisitante: a1,
             })
           }
         } catch {
