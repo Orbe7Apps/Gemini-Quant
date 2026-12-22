@@ -125,13 +125,13 @@ export function CarteleraTab({ cartelera, onSelectMatch }) {
 
   return (
     <div className="mx-auto max-w-4xl space-y-4">
-      <div className="flex flex-col items-center gap-2.5 text-center sm:flex-row sm:items-center sm:justify-between sm:text-left">
+      <div className="flex flex-col items-center gap-3 text-center sm:flex-row sm:items-center sm:justify-between sm:text-left">
         <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-start">
-          <h2 className="text-lg font-extrabold uppercase tracking-wide text-white sm:text-xl">
-            Cartelera Oficial del Día (VET)
+          <h2 className="text-xl font-bold tracking-tight text-white sm:text-2xl">
+            Cartelera
           </h2>
           {liveCount > 0 && (
-            <span className="inline-flex items-center gap-1 rounded-full border border-[#00C8FF]/45 bg-[#00C8FF]/15 px-2.5 py-0.5 text-[10px] font-extrabold uppercase text-[#38BDF8]">
+            <span className="inline-flex items-center gap-1 rounded-full border border-[#38BDF8]/35 bg-[#00C8FF]/15 px-2.5 py-0.5 text-[10.5px] font-semibold text-[#7DD3FC]">
               <Radio className="h-3 w-3 animate-pulse" />
               {liveCount} en vivo
             </span>
@@ -139,7 +139,7 @@ export function CarteleraTab({ cartelera, onSelectMatch }) {
         </div>
 
         <div className="flex w-full flex-nowrap items-center justify-center gap-1.5 sm:w-auto sm:justify-end sm:gap-2">
-          <div className="inline-flex shrink-0 rounded-xl border border-slate-700/80 bg-[#0E1F30] p-0.5 sm:p-1">
+          <div className="inline-flex shrink-0 rounded-full border border-white/12 bg-white/5 p-1 backdrop-blur-xl">
             {[
               { id: 'todos', label: 'Todos' },
               { id: 'futbol', label: 'Fútbol' },
@@ -149,10 +149,10 @@ export function CarteleraTab({ cartelera, onSelectMatch }) {
               <button
                 key={item.id}
                 onClick={() => setDeporteFiltro(item.id)}
-                className={`whitespace-nowrap rounded-lg px-2 py-1 text-[10.5px] font-semibold transition sm:px-2.5 sm:text-xs ${
+                className={`whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] font-semibold transition sm:px-3 sm:text-xs ${
                   deporteFiltro === item.id
-                    ? 'bg-[#00C8FF] text-[#07131F]'
-                    : 'text-slate-300 hover:text-white'
+                    ? 'bg-[#00C8FF]/22 text-[#7DD3FC] ring-1 ring-[#38BDF8]/35'
+                    : 'text-slate-400 hover:text-white'
                 }`}
               >
                 {item.label}
@@ -162,25 +162,25 @@ export function CarteleraTab({ cartelera, onSelectMatch }) {
 
           <button
             onClick={() => setSoloPrepartido((v) => !v)}
-            className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-xl border px-2 py-1 text-[10.5px] font-semibold transition sm:gap-1.5 sm:px-3 sm:py-1.5 sm:text-xs ${
+            className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border px-2.5 py-1.5 text-[11px] font-semibold backdrop-blur-xl transition sm:gap-1.5 sm:px-3 sm:text-xs ${
               soloPrepartido
-                ? 'border-[#00C8FF]/70 bg-[#00C8FF]/15 text-[#00C8FF]'
-                : 'border-slate-700/80 bg-[#0E1F30] text-slate-300 hover:border-slate-600'
+                ? 'border-[#38BDF8]/40 bg-[#00C8FF]/18 text-[#7DD3FC]'
+                : 'border-white/12 bg-white/5 text-slate-300 hover:border-white/20'
             }`}
           >
-            <Filter className="h-3 w-3 sm:h-3.5 sm:w-3.5 shrink-0" />
-            <span className="sm:hidden">Solo pre</span>
-            <span className="hidden sm:inline">Solo pre-partido</span>
+            <Filter className="h-3 w-3 shrink-0" />
+            <span className="sm:hidden">Pre</span>
+            <span className="hidden sm:inline">Solo pre</span>
           </button>
 
           <button
             onClick={refreshLiveStatus}
             disabled={refreshing}
-            className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-xl border border-slate-700/80 bg-[#0E1F30] text-slate-300 transition hover:border-[#00C8FF]/50 hover:text-[#00C8FF] disabled:opacity-50 sm:h-8 sm:w-8"
+            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/12 bg-white/5 text-slate-300 backdrop-blur-xl transition hover:border-[#38BDF8]/40 hover:text-[#7DD3FC] disabled:opacity-50"
             title="Actualizar estado en vivo"
             aria-label="Actualizar estado en vivo"
           >
-            <RefreshCw className={`h-3.5 w-3.5 ${refreshing ? 'animate-spin text-[#00C8FF]' : ''}`} />
+            <RefreshCw className={`h-3.5 w-3.5 ${refreshing ? 'animate-spin text-[#38BDF8]' : ''}`} />
           </button>
         </div>
       </div>
@@ -202,20 +202,20 @@ export function CarteleraTab({ cartelera, onSelectMatch }) {
         if (items.length === 0) return null
 
         return (
-          <section key={group.key} className="gq-card overflow-hidden rounded-2xl border border-[#0284C7]/55">
-            <div className="flex items-center justify-between gap-2 bg-gradient-to-r from-[#0284C7] via-[#0EA5E9] to-[#0369A1] px-4 py-2.5">
+          <section key={group.key} className="gq-card overflow-hidden rounded-[22px]">
+            <div className="flex items-center justify-between gap-2 px-4 pt-4 pb-2.5 sm:px-5">
               <div className="flex items-center gap-2">
-                <span className="text-base">{group.icon}</span>
-                <h3 className="text-sm font-extrabold uppercase tracking-wide text-white sm:text-base">
+                <span className="text-sm">{group.icon}</span>
+                <h3 className="text-[13px] font-bold tracking-tight text-white sm:text-base">
                   {group.label}
                 </h3>
               </div>
-              <span className="gq-dark-pill font-mono-num rounded-full px-3 py-0.5 text-[11px] font-extrabold text-white">
-                {items.length} {items.length === 1 ? 'PARTIDO' : 'PARTIDOS'}
+              <span className="gq-dark-pill font-mono-num rounded-full px-2.5 py-0.5 text-[10.5px] font-semibold text-slate-300">
+                {items.length}
               </span>
             </div>
 
-            <div className="divide-y divide-slate-700/45 bg-[#0E1F30]/95">
+            <div className="divide-y divide-white/6 px-2 pb-2 sm:px-3">
               {items.map((match) => {
                 const isTrampa = match.filtro === 'trampa'
                 const isLive = match.estado === 'en-curso'
@@ -232,65 +232,60 @@ export function CarteleraTab({ cartelera, onSelectMatch }) {
                     key={match.id}
                     type="button"
                     onClick={() => onSelectMatch?.(match.id)}
-                    className={`flex w-full cursor-pointer flex-col gap-2 px-4 py-2.5 text-left transition sm:flex-row sm:items-center sm:justify-between ${
+                    className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-2xl px-2.5 py-3 text-left transition active:scale-[0.99] sm:px-3 ${
                       isTrampa
-                        ? 'bg-[#F43F5E]/8 hover:bg-[#F43F5E]/14'
+                        ? 'hover:bg-rose-500/10'
                         : isLive
-                          ? 'bg-[#00C8FF]/6 hover:bg-[#00C8FF]/12'
+                          ? 'bg-[#00C8FF]/[0.06] hover:bg-[#00C8FF]/12'
                           : isFinal
-                            ? 'opacity-70 hover:opacity-90'
-                            : 'hover:bg-[#00C8FF]/8'
+                            ? 'opacity-65 hover:opacity-90'
+                            : 'hover:bg-white/6'
                     }`}
                   >
-                    <div className="flex items-center gap-3 min-w-0">
-                      <span
-                        className={`h-1.5 w-1.5 rounded-full shrink-0 ${
-                          isLive ? 'bg-[#00C8FF] animate-pulse' : 'bg-white'
-                        }`}
-                      />
+                    <div className="flex min-w-0 items-center gap-3">
                       <MatchupBadges local={match.local} visitante={match.visitante} size="sm" />
-                      <div className="min-w-0 flex flex-wrap items-center gap-2">
-                        <span className="text-sm font-semibold text-white">
+                      <div className="min-w-0">
+                        <p className="truncate text-[13.5px] font-semibold text-white sm:text-[14px]">
                           {match.local.nombre} vs {match.visitante.nombre}
-                        </span>
-                        <span className="rounded bg-slate-800/90 px-1.5 py-0.5 text-[10px] font-medium text-slate-300">
-                          {match.liga}
-                        </span>
-                        {isTrampa && (
-                          <span className="inline-flex items-center gap-1 rounded bg-[#F43F5E]/20 px-1.5 py-0.5 text-[10px] font-bold text-rose-300">
-                            <ShieldAlert className="h-3 w-3" /> Trampa
-                          </span>
-                        )}
-                        {isLive && (
-                          <span className="inline-flex items-center gap-1 rounded border border-[#00C8FF]/45 bg-[#00C8FF]/15 px-1.5 py-0.5 text-[10px] font-bold text-[#38BDF8]">
-                            <Lock className="h-3 w-3" /> En curso
-                          </span>
-                        )}
-                        {isFinal && (
-                          <span className="inline-flex items-center gap-1 rounded border border-emerald-500/35 bg-emerald-500/12 px-1.5 py-0.5 text-[10px] font-bold text-emerald-300">
-                            <CheckCircle2 className="h-3 w-3" /> Finalizado
-                          </span>
-                        )}
+                        </p>
+                        <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[10.5px] text-slate-400">
+                          <span className="truncate">{match.liga}</span>
+                          {isTrampa && (
+                            <span className="inline-flex items-center gap-0.5 rounded-full border border-rose-400/25 bg-rose-500/12 px-1.5 py-0.2 text-[9.5px] font-semibold text-rose-300">
+                              <ShieldAlert className="h-2.5 w-2.5" /> Trampa
+                            </span>
+                          )}
+                          {isLive && (
+                            <span className="inline-flex items-center gap-0.5 rounded-full border border-[#38BDF8]/30 bg-[#00C8FF]/15 px-1.5 py-0.2 text-[9.5px] font-semibold text-[#7DD3FC]">
+                              <Lock className="h-2.5 w-2.5" /> En vivo
+                            </span>
+                          )}
+                          {isFinal && (
+                            <span className="inline-flex items-center gap-0.5 rounded-full border border-emerald-400/25 bg-emerald-500/12 px-1.5 py-0.2 text-[9.5px] font-semibold text-emerald-300">
+                              <CheckCircle2 className="h-2.5 w-2.5" /> Final
+                            </span>
+                          )}
+                        </div>
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-2 shrink-0 pl-5 sm:pl-0">
+                    <div className="flex shrink-0 items-center gap-1.5">
                       {hasScore ? (
                         <span
-                          className={`font-mono-num rounded-md px-2 py-0.5 text-xs font-extrabold ${
+                          className={`font-mono-num rounded-full px-2.5 py-0.5 text-[11.5px] font-bold ${
                             isLive
-                              ? 'bg-[#00C8FF]/20 text-[#38BDF8]'
-                              : 'bg-slate-800 text-slate-200'
+                              ? 'bg-[#00C8FF]/20 text-[#7DD3FC]'
+                              : 'bg-white/10 text-slate-200'
                           }`}
                         >
-                          {match.scoreLocal} - {match.scoreVisitante}
+                          {match.scoreLocal}-{match.scoreVisitante}
                         </span>
                       ) : (
-                        <span className="font-mono-num text-sm font-semibold text-slate-200">
-                          {match.horaVet}
+                        <span className="font-mono-num text-[11.5px] font-semibold text-slate-200">
+                          {match.horaVet.replace(' VET', '')}
                         </span>
                       )}
-                      <span className="text-xs font-bold text-[#00C8FF]/80">›</span>
+                      <span className="text-sm font-semibold text-slate-500">›</span>
                     </div>
                   </button>
                 )

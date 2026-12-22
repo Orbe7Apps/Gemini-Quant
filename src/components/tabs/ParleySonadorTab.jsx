@@ -7,26 +7,20 @@ const SPORT_GROUPS = [
   {
     key: 'futbol',
     match: (d) => d.toLowerCase().includes('fút') || d.toLowerCase().includes('fut'),
-    label: 'FÚTBOL · EUROPA',
-    bar: 'bg-gradient-to-r from-[#00B4FF] via-[#00C8FF] to-[#0EA5E9]',
-    border: 'border-[#00C8FF]/55',
-    titleText: 'text-white',
+    label: 'Fútbol · Europa',
+    dot: 'bg-[#38BDF8] shadow-[0_0_10px_#38BDF8]',
   },
   {
     key: 'nba',
     match: (d) => d.toLowerCase().includes('nba'),
-    label: 'NBA · ESTADOS UNIDOS',
-    bar: 'bg-gradient-to-r from-[#16A34A] via-[#22C55E] to-[#16A34A]',
-    border: 'border-[#22C55E]/55',
-    titleText: 'text-white',
+    label: 'NBA · Estados Unidos',
+    dot: 'bg-emerald-400 shadow-[0_0_10px_#34D399]',
   },
   {
     key: 'lvbp',
     match: (d) => d.toLowerCase().includes('lvbp') || d.toLowerCase().includes('mlb'),
-    label: 'LVBP · VENEZUELA',
-    bar: 'bg-gradient-to-r from-[#F59E0B] via-[#FBBF24] to-[#F59E0B]',
-    border: 'border-[#F59E0B]/60',
-    titleText: 'text-[#07131F]',
+    label: 'LVBP · Venezuela',
+    dot: 'bg-amber-400 shadow-[0_0_10px_#FBBF24]',
   },
 ]
 
@@ -115,9 +109,7 @@ export function ParleySonadorTab({ sonador, sonadorCombinado, bankroll, trampaId
       groups.push({
         key: 'otros',
         label: 'OTRAS SELECCIONES',
-        bar: 'bg-gradient-to-r from-[#7C3AED] to-[#9333EA]',
-        border: 'border-[#9333EA]/55',
-        titleText: 'text-white',
+        dot: 'bg-purple-400',
         items: extras,
       })
     }
@@ -133,43 +125,46 @@ export function ParleySonadorTab({ sonador, sonadorCombinado, bankroll, trampaId
     <div className="mx-auto max-w-4xl space-y-4">
       <div className="flex flex-col items-center gap-2.5 text-center sm:flex-row sm:items-center sm:justify-between sm:text-left">
         <div>
-          <h2 className="text-lg font-extrabold uppercase tracking-wide text-white sm:text-xl">
-            Parley <span className="text-[#00C8FF]">Soñador</span>
+          <h2 className="text-xl font-bold tracking-tight text-white sm:text-2xl">
+            Parley <span className="text-[#38BDF8]">Soñador</span>
           </h2>
           <p className="text-xs text-slate-400">
             Probabilidad conjunta:{' '}
-            <strong className="font-mono-num text-[#38BDF8]">{formatPct(probConjunta)}</strong>
+            <strong className="font-mono-num text-[#7DD3FC]">{formatPct(probConjunta)}</strong>
           </p>
         </div>
 
-        <div className="gq-pill-glow rounded-full px-4 py-1.5 font-mono-num text-xs font-extrabold text-white whitespace-nowrap">
+        <div className="gq-pill-glow rounded-full px-4 py-1.5 font-mono-num text-xs font-semibold text-white whitespace-nowrap">
           {units.toFixed(2)} U · {formatBs(montoBs)}
         </div>
       </div>
 
-      {/* Banner Morado principal con leyenda semáforo */}
-      <div className="gq-card overflow-hidden rounded-2xl border border-[#9333EA]/65">
-        <div className="flex flex-nowrap items-center justify-between gap-2 bg-gradient-to-r from-[#7C3AED] via-[#8B5CF6] to-[#9333EA] px-3 py-2.5 sm:px-4">
-          <span className="min-w-0 truncate text-[11.5px] font-extrabold uppercase tracking-wide text-white sm:text-sm">
-            PARLEY SOÑADOR · {sonador.cintillo}
-          </span>
-          <span className="gq-dark-pill shrink-0 whitespace-nowrap font-mono-num rounded-full px-2.5 py-0.5 text-[10px] font-extrabold text-white sm:px-3 sm:py-1 sm:text-[11px]">
-            MÍN. {units.toFixed(2)} U
+      {/* Banner glass principal con leyenda semáforo */}
+      <div className="gq-card overflow-hidden rounded-[22px] border border-purple-400/20">
+        <div className="flex flex-nowrap items-center justify-between gap-2 px-4 pt-3.5 pb-2.5 sm:px-5">
+          <div className="flex min-w-0 items-center gap-2">
+            <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-purple-400 shadow-[0_0_10px_#C084FC]" />
+            <span className="min-w-0 truncate text-[12.5px] font-bold tracking-tight text-white sm:text-sm">
+              Parley Soñador · {sonador.cintillo}
+            </span>
+          </div>
+          <span className="gq-dark-pill shrink-0 whitespace-nowrap font-mono-num rounded-full px-2.5 py-0.5 text-[10.5px] font-semibold text-purple-200">
+            Mín. {units.toFixed(2)} U
           </span>
         </div>
 
-        <div className="flex flex-wrap items-center justify-center gap-5 bg-[#0E1F30]/95 px-4 py-2.5 text-xs font-medium text-slate-200">
+        <div className="flex flex-wrap items-center justify-center gap-4 border-t border-white/6 bg-black/15 px-4 py-2.5 text-[11px] font-medium text-slate-300">
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
+            <span className="h-2 w-2 rounded-full bg-emerald-400" />
             Alta (70%+)
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-amber-400 shadow-[0_0_8px_#fbbf24]" />
-            Media (55-69%)
+            <span className="h-2 w-2 rounded-full bg-amber-400" />
+            Media (55–69%)
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-orange-400 shadow-[0_0_8px_#fb923c]" />
-            Valor (45-54%)
+            <span className="h-2 w-2 rounded-full bg-orange-400" />
+            Valor (45–54%)
           </span>
         </div>
       </div>
@@ -181,20 +176,23 @@ export function ParleySonadorTab({ sonador, sonadorCombinado, bankroll, trampaId
         </div>
       )}
 
-      {/* Bloques agrupados por deporte con barras sólidas de color */}
+      {/* Bloques agrupados por deporte estilo Minimal Glass */}
       <div className="space-y-4">
         {grouped.map((group) => (
-          <section key={group.key} className={`gq-card overflow-hidden rounded-2xl border ${group.border}`}>
-            <div className={`flex items-center justify-between gap-2 px-4 py-2.5 ${group.bar}`}>
-              <h3 className={`text-sm font-extrabold uppercase tracking-wide sm:text-base ${group.titleText}`}>
-                {group.label}
-              </h3>
-              <span className="gq-dark-pill font-mono-num rounded-full px-3 py-0.5 text-[11px] font-extrabold text-white">
-                {group.items.length} {group.items.length === 1 ? 'SELECCIÓN' : 'SELECCIONES'}
+          <section key={group.key} className="gq-card overflow-hidden rounded-[22px]">
+            <div className="flex items-center justify-between gap-2 px-4 pt-4 pb-2.5 sm:px-5">
+              <div className="flex items-center gap-2.5">
+                <span className={`h-2.5 w-2.5 rounded-full ${group.dot || 'bg-purple-400'}`} />
+                <h3 className="text-[13px] font-bold tracking-tight text-white sm:text-base">
+                  {group.label}
+                </h3>
+              </div>
+              <span className="gq-dark-pill font-mono-num rounded-full px-2.5 py-0.5 text-[10.5px] font-semibold text-slate-300">
+                {group.items.length}
               </span>
             </div>
 
-            <div className="divide-y divide-slate-700/45 bg-[#0E1F30]/95">
+            <div className="divide-y divide-white/6 px-2 pb-2 sm:px-3">
               {group.items.map((sel, idx) => {
                 const light = getTrafficLight(sel.probabilidad)
                 return (
@@ -202,27 +200,26 @@ export function ParleySonadorTab({ sonador, sonadorCombinado, bankroll, trampaId
                     key={`${sel.partidoId}-${idx}`}
                     type="button"
                     onClick={() => onSelectMatch?.(sel.partidoId)}
-                    className="flex w-full cursor-pointer flex-col gap-2 px-4 py-3 text-left transition hover:bg-[#00C8FF]/8 sm:flex-row sm:items-center sm:justify-between"
+                    className="flex w-full cursor-pointer items-center justify-between gap-3 rounded-2xl px-2.5 py-3 text-left transition hover:bg-white/6 active:scale-[0.99] sm:px-3"
                   >
-                    <div className="flex items-center gap-3 min-w-0">
+                    <div className="flex min-w-0 items-center gap-3">
                       <span
-                        className={`h-2.5 w-2.5 rounded-full shrink-0 ${light.dot}`}
+                        className={`h-2 w-2 rounded-full shrink-0 ${light.dot}`}
                         title={`${light.label} (${sel.probabilidad}%)`}
                       />
                       <MatchupBadges local={sel.local} visitante={sel.visitante} size="sm" />
                       <div className="min-w-0">
-                        <p className="text-sm font-semibold text-white">
-                          {sel.mercado}{' '}
-                          <span className="font-normal text-slate-300/85">
-                            ({sel.local.nombre} vs {sel.visitante.nombre})
-                          </span>
+                        <p className="truncate text-[13.5px] font-semibold text-white">
+                          {sel.mercado}
+                        </p>
+                        <p className="truncate text-[11px] text-slate-400">
+                          {sel.local.nombre} vs {sel.visitante.nombre}
                         </p>
                       </div>
                     </div>
 
-                    <span className="shrink-0 pl-5 text-xs font-semibold text-slate-300 sm:pl-0">
-                      {light.label} {light.range} ·{' '}
-                      <span className={`font-mono-num ${light.text}`}>{sel.probabilidad}%</span>
+                    <span className={`shrink-0 font-mono-num text-[13px] font-bold ${light.text}`}>
+                      {sel.probabilidad}%
                     </span>
                   </button>
                 )
@@ -233,10 +230,10 @@ export function ParleySonadorTab({ sonador, sonadorCombinado, bankroll, trampaId
       </div>
 
       {/* Parley Combinado Aparte (SGP · Alto Riesgo) */}
-      <div className="pt-4 space-y-3 border-t border-slate-700/50">
+      <div className="pt-4 space-y-3 border-t border-white/10">
         <div className="flex flex-col items-center gap-2.5 text-center sm:flex-row sm:items-center sm:justify-between sm:text-left">
           <div>
-            <h3 className="flex items-center justify-center gap-1.5 text-base font-extrabold uppercase tracking-wide text-white sm:justify-start sm:text-lg">
+            <h3 className="flex items-center justify-center gap-1.5 text-base font-bold tracking-tight text-white sm:justify-start sm:text-lg">
               <Flame className="h-4.5 w-4.5 text-amber-400 shrink-0" />
               <span>
                 Parley <span className="text-rose-400">Combinado</span> (Alto Riesgo)
@@ -257,23 +254,22 @@ export function ParleySonadorTab({ sonador, sonadorCombinado, bankroll, trampaId
             </p>
           </div>
 
-          <div className="rounded-full border border-[#F43F5E]/50 bg-[#F43F5E]/15 px-3.5 py-1 font-mono-num text-xs font-extrabold text-rose-200 whitespace-nowrap">
+          <div className="rounded-full border border-rose-400/35 bg-rose-500/12 px-3.5 py-1 font-mono-num text-xs font-semibold text-rose-200 whitespace-nowrap">
             {comboUnits.toFixed(2)} U · {formatBs(comboMontoBs)}
           </div>
         </div>
 
-        {/* Selector por deporte: Combinado o solo un deporte */}
         {availableComboSports.length > 1 && (
           <div className="flex justify-center">
-            <div className="inline-flex flex-nowrap rounded-xl border border-[#F43F5E]/35 bg-[#0E1F30] p-1">
+            <div className="inline-flex flex-nowrap rounded-full border border-white/12 bg-white/5 p-1 backdrop-blur-xl">
               {availableComboSports.map((opt) => (
                 <button
                   key={opt.id}
                   type="button"
                   onClick={() => setComboSport(opt.id)}
-                  className={`whitespace-nowrap rounded-lg px-3 py-1 text-xs font-semibold transition ${
+                  className={`whitespace-nowrap rounded-full px-3.5 py-1 text-xs font-semibold transition ${
                     comboSport === opt.id
-                      ? 'bg-[#F43F5E] text-white'
+                      ? 'bg-rose-500/80 text-white'
                       : 'text-slate-300 hover:text-white'
                   }`}
                 >
@@ -284,14 +280,11 @@ export function ParleySonadorTab({ sonador, sonadorCombinado, bankroll, trampaId
           </div>
         )}
 
-        {/* Aviso obligatorio de riesgo aumentado */}
-        <div className="flex items-start gap-2.5 rounded-xl border border-amber-500/45 bg-amber-500/12 px-4 py-3 text-xs text-amber-100">
+        <div className="flex items-start gap-2.5 rounded-2xl border border-amber-400/25 bg-amber-500/10 px-4 py-3 text-xs text-amber-100 backdrop-blur-xl">
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
           <p className="leading-relaxed">
             <strong className="text-amber-300">Riesgo aumentado:</strong> este boleto combina{' '}
-            <strong>varias jugadas dentro del mismo partido</strong> y suma más encuentros que el
-            Parley Soñador estándar. Si un partido se desvía, puede tumbar varias patas a la vez.
-            Usa solo un monto simbólico (tope sugerido: <strong>{comboUnits.toFixed(2)} U</strong>).
+            <strong>varias jugadas dentro del mismo partido</strong>. Usa solo un monto simbólico (tope sugerido: <strong>{comboUnits.toFixed(2)} U</strong>).
           </p>
         </div>
 
@@ -303,35 +296,38 @@ export function ParleySonadorTab({ sonador, sonadorCombinado, bankroll, trampaId
         )}
 
         {comboByMatch.length > 0 ? (
-          <div className="gq-card overflow-hidden rounded-2xl border border-[#F43F5E]/55">
-            <div className="flex flex-nowrap items-center justify-between gap-2 bg-gradient-to-r from-[#E11D48] via-[#F43F5E] to-[#BE123C] px-3 py-2.5 sm:px-4">
-              <span className="min-w-0 truncate text-[11.5px] font-extrabold uppercase tracking-wide text-white sm:text-sm">
-                COMBINADAS DEL MISMO PARTIDO · SGP
-              </span>
-              <span className="gq-dark-pill shrink-0 whitespace-nowrap font-mono-num rounded-full px-2.5 py-0.5 text-[10px] font-extrabold text-white sm:px-3 sm:text-[11px]">
-                {filteredComboSels.length} {filteredComboSels.length === 1 ? 'PATA' : 'PATAS'} · {comboByMatch.length} {comboByMatch.length === 1 ? 'JUEGO' : 'JUEGOS'}
+          <div className="gq-card overflow-hidden rounded-[22px] border border-rose-400/20">
+            <div className="flex flex-nowrap items-center justify-between gap-2 px-4 pt-4 pb-2.5 sm:px-5">
+              <div className="flex min-w-0 items-center gap-2">
+                <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-rose-400 shadow-[0_0_10px_#FB7185]" />
+                <span className="min-w-0 truncate text-[12.5px] font-bold tracking-tight text-white sm:text-sm">
+                  Combinadas · SGP
+                </span>
+              </div>
+              <span className="gq-dark-pill shrink-0 whitespace-nowrap font-mono-num rounded-full px-2.5 py-0.5 text-[10px] font-semibold text-rose-200 sm:px-3 sm:text-[11px]">
+                {filteredComboSels.length} {filteredComboSels.length === 1 ? 'pata' : 'patas'} · {comboByMatch.length} {comboByMatch.length === 1 ? 'juego' : 'juegos'}
               </span>
             </div>
 
-            <div className="divide-y divide-slate-700/45 bg-[#0E1F30]/95">
+            <div className="divide-y divide-white/6 px-2 pb-2 sm:px-3">
               {comboByMatch.map((group) => (
                 <button
                   key={group.partidoId}
                   type="button"
                   onClick={() => onSelectMatch?.(group.partidoId)}
-                  className="flex w-full cursor-pointer flex-col gap-2 px-4 py-3 text-left transition hover:bg-[#F43F5E]/8"
+                  className="flex w-full cursor-pointer flex-col gap-2 rounded-2xl px-2.5 py-3 text-left transition hover:bg-rose-500/8 sm:px-3"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2.5 min-w-0">
                       <MatchupBadges local={group.local} visitante={group.visitante} size="sm" />
-                      <span className="truncate text-sm font-bold text-white">
+                      <span className="truncate text-[13.5px] font-semibold text-white">
                         {group.local.nombre} vs {group.visitante.nombre}
                       </span>
-                      <span className="hidden rounded bg-slate-800/90 px-1.5 py-0.5 text-[10px] font-medium text-slate-300 sm:inline">
+                      <span className="hidden rounded-full bg-white/8 px-2 py-0.5 text-[10px] font-medium text-slate-300 sm:inline">
                         {group.liga}
                       </span>
                     </div>
-                    <span className="shrink-0 rounded-full border border-rose-500/40 bg-rose-500/15 px-2 py-0.5 font-mono-num text-[10px] font-bold text-rose-200 whitespace-nowrap">
+                    <span className="shrink-0 rounded-full border border-rose-400/25 bg-rose-500/12 px-2 py-0.5 font-mono-num text-[10px] font-semibold text-rose-200 whitespace-nowrap">
                       {group.picks.length} {group.picks.length === 1 ? 'pata' : 'patas'}
                     </span>
                   </div>
@@ -342,7 +338,7 @@ export function ParleySonadorTab({ sonador, sonadorCombinado, bankroll, trampaId
                       return (
                         <div
                           key={`${sel.partidoId}-${i}`}
-                          className="flex items-center justify-between gap-2 rounded-lg border border-slate-700/50 bg-[#091522]/75 px-3 py-1.5 text-xs"
+                          className="flex items-center justify-between gap-2 rounded-xl border border-white/8 bg-black/20 px-3 py-1.5 text-xs"
                         >
                           <div className="flex items-center gap-2 min-w-0">
                             <span className={`h-2 w-2 rounded-full shrink-0 ${light.dot}`} />
@@ -362,8 +358,8 @@ export function ParleySonadorTab({ sonador, sonadorCombinado, bankroll, trampaId
             </div>
           </div>
         ) : (
-          <div className="rounded-xl border border-slate-700/60 bg-[#0E1F30]/80 px-4 py-5 text-center text-xs text-slate-300">
-            Aún no se ha generado el boleto combinado de hoy. Se llenará automáticamente en el próximo ciclo (<strong>7:00 AM</strong>, <strong>12:00 PM</strong>, <strong>4:30 PM</strong> o <strong>9:00 PM VET</strong>) o si ejecutas <strong>Actualizar Gemini Quant</strong> manualmente en GitHub.
+          <div className="gq-card rounded-2xl px-4 py-5 text-center text-xs text-slate-300">
+            Aún no se ha generado el boleto combinado de hoy. Se llenará automáticamente en el próximo ciclo (<strong>7:00 AM</strong>, <strong>12:00 PM</strong>, <strong>4:30 PM</strong> o <strong>9:00 PM VET</strong>).
           </div>
         )}
       </div>
