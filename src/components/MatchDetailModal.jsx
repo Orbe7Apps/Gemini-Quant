@@ -26,7 +26,7 @@ const TONE_MAP = {
 
 function ResultPill({ r }) {
   const cls = r === 'G' ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40' : r === 'P' ? 'bg-rose-500/20 text-rose-300 border-rose-500/40' : 'bg-amber-500/20 text-amber-300 border-amber-500/40'
-  return <span className={`inline-flex h-5 w-5 items-center justify-center rounded border text-[10px] font-extrabold ${cls}`}>{r}</span>
+  return <span className={`inline-flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded border text-[9px] font-extrabold sm:h-5 sm:w-5 sm:text-[10px] ${cls}`}>{r}</span>
 }
 
 export function MatchDetailModal({ open, onClose, partidoId, data }) {
@@ -72,37 +72,37 @@ export function MatchDetailModal({ open, onClose, partidoId, data }) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-3 sm:p-4 backdrop-blur-sm" onClick={onClose} role="dialog" aria-modal="true">
-      <div className="gq-card gq-scrollbar gq-modal-in relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#00C8FF]/45 shadow-[0_24px_60px_rgba(0,0,0,0.65)]" onClick={(e) => e.stopPropagation()}>
-        <div className={`sticky top-0 z-10 flex items-center justify-between px-5 py-3 ${trampaInfo ? 'bg-gradient-to-r from-[#F43F5E] to-[#E11D48]' : 'bg-gradient-to-r from-[#0284C7] via-[#00B4FF] to-[#0369A1]'}`}>
-          <div className="flex items-center gap-2 text-white">{trampaInfo ? <ShieldAlert className="h-4.5 w-4.5" /> : <BarChart2 className="h-4.5 w-4.5" />}<span className="text-xs font-extrabold uppercase tracking-wider sm:text-sm">{liga} · Informe Estadístico</span></div>
-          <button onClick={onClose} className="rounded-lg bg-black/25 p-1.5 text-white transition hover:bg-black/45" aria-label="Cerrar desglose"><X className="h-4 w-4" /></button>
+      <div className="gq-card gq-scrollbar gq-modal-in relative max-h-[90vh] w-full max-w-2xl overflow-y-auto overflow-x-hidden rounded-2xl border border-[#00C8FF]/45 shadow-[0_24px_60px_rgba(0,0,0,0.65)]" onClick={(e) => e.stopPropagation()}>
+        <div className={`sticky top-0 z-10 flex items-center justify-between gap-2 px-4 py-3 sm:px-5 ${trampaInfo ? 'bg-gradient-to-r from-[#F43F5E] to-[#E11D48]' : 'bg-gradient-to-r from-[#0284C7] via-[#00B4FF] to-[#0369A1]'}`}>
+          <div className="flex min-w-0 items-center gap-2 text-white">{trampaInfo ? <ShieldAlert className="h-4.5 w-4.5 shrink-0" /> : <BarChart2 className="h-4.5 w-4.5 shrink-0" />}<span className="truncate text-xs font-extrabold uppercase tracking-wider sm:text-sm">{liga} · Informe Estadístico</span></div>
+          <button onClick={onClose} className="shrink-0 rounded-lg bg-black/25 p-1.5 text-white transition hover:bg-black/45" aria-label="Cerrar desglose"><X className="h-4 w-4" /></button>
         </div>
-        <div className="space-y-4 p-4 sm:p-5">
-          <div className="flex items-center justify-between gap-3 rounded-xl border border-slate-700/60 bg-[#0A1624]/80 p-4">
-            <div className="flex flex-1 flex-col items-center text-center gap-1.5">
+        <div className="space-y-4 p-3 sm:p-5">
+          <div className="flex items-center justify-between gap-1.5 rounded-xl border border-slate-700/60 bg-[#0A1624]/80 p-3 sm:gap-3 sm:p-4">
+            <div className="flex min-w-0 flex-1 flex-col items-center gap-1.5 text-center">
               <TeamBadge team={local} size="lg" />
-              <p className="text-sm font-extrabold text-white leading-tight">{local?.nombre}</p>
+              <p className="w-full truncate text-sm font-extrabold leading-tight text-white">{local?.nombre}</p>
               <div className="flex flex-wrap items-center justify-center gap-1">
-                <span className="font-mono-num rounded bg-slate-800 px-2 py-0.5 text-[10px] font-semibold text-slate-300">{liveStats?.homeRank ? `${liveStats.homeRank} · ` : ''}Local {local?.record ? `· ${local.record}` : ''}</span>
+                <span className="font-mono-num rounded bg-slate-800 px-1.5 py-0.5 text-[9.5px] font-semibold leading-tight text-slate-300 sm:px-2 sm:text-[10px]">{liveStats?.homeRank ? `${liveStats.homeRank} · ` : ''}Local {local?.record ? `· ${local.record}` : ''}</span>
                 {match?.b2bLocal && <span className="rounded border border-rose-500/45 bg-rose-500/15 px-1.5 py-0.5 text-[9.5px] font-extrabold text-rose-300">B2B</span>}
               </div>
-              {liveStats?.formLocal?.length > 0 && <div className="mt-1 flex items-center gap-1">{liveStats.formLocal.map((r, i) => <ResultPill key={`fl-${i}`} r={r} />)}</div>}
+              {liveStats?.formLocal?.length > 0 && <div className="mt-1 flex items-center justify-center gap-0.5 sm:gap-1">{liveStats.formLocal.map((r, i) => <ResultPill key={`fl-${i}`} r={r} />)}</div>}
             </div>
-            <div className="flex flex-col items-center gap-1.5 px-2">
+            <div className="flex shrink-0 flex-col items-center gap-1.5 px-0.5 sm:px-2">
               <span className="text-xs font-extrabold uppercase text-slate-500">VS</span>
-              {match?.horaVet && <span className="inline-flex items-center gap-1 rounded-full border border-[#00C8FF]/30 bg-[#00C8FF]/10 px-2.5 py-0.5 font-mono-num text-[10px] font-bold text-[#38BDF8] whitespace-nowrap"><Clock className="h-3 w-3" /> {match.horaVet}</span>}
+              {match?.horaVet && <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-[#00C8FF]/30 bg-[#00C8FF]/10 px-2 py-0.5 font-mono-num text-[9.5px] font-bold text-[#38BDF8] sm:px-2.5 sm:text-[10px]"><Clock className="h-3 w-3 shrink-0" /> {match.horaVet}</span>}
             </div>
-            <div className="flex flex-1 flex-col items-center text-center gap-1.5">
+            <div className="flex min-w-0 flex-1 flex-col items-center gap-1.5 text-center">
               <TeamBadge team={visitante} size="lg" />
-              <p className="text-sm font-extrabold text-white leading-tight">{visitante?.nombre}</p>
+              <p className="w-full truncate text-sm font-extrabold leading-tight text-white">{visitante?.nombre}</p>
               <div className="flex flex-wrap items-center justify-center gap-1">
-                <span className="font-mono-num rounded bg-slate-800 px-2 py-0.5 text-[10px] font-semibold text-slate-300">{liveStats?.awayRank ? `${liveStats.awayRank} · ` : ''}Visita {visitante?.record ? `· ${visitante.record}` : ''}</span>
+                <span className="font-mono-num rounded bg-slate-800 px-1.5 py-0.5 text-[9.5px] font-semibold leading-tight text-slate-300 sm:px-2 sm:text-[10px]">{liveStats?.awayRank ? `${liveStats.awayRank} · ` : ''}Visita {visitante?.record ? `· ${visitante.record}` : ''}</span>
                 {match?.b2bVisita && <span className="rounded border border-rose-500/45 bg-rose-500/15 px-1.5 py-0.5 text-[9.5px] font-extrabold text-rose-300">B2B</span>}
               </div>
-              {liveStats?.formVisita?.length > 0 && <div className="mt-1 flex items-center gap-1">{liveStats.formVisita.map((r, i) => <ResultPill key={`fv-${i}`} r={r} />)}</div>}
+              {liveStats?.formVisita?.length > 0 && <div className="mt-1 flex items-center justify-center gap-0.5 sm:gap-1">{liveStats.formVisita.map((r, i) => <ResultPill key={`fv-${i}`} r={r} />)}</div>}
             </div>
           </div>
-          {match?.contexto && <div className="flex items-start gap-2 rounded-xl border border-slate-800 bg-[#0A1624]/60 px-3.5 py-2.5 text-xs text-slate-300"><MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#00C8FF]" /><span>{match.contexto}</span></div>}
+          {match?.contexto && <div className="flex min-w-0 items-start gap-2 rounded-xl border border-slate-800 bg-[#0A1624]/60 px-3.5 py-2.5 text-xs text-slate-300"><MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#00C8FF]" /><span className="min-w-0 break-words">{match.contexto}</span></div>}
           {liveStats?.odds && (liveStats.odds.details || liveStats.odds.overUnder !== null) && (
             <div className="gq-fade-up grid gap-2.5 sm:grid-cols-3">
               <div className="rounded-xl border border-amber-500/35 bg-amber-500/8 px-3 py-2.5"><p className="text-[10px] font-bold uppercase tracking-wider text-amber-300">Línea ({liveStats.odds.provider})</p><p className="font-mono-num mt-0.5 text-sm font-extrabold text-white">{liveStats.odds.details || '—'}</p></div>
