@@ -32,7 +32,7 @@ export function Header({
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/8 bg-[#060B17]/65 pt-[env(safe-area-inset-top)] backdrop-blur-2xl">
+    <header className="sticky top-0 z-40 border-b border-white/8 bg-[#060B17]/75 pt-[calc(env(safe-area-inset-top)+0.75rem)] backdrop-blur-2xl md:pt-0">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3.5 py-2.5 sm:px-6 sm:py-3">
         <div className="flex min-w-0 items-center gap-2.5">
           <Logo sport={logoSport} size={34} />
