@@ -25,7 +25,15 @@ const FEEDS = [
   { deporte: 'futbol', sport: 'soccer', slug: 'ita.1', liga: 'Serie A', url: 'https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard' },
   { deporte: 'futbol', sport: 'soccer', slug: 'ger.1', liga: 'Bundesliga', url: 'https://site.api.espn.com/apis/site/v2/sports/soccer/ger.1/scoreboard' },
   { deporte: 'futbol', sport: 'soccer', slug: 'fra.1', liga: 'Ligue 1', url: 'https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard' },
-  { deporte: 'futbol', sport: 'soccer', slug: 'por.1', liga: 'Primeira Liga', url: 'https://site.api.espn.com/apis/site/v2/sports/soccer/por.1/scoreboard' },
+  { deporte: 'futbol', region: 'europa', sport: 'soccer', slug: 'por.1', liga: 'Primeira Liga', url: 'https://site.api.espn.com/apis/site/v2/sports/soccer/por.1/scoreboard' },
+  { deporte: 'futbol', region: 'europa', sport: 'soccer', slug: 'ned.1', liga: 'Eredivisie', url: 'https://site.api.espn.com/apis/site/v2/sports/soccer/ned.1/scoreboard' },
+  // Liga Árabe y América (sin Liga MX) — se analizan en bloque aislado para cero ruido en Europa
+  { deporte: 'futbol', region: 'arabe', sport: 'soccer', slug: 'ksa.1', liga: 'Saudi Pro League', url: 'https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/scoreboard' },
+  { deporte: 'futbol', region: 'america', sport: 'soccer', slug: 'usa.1', liga: 'MLS', url: 'https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/scoreboard' },
+  { deporte: 'futbol', region: 'america', sport: 'soccer', slug: 'bra.1', liga: 'Brasileirão', url: 'https://site.api.espn.com/apis/site/v2/sports/soccer/bra.1/scoreboard' },
+  { deporte: 'futbol', region: 'america', sport: 'soccer', slug: 'arg.1', liga: 'Liga Argentina', url: 'https://site.api.espn.com/apis/site/v2/sports/soccer/arg.1/scoreboard' },
+  { deporte: 'futbol', region: 'america', sport: 'soccer', slug: 'conmebol.libertadores', liga: 'Copa Libertadores', url: 'https://site.api.espn.com/apis/site/v2/sports/soccer/conmebol.libertadores/scoreboard' },
+  { deporte: 'futbol', region: 'america', sport: 'soccer', slug: 'conmebol.sudamericana', liga: 'Copa Sudamericana', url: 'https://site.api.espn.com/apis/site/v2/sports/soccer/conmebol.sudamericana/scoreboard' },
   { deporte: 'futbol', sport: 'soccer', slug: 'uefa.champions', liga: 'Champions League', url: 'https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard' },
   { deporte: 'futbol', sport: 'soccer', slug: 'uefa.europa', liga: 'Europa League', url: 'https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa/scoreboard' },
   { deporte: 'futbol', sport: 'soccer', slug: 'uefa.europa.conf', liga: 'Conference League', url: 'https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/scoreboard' },
@@ -168,6 +176,7 @@ async function fetchRealScoreboard(fechaCompacta) {
             return {
               id: `${feed.deporte}-${ev.id}`,
               deporte: feed.deporte,
+              region: feed.region || (feed.deporte === 'nba' ? 'nba' : 'europa'),
               liga: feed.liga,
               horaUtc: ev.date,
               horaVet: formatVetTime(ev.date),
@@ -517,6 +526,18 @@ Responde EXCLUSIVAMENTE con un objeto JSON válido (sin markdown ni texto extra)
    - Con <5 partidos limpios: "combinada1" puede reutilizar MÁXIMO 1 partido de "dobleSegura".
    - "combinada2" (Mejor Pago) NUNCA repite partidos de "dobleSegura".
 5. No inventes datos ni mezcles estadísticas de otros partidos. Respeta "leccionesPrevias" si viene incluido.
+`.trim()
+
+const SYSTEM_INTERNACIONAL = `
+Eres el motor cuantitativo especializado en FÚTBOL INTERNACIONAL (Saudi Pro League, MLS, Brasileirão, Liga Argentina, Copa Libertadores y Copa Sudamericana) de Apex Quant.
+Aplica rigor EXTRA anti-ruido porque estas ligas tienen mayor varianza de viaje, altura, localía y menor cobertura de cuotas/bajas en ESPN:
+- Si un partido NO trae "lineaMercado" ni estadísticas suficientes, NO inventes datos ni fuerces jugada: márcalo en "trampa" o descártalo.
+- Veto al -1.5: prefiere "1X", "X2", "DNB", "Gana + Más de 1.5 goles" o "Más de 1.5/2.5 goles" cuando haya respaldo real.
+- Piso mínimo de valor (-350): prohibido recomendar 1X/X2/ML en mega-favoritos (<= -350).
+- En "dobleSegura", "combinada1" y "combinada2" devuelve SOLO picks de altísima convicción real (máximo 1–2 por boleto, o vacío si no hay valor).
+- En CADA selección incluye "nota", "riesgo" y "edge" citando únicamente datos REALES recibidos.
+- Cualquier partido con "trampaForzada" está BLOQUEADO.
+- Responde EXCLUSIVAMENTE con JSON válido (sin markdown ni texto extra).
 `.trim()
 
 const SYSTEM_NBA = `
@@ -1051,6 +1072,7 @@ async function run() {
       return {
         id: p.id,
         deporte: p.deporte,
+        region: p.region || (p.deporte === 'nba' ? 'nba' : 'europa'),
         liga: p.liga,
         horaVet: p.horaVet,
         esTempranoNba: p.deporte === 'nba' ? ((getVetHour(p.horaUtc) ?? 20) < 18) : false,
@@ -1111,7 +1133,8 @@ async function run() {
   const sameDayAsPrevious = previousData?.jornada === clock.fecha
   const isNbaEveningWindow = sameDayAsPrevious && clock.horaNum >= 15 && clock.horaNum < 22
   const isBeforeEveningWindow = clock.horaNum >= 5 && clock.horaNum < 15
-  const futbolMatches = compactMatches.filter((m) => m.deporte === 'futbol')
+  const futbolMatches = compactMatches.filter((m) => m.deporte === 'futbol' && m.region === 'europa')
+  const intlMatches = compactMatches.filter((m) => m.deporte === 'futbol' && (m.region === 'arabe' || m.region === 'america'))
   const nbaMatches = compactMatches.filter((m) => m.deporte === 'nba')
   const earlyNbaMatches = nbaMatches.filter((m) => m.esTempranoNba)
   const eveningNbaCount = nbaMatches.length - earlyNbaMatches.length
@@ -1157,6 +1180,54 @@ Devuelve exactamente:
     if (futbolParsed.notaOperativa) notasDiagnostico.push(`Fútbol: ${futbolParsed.notaOperativa}`)
   } else {
     futbolParsed = { dobleSegura: { selecciones: [] }, combinada1: { selecciones: [] }, combinada2: { selecciones: [] }, trampa: [] }
+  }
+
+  // Motor independiente 1B: FÚTBOL INTERNACIONAL (Árabe + América, sin Liga MX) — aislado de Europa
+  if (!isNbaEveningWindow && intlMatches.length > 0) {
+    const intlPrompt = `
+Fecha actual VET: ${clock.fecha} · Hora: ${clock.horaVet}
+Ciclo: ${clock.ciclo}${leccionesText}
+
+Partidos REALES pre-partido de LIGA ÁRABE y AMÉRICA (sin Liga MX):
+${JSON.stringify(intlMatches, null, 2)}
+
+Devuelve exactamente:
+{
+  "notaOperativa": "1 frase táctica breve",
+  "dobleSegura": { "selecciones": [ { "partidoId": "...", "mercado": "...", "probabilidad": 70, "nota": "...", "riesgo": "...", "edge": "..." } ] },
+  "combinada1": { "selecciones": [ ... ] },
+  "combinada2": { "selecciones": [ ... ] },
+  "trampa": [ { "partidoId": "...", "motivo": "..." } ]
+}
+`.trim()
+    try {
+      const resIntl = await callGeminiJson({
+        systemInstruction: SYSTEM_INTERNACIONAL,
+        userPrompt: intlPrompt,
+        candidateModels,
+        label: 'INTERNACIONAL',
+      })
+      const ip = resIntl.parsed || {}
+      futbolParsed = {
+        ...futbolParsed,
+        dobleSegura: {
+          ...futbolParsed.dobleSegura,
+          selecciones: [...(futbolParsed.dobleSegura?.selecciones || []), ...(ip.dobleSegura?.selecciones || [])],
+        },
+        combinada1: {
+          ...futbolParsed.combinada1,
+          selecciones: [...(futbolParsed.combinada1?.selecciones || []), ...(ip.combinada1?.selecciones || [])],
+        },
+        combinada2: {
+          ...futbolParsed.combinada2,
+          selecciones: [...(futbolParsed.combinada2?.selecciones || []), ...(ip.combinada2?.selecciones || [])],
+        },
+        trampa: [...(futbolParsed.trampa || []), ...(ip.trampa || [])],
+      }
+      if (ip.notaOperativa) notasDiagnostico.push(`Árabe/América: ${ip.notaOperativa}`)
+    } catch (err) {
+      console.warn(`⚠️ [INTERNACIONAL] Omitido por error (${err.message}); Europa y NBA no se ven afectados.`)
+    }
   }
 
   // Motor independiente 2: NBA
