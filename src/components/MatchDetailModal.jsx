@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { X, ShieldAlert, Clock, MapPin, BarChart2, CheckCircle2, Activity, HeartPulse, Trophy, Loader2, Sparkles, Zap } from 'lucide-react'
 import { TeamBadge } from './TeamBadge'
+import { LeagueBadge } from './LeagueBadge'
 import { getTrafficLight } from '../utils/format'
 import { fetchMatchDetails } from '../utils/espnStats'
 
@@ -446,8 +447,8 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
           <div className="mx-auto mb-2 h-1 w-9 rounded-full bg-white/20 sm:hidden" />
           <div className="flex items-center justify-between gap-2">
             <div className="flex min-w-0 items-center gap-2 text-white">
-              <span className={`h-2 w-2 shrink-0 rounded-full ${trampaInfo ? 'bg-rose-400 shadow-[0_0_8px_#FB7185]' : 'bg-[#38BDF8] shadow-[0_0_8px_#38BDF8]'}`} />
-              {trampaInfo ? <ShieldAlert className="h-3.5 w-3.5 shrink-0 text-rose-400" /> : <BarChart2 className="h-3.5 w-3.5 shrink-0 text-[#38BDF8]" />}
+              <LeagueBadge liga={liga} size="md" />
+              {trampaInfo && <ShieldAlert className="h-3.5 w-3.5 shrink-0 text-rose-400" />}
               <span className="truncate text-[12px] font-bold tracking-tight">{liga}</span>
               {match?.horaVet && (
                 <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-white/10 bg-white/[0.06] px-2 py-0.5 font-mono-num text-[10px] font-medium text-slate-300">

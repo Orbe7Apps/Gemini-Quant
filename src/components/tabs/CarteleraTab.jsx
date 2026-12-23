@@ -1,6 +1,7 @@
 import React, { useState, useMemo, useEffect, useCallback } from 'react'
 import { ShieldAlert, Filter, CheckCircle2, RefreshCw } from 'lucide-react'
 import { MatchupBadges } from '../TeamBadge'
+import { LeagueBadge } from '../LeagueBadge'
 
 const GROUPS = [
   { key: 'futbol', label: 'FÚTBOL EUROPA', icon: '⚽' },
@@ -301,6 +302,7 @@ export function CarteleraTab({ cartelera, onSelectMatch, onLiveCountChange, onOp
                           {match.local.nombre} vs {match.visitante.nombre}
                         </p>
                         <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[10.5px] text-slate-400">
+                          <LeagueBadge liga={match.liga} size="xs" />
                           <span className="truncate">{match.liga}</span>
                           {isTrampa && (
                             <span className="inline-flex items-center gap-0.5 rounded-full border border-rose-400/25 bg-rose-500/12 px-1.5 py-0.2 text-[9.5px] font-semibold text-rose-300">

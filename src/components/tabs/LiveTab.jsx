@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback, useMemo } from 'react'
 import { Radio, RefreshCw, Sparkles, Copy, Check, Clock, ChevronRight, AlertTriangle, ShieldAlert, TrendingUp } from 'lucide-react'
 import { MatchupBadges } from '../TeamBadge'
+import { LeagueBadge } from '../LeagueBadge'
 import { fetchMatchDetails } from '../../utils/espnStats'
 import { generateLiveSignals, buildLiveAiPrompt } from '../../utils/liveSignals'
 
@@ -436,7 +437,7 @@ export function LiveTab({ cartelera, appData, onSelectMatch }) {
                       <p className="truncate text-[13.5px] font-bold text-white">
                         {match.local.nombre} vs {match.visitante.nombre}
                       </p>
-                      <p className="truncate text-[10.5px] text-slate-400">{match.liga}</p>
+                      <p className="flex items-center gap-1 truncate text-[10.5px] text-slate-400"><LeagueBadge liga={match.liga} size="xs" /><span>{match.liga}</span></p>
                     </div>
                   </div>
                   <div className="flex shrink-0 items-center gap-2">
