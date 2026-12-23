@@ -60,9 +60,8 @@ function getVenezuelaClock() {
   const parts = Object.fromEntries(formatter.formatToParts(now).map((p) => [p.type, p.value]))
   const hora = Number(parts.hour)
   let ciclo = 'Estudio inicial y auditoría (7:00 AM VET)'
-  if (hora >= 11 && hora < 15) ciclo = 'Revisión previa Fútbol Europeo (12:00 PM VET)'
-  else if (hora >= 15 && hora < 20) ciclo = 'Parte médico vespertino NBA (4:30 PM VET)'
-  else if (hora >= 20 || hora < 4) ciclo = 'Auditoría post-jornada y calibración (9:00 PM VET)'
+  if (hora >= 15 && hora < 22) ciclo = 'Parte médico vespertino NBA (6:00 PM VET)'
+  else if (hora >= 22 || hora < 4) ciclo = 'Auditoría post-jornada y calibración (11:30 PM VET)'
 
   return {
     nowIso: now.toISOString(),
@@ -361,8 +360,27 @@ async function fetchMatchSummaryContext(match, yesterdayNbaTeams) {
 
     const wanted =
       match.deporte === 'futbol'
-        ? ['totalGoals', 'goalsConceded', 'goalDifference', 'goalAssists']
-        : ['streak', 'Last Ten Games', 'avgPoints', 'avgPointsAgainst', 'fieldGoalPct', 'threePointFieldGoalPct']
+        ? [
+            'totalGoals',
+            'goalsConceded',
+            'goalDifference',
+            'goalAssists',
+            'shotsOnTarget',
+            'totalShots',
+            'possessionPct',
+            'wonCorners',
+          ]
+        : [
+            'streak',
+            'Last Ten Games',
+            'avgPoints',
+            'avgPointsAgainst',
+            'fieldGoalPct',
+            'threePointFieldGoalPct',
+            'turnovers',
+            'totalRebounds',
+            'freeThrowPct',
+          ]
 
     const predictor = j.predictor?.homeTeam?.gameProjection
       ? {
@@ -408,6 +426,8 @@ async function fetchMatchSummaryContext(match, yesterdayNbaTeams) {
           overUnder: pc.overUnder ?? null,
           overOdds: pc.overOdds ?? null,
           underOdds: pc.underOdds ?? null,
+          homeMoneyLine: pc.homeTeamOdds?.moneyLine ?? null,
+          awayMoneyLine: pc.awayTeamOdds?.moneyLine ?? null,
         }
       : null
 
@@ -458,7 +478,7 @@ async function fetchMatchSummaryContext(match, yesterdayNbaTeams) {
 }
 
 const SYSTEM_INSTRUCTION = `
-Eres Gemini Quant, un analista cuantitativo deportivo profesional, escéptico y riguroso.
+Eres Apex Quant, un analista cuantitativo deportivo profesional, escéptico y riguroso.
 Tu trabajo NO es vender picks seguros ni sonar optimista: tu trabajo es encontrar ventaja estadística REAL, auditar riesgos y descartar trampas del mercado.
 
 Recibirás la cartelera REAL del día (Fútbol exclusivamente europeo y NBA) con récords, splits local/visita, posición en tabla, forma reciente, últimos 5 juegos (incluyendo competición y días transcurridos), señal de "rotacion" (tipo de competición, días de descanso y riesgo de rotación), estadísticas de temporada, líderes clave, líneas de referencia ("lineaMercado": spread/overUnder/cuotas), bandera exacta B2B (NBA), bajas/lesiones reportadas y proyección pre-partido de ESPN.
@@ -585,16 +605,36 @@ function computeDeterministicTrampa(match, extra) {
 }
 
 function isBannedLowValueMarket(match, mercado, extra) {
-  if (!match || match.deporte !== 'futbol') return null
-  const ml = parseSoccerMoneyline(extra?.lineaMercado?.detalle)
-  if (!ml || ml.odds > -350) return null
+  if (!match) return null
   const text = String(mercado || '').toLowerCase()
-  const isDoubleChance = /\b(1x|x2|doble oportunidad|gana o empata|empata o gana)\b/i.test(text)
   const isPureMl =
-    /\b(ml|moneyline)\b/i.test(text) && !/\+|y\s+m[aá]s|m[aá]s\s+de|h[aá]ndicap|1h|1ra|mitad/i.test(text)
-  if (isDoubleChance || isPureMl) {
-    return `Cuota bloqueada (${ml.abbr} ${ml.odds} < -350): "${mercado}" no aporta valor mínimo.`
+    /\b(ml|moneyline|gana|victoria)\b/i.test(text) &&
+    !/\+|y\s+m[aá]s|m[aá]s\s+de|menos\s+de|over|under|h[aá]ndicap|spread|1h|1ra|mitad|c[oó]rner/i.test(text)
+
+  const homeMl = Number(extra?.lineaMercado?.homeMoneyLine)
+  const awayMl = Number(extra?.lineaMercado?.awayMoneyLine)
+  const parsedMl = parseSoccerMoneyline(extra?.lineaMercado?.detalle)
+  const candidates = [homeMl, awayMl, parsedMl?.odds].filter((n) => Number.isFinite(n))
+  const worstFav = candidates.length > 0 ? Math.min(...candidates) : null
+
+  if (match.deporte === 'futbol') {
+    if (worstFav === null || worstFav > -350) return null
+    const isDoubleChance = /\b(1x|x2|doble oportunidad|gana o empata|empata o gana)\b/i.test(text)
+    if (isDoubleChance || isPureMl) {
+      return `Cuota bloqueada (${worstFav} <= -350): "${mercado}" no aporta valor mínimo.`
+    }
+    return null
   }
+
+  if (match.deporte === 'nba') {
+    if (worstFav === null || worstFav > -350) return null
+    const hasSpreadOrTotal = /[+-]\d+(?:\.\d+)?|m[aá]s\s+de|menos\s+de|over|under|1h|1ra|mitad/i.test(text)
+    if (isPureMl && !hasSpreadOrTotal) {
+      return `Cuota NBA bloqueada (${worstFav} <= -350): "${mercado}" es mega-favorito sin valor mínimo.`
+    }
+    return null
+  }
+
   return null
 }
 
@@ -777,7 +817,7 @@ function sanitizeOutput(analysis, cartelera, enrichedById = new Map(), determini
       dobleSegura: sanitizeTicket(
         analysis.nba?.dobleSegura,
         'Doble Segura · 2 Jugadas',
-        'Sin equipos en ajuste por traspasos · Revisar parte 4:30 PM VET',
+        'Sin equipos en ajuste por traspasos · Revisar parte 6:00 PM VET',
         0.75,
         1.5,
         'nba.dobleSegura',
@@ -1025,7 +1065,7 @@ Reglas:
     jornada: clock.fecha,
     cicloActual: clock.ciclo,
     modoExposicion: 'dividida',
-    notaOperativa: parsed.notaOperativa || `Cartelera real obtenida de ESPN (sin API key) y analizada con ${MODEL} bajo el Manual Maestro.`,
+    notaOperativa: parsed.notaOperativa || `Cartelera real obtenida de ESPN (sin API key) y analizada con ${usedModel} bajo el Manual Maestro.`,
     cartelera: cartelera.map(({ horaUtc, localRecord, visitanteRecord, ...rest }) => rest),
     futbol: sanitized.futbol,
     nba: sanitized.nba,
