@@ -504,7 +504,11 @@ Responde EXCLUSIVAMENTE con un objeto JSON válido (sin markdown ni texto extra)
 6. No inventes partidos, estadísticas, lesiones ni horarios.
    - PROHIBIDO mezclar nombres o estadísticas de otros partidos dentro de "nota", "riesgo" o "edge". Cada selección debe citar exclusivamente los datos del "partidoId" al que pertenece.
    - PROHIBIDO recomendar líneas alternativas NBA de totales (Más de / Menos de) separadas más de 4.5 puntos del "overUnder" real de "lineaMercado".
-   - PROHIBIDO repetir el mismo "partidoId" dentro de Doble Segura, Combinada 1, Combinada 2 o Parley Soñador (solo se permite en "parleySonadorCombinado").
+   - Regla híbrida de no repetición (protección de banca):
+     * En jornadas con 5+ partidos limpios en un deporte, NO repitas ningún "partidoId" entre Doble Segura, Combinada 1 y Combinada 2.
+     * En jornadas cortas (<5 partidos limpios), "combinada1" puede reutilizar COMO MÁXIMO 1 partido base de "dobleSegura".
+     * "combinada2" (Mejor Pago) NUNCA repite ningún partido de "dobleSegura".
+     * Solo "parleySonadorCombinado" (SGP) puede repetir partidos libremente.
    - Si tras aplicar los filtros quedan menos de 2 partidos limpios en un deporte, devuelve menos selecciones (o lista vacía) sin inventar ni rellenar con partidos "trampa" o duplicados.
    - Cualquier partido que ya venga con "trampaForzada" en los datos de entrada está BLOQUEADO como "trampa" por código y NO puede usarse en ningún boleto.
 7. Autocorrección con historial ("leccionesPrevias", si viene incluido):
@@ -695,7 +699,7 @@ function sanitizeOutput(analysis, cartelera, enrichedById = new Map(), determini
   const nbaTrampa = sanitizeTrampa('nba', analysis.nba?.trampa)
   const trampaIds = new Set([...futbolTrampa, ...nbaTrampa].map((t) => t.partidoId))
 
-  const isPickAllowed = (s, usedIds, allowRepeatPartido, ticketLabel) => {
+  const isPickAllowed = (s, usedIds, allowRepeatPartido, ticketLabel, overlapOpts = null) => {
     if (!s || !preIds.has(s.partidoId)) return false
     if (trampaIds.has(s.partidoId)) {
       console.warn(`   [GUARDRAIL:${ticketLabel}] Rechazado ${s.partidoId} (${s.mercado}): partido en trampa.`)
@@ -704,6 +708,19 @@ function sanitizeOutput(analysis, cartelera, enrichedById = new Map(), determini
     if (!allowRepeatPartido && usedIds.has(s.partidoId)) {
       console.warn(`   [GUARDRAIL:${ticketLabel}] Rechazado duplicado ${s.partidoId} (${s.mercado}).`)
       return false
+    }
+    if (overlapOpts) {
+      if (overlapOpts.forbiddenIds?.has(s.partidoId)) {
+        console.warn(`   [GUARDRAIL:${ticketLabel}] Rechazado ${s.partidoId}: no puede repetir partido de Doble Segura.`)
+        return false
+      }
+      if (overlapOpts.sharedFromDobleIds?.has(s.partidoId)) {
+        if (overlapOpts.sharedUsed >= overlapOpts.maxShared) {
+          console.warn(`   [GUARDRAIL:${ticketLabel}] Rechazado ${s.partidoId}: excede el máximo de ${overlapOpts.maxShared} partido(s) compartido(s) con Doble Segura.`)
+          return false
+        }
+        overlapOpts.sharedUsed += 1
+      }
     }
     const m = byId.get(s.partidoId)
     const extra = enrichedById.get(s.partidoId)
@@ -721,11 +738,11 @@ function sanitizeOutput(analysis, cartelera, enrichedById = new Map(), determini
     return true
   }
 
-  const sanitizeTicket = (ticket, fallbackTitle, fallbackSub, uDiv, uUnico, ticketLabel) => {
+  const sanitizeTicket = (ticket, fallbackTitle, fallbackSub, uDiv, uUnico, ticketLabel, overlapOpts = null) => {
     const rawSels = Array.isArray(ticket?.selecciones) ? ticket.selecciones : []
     const usedIds = new Set()
     const selecciones = rawSels
-      .filter((s) => isPickAllowed(s, usedIds, false, ticketLabel))
+      .filter((s) => isPickAllowed(s, usedIds, false, ticketLabel, overlapOpts))
       .map((s) => {
         const m = byId.get(s.partidoId)
         return {
@@ -752,6 +769,53 @@ function sanitizeOutput(analysis, cartelera, enrichedById = new Map(), determini
       probConjunta: calcJointProb(selecciones),
       selecciones,
     }
+  }
+
+  const sanitizeSportTickets = (deporte, rawSport, dobleSub, comb1Sub, comb2Sub, uDobleDiv, uDobleUnico) => {
+    const cleanCount = cartelera.filter(
+      (m) => m.deporte === deporte && m.estado === 'pre-partido' && !trampaIds.has(m.id),
+    ).length
+
+    const dobleSegura = sanitizeTicket(
+      rawSport?.dobleSegura,
+      'Doble Segura · 2 Jugadas',
+      dobleSub,
+      uDobleDiv,
+      uDobleUnico,
+      `${deporte}.dobleSegura`,
+    )
+    const dobleIds = new Set(dobleSegura.selecciones.map((s) => s.partidoId))
+
+    const comb1Overlap =
+      cleanCount >= 5
+        ? { forbiddenIds: dobleIds }
+        : { sharedFromDobleIds: dobleIds, maxShared: 1, sharedUsed: 0 }
+
+    const combinada1 = sanitizeTicket(
+      rawSport?.combinada1,
+      'Combinada 1 · La Más Segura · 3 Jugadas',
+      comb1Sub,
+      0.5,
+      1.0,
+      `${deporte}.combinada1`,
+      comb1Overlap,
+    )
+    const comb1Ids = new Set(combinada1.selecciones.map((s) => s.partidoId))
+
+    const comb2Forbidden =
+      cleanCount >= 7 ? new Set([...dobleIds, ...comb1Ids]) : dobleIds
+
+    const combinada2 = sanitizeTicket(
+      rawSport?.combinada2,
+      'Combinada 2 · Mejor Pago · 2 Jugadas',
+      comb2Sub,
+      0.25,
+      0.5,
+      `${deporte}.combinada2`,
+      { forbiddenIds: comb2Forbidden },
+    )
+
+    return { dobleSegura, combinada1, combinada2 }
   }
 
   const mapSonadorArr = (arr, allowRepeatPartido, ticketLabel) => {
@@ -785,59 +849,32 @@ function sanitizeOutput(analysis, cartelera, enrichedById = new Map(), determini
       ? 'FÚTBOL EUROPEO'
       : 'COMBINADO MULTI-DEPORTE'
 
+  const futbolTickets = sanitizeSportTickets(
+    'futbol',
+    analysis.futbol,
+    'Máxima convergencia estadística · Sujeto a onces',
+    'Selecciones sólidas complementarias',
+    'Valor matemático controlado (+EV)',
+    1.0,
+    1.5,
+  )
+  const nbaTickets = sanitizeSportTickets(
+    'nba',
+    analysis.nba,
+    'Sin equipos en ajuste por traspasos · Revisar parte 6:00 PM VET',
+    'Protección 1ra Mitad y ritmo controlado',
+    'Valor en splits y descanso',
+    0.75,
+    1.5,
+  )
+
   return {
     futbol: {
-      dobleSegura: sanitizeTicket(
-        analysis.futbol?.dobleSegura,
-        'Doble Segura · 2 Jugadas',
-        'Máxima convergencia estadística · Sujeto a onces',
-        1.0,
-        1.5,
-        'futbol.dobleSegura',
-      ),
-      combinada1: sanitizeTicket(
-        analysis.futbol?.combinada1,
-        'Combinada 1 · La Más Segura · 3 Jugadas',
-        'Base de Doble Segura + 1 selección sólida',
-        0.5,
-        1.0,
-        'futbol.combinada1',
-      ),
-      combinada2: sanitizeTicket(
-        analysis.futbol?.combinada2,
-        'Combinada 2 · Mejor Pago · 2 Jugadas',
-        'Valor matemático controlado (+EV)',
-        0.25,
-        0.5,
-        'futbol.combinada2',
-      ),
+      ...futbolTickets,
       trampa: futbolTrampa,
     },
     nba: {
-      dobleSegura: sanitizeTicket(
-        analysis.nba?.dobleSegura,
-        'Doble Segura · 2 Jugadas',
-        'Sin equipos en ajuste por traspasos · Revisar parte 6:00 PM VET',
-        0.75,
-        1.5,
-        'nba.dobleSegura',
-      ),
-      combinada1: sanitizeTicket(
-        analysis.nba?.combinada1,
-        'Combinada 1 · La Más Segura · 3 Jugadas',
-        'Protección 1ra Mitad y ritmo controlado',
-        0.5,
-        1.0,
-        'nba.combinada1',
-      ),
-      combinada2: sanitizeTicket(
-        analysis.nba?.combinada2,
-        'Combinada 2 · Mejor Pago · 2 Jugadas',
-        'Valor en splits y descanso',
-        0.25,
-        0.5,
-        'nba.combinada2',
-      ),
+      ...nbaTickets,
       trampa: nbaTrampa,
     },
     parleySonador: {
