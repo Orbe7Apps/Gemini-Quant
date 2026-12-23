@@ -232,22 +232,18 @@ body {
 @keyframes gqBackdropIn {
   from {
     opacity: 0;
-    backdrop-filter: blur(0px);
   }
   to {
     opacity: 1;
-    backdrop-filter: blur(10px);
   }
 }
 
 @keyframes gqBackdropOut {
   from {
     opacity: 1;
-    backdrop-filter: blur(10px);
   }
   to {
     opacity: 0;
-    backdrop-filter: blur(0px);
   }
 }
 
@@ -348,11 +344,10 @@ body {
 
 .gq-fade-up {
   animation: gqFadeUp var(--gq-fade-dur) var(--gq-ease-out) both;
-  will-change: transform, opacity;
 }
 
 .gq-fade-out {
-  animation: gqFadeOut 0.16s var(--gq-ease-in) both;
+  animation: gqFadeOut 0.14s var(--gq-ease-in) both;
   pointer-events: none;
 }
 
@@ -458,8 +453,13 @@ body {
 }
 
 [data-motion="reducida"] .gq-fade-up,
+[data-motion="reducida"] .gq-fade-out,
 [data-motion="reducida"] .gq-modal-in,
+[data-motion="reducida"] .gq-modal-out,
 [data-motion="reducida"] .gq-sheet-in,
+[data-motion="reducida"] .gq-sheet-out,
+[data-motion="reducida"] .gq-backdrop-in,
+[data-motion="reducida"] .gq-backdrop-out,
 [data-motion="reducida"] .gq-pulse-glow,
 [data-motion="reducida"] .gq-bar-grow,
 [data-motion="reducida"] .gq-bar-grow-right,
@@ -470,15 +470,23 @@ body {
 [data-motion="reducida"] .gq-arc-draw,
 [data-motion="reducida"] .gq-beam-sweep,
 [data-motion="reducida"] .gq-center-pulse,
+[data-motion="reducida"] .gq-skeleton,
+[data-motion="reducida"] .gq-scan-bar,
 [data-motion="reducida"] .gq-stagger > *,
 [data-motion="reducida"] .gq-live-dot {
   animation: none !important;
+  transition-duration: 0.01s !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .gq-fade-up,
+  .gq-fade-out,
   .gq-modal-in,
+  .gq-modal-out,
   .gq-sheet-in,
+  .gq-sheet-out,
+  .gq-backdrop-in,
+  .gq-backdrop-out,
   .gq-pulse-glow,
   .gq-bar-grow,
   .gq-bar-grow-right,
@@ -489,9 +497,12 @@ body {
   .gq-arc-draw,
   .gq-beam-sweep,
   .gq-center-pulse,
+  .gq-skeleton,
+  .gq-scan-bar,
   .gq-stagger > *,
   .gq-live-dot {
     animation: none !important;
+    transition-duration: 0.01s !important;
   }
   .gq-card-hover:hover {
     transform: none !important;

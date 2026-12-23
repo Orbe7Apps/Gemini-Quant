@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react'
 import { AlertTriangle, Flame, Sparkles } from 'lucide-react'
 import { MatchupBadges } from '../TeamBadge'
-import { formatBs, formatPct, getTrafficLight } from '../../utils/format'
+import { formatPct, getTrafficLight } from '../../utils/format'
 
 const SPORT_GROUPS = [
   {
@@ -24,7 +24,7 @@ const SPORT_GROUPS = [
   },
 ]
 
-export function ParleySonadorTab({ sonador, sonadorCombinado, bankroll, trampaIds, onSelectMatch }) {
+export function ParleySonadorTab({ sonador, sonadorCombinado, trampaIds, onSelectMatch }) {
   const [viewMode, setViewMode] = useState('estandar')
   const [modeExiting, setModeExiting] = useState(false)
   const [hasSwitchedMode, setHasSwitchedMode] = useState(false)
@@ -41,10 +41,8 @@ export function ParleySonadorTab({ sonador, sonadorCombinado, bankroll, trampaId
   }
 
   const units = Math.min(0.25, Number(sonador.unidades) || 0.25)
-  const montoBs = bankroll * 0.01 * units
 
   const comboUnits = Math.min(0.15, Number(sonadorCombinado?.unidades) || 0.1)
-  const comboMontoBs = bankroll * 0.01 * comboUnits
   const comboSels = Array.isArray(sonadorCombinado?.selecciones)
     ? sonadorCombinado.selecciones
     : []
@@ -154,7 +152,7 @@ export function ParleySonadorTab({ sonador, sonadorCombinado, bankroll, trampaId
             ? 'border-rose-400/35 bg-rose-500/12 text-rose-200'
             : 'gq-pill-glow text-white'
         }`}>
-          {isCombo ? `${comboUnits.toFixed(2)} U · ${formatBs(comboMontoBs)}` : `${units.toFixed(2)} U · ${formatBs(montoBs)}`}
+          {isCombo ? `${comboUnits.toFixed(2)} U` : `${units.toFixed(2)} U`}
         </div>
       </div>
 

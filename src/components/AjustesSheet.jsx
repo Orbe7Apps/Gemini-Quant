@@ -35,13 +35,8 @@ export function AjustesSheet({
   prefs,
   onPrefsChange,
   onResetPrefs,
-  bankroll,
-  onBankrollChange,
-  modoExposicion,
-  onModoChange,
 }) {
   const [closing, setClosing] = useState(false)
-  const [draftBankroll, setDraftBankroll] = useState(String(bankroll))
   const [openGroup, setOpenGroup] = useState(null)
 
   const enabledLeagues = Array.isArray(prefs.enabledLeagues) ? prefs.enabledLeagues : DEFAULT_ENABLED_LEAGUES
@@ -62,10 +57,6 @@ export function AjustesSheet({
       : Array.from(new Set([...enabledLeagues, ...names]))
     onPrefsChange({ enabledLeagues: next })
   }
-
-  useEffect(() => {
-    setDraftBankroll(String(bankroll))
-  }, [bankroll, open])
 
   const closeMs = prefs.motion === 'reducida' ? 20 : prefs.motion === 'rapida' ? 165 : 295
 
@@ -88,15 +79,6 @@ export function AjustesSheet({
   })
 
   if (!open) return null
-
-  const saveBankroll = () => {
-    const cleaned = Number(String(draftBankroll).replace(',', '.'))
-    if (Number.isFinite(cleaned) && cleaned > 0) {
-      onBankrollChange(cleaned)
-    } else {
-      setDraftBankroll(String(bankroll))
-    }
-  }
 
   const hardReload = () => {
     const url = new URL(window.location.href)
@@ -130,7 +112,7 @@ export function AjustesSheet({
               </span>
               <div>
                 <h2 className="text-[15px] font-bold tracking-tight text-white">Ajustes</h2>
-                <p className="text-[10.5px] text-slate-400">Apariencia, números y banca</p>
+                <p className="text-[10.5px] text-slate-400">Apariencia, números y ligas</p>
               </div>
             </div>
             <button
@@ -412,57 +394,6 @@ export function AjustesSheet({
                   }`}
                 />
               </button>
-            </div>
-          </section>
-
-          {/* Banca */}
-          <section className="rounded-2xl border border-white/8 bg-white/[0.035] p-3.5 space-y-3">
-            <p className="text-xs font-bold text-white">Banca y exposición</p>
-            <div className="flex items-center gap-2">
-              <div className="flex-1">
-                <label className="mb-1 block text-[10.5px] text-slate-400">Bankroll base (Bs)</label>
-                <input
-                  type="number"
-                  min="1"
-                  step="any"
-                  value={draftBankroll}
-                  onChange={(e) => setDraftBankroll(e.target.value)}
-                  onBlur={saveBankroll}
-                  onKeyDown={(e) => { if (e.key === 'Enter') saveBankroll() }}
-                  className="font-mono-num w-full rounded-xl border border-white/12 bg-black/35 px-3 py-2 text-base font-bold text-white outline-none focus:border-white/35"
-                />
-              </div>
-              <button
-                type="button"
-                onClick={saveBankroll}
-                className="mt-5 shrink-0 rounded-xl border border-white/14 bg-white/10 px-3 py-2.5 text-xs font-semibold text-white transition hover:bg-white/16"
-              >
-                Guardar
-              </button>
-            </div>
-
-            <div>
-              <p className="mb-1.5 text-[10.5px] text-slate-400">Modo de exposición diaria</p>
-              <div className="grid grid-cols-2 gap-1 rounded-full border border-white/10 bg-black/25 p-1">
-                <button
-                  type="button"
-                  onClick={() => onModoChange('dividida')}
-                  className={`rounded-full py-1.5 text-[11px] font-semibold transition ${
-                    modoExposicion === 'dividida' ? 'bg-white/14 text-white' : 'text-slate-400 hover:text-white'
-                  }`}
-                >
-                  Dividida (3.60 U)
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onModoChange('unico')}
-                  className={`rounded-full py-1.5 text-[11px] font-semibold transition ${
-                    modoExposicion === 'unico' ? 'bg-white/14 text-white' : 'text-slate-400 hover:text-white'
-                  }`}
-                >
-                  1 Deporte (3.35 U)
-                </button>
-              </div>
             </div>
           </section>
 

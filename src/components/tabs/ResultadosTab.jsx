@@ -237,10 +237,9 @@ function LegBadge({ evaluation }) {
   )
 }
 
-function TicketResultCard({ title, barClass, borderClass, titleTextClass = 'text-white', ticket, scoresMap, bankroll }) {
+function TicketResultCard({ title, barClass, borderClass, titleTextClass = 'text-white', ticket, scoresMap }) {
   if (!ticket?.selecciones?.length) return null
   const units = Number(ticket.unidades) || 0
-  const montoBs = bankroll * 0.01 * units
 
   const evals = ticket.selecciones.map((sel) => evaluateSelection(sel, scoresMap.get(sel.partidoId)))
   const ticketState = getTicketStatus(evals)
@@ -262,7 +261,7 @@ function TicketResultCard({ title, barClass, borderClass, titleTextClass = 'text
             {title}
           </h3>
           <p className="whitespace-nowrap text-[10.5px] font-mono-num text-slate-400">
-            {units.toFixed(2)} U · {formatBs(montoBs)}
+            {units.toFixed(2)} U
           </p>
         </div>
         <span className={`shrink-0 whitespace-nowrap rounded-full px-2.5 py-1 text-[10.5px] font-bold tracking-wide sm:px-3 sm:text-[11px] ${statePillClass}`}>
@@ -316,7 +315,7 @@ function TicketResultCard({ title, barClass, borderClass, titleTextClass = 'text
   )
 }
 
-export function ResultadosTab({ bankroll }) {
+export function ResultadosTab() {
   const [historial, setHistorial] = useState([])
   const [selectedFecha, setSelectedFecha] = useState('')
   const [scoresMap, setScoresMap] = useState(new Map())
@@ -457,7 +456,6 @@ export function ResultadosTab({ bankroll }) {
               borderClass="border-[#00C8FF]/55"
               ticket={snapshot.futbol?.dobleSegura}
               scoresMap={scoresMap}
-              bankroll={bankroll}
             />
             <TicketResultCard
               title="Fútbol · Combinada 1"
@@ -465,7 +463,6 @@ export function ResultadosTab({ bankroll }) {
               borderClass="border-[#22C55E]/55"
               ticket={snapshot.futbol?.combinada1}
               scoresMap={scoresMap}
-              bankroll={bankroll}
             />
             <TicketResultCard
               title="Fútbol · Combinada 2"
@@ -474,7 +471,6 @@ export function ResultadosTab({ bankroll }) {
               titleTextClass="text-[#07131F]"
               ticket={snapshot.futbol?.combinada2}
               scoresMap={scoresMap}
-              bankroll={bankroll}
             />
             <TicketResultCard
               title="NBA · Doble Segura"
@@ -482,7 +478,6 @@ export function ResultadosTab({ bankroll }) {
               borderClass="border-[#00C8FF]/55"
               ticket={snapshot.nba?.dobleSegura}
               scoresMap={scoresMap}
-              bankroll={bankroll}
             />
             <TicketResultCard
               title="NBA · Combinada 1"
@@ -490,7 +485,6 @@ export function ResultadosTab({ bankroll }) {
               borderClass="border-[#22C55E]/55"
               ticket={snapshot.nba?.combinada1}
               scoresMap={scoresMap}
-              bankroll={bankroll}
             />
             <TicketResultCard
               title="NBA · Combinada 2"
@@ -499,7 +493,6 @@ export function ResultadosTab({ bankroll }) {
               titleTextClass="text-[#07131F]"
               ticket={snapshot.nba?.combinada2}
               scoresMap={scoresMap}
-              bankroll={bankroll}
             />
             <TicketResultCard
               title={`Parley Soñador · ${snapshot.parleySonador?.cintillo || 'MULTI-DEPORTE'}`}
@@ -507,7 +500,6 @@ export function ResultadosTab({ bankroll }) {
               borderClass="border-[#9333EA]/60"
               ticket={snapshot.parleySonador}
               scoresMap={scoresMap}
-              bankroll={bankroll}
             />
             <TicketResultCard
               title="Parley Combinado · SGP (Alto Riesgo)"
@@ -515,7 +507,6 @@ export function ResultadosTab({ bankroll }) {
               borderClass="border-[#F43F5E]/60"
               ticket={snapshot.parleySonadorCombinado}
               scoresMap={scoresMap}
-              bankroll={bankroll}
             />
           </div>
         </>
