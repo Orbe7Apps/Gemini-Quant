@@ -453,15 +453,21 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
     const raw = item.headshot || jersey || null
     return raw ? optImg(raw, 220) : null
   }
-  const homeStarSrc = getStarRawSrc(homeStar)
-  const awayStarSrc = getStarRawSrc(awayStar)
+  const allDuelUrls = Array.from(
+    new Set(
+      [...(homeLeaderGroup?.items || []), ...(awayLeaderGroup?.items || [])]
+        .map(getStarRawSrc)
+        .filter(Boolean),
+    ),
+  )
+  const duelUrlsKey = allDuelUrls.join('|')
 
   useEffect(() => {
     if (!open || !hasStarDuel) {
       setDuelImgsReady(false)
       return
     }
-    const urls = [homeStarSrc, awayStarSrc].filter(Boolean)
+    const urls = duelUrlsKey ? duelUrlsKey.split('|') : []
     if (urls.length === 0) {
       setDuelImgsReady(true)
       return
@@ -497,7 +503,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
       cancelled = true
       window.clearTimeout(delayTimer)
     }
-  }, [open, partidoId, hasStarDuel, homeStarSrc, awayStarSrc])
+  }, [open, partidoId, hasStarDuel, duelUrlsKey])
 
   if (!open || !partidoId || !data) return null
   const rules = getAppliedRules(match, picks, trampaInfo)
