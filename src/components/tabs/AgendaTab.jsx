@@ -1,5 +1,5 @@
 import React from 'react'
-import { CalendarClock, ShieldCheck, Ban, CheckCircle2 } from 'lucide-react'
+import { CalendarClock, ShieldCheck, Globe, CheckCircle2 } from 'lucide-react'
 
 const SCHEDULE = [
   {
@@ -114,7 +114,7 @@ export function AgendaTab() {
             </div>
           </div>
           <span className="inline-flex items-center gap-1 rounded-full border border-[#F43F5E]/40 bg-[#F43F5E]/15 px-2.5 py-1 text-[10px] font-bold uppercase text-rose-300">
-            <Ban className="h-3 w-3" /> Cero fútbol de América
+            <Globe className="h-3 w-3" /> Europa + Árabe + América (sin Liga MX)
           </span>
         </div>
 
