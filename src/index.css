@@ -551,39 +551,100 @@ body {
   border-bottom-color: rgba(15, 23, 42, 0.08) !important;
 }
 
-/* Textos oscuros nítidos sobre fondo blanco */
-[data-theme="light"] .text-white { color: #0F172A !important; }
+/* Textos oscuros nítidos sobre fondo blanco (incluye variantes con opacidad) */
+[data-theme="light"] .text-white,
+[data-theme="light"] .text-white\/95,
+[data-theme="light"] .text-white\/90 { color: #0F172A !important; }
 [data-theme="light"] .text-slate-100,
-[data-theme="light"] .text-slate-100\/95 { color: #0F172A !important; }
+[data-theme="light"] .text-slate-100\/95,
+[data-theme="light"] .text-slate-100\/90 { color: #0F172A !important; }
 [data-theme="light"] .text-slate-200,
-[data-theme="light"] .text-slate-200\/90 { color: #1E293B !important; }
+[data-theme="light"] .text-slate-200\/95,
+[data-theme="light"] .text-slate-200\/90,
+[data-theme="light"] .text-slate-200\/85 { color: #1E293B !important; }
 [data-theme="light"] .text-slate-300,
 [data-theme="light"] .text-slate-300\/90,
-[data-theme="light"] .text-slate-300\/85 { color: #334155 !important; }
+[data-theme="light"] .text-slate-300\/85,
+[data-theme="light"] .text-slate-300\/80 { color: #1E293B !important; }
 [data-theme="light"] .text-slate-400,
-[data-theme="light"] .text-slate-400\/85 { color: #475569 !important; }
-[data-theme="light"] .text-slate-500 { color: #64748B !important; }
+[data-theme="light"] .text-slate-400\/90,
+[data-theme="light"] .text-slate-400\/85,
+[data-theme="light"] .text-slate-400\/80 { color: #334155 !important; }
+[data-theme="light"] .text-slate-500 { color: #475569 !important; }
 
 /* Acentos con buen contraste sobre blanco */
 [data-theme="light"] .text-\[\#7DD3FC\],
+[data-theme="light"] .text-\[\#7DD3FC\]\/90,
 [data-theme="light"] .text-\[\#38BDF8\],
-[data-theme="light"] .text-\[\#00C8FF\] { color: var(--gq-accent-light) !important; }
+[data-theme="light"] .text-\[\#38BDF8\]\/80,
+[data-theme="light"] .text-\[\#00C8FF\],
+[data-theme="light"] .text-cyan-300,
+[data-theme="light"] .text-cyan-200 { color: var(--gq-accent-light) !important; }
+[data-theme="light"] .text-emerald-200,
 [data-theme="light"] .text-emerald-300,
 [data-theme="light"] .text-emerald-400 { color: #047857 !important; }
+[data-theme="light"] .text-amber-100,
+[data-theme="light"] .text-amber-100\/95,
 [data-theme="light"] .text-amber-100\/90,
 [data-theme="light"] .text-amber-100\/85,
-[data-theme="light"] .text-amber-100\/95,
+[data-theme="light"] .text-amber-100\/80,
 [data-theme="light"] .text-amber-200,
 [data-theme="light"] .text-amber-300,
-[data-theme="light"] .text-amber-400 { color: #B45309 !important; }
+[data-theme="light"] .text-amber-400,
+[data-theme="light"] .text-amber-400\/80 { color: #92400E !important; }
 [data-theme="light"] .text-rose-100,
 [data-theme="light"] .text-rose-200,
 [data-theme="light"] .text-rose-200\/75,
 [data-theme="light"] .text-rose-300,
-[data-theme="light"] .text-rose-400 { color: #BE123C !important; }
+[data-theme="light"] .text-rose-400 { color: #9F1239 !important; }
 [data-theme="light"] .text-purple-100,
 [data-theme="light"] .text-purple-200,
-[data-theme="light"] .text-purple-300 { color: #6D28D9 !important; }
+[data-theme="light"] .text-purple-200\/80,
+[data-theme="light"] .text-purple-300,
+[data-theme="light"] .text-purple-400 { color: #5B21B6 !important; }
+[data-theme="light"] .text-orange-300,
+[data-theme="light"] .text-orange-400 { color: #C2410C !important; }
+
+/* Recharts: ejes, etiquetas, valores sobre barras, radar y leyendas legibles sobre blanco */
+[data-theme="light"] .recharts-text,
+[data-theme="light"] .recharts-cartesian-axis-tick-value,
+[data-theme="light"] .recharts-cartesian-axis-tick-value tspan,
+[data-theme="light"] .recharts-polar-angle-axis-tick-value,
+[data-theme="light"] .recharts-polar-angle-axis-tick-value tspan,
+[data-theme="light"] .recharts-label,
+[data-theme="light"] .recharts-label tspan {
+  fill: #1E293B !important;
+}
+
+[data-theme="light"] .recharts-polar-radius-axis-tick-value,
+[data-theme="light"] .recharts-polar-radius-axis-tick-value tspan {
+  fill: #475569 !important;
+}
+
+[data-theme="light"] .recharts-cartesian-grid line,
+[data-theme="light"] .recharts-polar-grid line,
+[data-theme="light"] .recharts-polar-grid path {
+  stroke: rgba(15, 23, 42, 0.14) !important;
+}
+
+[data-theme="light"] .recharts-cartesian-axis-line {
+  stroke: rgba(15, 23, 42, 0.22) !important;
+}
+
+[data-theme="light"] .recharts-legend-item-text {
+  color: #1E293B !important;
+  font-weight: 600 !important;
+}
+
+[data-theme="light"] .recharts-reference-line line {
+  stroke: rgba(15, 23, 42, 0.45) !important;
+}
+
+/* Mantiene blanco el texto dentro del tooltip oscuro de Recharts */
+[data-theme="light"] .recharts-default-tooltip .recharts-tooltip-label,
+[data-theme="light"] .recharts-default-tooltip .recharts-tooltip-item {
+  color: #F8FAFC !important;
+}
 
 /* Superficies oscuras internas convertidas a tonos claros sutiles */
 [data-theme="light"] .bg-black\/15,
