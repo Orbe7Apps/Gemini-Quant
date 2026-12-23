@@ -41,7 +41,7 @@ const DEFAULT_PREFS = {
 const TABS = [
   { id: 'cartelera', label: 'Cartelera (VET)', icon: Calendar },
   { id: 'live', label: 'Apuestas Live', icon: Radio },
-  { id: 'futbol', label: 'Fútbol Europeo', icon: SoccerBallIcon },
+  { id: 'futbol', label: 'Fútbol', icon: SoccerBallIcon },
   { id: 'nba', label: 'Basket', icon: Dribbble },
   { id: 'sonador', label: 'Parley Soñador', icon: Sparkles },
   { id: 'resultados', label: 'Resultados', icon: CheckCheck },
@@ -205,7 +205,7 @@ export default function App() {
     const sportsInSon = new Set(sonadorSels.map((s) => s.deporte))
     const cintillo =
       sportsInSon.size === 1 && sportsInSon.has('Fútbol')
-        ? 'FÚTBOL EUROPEO'
+        ? 'FÚTBOL'
         : sportsInSon.size === 1 && sportsInSon.has('NBA')
           ? 'NBA'
           : 'COMBINADO MULTI-DEPORTE'
