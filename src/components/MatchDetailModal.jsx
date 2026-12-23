@@ -993,7 +993,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                           ))}
                         </tr>
                       </thead>
-                      <tbody className="divide-y aq-hairline">
+                      <tbody className="divide-y aq-divide">
                         <tr>
                           <td className="py-2 text-left font-sans text-[11.5px] font-semibold text-[#7DD3FC]">
                             {local?.corto || local?.nombre}
@@ -1029,7 +1029,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                       {liveStats.keyEvents.length} {liveStats.keyEvents.length === 1 ? 'evento' : 'eventos'}
                     </span>
                   </div>
-                  <div className="divide-y aq-hairline">
+                  <div className="divide-y aq-divide">
                     {liveStats.keyEvents.map((ev, i) => {
                       const isRed = ev.kind === 'red'
                       const isAway = ev.side === 'away'
@@ -1182,7 +1182,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
 
               {/* Balance y racha agrupado (Apple Inset Grouped) */}
               {(liveStats?.homeRecords?.length > 0 || liveStats?.awayRecords?.length > 0 || liveStats?.lastFive?.length > 0) && (
-                <section className="aq-surface grid grid-cols-2 divide-x aq-hairline overflow-hidden rounded-[22px]">
+                <section className="aq-surface grid grid-cols-2 divide-x aq-divide overflow-hidden rounded-[22px]">
                   {[
                     {
                       side: 'home',
@@ -1319,7 +1319,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                             </span>
                           )}
                         </div>
-                        <div className="divide-y aq-hairline">
+                        <div className="divide-y aq-divide">
                           {statsRows.map((st, idx) => {
                             const hVal = parseStatNum(st.home)
                             const aVal = parseStatNum(st.away)
@@ -1372,7 +1372,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                               <Trophy className="h-3.5 w-3.5 text-amber-400" />
                               <span className="truncate">{group.team}</span>
                             </p>
-                            <div className="divide-y aq-hairline">
+                            <div className="divide-y aq-divide">
                               {group.items.map((item, i) => (
                                 <div
                                   key={`${group.team}-l-${i}`}
@@ -1412,7 +1412,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                               {group.games.map((g, i) => <ResultPill key={`${group.team}-p-${i}`} r={g.result} />)}
                             </div>
                           </div>
-                          <div className="divide-y aq-hairline">
+                          <div className="divide-y aq-divide">
                             {group.games.slice(0, 3).map((g, i) => (
                               <div key={`${group.team}-${i}`} className="flex items-center justify-between py-1.5 text-[11px] text-slate-400 first:pt-0 last:pb-0">
                                 <span className="truncate">{g.homeAway === 'V' ? '@' : 'vs'} {g.opponent}</span>
@@ -1469,7 +1469,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                                 {group.items.length}
                               </span>
                             </div>
-                            <ul className="divide-y aq-hairline">
+                            <ul className="divide-y aq-divide">
                               {group.items.map((it, i) => {
                                 const isOut = it.status === 'Baja' || it.status === 'Lesionado'
                                 return (
