@@ -73,6 +73,21 @@ function getVenezuelaClock() {
   }
 }
 
+function getVetHour(isoDate) {
+  try {
+    const d = new Date(isoDate)
+    const str = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'America/Caracas',
+      hour: 'numeric',
+      hour12: false,
+    }).format(d)
+    const h = Number(str)
+    return Number.isFinite(h) ? (h === 24 ? 0 : h) : null
+  } catch {
+    return null
+  }
+}
+
 function formatVetTime(isoDate) {
   try {
     const d = new Date(isoDate)
@@ -1036,6 +1051,7 @@ async function run() {
         deporte: p.deporte,
         liga: p.liga,
         horaVet: p.horaVet,
+        esTempranoNba: p.deporte === 'nba' ? ((getVetHour(p.horaUtc) ?? 20) < 18) : false,
         local: p.local.nombre,
         visitante: p.visitante.nombre,
         recordLocal: p.localRecord,
@@ -1092,13 +1108,19 @@ async function run() {
 
   const sameDayAsPrevious = previousData?.jornada === clock.fecha
   const isNbaEveningWindow = sameDayAsPrevious && clock.horaNum >= 15 && clock.horaNum < 22
+  const isBeforeEveningWindow = clock.horaNum >= 4 && clock.horaNum < 15
   const futbolMatches = compactMatches.filter((m) => m.deporte === 'futbol')
   const nbaMatches = compactMatches.filter((m) => m.deporte === 'nba')
+  const earlyNbaMatches = nbaMatches.filter((m) => m.esTempranoNba)
+  const eveningNbaCount = nbaMatches.length - earlyNbaMatches.length
+  const nbaToAnalyze = isBeforeEveningWindow ? earlyNbaMatches : nbaMatches
 
   let futbolParsed = null
   let nbaParsed = null
   let sonadorParsed = null
   let usedModelLabel = MODEL
+  let nbaEstadoAnalisis = 'completo'
+  let nbaMensajePendiente = null
   const notasDiagnostico = []
 
   // Motor independiente 1: FÚTBOL EUROPEO (se preserva intacto en la ventana vespertina NBA 6:00 PM VET)
@@ -1135,14 +1157,24 @@ Devuelve exactamente:
     futbolParsed = { dobleSegura: { selecciones: [] }, combinada1: { selecciones: [] }, combinada2: { selecciones: [] }, trampa: [] }
   }
 
-  // Motor independiente 2: NBA (siempre con su propio contexto, sin ruido de fútbol)
-  if (nbaMatches.length > 0) {
+  // Motor independiente 2: NBA
+  // Antes de las 6:00 PM VET solo analiza juegos tempranos (< 6:00 PM) para evitar ruido de bajas no confirmadas
+  if (isBeforeEveningWindow && nbaMatches.length > 0 && earlyNbaMatches.length === 0) {
+    console.log('🏀 [NBA] Sin juegos antes de las 6:00 PM VET: análisis diferido al ciclo de las 6:00 PM VET (evita ruido).')
+    nbaEstadoAnalisis = 'pendiente-6pm'
+    nbaMensajePendiente = 'Análisis NBA programado para las 6:00 PM VET (esperando parte médico oficial y descansos B2B para evitar ruido).'
+    nbaParsed = { dobleSegura: { selecciones: [] }, combinada1: { selecciones: [] }, combinada2: { selecciones: [] }, trampa: [] }
+  } else if (nbaToAnalyze.length > 0) {
+    if (isBeforeEveningWindow && eveningNbaCount > 0) {
+      nbaEstadoAnalisis = 'parcial-temprano'
+      nbaMensajePendiente = `Mostrando solo juegos NBA antes de las 6:00 PM VET. Los ${eveningNbaCount} nocturnos se analizan a las 6:00 PM VET.`
+    }
     const nbaPrompt = `
 Fecha actual VET: ${clock.fecha} · Hora: ${clock.horaVet}
 Ciclo: ${clock.ciclo}${leccionesText}
 
 Partidos REALES pre-partido de NBA (con B2B, bajas, líneas ML/spread/O/U y métricas completas):
-${JSON.stringify(nbaMatches, null, 2)}
+${JSON.stringify(nbaToAnalyze, null, 2)}
 
 Devuelve exactamente:
 {
@@ -1166,11 +1198,16 @@ Devuelve exactamente:
     nbaParsed = { dobleSegura: { selecciones: [] }, combinada1: { selecciones: [] }, combinada2: { selecciones: [] }, trampa: [] }
   }
 
-  // Identificar partidos limpios (excluyendo trampas determinísticas y las marcadas por cada motor)
+  // Identificar partidos limpios (excluyendo trampas determinísticas, NBA aún pendiente y trampas marcadas por cada motor)
   const blockedIds = new Set(deterministicTrampas.keys())
   ;(futbolParsed?.trampa || []).forEach((t) => t?.partidoId && blockedIds.add(t.partidoId))
   ;(nbaParsed?.trampa || []).forEach((t) => t?.partidoId && blockedIds.add(t.partidoId))
-  const cleanForSonador = compactMatches.filter((m) => !blockedIds.has(m.id))
+  const analyzedNbaIds = new Set(nbaToAnalyze.map((m) => m.id))
+  const cleanForSonador = compactMatches.filter((m) => {
+    if (blockedIds.has(m.id)) return false
+    if (m.deporte === 'nba' && !analyzedNbaIds.has(m.id)) return false
+    return true
+  })
 
   // Motor 3: Parley Soñador y SGP (solo sobre partidos YA aprobados por los dos motores)
   if (cleanForSonador.length >= 2) {
@@ -1216,7 +1253,11 @@ Devuelve exactamente:
       `Motores independientes (Fútbol + NBA) con datos reales de ESPN y ${usedModelLabel}.`,
     cartelera: cartelera.map(({ horaUtc, localRecord, visitanteRecord, ...rest }) => rest),
     futbol: finalFutbol,
-    nba: sanitized.nba,
+    nba: {
+      ...sanitized.nba,
+      estadoAnalisis: nbaEstadoAnalisis,
+      ...(nbaMensajePendiente ? { mensajePendiente: nbaMensajePendiente } : {}),
+    },
     parleySonador: sanitized.parleySonador,
     parleySonadorCombinado: sanitized.parleySonadorCombinado,
     calibracion,
