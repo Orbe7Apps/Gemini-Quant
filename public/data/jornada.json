@@ -1,13 +1,14 @@
 {
-  "actualizadoEn": "2026-12-23T17:45:39.257Z",
+  "actualizadoEn": "2026-12-23T22:38:59.594Z",
   "jornada": "2026-12-23",
-  "cicloActual": "Estudio inicial y auditoría (7:00 AM VET)",
+  "cicloActual": "Parte médico vespertino NBA (6:00 PM VET)",
   "modoExposicion": "dividida",
-  "notaOperativa": "Motores independientes (Fútbol + NBA) con datos reales de ESPN y gemini-flash-latest.",
+  "notaOperativa": "NBA: Jornada dominada por favoritos sólidos con ventajas de descanso y bajas clave en sus rivales; se priorizan líneas Moneyline de valor medio y diferenciales de 1ra Mitad para eludir la trampa del garbage time.",
   "cartelera": [
     {
       "id": "nba-401910172",
       "deporte": "nba",
+      "region": "nba",
       "liga": "NBA",
       "horaVet": "8:00 PM VET",
       "estado": "pre-partido",
@@ -36,6 +37,7 @@
     {
       "id": "nba-401910173",
       "deporte": "nba",
+      "region": "nba",
       "liga": "NBA",
       "horaVet": "8:00 PM VET",
       "estado": "pre-partido",
@@ -58,11 +60,12 @@
       },
       "contexto": "Kia Center · Récord 15-13 vs 10-18",
       "filtro": "trampa",
-      "linea": "ORL -3.5 · O/U 207.5"
+      "linea": "ORL -3.5 · O/U 209.5"
     },
     {
       "id": "nba-401910174",
       "deporte": "nba",
+      "region": "nba",
       "liga": "NBA",
       "horaVet": "8:00 PM VET",
       "estado": "pre-partido",
@@ -86,11 +89,12 @@
       "contexto": "Capital One Arena · Récord 11-19 vs 13-17",
       "filtro": "aprobado",
       "b2bLocal": true,
-      "linea": "CLE -8.5 · O/U 226.5"
+      "linea": "CLE -9.5 · O/U 225.5"
     },
     {
       "id": "nba-401910175",
       "deporte": "nba",
+      "region": "nba",
       "liga": "NBA",
       "horaVet": "8:30 PM VET",
       "estado": "pre-partido",
@@ -118,6 +122,7 @@
     {
       "id": "nba-401910176",
       "deporte": "nba",
+      "region": "nba",
       "liga": "NBA",
       "horaVet": "8:30 PM VET",
       "estado": "pre-partido",
@@ -145,6 +150,7 @@
     {
       "id": "nba-401910177",
       "deporte": "nba",
+      "region": "nba",
       "liga": "NBA",
       "horaVet": "8:30 PM VET",
       "estado": "pre-partido",
@@ -167,11 +173,12 @@
       },
       "contexto": "Kaseya Center · Récord 20-9 vs 12-17",
       "filtro": "aprobado",
-      "linea": "MIA -8.5 · O/U 237.5"
+      "linea": "MIA -8.5 · O/U 235.5"
     },
     {
       "id": "nba-401910178",
       "deporte": "nba",
+      "region": "nba",
       "liga": "NBA",
       "horaVet": "8:30 PM VET",
       "estado": "pre-partido",
@@ -194,11 +201,12 @@
       },
       "contexto": "Madison Square Garden · Récord 15-14 vs 7-23",
       "filtro": "aprobado",
-      "linea": "NY -6.5 · O/U 223.5"
+      "linea": "NY -6.5 · O/U 224.5"
     },
     {
       "id": "nba-401910179",
       "deporte": "nba",
+      "region": "nba",
       "liga": "NBA",
       "horaVet": "8:30 PM VET",
       "estado": "pre-partido",
@@ -221,11 +229,12 @@
       },
       "contexto": "Xfinity Mobile Arena · Récord 19-10 vs 21-8",
       "filtro": "aprobado",
-      "linea": "HOU -5.5 · O/U 222.5"
+      "linea": "HOU -5.5 · O/U 224.5"
     },
     {
       "id": "nba-401910180",
       "deporte": "nba",
+      "region": "nba",
       "liga": "NBA",
       "horaVet": "9:00 PM VET",
       "estado": "pre-partido",
@@ -249,11 +258,12 @@
       "contexto": "FedExForum · Récord 20-11 vs 12-17",
       "filtro": "aprobado",
       "b2bVisita": true,
-      "linea": "MEM -6.5 · O/U 216.5"
+      "linea": "MEM -6.5 · O/U 218.5"
     },
     {
       "id": "nba-401910181",
       "deporte": "nba",
+      "region": "nba",
       "liga": "NBA",
       "horaVet": "9:00 PM VET",
       "estado": "pre-partido",
@@ -276,11 +286,12 @@
       },
       "contexto": "Fiserv Forum · Récord 5-26 vs 20-10",
       "filtro": "aprobado",
-      "linea": "MIN -10.5 · O/U 228.5"
+      "linea": "MIN -11.5 · O/U 227.5"
     },
     {
       "id": "nba-401910182",
       "deporte": "nba",
+      "region": "nba",
       "liga": "NBA",
       "horaVet": "9:00 PM VET",
       "estado": "pre-partido",
@@ -304,11 +315,12 @@
       "contexto": "Smoothie King Center · Récord 8-23 vs 15-14",
       "filtro": "trampa",
       "b2bVisita": true,
-      "linea": "NO -1.5 · O/U 230.5"
+      "linea": "OKC -2.5 · O/U 226.5"
     },
     {
       "id": "nba-401910183",
       "deporte": "nba",
+      "region": "nba",
       "liga": "NBA",
       "horaVet": "10:00 PM VET",
       "estado": "pre-partido",
@@ -331,11 +343,12 @@
       },
       "contexto": "Mortgage Matchup Center · Récord 15-14 vs 12-17",
       "filtro": "aprobado",
-      "linea": "PHX -2.5 · O/U 224.5"
+      "linea": "PHX -1.5 · O/U 223.5"
     },
     {
       "id": "nba-401910184",
       "deporte": "nba",
+      "region": "nba",
       "liga": "NBA",
       "horaVet": "11:00 PM VET",
       "estado": "pre-partido",
@@ -358,11 +371,12 @@
       },
       "contexto": "crypto.com Arena · Récord 23-6 vs 15-12",
       "filtro": "aprobado",
-      "linea": "LAL -3.5 · O/U 232.5"
+      "linea": "LAL -3.5 · O/U 234.5"
     },
     {
       "id": "nba-401910185",
       "deporte": "nba",
+      "region": "nba",
       "liga": "NBA",
       "horaVet": "11:00 PM VET",
       "estado": "pre-partido",
@@ -386,11 +400,12 @@
       "contexto": "Golden 1 Center · Récord 4-24 vs 17-11",
       "filtro": "aprobado",
       "b2bVisita": true,
-      "linea": "DAL -7.5 · O/U 227.5"
+      "linea": "DAL -6.5 · O/U 227.5"
     },
     {
       "id": "nba-401910186",
       "deporte": "nba",
+      "region": "nba",
       "liga": "NBA",
       "horaVet": "11:30 PM VET",
       "estado": "pre-partido",
@@ -447,27 +462,205 @@
   "nba": {
     "dobleSegura": {
       "titulo": "Doble Segura · 2 Jugadas",
-      "subtitulo": "Sin jugadas de valor tras filtros de calidad",
+      "subtitulo": "Moneylines de alta convicción ante rivales diezmados y dinámicas favorables",
       "unidades": 0.75,
       "unidadesUnSoloDeporte": 1.5,
-      "probConjunta": 0,
-      "selecciones": []
+      "probConjunta": 53.3,
+      "selecciones": [
+        {
+          "partidoId": "nba-401910179",
+          "liga": "NBA",
+          "local": {
+            "nombre": "76ers",
+            "corto": "PHI",
+            "color": "#1D428A",
+            "secundario": "#E01234",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phi.png",
+            "record": "19-10"
+          },
+          "visitante": {
+            "nombre": "Rockets",
+            "corto": "HOU",
+            "color": "#CE0E2D",
+            "secundario": "#000000",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/hou.png",
+            "record": "21-8"
+          },
+          "mercado": "Houston Rockets Gana el partido (Moneyline)",
+          "probabilidad": 74,
+          "nota": "Houston (21-8, 118.0 pts a favor, 49% TC) enfrenta a unos 76ers mermados por las bajas confirmadas de Joel Embiid y LeBron James. Con Alperen Sengun (22.3 pts, 7.4 ast) dominando la pintura, los Rockets deben imponerse ante un Philadelphia que ha perdido 4 de sus últimos 5 juegos.",
+          "riesgo": "Houston registra 7-6 fuera de casa y Tyrese Maxey (24.3 pts) puede sostener rachas anotadoras si la defensa tejana comete pérdidas no forzadas.",
+          "edge": "La línea oficial exige Houston -5.5; tomar la Moneyline directa (-218) elimina la varianza del clutch y activa la protección de Pago Anticipado."
+        },
+        {
+          "partidoId": "nba-401910184",
+          "liga": "NBA",
+          "local": {
+            "nombre": "Lakers",
+            "corto": "LAL",
+            "color": "#552583",
+            "secundario": "#FDB927",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lal.png",
+            "record": "23-6"
+          },
+          "visitante": {
+            "nombre": "Nuggets",
+            "corto": "DEN",
+            "color": "#0E2240",
+            "secundario": "#FEC524",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/den.png",
+            "record": "15-12"
+          },
+          "mercado": "Los Angeles Lakers Gana el partido (Moneyline)",
+          "probabilidad": 72,
+          "nota": "Los Lakers ostentan récord de 23-6 global y 10-3 en casa con 5 victorias consecutivas, comandados por el ritmo de Luka Doncic (36.5 pts, 7.8 ast). Anotan 117.4 pts por noche con 48% de campo frente a unos Nuggets que permiten 115.0 pts de promedio.",
+          "riesgo": "Nikola Jokic (8.9 ast) y Jamal Murray representan un peligro latente en finales cerrados si el ritmo se ralentiza.",
+          "edge": "Con un spread estrecho de -3.5 y cuota ML accesible de -166, respaldar el triunfo simple es notablemente más seguro que cubrir posesiones ante un rival de calibre élite."
+        }
+      ]
     },
     "combinada1": {
-      "titulo": "Combinada 1 · La Más Segura · 3 Jugadas",
-      "subtitulo": "Sin jugadas de valor tras filtros de calidad",
+      "titulo": "Combinada 1 · La Más Segura",
+      "subtitulo": "Explotación de ventajas físicas y diferenciales tempranos",
       "unidades": 0.5,
       "unidadesUnSoloDeporte": 1,
-      "probConjunta": 0,
-      "selecciones": []
+      "probConjunta": 51.8,
+      "selecciones": [
+        {
+          "partidoId": "nba-401910180",
+          "liga": "NBA",
+          "local": {
+            "nombre": "Grizzlies",
+            "corto": "MEM",
+            "color": "#5D76A9",
+            "secundario": "#12173F",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mem.png",
+            "record": "20-11"
+          },
+          "visitante": {
+            "nombre": "Raptors",
+            "corto": "TOR",
+            "color": "#D91244",
+            "secundario": "#000000",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/tor.png",
+            "record": "12-17"
+          },
+          "mercado": "Memphis Grizzlies Gana el partido (Moneyline)",
+          "probabilidad": 73,
+          "nota": "Memphis (20-11) llega con 2 días completos de descanso frente a unos Raptors (12-17) en B2B visitante y con Scottie Barnes (28.0 pts) confirmado fuera por lesión. Ty Jerome (21.9 pts) y el ataque de 114.7 pts de Grizzlies castigarán el cansancio de la rotación canadiense.",
+          "riesgo": "Toronto ganó 2 de sus últimos 3 partidos y Memphis tiene un registro irregular de 8-8 en su estadio si su triple (37%) entra frío.",
+          "edge": "El mercado exige Memphis -6.5; optar por la Moneyline (-251) neutraliza cualquier intento de remontada tardía en 4Q por rotación de banquillo."
+        },
+        {
+          "partidoId": "nba-401910175",
+          "liga": "NBA",
+          "local": {
+            "nombre": "Celtics",
+            "corto": "BOS",
+            "color": "#008348",
+            "secundario": "#FFFFFF",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bos.png",
+            "record": "21-8"
+          },
+          "visitante": {
+            "nombre": "Trail Blazers",
+            "corto": "POR",
+            "color": "#E03A3E",
+            "secundario": "#000000",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/por.png",
+            "record": "17-12"
+          },
+          "mercado": "Boston Celtics -5.5 (1ra Mitad)",
+          "probabilidad": 71,
+          "nota": "Boston suma 9 triunfos al hilo y marca de 11-2 en el TD Garden permitiendo apenas 104.5 pts por duelo con un 38% en triples liderados por Jayson Tatum (27.7 pts). Portland arriba sin Ja Morant ni Damian Lillard, con un modesto 34% perimetral.",
+          "riesgo": "Si Boston tarda en calibrar la mira exterior durante los primeros minutos, la ventaja al descanso podría quedar en una o dos posesiones.",
+          "edge": "El spread de juego completo está inflado en -10.5 con alto peligro de garbage time en 4Q; el hándicap corto a la primera mitad capitaliza la intensidad del quinteto titular."
+        }
+      ]
     },
     "combinada2": {
-      "titulo": "Combinada 2 · Mejor Pago · 2 Jugadas",
-      "subtitulo": "Sin jugadas de valor tras filtros de calidad",
+      "titulo": "Combinada 2 · Mejor Pago",
+      "subtitulo": "Rachas activas, dominio perimetral y superioridad abrumadora",
       "unidades": 0.25,
       "unidadesUnSoloDeporte": 0.5,
-      "probConjunta": 0,
-      "selecciones": []
+      "probConjunta": 30.5,
+      "selecciones": [
+        {
+          "partidoId": "nba-401910178",
+          "liga": "NBA",
+          "local": {
+            "nombre": "Knicks",
+            "corto": "NY",
+            "color": "#1D428A",
+            "secundario": "#F58426",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ny.png",
+            "record": "15-14"
+          },
+          "visitante": {
+            "nombre": "Jazz",
+            "corto": "UTA",
+            "color": "#4E008E",
+            "secundario": "#79A3DC",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/utah.png",
+            "record": "7-23"
+          },
+          "mercado": "New York Knicks Gana el partido (Moneyline)",
+          "probabilidad": 69,
+          "nota": "Los Knicks (15-14) reciben a un Utah Jazz en caída libre (7-23, racha de 5 derrotas y 4-11 fuera), que tolera 117.4 pts por encuentro. Con la defensa local concediendo solo 106.6 pts, New York tiene un diferencial estructural insalvable para el rival.",
+          "riesgo": "Jalen Brunson aparece Day-To-Day y New York viene de dos tropiezos consecutivos donde le costó superar la centena de puntos.",
+          "edge": "El spread pide cubrir -6.5 puntos; ante la duda física de Brunson, la Moneyline (-242) es la vía prudente frente a un rival que no sabe cerrar partidos."
+        },
+        {
+          "partidoId": "nba-401910183",
+          "liga": "NBA",
+          "local": {
+            "nombre": "Suns",
+            "corto": "PHX",
+            "color": "#29127A",
+            "secundario": "#E56020",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phx.png",
+            "record": "15-14"
+          },
+          "visitante": {
+            "nombre": "Pacers",
+            "corto": "IND",
+            "color": "#0C2340",
+            "secundario": "#FFD520",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ind.png",
+            "record": "12-17"
+          },
+          "mercado": "Phoenix Suns Gana el partido (Moneyline)",
+          "probabilidad": 67,
+          "nota": "Phoenix ostenta 5 victorias al hilo con Devin Booker (26.5 pts, 5.1 ast) encendido y un 47% de campo colectivo. Chocan con unos Pacers (12-17, 6-9 de visita) lastrados por 4 jugadores en Day-To-Day y una defensa que permite 113.8 pts.",
+          "riesgo": "Los Suns tienen balance de 7-8 en casa y Pascal Siakam (22.0 pts) puede castigar la pintura ante la baja de Dillon Brooks.",
+          "edge": "Cuota de alto valor (-124) en un spread mínimo de -1.5 donde la probabilidad de victoria directa (62.4%) respalda al equipo más en forma de la contienda."
+        },
+        {
+          "partidoId": "nba-401910176",
+          "liga": "NBA",
+          "local": {
+            "nombre": "Nets",
+            "corto": "BKN",
+            "color": "#000000",
+            "secundario": "#FFFFFF",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bkn.png",
+            "record": "11-18"
+          },
+          "visitante": {
+            "nombre": "Spurs",
+            "corto": "SA",
+            "color": "#000000",
+            "secundario": "#C4CED4",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
+            "record": "25-6"
+          },
+          "mercado": "San Antonio Spurs -6.0 (1ra Mitad)",
+          "probabilidad": 66,
+          "nota": "San Antonio brilla con 25-6 (13-2 como visitante), produciendo 116.3 pts por noche al mando de Victor Wembanyama (31.9 pts). Brooklyn tiene marca de 4-10 en casa y permite 114.9 pts por juego, sin herramientas interiores para contener al pívot francés.",
+          "riesgo": "Los Spurs no tendrán a De'Aaron Fox ni a Keldon Johnson, lo que reduce su profundidad anotadora en la segunda unidad.",
+          "edge": "El spread total de -11.5 invita a la relajación defensiva al final; atacar la primera mitad con Wembanyama descansado asegura maximizar la brecha temprano."
+        }
+      ]
     },
     "trampa": [
       {
@@ -531,7 +724,7 @@
           "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/okc.png",
           "record": "15-14"
         },
-        "motivo": "Filtro automático Anti-Trampa: partido cerrado (spread 1.5) con múltiples bajas confirmadas en ambos equipos (2 vs 3 Out)."
+        "motivo": "Filtro automático Anti-Trampa: partido cerrado (spread 2.5) con múltiples bajas confirmadas en ambos equipos (3 vs 4 Out)."
       },
       {
         "partidoId": "nba-401910186",
@@ -555,19 +748,342 @@
         "motivo": "Filtro automático Anti-Trampa: partido cerrado (spread 4.5) con múltiples bajas confirmadas en ambos equipos (4 vs 2 Out)."
       }
     ],
-    "estadoAnalisis": "pendiente-6pm",
-    "mensajePendiente": "Análisis NBA programado para las 6:00 PM VET (esperando parte médico oficial y descansos B2B para evitar ruido)."
+    "estadoAnalisis": "completo"
   },
   "parleySonador": {
-    "cintillo": "COMBINADO MULTI-DEPORTE",
+    "cintillo": "NBA",
     "subtitulo": "Correlación positiva, cero relleno · Tope estricto de banca",
     "unidades": 0.25,
-    "selecciones": []
+    "selecciones": [
+      {
+        "partidoId": "nba-401910174",
+        "deporte": "NBA",
+        "liga": "NBA",
+        "local": {
+          "nombre": "Wizards",
+          "corto": "WSH",
+          "color": "#E31837",
+          "secundario": "#002B5C",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/wsh.png",
+          "record": "11-19"
+        },
+        "visitante": {
+          "nombre": "Cavaliers",
+          "corto": "CLE",
+          "color": "#860038",
+          "secundario": "#BC945C",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cle.png",
+          "record": "13-17"
+        },
+        "mercado": "Cavaliers Moneyline",
+        "probabilidad": 72
+      },
+      {
+        "partidoId": "nba-401910177",
+        "deporte": "NBA",
+        "liga": "NBA",
+        "local": {
+          "nombre": "Heat",
+          "corto": "MIA",
+          "color": "#98002E",
+          "secundario": "#000000",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mia.png",
+          "record": "20-9"
+        },
+        "visitante": {
+          "nombre": "Bulls",
+          "corto": "CHI",
+          "color": "#CE1141",
+          "secundario": "#000000",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/chi.png",
+          "record": "12-17"
+        },
+        "mercado": "Heat Moneyline",
+        "probabilidad": 75
+      },
+      {
+        "partidoId": "nba-401910178",
+        "deporte": "NBA",
+        "liga": "NBA",
+        "local": {
+          "nombre": "Knicks",
+          "corto": "NY",
+          "color": "#1D428A",
+          "secundario": "#F58426",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ny.png",
+          "record": "15-14"
+        },
+        "visitante": {
+          "nombre": "Jazz",
+          "corto": "UTA",
+          "color": "#4E008E",
+          "secundario": "#79A3DC",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/utah.png",
+          "record": "7-23"
+        },
+        "mercado": "Knicks Moneyline",
+        "probabilidad": 69
+      },
+      {
+        "partidoId": "nba-401910179",
+        "deporte": "NBA",
+        "liga": "NBA",
+        "local": {
+          "nombre": "76ers",
+          "corto": "PHI",
+          "color": "#1D428A",
+          "secundario": "#E01234",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phi.png",
+          "record": "19-10"
+        },
+        "visitante": {
+          "nombre": "Rockets",
+          "corto": "HOU",
+          "color": "#CE0E2D",
+          "secundario": "#000000",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/hou.png",
+          "record": "21-8"
+        },
+        "mercado": "Rockets Moneyline",
+        "probabilidad": 68
+      },
+      {
+        "partidoId": "nba-401910180",
+        "deporte": "NBA",
+        "liga": "NBA",
+        "local": {
+          "nombre": "Grizzlies",
+          "corto": "MEM",
+          "color": "#5D76A9",
+          "secundario": "#12173F",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mem.png",
+          "record": "20-11"
+        },
+        "visitante": {
+          "nombre": "Raptors",
+          "corto": "TOR",
+          "color": "#D91244",
+          "secundario": "#000000",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/tor.png",
+          "record": "12-17"
+        },
+        "mercado": "Grizzlies Moneyline",
+        "probabilidad": 67
+      },
+      {
+        "partidoId": "nba-401910185",
+        "deporte": "NBA",
+        "liga": "NBA",
+        "local": {
+          "nombre": "Kings",
+          "corto": "SAC",
+          "color": "#5A2D81",
+          "secundario": "#6A7A82",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sac.png",
+          "record": "4-24"
+        },
+        "visitante": {
+          "nombre": "Mavericks",
+          "corto": "DAL",
+          "color": "#0064B1",
+          "secundario": "#BBC4CA",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/dal.png",
+          "record": "17-11"
+        },
+        "mercado": "Mavericks Moneyline",
+        "probabilidad": 74
+      }
+    ]
   },
   "parleySonadorCombinado": {
     "subtitulo": "Alto riesgo: jugadas combinadas del mismo partido y más encuentros",
     "unidades": 0.1,
-    "selecciones": []
+    "selecciones": [
+      {
+        "partidoId": "nba-401910177",
+        "deporte": "NBA",
+        "liga": "NBA",
+        "local": {
+          "nombre": "Heat",
+          "corto": "MIA",
+          "color": "#98002E",
+          "secundario": "#000000",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mia.png",
+          "record": "20-9"
+        },
+        "visitante": {
+          "nombre": "Bulls",
+          "corto": "CHI",
+          "color": "#CE1141",
+          "secundario": "#000000",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/chi.png",
+          "record": "12-17"
+        },
+        "mercado": "Heat Moneyline",
+        "probabilidad": 75
+      },
+      {
+        "partidoId": "nba-401910177",
+        "deporte": "NBA",
+        "liga": "NBA",
+        "local": {
+          "nombre": "Heat",
+          "corto": "MIA",
+          "color": "#98002E",
+          "secundario": "#000000",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mia.png",
+          "record": "20-9"
+        },
+        "visitante": {
+          "nombre": "Bulls",
+          "corto": "CHI",
+          "color": "#CE1141",
+          "secundario": "#000000",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/chi.png",
+          "record": "12-17"
+        },
+        "mercado": "Over 231.5 Puntos",
+        "probabilidad": 61
+      },
+      {
+        "partidoId": "nba-401910184",
+        "deporte": "NBA",
+        "liga": "NBA",
+        "local": {
+          "nombre": "Lakers",
+          "corto": "LAL",
+          "color": "#552583",
+          "secundario": "#FDB927",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lal.png",
+          "record": "23-6"
+        },
+        "visitante": {
+          "nombre": "Nuggets",
+          "corto": "DEN",
+          "color": "#0E2240",
+          "secundario": "#FEC524",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/den.png",
+          "record": "15-12"
+        },
+        "mercado": "Lakers Moneyline",
+        "probabilidad": 64
+      },
+      {
+        "partidoId": "nba-401910184",
+        "deporte": "NBA",
+        "liga": "NBA",
+        "local": {
+          "nombre": "Lakers",
+          "corto": "LAL",
+          "color": "#552583",
+          "secundario": "#FDB927",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lal.png",
+          "record": "23-6"
+        },
+        "visitante": {
+          "nombre": "Nuggets",
+          "corto": "DEN",
+          "color": "#0E2240",
+          "secundario": "#FEC524",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/den.png",
+          "record": "15-12"
+        },
+        "mercado": "Over 230.5 Puntos",
+        "probabilidad": 58
+      },
+      {
+        "partidoId": "nba-401910180",
+        "deporte": "NBA",
+        "liga": "NBA",
+        "local": {
+          "nombre": "Grizzlies",
+          "corto": "MEM",
+          "color": "#5D76A9",
+          "secundario": "#12173F",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mem.png",
+          "record": "20-11"
+        },
+        "visitante": {
+          "nombre": "Raptors",
+          "corto": "TOR",
+          "color": "#D91244",
+          "secundario": "#000000",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/tor.png",
+          "record": "12-17"
+        },
+        "mercado": "Grizzlies Moneyline",
+        "probabilidad": 67
+      },
+      {
+        "partidoId": "nba-401910180",
+        "deporte": "NBA",
+        "liga": "NBA",
+        "local": {
+          "nombre": "Grizzlies",
+          "corto": "MEM",
+          "color": "#5D76A9",
+          "secundario": "#12173F",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mem.png",
+          "record": "20-11"
+        },
+        "visitante": {
+          "nombre": "Raptors",
+          "corto": "TOR",
+          "color": "#D91244",
+          "secundario": "#000000",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/tor.png",
+          "record": "12-17"
+        },
+        "mercado": "Under 222.5 Puntos",
+        "probabilidad": 63
+      },
+      {
+        "partidoId": "nba-401910178",
+        "deporte": "NBA",
+        "liga": "NBA",
+        "local": {
+          "nombre": "Knicks",
+          "corto": "NY",
+          "color": "#1D428A",
+          "secundario": "#F58426",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ny.png",
+          "record": "15-14"
+        },
+        "visitante": {
+          "nombre": "Jazz",
+          "corto": "UTA",
+          "color": "#4E008E",
+          "secundario": "#79A3DC",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/utah.png",
+          "record": "7-23"
+        },
+        "mercado": "Knicks Moneyline",
+        "probabilidad": 69
+      },
+      {
+        "partidoId": "nba-401910178",
+        "deporte": "NBA",
+        "liga": "NBA",
+        "local": {
+          "nombre": "Knicks",
+          "corto": "NY",
+          "color": "#1D428A",
+          "secundario": "#F58426",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ny.png",
+          "record": "15-14"
+        },
+        "visitante": {
+          "nombre": "Jazz",
+          "corto": "UTA",
+          "color": "#4E008E",
+          "secundario": "#79A3DC",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/utah.png",
+          "record": "7-23"
+        },
+        "mercado": "Knicks -3.5 Spread",
+        "probabilidad": 62
+      }
+    ]
   },
   "calibracion": {
     "aciertoPorMercado": [
