@@ -516,7 +516,8 @@ Responde EXCLUSIVAMENTE con un objeto JSON válido (sin markdown ni texto extra)
    - "riesgo": contra-análisis CRÍTICO (1–2 frases) explicando qué puede hacer fallar la jugada (bloque bajo, rotación en copa, falta de gol, etc.).
    - "edge": lectura frente a "lineaMercado" o por qué la línea elegida protege mejor el riesgo.
 3. Reglas estrictas de Fútbol Europeo:
-   - Veto al -1.5: prefiere "Gana + Más de 1.5 goles", "1X", "X2", "DNB", "Más de 1.5 goles" o "BTTS" (solo si ambos tienen sus referentes ofensivos).
+   - Veto al -1.5: prefiere "Gana + Más de 1.5 goles", "1X", "X2", "DNB" o "Más de 1.5 goles".
+   - Filtro estricto BTTS (Ambos Anotan): PROHIBIDO en "dobleSegura" (solo permitido en "combinada2"). Exige simultáneamente: ambos equipos promediando >= 1.2 goles a favor y >= 1.0 en contra por PJ, referentes ofensivos disponibles (sin baja crítica en ataque), SIN copa ni rotación/descanso <= 3 días, y "lineaMercado.overUnder" >= 2.5. Si falta cualquiera de estas condiciones, reemplaza por "Más de 1.5 goles", "1X/X2" o "DNB".
    - Local cubriendo empate = "1X". Visitante cubriendo empate = "X2" o "DNB".
    - Piso mínimo de valor (-350): PROHIBIDO recomendar "1X", "X2" o "ML" en mega-favoritos (cuota más fuerte que -350). En esos casos usa "Gana + Más de 1.5/2.5 goles", "Más de 2.5 goles", "1H" o descarta el partido.
    - Rotación por competición: en copas ("copa") o <=3 días de descanso / doble torneo UEFA, asume equipo mixto y baja probabilidad o márcalo como "trampa".
