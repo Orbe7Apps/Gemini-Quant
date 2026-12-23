@@ -61,7 +61,7 @@ function getVenezuelaClock() {
   const hora = Number(parts.hour)
   let ciclo = 'Estudio inicial y auditoría (7:00 AM VET)'
   if (hora >= 15 && hora < 22) ciclo = 'Parte médico vespertino NBA (6:00 PM VET)'
-  else if (hora >= 22 || hora < 4) ciclo = 'Auditoría post-jornada y calibración (11:30 PM VET)'
+  else if (hora >= 22 || hora < 5) ciclo = 'Auditoría post-jornada y calibración (3:00 AM VET)'
 
   return {
     nowIso: now.toISOString(),
@@ -1110,7 +1110,7 @@ async function run() {
 
   const sameDayAsPrevious = previousData?.jornada === clock.fecha
   const isNbaEveningWindow = sameDayAsPrevious && clock.horaNum >= 15 && clock.horaNum < 22
-  const isBeforeEveningWindow = clock.horaNum >= 4 && clock.horaNum < 15
+  const isBeforeEveningWindow = clock.horaNum >= 5 && clock.horaNum < 15
   const futbolMatches = compactMatches.filter((m) => m.deporte === 'futbol')
   const nbaMatches = compactMatches.filter((m) => m.deporte === 'nba')
   const earlyNbaMatches = nbaMatches.filter((m) => m.esTempranoNba)
