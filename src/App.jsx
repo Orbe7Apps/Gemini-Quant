@@ -1,9 +1,8 @@
-import React, { useState, useEffect, useCallback, useMemo } from 'react'
+import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react'
 import {
   Calendar,
   Dribbble,
   Sparkles,
-  Calculator,
   BarChart3,
   BookOpen,
   CalendarClock,
@@ -19,7 +18,6 @@ import { MatchDetailModal } from './components/MatchDetailModal'
 import { AjustesSheet } from './components/AjustesSheet'
 import { CarteleraTab } from './components/tabs/CarteleraTab'
 import { ParleySonadorTab } from './components/tabs/ParleySonadorTab'
-import { BancaTab } from './components/tabs/BancaTab'
 import { CalibracionTab } from './components/tabs/CalibracionTab'
 import { ResultadosTab } from './components/tabs/ResultadosTab'
 import { SiglasTab } from './components/tabs/SiglasTab'
@@ -27,8 +25,6 @@ import { AgendaTab } from './components/tabs/AgendaTab'
 import { LiveTab } from './components/tabs/LiveTab'
 import { DEFAULT_ENABLED_LEAGUES } from './utils/leagues'
 
-const BANKROLL_KEY = 'gemini_quant_bankroll_v1'
-const MODO_KEY = 'gemini_quant_modo_v1'
 const PREFS_KEY = 'gemini_quant_prefs_v1'
 
 const DEFAULT_PREFS = {
@@ -48,7 +44,6 @@ const TABS = [
   { id: 'nba', label: 'Basket', icon: Dribbble },
   { id: 'sonador', label: 'Parley Soñador', icon: Sparkles },
   { id: 'resultados', label: 'Resultados', icon: CheckCheck },
-  { id: 'banca', label: 'Banca / +EV', icon: Calculator },
   { id: 'calibracion', label: 'Calibración', icon: BarChart3 },
   { id: 'siglas', label: 'Siglas', icon: BookOpen },
   { id: 'agenda', label: 'Agenda', icon: CalendarClock },
@@ -57,21 +52,7 @@ const TABS = [
 export default function App() {
   const [activeTab, setActiveTab] = useState('cartelera')
   const [tabExiting, setTabExiting] = useState(false)
-  const [bankroll, setBankroll] = useState(() => {
-    try {
-      const saved = Number(localStorage.getItem(BANKROLL_KEY))
-      return Number.isFinite(saved) && saved > 0 ? saved : 14500
-    } catch {
-      return 14500
-    }
-  })
-  const [modoExposicion, setModoExposicion] = useState(() => {
-    try {
-      return localStorage.getItem(MODO_KEY) === 'unico' ? 'unico' : 'dividida'
-    } catch {
-      return 'dividida'
-    }
-  })
+  const tabTimerRef = useRef(null)
 
   const [data, setData] = useState(null)
   const [loading, setLoading] = useState(true)
@@ -117,24 +98,6 @@ export default function App() {
     setPrefs(DEFAULT_PREFS)
   }, [])
 
-  const handleBankrollChange = useCallback((value) => {
-    setBankroll(value)
-    try {
-      localStorage.setItem(BANKROLL_KEY, String(value))
-    } catch {
-      // Ignorar si localStorage no está disponible
-    }
-  }, [])
-
-  const handleModoChange = useCallback((modo) => {
-    setModoExposicion(modo)
-    try {
-      localStorage.setItem(MODO_KEY, modo)
-    } catch {
-      // Ignorar si localStorage no está disponible
-    }
-  }, [])
-
   const fetchJornada = useCallback(async () => {
     setLoading(true)
     setError(null)
@@ -156,14 +119,20 @@ export default function App() {
     fetchJornada()
   }, [fetchJornada])
 
+  useEffect(() => () => {
+    window.clearTimeout(tabTimerRef.current)
+  }, [])
+
   const handleSelectTab = useCallback((nextTab) => {
     if (nextTab === activeTab) return
     setTabExiting(true)
-    window.setTimeout(() => {
+    window.clearTimeout(tabTimerRef.current)
+    const dur = prefs.motion === 'reducida' ? 10 : 140
+    tabTimerRef.current = window.setTimeout(() => {
       setActiveTab(nextTab)
       setTabExiting(false)
-    }, 130)
-  }, [activeTab])
+    }, dur)
+  }, [activeTab, prefs.motion])
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' })
@@ -239,12 +208,9 @@ export default function App() {
   return (
     <div className="min-h-screen flex flex-col">
       <Header
-        bankroll={bankroll}
-        onBankrollChange={handleBankrollChange}
         onReload={fetchJornada}
         onOpenSettings={() => setSettingsOpen(true)}
         loading={loading}
-        actualizadoEn={data?.actualizadoEn}
         activeTab={activeTab}
       />
 
@@ -288,14 +254,11 @@ export default function App() {
         ) : data ? (
           <>
             {data.cicloActual && (
-              <div className="mb-3.5 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1.5 text-center text-[11px] text-slate-400 sm:justify-between sm:text-left">
+              <div className="mb-3.5 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1.5 text-center text-[11px] text-slate-400 sm:justify-start sm:text-left">
                 <div className="inline-flex min-w-0 items-center gap-1.5">
                   <Info className="h-3 w-3 shrink-0 text-[#38BDF8]/80" />
                   <span className="truncate">{data.cicloActual}</span>
                 </div>
-                <span className="shrink-0 rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 font-mono-num text-[10px] text-slate-300 sm:text-[10.5px]">
-                  {modoExposicion === 'unico' ? '1 Deporte · 3.35 U' : 'Dividida · 3.60 U'}
-                </span>
               </div>
             )}
 
@@ -321,20 +284,16 @@ export default function App() {
                   shortSport="FÚTBOL"
                   icon="⚽"
                   data={filteredData.futbol}
-                  bankroll={bankroll}
-                  modoExposicion={modoExposicion}
                   showNoteMobile={prefs.showNoteMobile}
                   onSelectMatch={setSelectedMatchId}
                 />
               )}
               {activeTab === 'nba' && (
                 <SportTicketsView
-                  title="NBA (Basket)"
+                  title="Basket"
                   shortSport="NBA"
                   icon="🏀"
                   data={filteredData.nba}
-                  bankroll={bankroll}
-                  modoExposicion={modoExposicion}
                   showNoteMobile={prefs.showNoteMobile}
                   onSelectMatch={setSelectedMatchId}
                 />
@@ -343,20 +302,12 @@ export default function App() {
                 <ParleySonadorTab
                   sonador={filteredData.parleySonador}
                   sonadorCombinado={filteredData.parleySonadorCombinado}
-                  bankroll={bankroll}
                   trampaIds={trampaIds}
                   onSelectMatch={setSelectedMatchId}
                 />
               )}
               {activeTab === 'resultados' && (
-                <ResultadosTab bankroll={bankroll} />
-              )}
-              {activeTab === 'banca' && (
-                <BancaTab
-                  bankroll={bankroll}
-                  modoExposicion={modoExposicion}
-                  onModoChange={handleModoChange}
-                />
+                <ResultadosTab />
               )}
               {activeTab === 'calibracion' && (
                 <CalibracionTab calibracion={data.calibracion} />
@@ -382,14 +333,10 @@ export default function App() {
         prefs={prefs}
         onPrefsChange={handlePrefsChange}
         onResetPrefs={handleResetPrefs}
-        bankroll={bankroll}
-        onBankrollChange={handleBankrollChange}
-        modoExposicion={modoExposicion}
-        onModoChange={handleModoChange}
       />
 
       <footer className="border-t border-white/8 bg-[#060B17]/30 px-4 py-3 pb-28 text-center text-[11px] text-slate-500 md:pb-3">
-        Apex Quant · Unidad base 1% · Solo con fines informativos.
+        Apex Quant · Análisis cuantitativo · Solo con fines informativos.
       </footer>
 
       <MobileNav

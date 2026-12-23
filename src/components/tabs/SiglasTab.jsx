@@ -76,11 +76,11 @@ const SIGLAS = [
   },
   {
     sigla: '1 U',
-    nombre: 'Unidad Base de Bankroll (1%)',
+    nombre: 'Unidad Base de Riesgo (1%)',
     categoria: 'Gestión',
     color: 'text-[#00C8FF] border-[#00C8FF]/40 bg-[#00C8FF]/10',
-    desc: 'Medida estándar de riesgo igual al 1% exacto de tu bankroll vigente.',
-    ejemplo: 'Con 14.500 Bs de bankroll, 1 U = 145,00 Bs y 0.25 U = 36,25 Bs.',
+    desc: 'Medida estándar de riesgo equivalente al 1% de tu capital destinado a apuestas.',
+    ejemplo: 'Si un boleto recomienda 0.50 U, equivale al 0.5% de tu capital.',
   },
   {
     sigla: 'Vig / +EV',

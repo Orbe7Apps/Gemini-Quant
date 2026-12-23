@@ -1,35 +1,14 @@
-import React, { useState, useEffect } from 'react'
-import { RefreshCw, Check, Pencil, Settings } from 'lucide-react'
+import React from 'react'
+import { RefreshCw, Settings } from 'lucide-react'
 import { Logo } from './Logo'
-import { formatBs } from '../utils/format'
 
 export function Header({
-  bankroll,
-  onBankrollChange,
   onReload,
   onOpenSettings,
   loading,
   activeTab,
 }) {
-  const [editing, setEditing] = useState(false)
-  const [draft, setDraft] = useState(String(bankroll))
-
-  useEffect(() => {
-    setDraft(String(bankroll))
-  }, [bankroll])
-
-  const unit = bankroll * 0.01
   const logoSport = activeTab === 'futbol' ? 'futbol' : activeTab === 'nba' ? 'nba' : 'default'
-
-  const commitDraft = () => {
-    const cleaned = Number(String(draft).replace(',', '.'))
-    if (Number.isFinite(cleaned) && cleaned > 0) {
-      onBankrollChange(cleaned)
-    } else {
-      setDraft(String(bankroll))
-    }
-    setEditing(false)
-  }
 
   return (
     <header className="sticky top-0 z-40 border-b border-white/8 bg-[#060B17]/75 pt-[calc(env(safe-area-inset-top)+0.75rem)] backdrop-blur-2xl md:pt-0">
@@ -41,59 +20,12 @@ export function Header({
               Apex <span style={{ color: 'var(--gq-accent-light)' }}>Quant</span>
             </h1>
             <p className="truncate text-[9.5px] text-slate-400 sm:text-[10.5px]">
-              <span className="hidden sm:inline">Inteligencia cuantitativa · </span>
-              <span className="font-mono-num">1 U = {formatBs(unit)}</span>
+              Inteligencia cuantitativa
             </p>
           </div>
         </div>
 
-        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
-          <div className="flex items-center gap-1.5 rounded-full border border-white/12 bg-white/6 px-3 py-1.5 backdrop-blur-xl">
-            {editing ? (
-              <div className="flex items-center gap-1">
-                <input
-                  type="number"
-                  min="1"
-                  step="any"
-                  value={draft}
-                  onChange={(e) => setDraft(e.target.value)}
-                  onBlur={commitDraft}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter') commitDraft()
-                    if (e.key === 'Escape') {
-                      setDraft(String(bankroll))
-                      setEditing(false)
-                    }
-                  }}
-                  autoFocus
-                  className="font-mono-num w-24 rounded-lg bg-black/40 px-2 py-0.5 text-base font-bold text-white outline-none ring-1 ring-[#38BDF8]"
-                />
-                <button
-                  onMouseDown={(e) => e.preventDefault()}
-                  onClick={commitDraft}
-                  className="rounded-full p-0.5 text-emerald-400 hover:bg-emerald-500/15"
-                  aria-label="Guardar bankroll"
-                >
-                  <Check className="h-3.5 w-3.5" />
-                </button>
-              </div>
-            ) : (
-              <button
-                onClick={() => setEditing(true)}
-                className="group flex items-center gap-1.5 text-left"
-                title={`1 Unidad = ${formatBs(unit)} · Toca para editar`}
-              >
-                <span className="font-mono-num text-[12.5px] font-bold text-white sm:text-sm">
-                  {formatBs(bankroll)}
-                </span>
-                <span className="hidden rounded-full bg-[#38BDF8]/15 px-1.5 py-0.5 font-mono-num text-[10px] font-semibold text-[#7DD3FC] sm:inline">
-                  1U: {formatBs(unit)}
-                </span>
-                <Pencil className="h-3 w-3 text-slate-400 transition group-hover:text-[#38BDF8]" />
-              </button>
-            )}
-          </div>
-
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <button
             onClick={onReload}
             disabled={loading}
@@ -101,7 +33,10 @@ export function Header({
             title="Recargar datos de la jornada"
             aria-label="Recargar jornada"
           >
-            <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} style={loading ? { color: 'var(--gq-accent-light)' } : undefined} />
+            <RefreshCw
+              className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`}
+              style={loading ? { color: 'var(--gq-accent-light)' } : undefined}
+            />
           </button>
 
           <button

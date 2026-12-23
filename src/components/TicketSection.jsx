@@ -1,7 +1,7 @@
 import React from 'react'
 import { ShieldAlert, ChevronRight, Clock } from 'lucide-react'
 import { MatchupBadges } from './TeamBadge'
-import { formatBs, formatPct } from '../utils/format'
+import { formatPct } from '../utils/format'
 
 const BLOCK_STYLES = {
   doble: {
@@ -30,10 +30,9 @@ const BLOCK_STYLES = {
   },
 }
 
-function TicketCard({ ticket, variant, bankroll, useSingleSportUnits, shortTitle, showNoteMobile = true, onSelectMatch }) {
+function TicketCard({ ticket, variant, shortTitle, showNoteMobile = true, onSelectMatch }) {
   const style = BLOCK_STYLES[variant]
-  const units = useSingleSportUnits ? ticket.unidadesUnSoloDeporte : ticket.unidades
-  const montoBs = bankroll * 0.01 * units
+  const units = Number(ticket.unidades) || 0
 
   return (
     <div className="gq-card overflow-hidden rounded-[22px]">
@@ -45,7 +44,7 @@ function TicketCard({ ticket, variant, bankroll, useSingleSportUnits, shortTitle
           </h3>
         </div>
         <span className="gq-dark-pill shrink-0 whitespace-nowrap font-mono-num rounded-full px-2.5 py-1 text-[10.5px] font-semibold text-slate-200 sm:text-xs">
-          {units.toFixed(2)} U · {formatBs(montoBs)}
+          {units.toFixed(2)} U
         </span>
       </div>
 
@@ -111,18 +110,11 @@ function TicketCard({ ticket, variant, bankroll, useSingleSportUnits, shortTitle
   )
 }
 
-export function SportTicketsView({ title, shortSport, subtitle, icon, data, bankroll, modoExposicion, showNoteMobile = true, onSelectMatch }) {
-  const useSingleSportUnits = modoExposicion === 'unico'
+export function SportTicketsView({ title, shortSport, subtitle, icon, data, showNoteMobile = true, onSelectMatch }) {
   const totalU =
-    (useSingleSportUnits
-      ? data.dobleSegura.unidadesUnSoloDeporte
-      : data.dobleSegura.unidades) +
-    (useSingleSportUnits
-      ? data.combinada1.unidadesUnSoloDeporte
-      : data.combinada1.unidades) +
-    (useSingleSportUnits
-      ? data.combinada2.unidadesUnSoloDeporte
-      : data.combinada2.unidades)
+    (Number(data.dobleSegura.unidades) || 0) +
+    (Number(data.combinada1.unidades) || 0) +
+    (Number(data.combinada2.unidades) || 0)
 
   const totalPicks =
     data.dobleSegura.selecciones.length +
@@ -144,11 +136,7 @@ export function SportTicketsView({ title, shortSport, subtitle, icon, data, bank
           {subtitle && <p className="text-xs text-slate-400">{subtitle}</p>}
         </div>
         <div className="gq-pill-glow shrink-0 rounded-full px-3.5 py-1.5 text-[11.5px] font-semibold whitespace-nowrap">
-          <span className="font-mono-num text-white">{totalU.toFixed(2)} U</span>
-          <span className="mx-1.5 text-[#38BDF8]/60">·</span>
-          <span className="font-mono-num text-[#7DD3FC]">
-            {formatBs(bankroll * 0.01 * totalU)}
-          </span>
+          <span className="font-mono-num text-[#7DD3FC]">{totalU.toFixed(2)} U</span>
         </div>
       </div>
 
@@ -192,10 +180,6 @@ export function SportTicketsView({ title, shortSport, subtitle, icon, data, bank
           <span className="h-1.5 w-1.5 rounded-full bg-rose-400" />
           <strong className="font-mono-num text-rose-200">{totalTrampas}</strong> {totalTrampas === 1 ? 'trampa' : 'trampas'}
         </span>
-        <span className="text-white/15">•</span>
-        <span className="inline-flex items-center gap-1.5 text-slate-400">
-          Modo <strong className="text-slate-200">{useSingleSportUnits ? '1 Deporte' : 'Dividida'}</strong>
-        </span>
       </div>
 
       <div className="space-y-4">
@@ -203,8 +187,6 @@ export function SportTicketsView({ title, shortSport, subtitle, icon, data, bank
           ticket={data.dobleSegura}
           shortTitle={`Doble Segura · ${shortSport || title}`}
           variant="doble"
-          bankroll={bankroll}
-          useSingleSportUnits={useSingleSportUnits}
           showNoteMobile={showNoteMobile}
           onSelectMatch={onSelectMatch}
         />
@@ -212,8 +194,6 @@ export function SportTicketsView({ title, shortSport, subtitle, icon, data, bank
           ticket={data.combinada1}
           shortTitle="Combinada 1 · Segura"
           variant="comb1"
-          bankroll={bankroll}
-          useSingleSportUnits={useSingleSportUnits}
           showNoteMobile={showNoteMobile}
           onSelectMatch={onSelectMatch}
         />
@@ -221,8 +201,6 @@ export function SportTicketsView({ title, shortSport, subtitle, icon, data, bank
           ticket={data.combinada2}
           shortTitle="Combinada 2 · Mejor Pago"
           variant="comb2"
-          bankroll={bankroll}
-          useSingleSportUnits={useSingleSportUnits}
           showNoteMobile={showNoteMobile}
           onSelectMatch={onSelectMatch}
         />

@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useRef, useEffect } from 'react'
 import {
   Calendar,
   Dribbble,
@@ -6,7 +6,6 @@ import {
   Plus,
   X,
   CheckCheck,
-  Calculator,
   BarChart3,
   BookOpen,
   CalendarClock,
@@ -25,7 +24,6 @@ const PRIMARY_TABS = [
 const MORE_TABS = [
   { id: 'live', label: 'Apuestas Live', desc: 'Señales tácticas en vivo cada 30s + IA bajo demanda', icon: Radio, color: 'text-rose-300 bg-rose-500/15 border-rose-500/35' },
   { id: 'resultados', label: 'Resultados', desc: 'Parleys de días anteriores y marcadores', icon: CheckCheck, color: 'text-emerald-400 bg-emerald-500/15 border-emerald-500/35' },
-  { id: 'banca', label: 'Banca / +EV', desc: 'Asignación en U y calculadora de cuotas', icon: Calculator, color: 'text-[#38BDF8] bg-[#00C8FF]/15 border-[#00C8FF]/35' },
   { id: 'calibracion', label: 'Calibración', desc: 'Gráficos, donut y % de acierto', icon: BarChart3, color: 'text-purple-300 bg-purple-500/15 border-purple-500/35' },
   { id: 'siglas', label: 'Siglas', desc: 'Glosario con ejemplos reales', icon: BookOpen, color: 'text-amber-300 bg-amber-500/15 border-amber-500/35' },
   { id: 'agenda', label: 'Agenda', desc: 'Horarios VET y checklist Anti-Escudo', icon: CalendarClock, color: 'text-cyan-300 bg-cyan-500/15 border-cyan-500/35' },
@@ -34,13 +32,21 @@ const MORE_TABS = [
 export function MobileNav({ activeTab, onSelectTab, onOpenSettings, motion = 'suave', liveCount = 0 }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const [menuClosing, setMenuClosing] = useState(false)
+  const closeTimerRef = useRef(null)
+  const settingsTimerRef = useRef(null)
   const isMoreActive = MORE_TABS.some((t) => t.id === activeTab)
   const closeMs = motion === 'reducida' ? 20 : motion === 'rapida' ? 165 : 295
+
+  useEffect(() => () => {
+    window.clearTimeout(closeTimerRef.current)
+    window.clearTimeout(settingsTimerRef.current)
+  }, [])
 
   const closeMenu = () => {
     if (!menuOpen || menuClosing) return
     setMenuClosing(true)
-    window.setTimeout(() => {
+    window.clearTimeout(closeTimerRef.current)
+    closeTimerRef.current = window.setTimeout(() => {
       setMenuOpen(false)
       setMenuClosing(false)
     }, closeMs)
@@ -53,7 +59,8 @@ export function MobileNav({ activeTab, onSelectTab, onOpenSettings, motion = 'su
 
   const handleOpenSettings = () => {
     closeMenu()
-    window.setTimeout(() => onOpenSettings?.(), Math.min(180, closeMs))
+    window.clearTimeout(settingsTimerRef.current)
+    settingsTimerRef.current = window.setTimeout(() => onOpenSettings?.(), Math.min(180, closeMs))
   }
 
   return (
