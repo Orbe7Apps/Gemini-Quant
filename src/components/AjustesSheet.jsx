@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react'
-import { X, Palette, Type, Sparkles, Sliders, RotateCcw, RefreshCw, Check, Sun, Moon } from 'lucide-react'
+import { X, Palette, Type, Sparkles, Sliders, RotateCcw, RefreshCw, Check, Sun, Moon, Globe, ChevronDown } from 'lucide-react'
+import { LEAGUE_GROUPS, DEFAULT_ENABLED_LEAGUES } from '../utils/leagues'
 
 const ACCENT_OPTIONS = [
   { id: 'cyan', label: 'Cian', swatch: '#00C8FF' },
@@ -40,6 +41,26 @@ export function AjustesSheet({
 }) {
   const [closing, setClosing] = useState(false)
   const [draftBankroll, setDraftBankroll] = useState(String(bankroll))
+  const [openGroup, setOpenGroup] = useState(null)
+
+  const enabledLeagues = Array.isArray(prefs.enabledLeagues) ? prefs.enabledLeagues : DEFAULT_ENABLED_LEAGUES
+
+  const toggleLeague = (name) => {
+    const exists = enabledLeagues.includes(name)
+    const next = exists
+      ? enabledLeagues.filter((l) => l !== name)
+      : [...enabledLeagues, name]
+    onPrefsChange({ enabledLeagues: next })
+  }
+
+  const toggleGroupAll = (group) => {
+    const names = group.leagues.map((l) => l.name)
+    const allOn = names.every((n) => enabledLeagues.includes(n))
+    const next = allOn
+      ? enabledLeagues.filter((l) => !names.includes(l))
+      : Array.from(new Set([...enabledLeagues, ...names]))
+    onPrefsChange({ enabledLeagues: next })
+  }
 
   useEffect(() => {
     setDraftBankroll(String(bankroll))
@@ -152,6 +173,92 @@ export function AjustesSheet({
                     <Icon className="h-3.5 w-3.5" />
                     <span>{opt.label}</span>
                   </button>
+                )
+              })}
+            </div>
+          </section>
+
+          {/* Ligas y competiciones */}
+          <section className="rounded-2xl border border-white/8 bg-white/[0.035] p-3.5 space-y-2.5">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2 text-xs font-bold text-white">
+                <Globe className="h-3.5 w-3.5" style={{ color: 'var(--gq-accent-light)' }} />
+                <span>Ligas y competiciones</span>
+              </div>
+              <span className="font-mono-num text-[10px] text-slate-400">
+                {enabledLeagues.length} activas
+              </span>
+            </div>
+            <p className="text-[10.5px] leading-snug text-slate-400">
+              Elige qué ligas ves en Cartelera, Fútbol, Live y Soñador (0 tokens extra).
+            </p>
+            <div className="space-y-1.5">
+              {LEAGUE_GROUPS.map((group) => {
+                const names = group.leagues.map((l) => l.name)
+                const activeCount = names.filter((n) => enabledLeagues.includes(n)).length
+                const allOn = activeCount === names.length
+                const isOpen = openGroup === group.id
+                return (
+                  <div key={group.id} className="overflow-hidden rounded-xl border border-white/8 bg-black/15">
+                    <div className="flex items-center justify-between gap-2 px-3 py-2">
+                      <button
+                        type="button"
+                        onClick={() => setOpenGroup(isOpen ? null : group.id)}
+                        className="flex min-w-0 flex-1 items-center gap-2 text-left"
+                      >
+                        <span className="text-sm">{group.icon}</span>
+                        <span className="truncate text-[11.5px] font-bold text-white">{group.label}</span>
+                        <span className="font-mono-num shrink-0 text-[10px] text-slate-400">
+                          {activeCount}/{names.length}
+                        </span>
+                        <ChevronDown className={`h-3.5 w-3.5 shrink-0 text-slate-400 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => toggleGroupAll(group)}
+                        className="shrink-0 rounded-full border border-white/12 px-2 py-0.5 text-[10px] font-semibold transition"
+                        style={
+                          allOn
+                            ? {
+                                backgroundColor: 'rgba(var(--gq-accent-rgb), 0.2)',
+                                borderColor: 'rgba(var(--gq-accent-rgb), 0.45)',
+                                color: 'var(--gq-accent-light)',
+                              }
+                            : { color: '#94A3B8' }
+                        }
+                      >
+                        {allOn ? 'Todas' : activeCount > 0 ? 'Algunas' : 'Ninguna'}
+                      </button>
+                    </div>
+                    {isOpen && (
+                      <div className="flex flex-wrap gap-1.5 border-t border-white/6 px-3 py-2.5">
+                        {group.leagues.map((lg) => {
+                          const on = enabledLeagues.includes(lg.name)
+                          return (
+                            <button
+                              key={lg.slug}
+                              type="button"
+                              onClick={() => toggleLeague(lg.name)}
+                              className={`rounded-full border px-2.5 py-1 text-[10.5px] font-semibold transition ${
+                                on ? 'text-white' : 'border-white/10 bg-white/[0.03] text-slate-400'
+                              }`}
+                              style={
+                                on
+                                  ? {
+                                      backgroundColor: 'rgba(var(--gq-accent-rgb), 0.2)',
+                                      borderColor: 'rgba(var(--gq-accent-rgb), 0.45)',
+                                      color: 'var(--gq-accent-light)',
+                                    }
+                                  : undefined
+                              }
+                            >
+                              {lg.name}
+                            </button>
+                          )
+                        })}
+                      </div>
+                    )}
+                  </div>
                 )
               })}
             </div>

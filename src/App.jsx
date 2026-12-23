@@ -25,6 +25,7 @@ import { ResultadosTab } from './components/tabs/ResultadosTab'
 import { SiglasTab } from './components/tabs/SiglasTab'
 import { AgendaTab } from './components/tabs/AgendaTab'
 import { LiveTab } from './components/tabs/LiveTab'
+import { DEFAULT_ENABLED_LEAGUES } from './utils/leagues'
 
 const BANKROLL_KEY = 'gemini_quant_bankroll_v1'
 const MODO_KEY = 'gemini_quant_modo_v1'
@@ -37,12 +38,13 @@ const DEFAULT_PREFS = {
   motion: 'suave',
   density: 'comoda',
   showNoteMobile: true,
+  enabledLeagues: DEFAULT_ENABLED_LEAGUES,
 }
 
 const TABS = [
   { id: 'cartelera', label: 'Cartelera (VET)', icon: Calendar },
   { id: 'live', label: 'Apuestas Live', icon: Radio },
-  { id: 'futbol', label: 'Fútbol Europeo', icon: SoccerBallIcon },
+  { id: 'futbol', label: 'Fútbol', icon: SoccerBallIcon },
   { id: 'nba', label: 'NBA (Basket)', icon: Dribbble },
   { id: 'sonador', label: 'Parley Soñador', icon: Sparkles },
   { id: 'resultados', label: 'Resultados', icon: CheckCheck },
@@ -175,6 +177,65 @@ export default function App() {
     return ids
   }, [data])
 
+  const filteredData = useMemo(() => {
+    if (!data) return null
+    const enabled = new Set(
+      Array.isArray(prefs.enabledLeagues) ? prefs.enabledLeagues : DEFAULT_ENABLED_LEAGUES,
+    )
+    const keepMatch = (item) => !item?.liga || enabled.has(item.liga)
+    const filterTicket = (t) => {
+      if (!t) return t
+      const sels = (t.selecciones || []).filter(keepMatch)
+      const prod = sels.reduce((acc, s) => acc * ((Number(s.probabilidad) || 50) / 100), 1)
+      return {
+        ...t,
+        selecciones: sels,
+        probConjunta: sels.length > 0 ? Number((prod * 100).toFixed(1)) : 0,
+      }
+    }
+    const nbaEnabled = enabled.has('NBA')
+    const sonadorSels = (data.parleySonador?.selecciones || []).filter(keepMatch)
+    const sportsInSon = new Set(sonadorSels.map((s) => s.deporte))
+    const cintillo =
+      sportsInSon.size === 1 && sportsInSon.has('Fútbol')
+        ? 'FÚTBOL EUROPEO'
+        : sportsInSon.size === 1 && sportsInSon.has('NBA')
+          ? 'NBA'
+          : 'COMBINADO MULTI-DEPORTE'
+    return {
+      ...data,
+      cartelera: (data.cartelera || []).filter(keepMatch),
+      futbol: data.futbol
+        ? {
+            ...data.futbol,
+            dobleSegura: filterTicket(data.futbol.dobleSegura),
+            combinada1: filterTicket(data.futbol.combinada1),
+            combinada2: filterTicket(data.futbol.combinada2),
+            trampa: (data.futbol.trampa || []).filter(keepMatch),
+          }
+        : data.futbol,
+      nba: nbaEnabled
+        ? data.nba
+        : {
+            estadoAnalisis: 'pendiente-6pm',
+            mensajePendiente: 'Activá "NBA" en Ajustes → Ligas y competiciones para ver sus análisis.',
+            dobleSegura: { titulo: 'Doble Segura · 2 Jugadas', unidades: 0.75, unidadesUnSoloDeporte: 1.5, probConjunta: 0, selecciones: [] },
+            combinada1: { titulo: 'Combinada 1 · La Más Segura', unidades: 0.5, unidadesUnSoloDeporte: 1.0, probConjunta: 0, selecciones: [] },
+            combinada2: { titulo: 'Combinada 2 · Mejor Pago', unidades: 0.25, unidadesUnSoloDeporte: 0.5, probConjunta: 0, selecciones: [] },
+            trampa: [],
+          },
+      parleySonador: data.parleySonador
+        ? { ...data.parleySonador, cintillo, selecciones: sonadorSels }
+        : data.parleySonador,
+      parleySonadorCombinado: data.parleySonadorCombinado
+        ? {
+            ...data.parleySonadorCombinado,
+            selecciones: (data.parleySonadorCombinado.selecciones || []).filter(keepMatch),
+          }
+        : data.parleySonadorCombinado,
+    }
+  }, [data, prefs.enabledLeagues])
+
   return (
     <div className="min-h-screen flex flex-col">
       <Header
@@ -241,7 +302,7 @@ export default function App() {
             <div key={activeTab} className={tabExiting ? 'gq-fade-out' : 'gq-fade-up'}>
               {activeTab === 'cartelera' && (
                 <CarteleraTab
-                  cartelera={data.cartelera}
+                  cartelera={filteredData.cartelera}
                   onSelectMatch={setSelectedMatchId}
                   onLiveCountChange={setLiveCount}
                   onOpenLive={() => handleSelectTab('live')}
@@ -249,17 +310,17 @@ export default function App() {
               )}
               {activeTab === 'live' && (
                 <LiveTab
-                  cartelera={data.cartelera}
-                  appData={data}
+                  cartelera={filteredData.cartelera}
+                  appData={filteredData}
                   onSelectMatch={setSelectedMatchId}
                 />
               )}
               {activeTab === 'futbol' && (
                 <SportTicketsView
-                  title="Fútbol Europeo"
+                  title="Fútbol"
                   shortSport="FÚTBOL"
                   icon="⚽"
-                  data={data.futbol}
+                  data={filteredData.futbol}
                   bankroll={bankroll}
                   modoExposicion={modoExposicion}
                   showNoteMobile={prefs.showNoteMobile}
@@ -271,7 +332,7 @@ export default function App() {
                   title="NBA (Basket)"
                   shortSport="NBA"
                   icon="🏀"
-                  data={data.nba}
+                  data={filteredData.nba}
                   bankroll={bankroll}
                   modoExposicion={modoExposicion}
                   showNoteMobile={prefs.showNoteMobile}
@@ -280,8 +341,8 @@ export default function App() {
               )}
               {activeTab === 'sonador' && (
                 <ParleySonadorTab
-                  sonador={data.parleySonador}
-                  sonadorCombinado={data.parleySonadorCombinado}
+                  sonador={filteredData.parleySonador}
+                  sonadorCombinado={filteredData.parleySonadorCombinado}
                   bankroll={bankroll}
                   trampaIds={trampaIds}
                   onSelectMatch={setSelectedMatchId}
