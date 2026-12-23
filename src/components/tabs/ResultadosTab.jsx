@@ -495,7 +495,7 @@ export function ResultadosTab() {
               scoresMap={scoresMap}
             />
             <TicketResultCard
-              title={`Parley Soñador · ${snapshot.parleySonador?.cintillo || 'MULTI-DEPORTE'}`}
+              title={`Parley Múltiple · ${snapshot.parleySonador?.cintillo || 'MULTI-DEPORTE'}`}
               barClass="bg-gradient-to-r from-[#7C3AED] via-[#8B5CF6] to-[#9333EA]"
               borderClass="border-[#9333EA]/60"
               ticket={snapshot.parleySonador}

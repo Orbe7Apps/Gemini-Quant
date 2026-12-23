@@ -309,7 +309,7 @@ export function LiveTab({ cartelera, appData, onSelectMatch }) {
       collect(appData.nba?.dobleSegura, 'NBA · Doble Segura')
       collect(appData.nba?.combinada1, 'NBA · Comb. 1')
       collect(appData.nba?.combinada2, 'NBA · Comb. 2')
-      collect(appData.parleySonador, 'Soñador')
+      collect(appData.parleySonador, 'Múltiple')
     }
     const trampa =
       appData?.futbol?.trampa?.find((t) => t.partidoId === match.id) ||
