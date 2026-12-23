@@ -22,28 +22,37 @@ export async function saveHistorial(historial) {
   await fs.writeFile(HISTORIAL_PATH, JSON.stringify(historial, null, 2) + '\n', 'utf8')
 }
 
+function keepNonEmptyTicket(nextTicket, prevTicket) {
+  const nextCount = nextTicket?.selecciones?.length || 0
+  if (nextCount > 0) return nextTicket
+  const prevCount = prevTicket?.selecciones?.length || 0
+  if (prevCount > 0) return prevTicket
+  return nextTicket || prevTicket || null
+}
+
 export function registrarBoletosJornada(historial, jornadaData) {
   if (!jornadaData?.jornada) return historial
   const exists = historial.findIndex((h) => h.fecha === jornadaData.jornada)
+  const prev = exists >= 0 ? historial[exists] : null
   const snapshot = {
     fecha: jornadaData.jornada,
-    auditado: exists >= 0 ? historial[exists].auditado : false,
+    auditado: prev ? prev.auditado : false,
     actualizadoEn: jornadaData.actualizadoEn,
     futbol: {
-      dobleSegura: jornadaData.futbol?.dobleSegura || null,
-      combinada1: jornadaData.futbol?.combinada1 || null,
-      combinada2: jornadaData.futbol?.combinada2 || null,
+      dobleSegura: keepNonEmptyTicket(jornadaData.futbol?.dobleSegura, prev?.futbol?.dobleSegura),
+      combinada1: keepNonEmptyTicket(jornadaData.futbol?.combinada1, prev?.futbol?.combinada1),
+      combinada2: keepNonEmptyTicket(jornadaData.futbol?.combinada2, prev?.futbol?.combinada2),
     },
     nba: {
-      dobleSegura: jornadaData.nba?.dobleSegura || null,
-      combinada1: jornadaData.nba?.combinada1 || null,
-      combinada2: jornadaData.nba?.combinada2 || null,
+      dobleSegura: keepNonEmptyTicket(jornadaData.nba?.dobleSegura, prev?.nba?.dobleSegura),
+      combinada1: keepNonEmptyTicket(jornadaData.nba?.combinada1, prev?.nba?.combinada1),
+      combinada2: keepNonEmptyTicket(jornadaData.nba?.combinada2, prev?.nba?.combinada2),
     },
-    parleySonador: jornadaData.parleySonador || null,
-    parleySonadorCombinado: jornadaData.parleySonadorCombinado || null,
+    parleySonador: keepNonEmptyTicket(jornadaData.parleySonador, prev?.parleySonador),
+    parleySonadorCombinado: keepNonEmptyTicket(jornadaData.parleySonadorCombinado, prev?.parleySonadorCombinado),
   }
   if (exists >= 0) {
-    if (!historial[exists].auditado) {
+    if (!prev.auditado) {
       historial[exists] = snapshot
     }
   } else {
@@ -563,7 +572,7 @@ export async function auditarPendientes({ historial, calibracion, feeds, fechaHo
     let ajuste = 'Ajuste registrado con resultados reales verificados (sin respuesta IA).'
     try {
       const prompt = `
-Eres el analista de mejora continua de Gemini Quant.
+Eres el analista de mejora continua de Apex Quant.
 Estos son los resultados REALES ya calculados con marcadores oficiales de ESPN (incluyendo 1H Q1+Q2 y Pago Anticipado PA si aplica).
 PROHIBIDO contradecir estos resultados o inventar marcadores.
 
