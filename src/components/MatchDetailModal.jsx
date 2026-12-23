@@ -391,7 +391,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
     collect(data.nba?.dobleSegura, 'NBA · Doble Segura', 'text-[#7DD3FC]')
     collect(data.nba?.combinada1, 'NBA · Combinada 1', 'text-emerald-300')
     collect(data.nba?.combinada2, 'NBA · Combinada 2', 'text-amber-300')
-    collect(data.parleySonador, 'Parley Múltiple', 'text-purple-300')
+    collect(data.parleySonador, 'Múltiple', 'text-purple-300')
   }
   const trampaInfo = data?.futbol?.trampa?.find((t) => t.partidoId === partidoId) || data?.nba?.trampa?.find((t) => t.partidoId === partidoId) || null
   const local = match?.local || picks[0]?.local || trampaInfo?.local
