@@ -4,6 +4,7 @@ import { TeamBadge } from './TeamBadge'
 import { LeagueBadge } from './LeagueBadge'
 import { getTrafficLight } from '../utils/format'
 import { fetchMatchDetails } from '../utils/espnStats'
+import { optImg } from '../utils/imgOpt'
 
 function getAppliedRules(match, picks, trampaInfo) {
   const rules = []
@@ -47,7 +48,8 @@ function PlayerVisual({ item, side = 'home', size = 'md', isLight = false, teamC
   const [failed, setFailed] = useState(false)
   const isHome = side === 'home'
   const jerseyUrl = isLight ? (item?.jerseyImgLight || item?.jerseyImgDark) : (item?.jerseyImgDark || item?.jerseyImgLight)
-  const src = item?.headshot || jerseyUrl || null
+  const rawSrc = item?.headshot || jerseyUrl || null
+  const src = rawSrc ? optImg(rawSrc, size === 'hero' ? 220 : 96) : null
   const isHeadshot = Boolean(item?.headshot)
 
   useEffect(() => {
@@ -68,7 +70,7 @@ function PlayerVisual({ item, side = 'home', size = 'md', isLight = false, teamC
     return (
       <div className="relative flex h-[96px] w-full items-end justify-center pt-2">
         <div
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-20 rounded-full blur-2xl opacity-35"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-20 rounded-full blur-xl opacity-30"
           style={{ background: `radial-gradient(ellipse 68% 65% at 50% 65%, ${glow}, transparent 74%)` }}
         />
         {src && !failed ? (
@@ -348,6 +350,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
   const [modalTab, setModalTab] = useState('resumen')
   const [modalTabExiting, setModalTabExiting] = useState(false)
   const [duelIdx, setDuelIdx] = useState(0)
+  const [duelImgsReady, setDuelImgsReady] = useState(false)
   const [closing, setClosing] = useState(false)
   const closeTimerRef = React.useRef(null)
   const tabTimerRef = React.useRef(null)
@@ -399,6 +402,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
     if (open) {
       setModalTab('resumen')
       setDuelIdx(0)
+      setDuelImgsReady(false)
     }
   }, [open, partidoId])
 
@@ -428,19 +432,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
     return () => { cancelled = true; window.clearInterval(timer) }
   }, [open, partidoId, liga, local?.corto, visitante?.corto])
 
-  if (!open || !partidoId || !data) return null
-  const rules = getAppliedRules(match, picks, trampaInfo)
   const isLightTheme = typeof document !== 'undefined' && document.documentElement.dataset.theme === 'light'
-  const tabList = [
-    { id: 'resumen', label: 'Resumen' },
-    { id: 'stats', label: 'Stats' },
-    { id: 'bajas', label: 'Bajas' },
-  ]
-  const activeTabIdx = Math.max(0, tabList.findIndex((t) => t.id === modalTab))
-  const homeGlow = safeGlowColor(local?.color, '#00C8FF')
-  const awayGlow = safeGlowColor(visitante?.color, '#F59E0B')
-
-  // Duelo interactivo de figuras (permite alternar categorías de ESPN)
   const homeLeaderGroup = liveStats?.leaders?.find((g) => g.side === 'home') || liveStats?.leaders?.[0] || null
   const awayLeaderGroup = liveStats?.leaders?.find((g) => g.side === 'away') || (liveStats?.leaders?.length > 1 ? liveStats.leaders[1] : null)
   const duelCats = Array.from(
@@ -455,6 +447,53 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
   const awayStar = awayLeaderGroup?.items?.find((i) => i.category === activeCat) || awayLeaderGroup?.items?.[0] || null
   const hasStarDuel = Boolean(homeStar || awayStar)
 
+  const getStarRawSrc = (item) => {
+    if (!item) return null
+    const jersey = isLightTheme ? (item.jerseyImgLight || item.jerseyImgDark) : (item.jerseyImgDark || item.jerseyImgLight)
+    const raw = item.headshot || jersey || null
+    return raw ? optImg(raw, 220) : null
+  }
+  const homeStarSrc = getStarRawSrc(homeStar)
+  const awayStarSrc = getStarRawSrc(awayStar)
+
+  useEffect(() => {
+    if (!open || !hasStarDuel) {
+      setDuelImgsReady(false)
+      return
+    }
+    const urls = [homeStarSrc, awayStarSrc].filter(Boolean)
+    if (urls.length === 0) {
+      setDuelImgsReady(true)
+      return
+    }
+    let cancelled = false
+    let pending = urls.length
+    const done = () => {
+      if (cancelled) return
+      pending -= 1
+      if (pending <= 0) setDuelImgsReady(true)
+    }
+    urls.forEach((url) => {
+      const img = new Image()
+      img.onload = done
+      img.onerror = done
+      img.src = url
+      if (img.complete) done()
+    })
+    return () => { cancelled = true }
+  }, [open, partidoId, hasStarDuel, homeStarSrc, awayStarSrc])
+
+  if (!open || !partidoId || !data) return null
+  const rules = getAppliedRules(match, picks, trampaInfo)
+  const tabList = [
+    { id: 'resumen', label: 'Resumen' },
+    { id: 'stats', label: 'Stats' },
+    { id: 'bajas', label: 'Bajas' },
+  ]
+  const activeTabIdx = Math.max(0, tabList.findIndex((t) => t.id === modalTab))
+  const homeGlow = safeGlowColor(local?.color, '#00C8FF')
+  const awayGlow = safeGlowColor(visitante?.color, '#F59E0B')
+
   const formHome = liveStats?.formLocal || []
   const formAway = liveStats?.formVisita || []
 
@@ -466,17 +505,17 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
 
   return (
     <div
-      className={`fixed inset-0 z-50 flex items-end justify-center bg-black/55 p-0 backdrop-blur-md sm:items-center sm:p-4 ${closing ? 'gq-backdrop-out' : 'gq-backdrop-in'}`}
+      className={`fixed inset-0 z-50 flex items-end justify-center bg-black/68 p-0 sm:items-center sm:p-4 ${closing ? 'gq-backdrop-out' : 'gq-backdrop-in'}`}
       onClick={handleClose}
       role="dialog"
       aria-modal="true"
     >
       <div
-        className={`gq-scrollbar relative max-h-[84vh] w-full max-w-xl overflow-y-auto overflow-x-hidden rounded-t-[28px] border border-white/14 bg-gradient-to-b from-[#0E182B]/86 to-[#070D1B]/92 shadow-[0_-12px_60px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-2xl sm:max-h-[86vh] sm:rounded-[26px] ${closing ? 'gq-modal-out' : 'gq-modal-in'}`}
+        className={`gq-scrollbar relative max-h-[84vh] w-full max-w-xl overflow-y-auto overflow-x-hidden rounded-t-[28px] border border-white/14 bg-gradient-to-b from-[#0E182B]/96 to-[#070D1B]/98 shadow-[0_-12px_48px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.12)] sm:max-h-[86vh] sm:rounded-[26px] ${closing ? 'gq-modal-out' : 'gq-modal-in'}`}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header compacto glass */}
-        <div className="sticky top-0 z-20 border-b border-white/8 bg-[#0B1426]/82 px-4 pt-2.5 pb-2.5 backdrop-blur-2xl">
+        <div className="sticky top-0 z-20 border-b border-white/8 bg-[#0B1426]/92 px-4 pt-2.5 pb-2.5 backdrop-blur-md">
           <div className="mx-auto mb-2 h-1 w-9 rounded-full bg-white/20 sm:hidden" />
           <div className="flex items-center justify-between gap-2">
             <div className="flex min-w-0 items-center gap-2 text-white">
@@ -640,8 +679,8 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
         <div className="space-y-3 p-3.5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
           {modalTab === 'resumen' && (
             <div className={modalTabExiting ? 'gq-fade-out space-y-2.5' : 'gq-fade-up space-y-2.5'}>
-              {/* ESCENARIO CREATIVO: Duelo de Estrellas interactivo (sin numeritos en las fotos) */}
-              {hasStarDuel && (
+              {/* ESCENARIO CREATIVO: Duelo de Estrellas (solo aparece cuando ya cargaron ambas imágenes) */}
+              {hasStarDuel && duelImgsReady && (
                 <div
                   className="gq-player-rise relative overflow-hidden rounded-[22px] border border-white/10 p-3"
                   style={{
