@@ -822,6 +822,13 @@ body {
   color: #FFFFFF !important;
 }
 
+[data-theme="light"] .gq-toast {
+  background-color: rgba(255, 255, 255, 0.95) !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
+  color: #0F172A !important;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14) !important;
+}
+
 [data-theme="light"] .gq-skeleton {
   background: linear-gradient(90deg, rgba(226, 232, 240, 0.85) 25%, rgba(var(--gq-accent-rgb), 0.16) 50%, rgba(226, 232, 240, 0.85) 75%);
   background-size: 200% 100%;
