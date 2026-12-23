@@ -6,7 +6,7 @@ import { LeagueBadge } from '../LeagueBadge'
 const GROUPS = [
   { key: 'futbol', label: 'Fútbol' },
   { key: 'nba', label: 'NBA' },
-  { key: 'lvbp', label: 'LVBP' },
+  { key: 'lvbp', label: 'Baseball' },
 ]
 
 function SportIcon({ sport }) {
@@ -236,7 +236,7 @@ export function CarteleraTab({ cartelera, onSelectMatch, onLiveCountChange, onOp
               { id: 'todos', label: 'Todos' },
               { id: 'futbol', label: 'Fútbol' },
               { id: 'nba', label: 'Basket' },
-              { id: 'lvbp', label: 'LVBP' },
+              { id: 'lvbp', label: 'Baseball' },
             ].map((item) => {
               const count = filterCounts[item.id] ?? 0
               const active = deporteFiltro === item.id

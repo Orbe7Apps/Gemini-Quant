@@ -239,7 +239,7 @@ export function evaluateSelection(sel, score) {
     return { status: 'unknown', earlyPayout: false, bucket: null, deporte: null }
   }
   const textN = norm(sel.mercado)
-  const depLabel = score.deporte === 'futbol' ? 'Fútbol' : score.deporte === 'nba' ? 'NBA' : 'LVBP'
+  const depLabel = score.deporte === 'futbol' ? 'Fútbol' : score.deporte === 'nba' ? 'NBA' : 'Baseball'
   const is1H = /\b(1h|1ra mitad|primera mitad|mitad)\b/.test(textN)
   const sL = is1H && score.firstHalfLocal !== null ? score.firstHalfLocal : score.scoreLocal
   const sV = is1H && score.firstHalfVisitante !== null ? score.firstHalfVisitante : score.scoreVisitante

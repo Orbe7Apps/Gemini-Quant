@@ -934,7 +934,7 @@ function sanitizeOutput(analysis, cartelera, enrichedById = new Map(), determini
         const m = byId.get(s.partidoId)
         return {
           partidoId: m.id,
-          deporte: m.deporte === 'futbol' ? 'Fútbol' : m.deporte === 'nba' ? 'NBA' : 'LVBP',
+          deporte: m.deporte === 'futbol' ? 'Fútbol' : m.deporte === 'nba' ? 'NBA' : 'Baseball',
           liga: m.liga,
           local: m.local,
           visitante: m.visitante,

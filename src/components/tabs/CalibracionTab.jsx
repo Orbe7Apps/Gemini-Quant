@@ -41,12 +41,12 @@ import {
 import { formatBs } from '../../utils/format'
 import { useCountUp } from '../../hooks/useCountUp'
 
-const FILTERS = ['Todos', 'Fútbol', 'NBA', 'LVBP']
+const FILTERS = ['Todos', 'Fútbol', 'NBA', 'Baseball']
 
 const SPORT_COLORS = {
   Fútbol: '#00C8FF',
   NBA: '#22C55E',
-  LVBP: '#F59E0B',
+  Baseball: '#F59E0B',
 }
 
 const tooltipStyle = {
@@ -152,18 +152,30 @@ export function CalibracionTab({ calibracion, theme = 'dark' }) {
     const base =
       filtro === 'Todos'
         ? calibracion.aciertoPorMercado
-        : calibracion.aciertoPorMercado.filter((m) => m.deporte === filtro)
-    return base.map((m) => ({
-      ...m,
-      etiqueta: m.mercado === 'ML' ? `ML (${m.deporte})` : m.mercado,
-    }))
+        : calibracion.aciertoPorMercado.filter((m) =>
+            filtro === 'Baseball'
+              ? m.deporte === 'Baseball' || m.deporte === 'LVBP'
+              : m.deporte === filtro,
+          )
+    return base.map((m) => {
+      const depLabel = m.deporte === 'LVBP' ? 'Baseball' : m.deporte
+      return {
+        ...m,
+        deporte: depLabel,
+        etiqueta: m.mercado === 'ML' ? `ML (${depLabel})` : m.mercado,
+      }
+    })
   }, [calibracion.aciertoPorMercado, filtro])
 
   const auditoriasFiltradas = useMemo(() => {
     if (filtro === 'Todos') return calibracion.auditorias
-    return calibracion.auditorias.filter((a) =>
-      a.deporte.toLowerCase().includes(filtro.toLowerCase()),
-    )
+    return calibracion.auditorias.filter((a) => {
+      const d = a.deporte.toLowerCase()
+      if (filtro === 'Baseball') {
+        return d.includes('baseball') || d.includes('lvbp') || d.includes('mlb')
+      }
+      return d.includes(filtro.toLowerCase())
+    })
   }, [calibracion.auditorias, filtro])
 
   const kpis = useMemo(() => {
@@ -193,11 +205,13 @@ export function CalibracionTab({ calibracion, theme = 'dark' }) {
     )
     let antiEscudoPct = null
     if (radarRow) {
-      if (filtro !== 'Todos' && Number.isFinite(Number(radarRow[filtro]))) {
-        antiEscudoPct = Number(radarRow[filtro])
+      const getRadarVal = (k) =>
+        Number(k === 'Baseball' ? (radarRow.Baseball ?? radarRow.LVBP) : radarRow[k])
+      if (filtro !== 'Todos' && Number.isFinite(getRadarVal(filtro))) {
+        antiEscudoPct = getRadarVal(filtro)
       } else {
-        const vals = ['Fútbol', 'NBA', 'LVBP']
-          .map((k) => Number(radarRow[k]))
+        const vals = ['Fútbol', 'NBA', 'Baseball']
+          .map((k) => getRadarVal(k))
           .filter((v) => Number.isFinite(v))
         if (vals.length > 0) {
           antiEscudoPct = vals.reduce((a, b) => a + b, 0) / vals.length
@@ -227,8 +241,12 @@ export function CalibracionTab({ calibracion, theme = 'dark' }) {
   }, [kpis.aciertosRound, kpis.fallosRound])
 
   const sportBreakdown = useMemo(() => {
-    return ['Fútbol', 'NBA', 'LVBP'].map((dep) => {
-      const items = calibracion.aciertoPorMercado.filter((m) => m.deporte === dep)
+    return ['Fútbol', 'NBA', 'Baseball'].map((dep) => {
+      const items = calibracion.aciertoPorMercado.filter((m) =>
+        dep === 'Baseball'
+          ? m.deporte === 'Baseball' || m.deporte === 'LVBP'
+          : m.deporte === dep,
+      )
       const muestra = items.reduce((s, m) => s + (m.muestra || 0), 0)
       const acierto =
         muestra > 0
@@ -565,7 +583,7 @@ export function CalibracionTab({ calibracion, theme = 'dark' }) {
                 <span className="h-2 w-2 rounded-full bg-[#22C55E] ring-1 ring-white/50" /> NBA
               </span>
               <span className="inline-flex items-center gap-1">
-                <span className="h-2 w-2 rounded-full bg-[#F59E0B] ring-1 ring-white/50" /> LVBP
+                <span className="h-2 w-2 rounded-full bg-[#F59E0B] ring-1 ring-white/50" /> Baseball
               </span>
               <span className="inline-flex items-center gap-1 text-slate-100/90">
                 <span className="h-0.5 w-3 border-t border-dashed border-white/80" /> Meta 60%
@@ -703,9 +721,9 @@ export function CalibracionTab({ calibracion, theme = 'dark' }) {
                     dot={{ r: 3, fill: '#22C55E' }}
                   />
                 )}
-                {(filtro === 'Todos' || filtro === 'LVBP') && (
+                {(filtro === 'Todos' || filtro === 'Baseball') && (
                   <Radar
-                    name="LVBP"
+                    name="Baseball"
                     dataKey="LVBP"
                     stroke="#F59E0B"
                     strokeWidth={2}

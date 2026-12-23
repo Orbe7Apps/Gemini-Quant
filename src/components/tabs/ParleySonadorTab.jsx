@@ -18,8 +18,11 @@ const SPORT_GROUPS = [
   },
   {
     key: 'lvbp',
-    match: (d) => d.toLowerCase().includes('lvbp') || d.toLowerCase().includes('mlb'),
-    label: 'LVBP · Venezuela',
+    match: (d) => {
+      const s = d.toLowerCase()
+      return s.includes('baseball') || s.includes('lvbp') || s.includes('mlb')
+    },
+    label: 'Baseball',
     dot: 'bg-amber-400 shadow-[0_0_10px_#FBBF24]',
   },
 ]
@@ -53,12 +56,12 @@ export function ParleySonadorTab({ sonador, sonadorCombinado, trampaIds, onSelec
       const d = String(sel.deporte || '').toLowerCase()
       if (d.includes('fút') || d.includes('fut')) sports.add('futbol')
       else if (d.includes('nba')) sports.add('nba')
-      else if (d.includes('lvbp') || d.includes('mlb')) sports.add('lvbp')
+      else if (d.includes('baseball') || d.includes('lvbp') || d.includes('mlb')) sports.add('lvbp')
     }
     const opts = [{ id: 'todos', label: 'Combinado' }]
     if (sports.has('futbol')) opts.push({ id: 'futbol', label: 'Fútbol' })
     if (sports.has('nba')) opts.push({ id: 'nba', label: 'NBA' })
-    if (sports.has('lvbp')) opts.push({ id: 'lvbp', label: 'LVBP' })
+    if (sports.has('lvbp')) opts.push({ id: 'lvbp', label: 'Baseball' })
     return opts
   }, [comboSels])
 
@@ -71,7 +74,7 @@ export function ParleySonadorTab({ sonador, sonadorCombinado, trampaIds, onSelec
       const d = String(sel.deporte || '').toLowerCase()
       if (activeSport === 'futbol') return d.includes('fút') || d.includes('fut')
       if (activeSport === 'nba') return d.includes('nba')
-      if (activeSport === 'lvbp') return d.includes('lvbp') || d.includes('mlb')
+      if (activeSport === 'lvbp') return d.includes('baseball') || d.includes('lvbp') || d.includes('mlb')
       return true
     })
     const product = filtered.reduce((acc, sel) => acc * (Number(sel.probabilidad) / 100), 1)
