@@ -59,7 +59,7 @@ const CHECKLIST = [
   },
   {
     titulo: 'Anti-Trampa automático y unicidad',
-    desc: 'Se bloquean por código paridad engañosa (favorito fuerte con récords iguales), doble B2B y bajas múltiples en ambos lados. No se repite partido en Doble/Combinadas/Soñador (solo en SGP).',
+    desc: 'Se bloquean por código paridad engañosa (favorito fuerte con récords iguales), doble B2B y bajas múltiples en ambos lados. No se repite partido en Doble/Combinadas/Múltiple (solo en SGP).',
   },
 ]
 

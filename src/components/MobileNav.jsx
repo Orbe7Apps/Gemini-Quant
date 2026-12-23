@@ -18,7 +18,7 @@ const PRIMARY_TABS = [
   { id: 'cartelera', label: 'Cartelera', icon: Calendar },
   { id: 'futbol', label: 'Fútbol', icon: SoccerBallIcon },
   { id: 'nba', label: 'Basket', icon: Dribbble },
-  { id: 'sonador', label: 'Soñador', icon: Sparkles, accent: 'purple' },
+  { id: 'sonador', label: 'Múltiple', icon: Sparkles, accent: 'purple' },
 ]
 
 const MORE_TABS = [

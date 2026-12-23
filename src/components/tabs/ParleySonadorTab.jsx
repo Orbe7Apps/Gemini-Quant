@@ -128,7 +128,7 @@ export function ParleySonadorTab({ sonador, sonadorCombinado, trampaIds, onSelec
       <div className="flex flex-col items-center gap-3 text-center sm:flex-row sm:items-center sm:justify-between sm:text-left">
         <div>
           <h2 className="text-xl font-bold tracking-tight text-white sm:text-2xl">
-            Parley <span className={isCombo ? 'text-rose-400' : 'text-[#38BDF8]'}>{isCombo ? 'Combinado' : 'Soñador'}</span>
+            Parley <span className={isCombo ? 'text-rose-400' : 'text-[#38BDF8]'}>{isCombo ? 'Combinado' : 'Múltiple'}</span>
           </h2>
           <p className="text-xs text-slate-400">
             {isCombo ? (
@@ -213,7 +213,7 @@ export function ParleySonadorTab({ sonador, sonadorCombinado, trampaIds, onSelec
             <div className="space-y-3">
               {grouped.length === 0 ? (
                 <div className="gq-card rounded-[22px] px-4 py-8 text-center text-xs text-slate-400">
-                  Sin selecciones limpias hoy para el Parley Soñador.
+                  Sin selecciones limpias hoy para el Parley Múltiple.
                 </div>
               ) : (
                 grouped.map((group) => (
