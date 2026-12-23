@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { Trophy } from 'lucide-react'
 import { getLeagueLogos } from '../utils/leagues'
+import { optImg } from '../utils/imgOpt'
 
 const SIZE_MAP = {
   xs: 'h-3.5 w-3.5',
@@ -33,9 +34,11 @@ export function LeagueBadge({ liga, size = 'sm', className = '' }) {
 
   return (
     <img
-      src={src}
+      src={optImg(src, 64, 64)}
       alt={liga || 'Liga'}
-      loading="lazy"
+      width={size === 'md' ? 24 : size === 'xs' ? 14 : 18}
+      height={size === 'md' ? 24 : size === 'xs' ? 14 : 18}
+      loading="eager"
       decoding="async"
       onError={() => setFailed(true)}
       draggable={false}

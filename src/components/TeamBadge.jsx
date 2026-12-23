@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react'
+import { optImg } from '../utils/imgOpt'
 
 export function TeamBadge({ team, size = 'md' }) {
   const [imgError, setImgError] = useState(false)
@@ -13,6 +14,7 @@ export function TeamBadge({ team, size = 'md' }) {
     lg: 'h-14 w-14 text-xs',
   }
 
+  const pxSize = size === 'lg' ? 128 : 96
   const bg = team?.color || '#1E293B'
   const sec = team?.secundario || '#FFFFFF'
   const label = (team?.corto || team?.nombre?.slice(0, 3) || 'EQ').toUpperCase().slice(0, 3)
@@ -21,14 +23,15 @@ export function TeamBadge({ team, size = 'md' }) {
   if (hasLogo) {
     return (
       <img
-        src={team.logo}
+        src={optImg(team.logo, pxSize, pxSize)}
         alt={team?.nombre || label}
         title={team?.nombre}
+        width={size === 'lg' ? 56 : size === 'sm' ? 26 : 32}
+        height={size === 'lg' ? 56 : size === 'sm' ? 26 : 32}
         onError={() => setImgError(true)}
         loading="eager"
-        decoding="sync"
+        decoding="async"
         draggable={false}
-        style={{ transform: 'translateZ(0)', WebkitBackfaceVisibility: 'hidden' }}
         className={`shrink-0 object-contain select-none ${sizes[size] || sizes.md}`}
       />
     )
