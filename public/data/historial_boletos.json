@@ -1,7 +1,552 @@
 [
   {
-    "fecha": "2026-12-22",
+    "fecha": "2026-12-23",
     "auditado": false,
+    "actualizadoEn": "2026-12-23T10:37:39.386Z",
+    "futbol": {
+      "dobleSegura": {
+        "titulo": "Doble Segura · 2 Jugadas",
+        "subtitulo": "Sin jugadas de valor tras filtros de calidad",
+        "unidades": 1,
+        "unidadesUnSoloDeporte": 1.5,
+        "probConjunta": 0,
+        "selecciones": []
+      },
+      "combinada1": {
+        "titulo": "Combinada 1 · La Más Segura",
+        "subtitulo": "Sin jugadas de valor tras filtros de calidad",
+        "unidades": 0.5,
+        "unidadesUnSoloDeporte": 1,
+        "probConjunta": 0,
+        "selecciones": []
+      },
+      "combinada2": {
+        "titulo": "Combinada 2 · Mejor Pago",
+        "subtitulo": "Sin jugadas de valor tras filtros de calidad",
+        "unidades": 0.25,
+        "unidadesUnSoloDeporte": 0.5,
+        "probConjunta": 0,
+        "selecciones": []
+      }
+    },
+    "nba": {
+      "dobleSegura": {
+        "titulo": "Doble Segura · 2 Jugadas",
+        "subtitulo": "Selecciones con respaldo de localía y dominio reciente en la jornada.",
+        "unidades": 0.75,
+        "unidadesUnSoloDeporte": 1.5,
+        "probConjunta": 54,
+        "selecciones": [
+          {
+            "partidoId": "nba-401910175",
+            "liga": "NBA",
+            "local": {
+              "nombre": "Celtics",
+              "corto": "BOS",
+              "color": "#008348",
+              "secundario": "#FFFFFF",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bos.png",
+              "record": "21-8"
+            },
+            "visitante": {
+              "nombre": "Trail Blazers",
+              "corto": "POR",
+              "color": "#E03A3E",
+              "secundario": "#000000",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/por.png",
+              "record": "17-12"
+            },
+            "mercado": "BOS -9.5",
+            "probabilidad": 75,
+            "nota": "Boston llega con una racha de 9 victorias consecutivas y un registro de 11-2 en casa, enfrentando a unos Trail Blazers con récord de 17-12 pero múltiples ausencias importantes como Damian Lillard.",
+            "riesgo": "Un hándicap de -9.5 es elevado y la varianza en los triples puede mantener a Portland dentro de la línea de cobertura durante el último cuarto.",
+            "edge": "La diferencia de momentos anímicos y la localía sólida de los Celtics justifican cubrir el margen frente a un rival disminuido por lesiones."
+          },
+          {
+            "partidoId": "nba-401910177",
+            "liga": "NBA",
+            "local": {
+              "nombre": "Heat",
+              "corto": "MIA",
+              "color": "#98002E",
+              "secundario": "#000000",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mia.png",
+              "record": "20-9"
+            },
+            "visitante": {
+              "nombre": "Bulls",
+              "corto": "CHI",
+              "color": "#CE1141",
+              "secundario": "#000000",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/chi.png",
+              "record": "12-17"
+            },
+            "mercado": "MIA -8.5",
+            "probabilidad": 72,
+            "nota": "Miami ostenta marca de 13-3 como local y una ofensiva que promedia 118.8 puntos por juego, mientras los Bulls sufren dos derrotas al hilo permitiendo 119.2 puntos por encuentro.",
+            "riesgo": "La línea de 237.5 puntos totales indica un juego de alta anotación donde Chicago podría explotar la defensa perimetral y recortar la diferencia en el garbage time.",
+            "edge": "El rendimiento superior del Heat en su feudo y el diferencial de anotación avalan respaldar el spread en contra de unos Bulls irregulares fuera de casa."
+          }
+        ]
+      },
+      "combinada1": {
+        "titulo": "Combinada 1 · La Más Segura",
+        "subtitulo": "Combinación respaldada por rachas y localías dominantes.",
+        "unidades": 0.5,
+        "unidadesUnSoloDeporte": 1,
+        "probConjunta": 52.5,
+        "selecciones": [
+          {
+            "partidoId": "nba-401910175",
+            "liga": "NBA",
+            "local": {
+              "nombre": "Celtics",
+              "corto": "BOS",
+              "color": "#008348",
+              "secundario": "#FFFFFF",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bos.png",
+              "record": "21-8"
+            },
+            "visitante": {
+              "nombre": "Trail Blazers",
+              "corto": "POR",
+              "color": "#E03A3E",
+              "secundario": "#000000",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/por.png",
+              "record": "17-12"
+            },
+            "mercado": "BOS -9.5",
+            "probabilidad": 75,
+            "nota": "Boston ostenta 9 triunfos al hilo y 11-2 en casa, mientras Portland sufre bajas críticas en su rotación.",
+            "riesgo": "El margen amplio (-9.5) expone al equipo a un cierre flojo si bajan la intensidad defensiva en el último cuarto.",
+            "edge": "Superioridad evidente en ambos costados de la cancha frente a un visitante diezmado."
+          },
+          {
+            "partidoId": "nba-401910184",
+            "liga": "NBA",
+            "local": {
+              "nombre": "Lakers",
+              "corto": "LAL",
+              "color": "#552583",
+              "secundario": "#FDB927",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lal.png",
+              "record": "23-6"
+            },
+            "visitante": {
+              "nombre": "Nuggets",
+              "corto": "DEN",
+              "color": "#0E2240",
+              "secundario": "#FEC524",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/den.png",
+              "record": "15-12"
+            },
+            "mercado": "LAL -4.5",
+            "probabilidad": 70,
+            "nota": "Los Lakers suman 5 victorias seguidas con promedio de 117.4 puntos y un registro de 10-3 en casa, recibiendo a unos Nuggets con marca de 9-6 como visitantes.",
+            "riesgo": "Denver cuenta con Nikola Jokic en la dirección (8.9 asistencias) y capacidad de respuesta ofensiva que puede apretar el marcador.",
+            "edge": "El hándicap corto de -4.5 ofrece un margen cómodo para un equipo local en racha ganadora."
+          }
+        ]
+      },
+      "combinada2": {
+        "titulo": "Combinada 2 · Mejor Pago",
+        "subtitulo": "Apuestas de mayor exigencia con cuotas atractivas.",
+        "unidades": 0.25,
+        "unidadesUnSoloDeporte": 0.5,
+        "probConjunta": 50.4,
+        "selecciones": [
+          {
+            "partidoId": "nba-401910177",
+            "liga": "NBA",
+            "local": {
+              "nombre": "Heat",
+              "corto": "MIA",
+              "color": "#98002E",
+              "secundario": "#000000",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mia.png",
+              "record": "20-9"
+            },
+            "visitante": {
+              "nombre": "Bulls",
+              "corto": "CHI",
+              "color": "#CE1141",
+              "secundario": "#000000",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/chi.png",
+              "record": "12-17"
+            },
+            "mercado": "MIA -8.5",
+            "probabilidad": 72,
+            "nota": "Miami promedia 118.8 puntos y tiene un sólido 13-3 en casa, frente a unos Bulls con racha de dos derrotas.",
+            "riesgo": "El total elevado de 237.5 puntos abre la puerta a un intercambio de canastas que acerque a la visita.",
+            "edge": "La solidez del Heat en su pabellón justifica asumir el hándicap."
+          },
+          {
+            "partidoId": "nba-401910184",
+            "liga": "NBA",
+            "local": {
+              "nombre": "Lakers",
+              "corto": "LAL",
+              "color": "#552583",
+              "secundario": "#FDB927",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lal.png",
+              "record": "23-6"
+            },
+            "visitante": {
+              "nombre": "Nuggets",
+              "corto": "DEN",
+              "color": "#0E2240",
+              "secundario": "#FEC524",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/den.png",
+              "record": "15-12"
+            },
+            "mercado": "LAL -4.5",
+            "probabilidad": 70,
+            "nota": "Los Lakers promedian 117.4 puntos y ganaron sus últimos 5 encuentros, dominando la localía con 10-3.",
+            "riesgo": "El potencial ofensivo de los Nuggets puede complicar el juego si encuentran efectividad exterior.",
+            "edge": "La línea de -4.5 es accesible para el momento actual de Los Ángeles."
+          }
+        ]
+      }
+    },
+    "parleySonador": {
+      "cintillo": "COMBINADO MULTI-DEPORTE",
+      "subtitulo": "Correlación positiva, cero relleno · Tope estricto de banca",
+      "unidades": 0.25,
+      "selecciones": [
+        {
+          "partidoId": "nba-401910175",
+          "deporte": "NBA",
+          "liga": "NBA",
+          "local": {
+            "nombre": "Celtics",
+            "corto": "BOS",
+            "color": "#008348",
+            "secundario": "#FFFFFF",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bos.png",
+            "record": "21-8"
+          },
+          "visitante": {
+            "nombre": "Trail Blazers",
+            "corto": "POR",
+            "color": "#E03A3E",
+            "secundario": "#000000",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/por.png",
+            "record": "17-12"
+          },
+          "mercado": "BOS -9.5",
+          "probabilidad": 75
+        },
+        {
+          "partidoId": "nba-401910177",
+          "deporte": "NBA",
+          "liga": "NBA",
+          "local": {
+            "nombre": "Heat",
+            "corto": "MIA",
+            "color": "#98002E",
+            "secundario": "#000000",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mia.png",
+            "record": "20-9"
+          },
+          "visitante": {
+            "nombre": "Bulls",
+            "corto": "CHI",
+            "color": "#CE1141",
+            "secundario": "#000000",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/chi.png",
+            "record": "12-17"
+          },
+          "mercado": "MIA -8.5",
+          "probabilidad": 72
+        },
+        {
+          "partidoId": "nba-401910184",
+          "deporte": "NBA",
+          "liga": "NBA",
+          "local": {
+            "nombre": "Lakers",
+            "corto": "LAL",
+            "color": "#552583",
+            "secundario": "#FDB927",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lal.png",
+            "record": "23-6"
+          },
+          "visitante": {
+            "nombre": "Nuggets",
+            "corto": "DEN",
+            "color": "#0E2240",
+            "secundario": "#FEC524",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/den.png",
+            "record": "15-12"
+          },
+          "mercado": "LAL -4.5",
+          "probabilidad": 70
+        },
+        {
+          "partidoId": "nba-401910174",
+          "deporte": "NBA",
+          "liga": "NBA",
+          "local": {
+            "nombre": "Wizards",
+            "corto": "WSH",
+            "color": "#E31837",
+            "secundario": "#002B5C",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/wsh.png",
+            "record": "11-19"
+          },
+          "visitante": {
+            "nombre": "Cavaliers",
+            "corto": "CLE",
+            "color": "#860038",
+            "secundario": "#BC945C",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cle.png",
+            "record": "13-17"
+          },
+          "mercado": "CLE -7.5",
+          "probabilidad": 68
+        },
+        {
+          "partidoId": "nba-401910176",
+          "deporte": "NBA",
+          "liga": "NBA",
+          "local": {
+            "nombre": "Nets",
+            "corto": "BKN",
+            "color": "#000000",
+            "secundario": "#FFFFFF",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bkn.png",
+            "record": "11-18"
+          },
+          "visitante": {
+            "nombre": "Spurs",
+            "corto": "SA",
+            "color": "#000000",
+            "secundario": "#C4CED4",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
+            "record": "25-6"
+          },
+          "mercado": "SA 11.5",
+          "probabilidad": 74
+        },
+        {
+          "partidoId": "nba-401910181",
+          "deporte": "NBA",
+          "liga": "NBA",
+          "local": {
+            "nombre": "Bucks",
+            "corto": "MIL",
+            "color": "#00471B",
+            "secundario": "#EEE1C6",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mil.png",
+            "record": "5-26"
+          },
+          "visitante": {
+            "nombre": "Timberwolves",
+            "corto": "MIN",
+            "color": "#266092",
+            "secundario": "#79BC43",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/min.png",
+            "record": "20-10"
+          },
+          "mercado": "MIN 10.5",
+          "probabilidad": 70
+        }
+      ]
+    },
+    "parleySonadorCombinado": {
+      "subtitulo": "Alto riesgo: jugadas combinadas del mismo partido y más encuentros",
+      "unidades": 0.1,
+      "selecciones": [
+        {
+          "partidoId": "nba-401910175",
+          "deporte": "NBA",
+          "liga": "NBA",
+          "local": {
+            "nombre": "Celtics",
+            "corto": "BOS",
+            "color": "#008348",
+            "secundario": "#FFFFFF",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bos.png",
+            "record": "21-8"
+          },
+          "visitante": {
+            "nombre": "Trail Blazers",
+            "corto": "POR",
+            "color": "#E03A3E",
+            "secundario": "#000000",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/por.png",
+            "record": "17-12"
+          },
+          "mercado": "BOS -9.5",
+          "probabilidad": 75
+        },
+        {
+          "partidoId": "nba-401910175",
+          "deporte": "NBA",
+          "liga": "NBA",
+          "local": {
+            "nombre": "Celtics",
+            "corto": "BOS",
+            "color": "#008348",
+            "secundario": "#FFFFFF",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bos.png",
+            "record": "21-8"
+          },
+          "visitante": {
+            "nombre": "Trail Blazers",
+            "corto": "POR",
+            "color": "#E03A3E",
+            "secundario": "#000000",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/por.png",
+            "record": "17-12"
+          },
+          "mercado": "Más de 216.5",
+          "probabilidad": 65
+        },
+        {
+          "partidoId": "nba-401910177",
+          "deporte": "NBA",
+          "liga": "NBA",
+          "local": {
+            "nombre": "Heat",
+            "corto": "MIA",
+            "color": "#98002E",
+            "secundario": "#000000",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mia.png",
+            "record": "20-9"
+          },
+          "visitante": {
+            "nombre": "Bulls",
+            "corto": "CHI",
+            "color": "#CE1141",
+            "secundario": "#000000",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/chi.png",
+            "record": "12-17"
+          },
+          "mercado": "MIA -8.5",
+          "probabilidad": 72
+        },
+        {
+          "partidoId": "nba-401910177",
+          "deporte": "NBA",
+          "liga": "NBA",
+          "local": {
+            "nombre": "Heat",
+            "corto": "MIA",
+            "color": "#98002E",
+            "secundario": "#000000",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mia.png",
+            "record": "20-9"
+          },
+          "visitante": {
+            "nombre": "Bulls",
+            "corto": "CHI",
+            "color": "#CE1141",
+            "secundario": "#000000",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/chi.png",
+            "record": "12-17"
+          },
+          "mercado": "Más de 237.5",
+          "probabilidad": 63
+        },
+        {
+          "partidoId": "nba-401910184",
+          "deporte": "NBA",
+          "liga": "NBA",
+          "local": {
+            "nombre": "Lakers",
+            "corto": "LAL",
+            "color": "#552583",
+            "secundario": "#FDB927",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lal.png",
+            "record": "23-6"
+          },
+          "visitante": {
+            "nombre": "Nuggets",
+            "corto": "DEN",
+            "color": "#0E2240",
+            "secundario": "#FEC524",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/den.png",
+            "record": "15-12"
+          },
+          "mercado": "LAL -4.5",
+          "probabilidad": 70
+        },
+        {
+          "partidoId": "nba-401910184",
+          "deporte": "NBA",
+          "liga": "NBA",
+          "local": {
+            "nombre": "Lakers",
+            "corto": "LAL",
+            "color": "#552583",
+            "secundario": "#FDB927",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lal.png",
+            "record": "23-6"
+          },
+          "visitante": {
+            "nombre": "Nuggets",
+            "corto": "DEN",
+            "color": "#0E2240",
+            "secundario": "#FEC524",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/den.png",
+            "record": "15-12"
+          },
+          "mercado": "Más de 233.5",
+          "probabilidad": 65
+        },
+        {
+          "partidoId": "nba-401910176",
+          "deporte": "NBA",
+          "liga": "NBA",
+          "local": {
+            "nombre": "Nets",
+            "corto": "BKN",
+            "color": "#000000",
+            "secundario": "#FFFFFF",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bkn.png",
+            "record": "11-18"
+          },
+          "visitante": {
+            "nombre": "Spurs",
+            "corto": "SA",
+            "color": "#000000",
+            "secundario": "#C4CED4",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
+            "record": "25-6"
+          },
+          "mercado": "SA 11.5",
+          "probabilidad": 74
+        },
+        {
+          "partidoId": "nba-401910181",
+          "deporte": "NBA",
+          "liga": "NBA",
+          "local": {
+            "nombre": "Bucks",
+            "corto": "MIL",
+            "color": "#00471B",
+            "secundario": "#EEE1C6",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mil.png",
+            "record": "5-26"
+          },
+          "visitante": {
+            "nombre": "Timberwolves",
+            "corto": "MIN",
+            "color": "#266092",
+            "secundario": "#79BC43",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/min.png",
+            "record": "20-10"
+          },
+          "mercado": "MIN 10.5",
+          "probabilidad": 70
+        }
+      ]
+    }
+  },
+  {
+    "fecha": "2026-12-22",
+    "auditado": true,
     "actualizadoEn": "2026-12-23T01:55:38.675Z",
     "futbol": {
       "dobleSegura": {
