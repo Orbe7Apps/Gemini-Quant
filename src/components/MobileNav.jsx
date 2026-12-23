@@ -68,14 +68,14 @@ export function MobileNav({ activeTab, onSelectTab, onOpenSettings, motion = 'su
       {/* Sheet deslizable desde abajo para el botón "+" / Más */}
       {menuOpen && (
         <div
-          className={`fixed inset-0 z-50 flex items-end bg-black/70 backdrop-blur-xs md:hidden ${menuClosing ? 'gq-backdrop-out' : 'gq-backdrop-in'}`}
+          className={`fixed inset-0 z-50 flex items-end bg-black/72 md:hidden ${menuClosing ? 'gq-backdrop-out' : 'gq-backdrop-in'}`}
           onClick={closeMenu}
           role="dialog"
           aria-modal="true"
           aria-label="Más secciones"
         >
           <div
-            className={`w-full rounded-t-[28px] border-t border-white/15 bg-[#080F1E]/92 px-4 pt-3 pb-[max(1.5rem,env(safe-area-inset-bottom))] backdrop-blur-2xl shadow-[0_-20px_60px_rgba(0,0,0,0.65)] ${menuClosing ? 'gq-sheet-out' : 'gq-sheet-in'}`}
+            className={`w-full rounded-t-[28px] border-t border-white/15 bg-[#080F1E]/97 px-4 pt-3 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-[0_-20px_48px_rgba(0,0,0,0.65)] ${menuClosing ? 'gq-sheet-out' : 'gq-sheet-in'}`}
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-slate-600/80" />
