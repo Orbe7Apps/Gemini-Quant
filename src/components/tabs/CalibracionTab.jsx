@@ -39,6 +39,7 @@ import {
   ChevronDown,
 } from 'lucide-react'
 import { formatBs } from '../../utils/format'
+import { useCountUp } from '../../hooks/useCountUp'
 
 const FILTERS = ['Todos', 'Fútbol', 'NBA', 'LVBP']
 
@@ -252,6 +253,10 @@ export function CalibracionTab({ calibracion }) {
     }))
   }, [calibracion.evolucionBankroll])
 
+  const animAcierto = useCountUp(kpis.aciertoGlobal, 600)
+  const animMuestra = useCountUp(kpis.totalMuestra, 520)
+  const animUnidades = useCountUp(kpis.unidadesNetas, 620)
+
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -282,7 +287,7 @@ export function CalibracionTab({ calibracion }) {
       </div>
 
       {/* 6 KPIs Resumen */}
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+      <div className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-3 xl:grid-cols-6">
         <div className="gq-card gq-card-hover rounded-2xl border border-[#00C8FF]/40 p-3.5">
           <div className="flex items-center justify-between">
             <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
@@ -291,7 +296,7 @@ export function CalibracionTab({ calibracion }) {
             <Target className="h-3.5 w-3.5 text-[#00C8FF]" />
           </div>
           <p className="font-mono-num mt-1 text-2xl font-extrabold text-white">
-            {kpis.aciertoGlobal.toFixed(1)}%
+            {animAcierto.toFixed(1)}%
           </p>
           <p className="text-[10px] text-slate-400">Meta: ≥ 60%</p>
         </div>
@@ -319,7 +324,7 @@ export function CalibracionTab({ calibracion }) {
             <Layers className="h-3.5 w-3.5 text-amber-400" />
           </div>
           <p className="font-mono-num mt-1 text-2xl font-extrabold text-white">
-            {kpis.totalMuestra}
+            {Math.round(animMuestra)}
           </p>
           <p className="text-[10px] text-slate-400">
             {kpis.aciertosRound}G · {kpis.fallosRound}P ({filtro})
@@ -359,7 +364,7 @@ export function CalibracionTab({ calibracion }) {
             }`}
           >
             {kpis.unidadesNetas >= 0 ? '+' : ''}
-            {kpis.unidadesNetas.toFixed(1)} U
+            {animUnidades.toFixed(1)} U
           </p>
           <p className="text-[10px] text-slate-400">Beneficio acumulado</p>
         </div>
@@ -419,7 +424,7 @@ export function CalibracionTab({ calibracion }) {
             </ResponsiveContainer>
             <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
               <span className="font-mono-num text-3xl font-extrabold text-white">
-                {kpis.aciertoGlobal.toFixed(1)}%
+                {animAcierto.toFixed(1)}%
               </span>
               <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
                 Acierto Real
