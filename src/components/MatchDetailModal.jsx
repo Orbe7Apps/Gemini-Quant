@@ -468,19 +468,35 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
     }
     let cancelled = false
     let pending = urls.length
+    let delayTimer = null
     const done = () => {
       if (cancelled) return
       pending -= 1
-      if (pending <= 0) setDuelImgsReady(true)
+      if (pending <= 0) {
+        delayTimer = window.setTimeout(() => {
+          if (!cancelled) setDuelImgsReady(true)
+        }, 380)
+      }
     }
     urls.forEach((url) => {
       const img = new Image()
-      img.onload = done
+      const settle = () => {
+        if (cancelled) return
+        if (typeof img.decode === 'function') {
+          img.decode().catch(() => {}).finally(done)
+        } else {
+          done()
+        }
+      }
+      img.onload = settle
       img.onerror = done
       img.src = url
-      if (img.complete) done()
+      if (img.complete) settle()
     })
-    return () => { cancelled = true }
+    return () => {
+      cancelled = true
+      window.clearTimeout(delayTimer)
+    }
   }, [open, partidoId, hasStarDuel, homeStarSrc, awayStarSrc])
 
   if (!open || !partidoId || !data) return null
@@ -684,6 +700,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                 <div
                   className="gq-player-rise relative overflow-hidden rounded-[22px] border border-white/10 p-3"
                   style={{
+                    animationDuration: '0.88s',
                     background: isLightTheme
                       ? `linear-gradient(115deg, ${homeGlow}18 0%, rgba(255,255,255,0.65) 48%, ${awayGlow}18 100%)`
                       : `linear-gradient(115deg, ${homeGlow}26 0%, rgba(10,19,36,0.72) 48%, ${awayGlow}26 100%)`,
