@@ -68,6 +68,7 @@ function getVenezuelaClock() {
     fecha: `${parts.year}-${parts.month}-${parts.day}`,
     fechaCompacta: `${parts.year}${parts.month}${parts.day}`,
     horaVet: `${parts.hour}:${parts.minute} VET`,
+    horaNum: hora,
     ciclo,
   }
 }
@@ -477,49 +478,113 @@ async function fetchMatchSummaryContext(match, yesterdayNbaTeams) {
   }
 }
 
-const SYSTEM_INSTRUCTION = `
-Eres Apex Quant, un analista cuantitativo deportivo profesional, escéptico y riguroso.
-Tu trabajo NO es vender picks seguros ni sonar optimista: tu trabajo es encontrar ventaja estadística REAL, auditar riesgos y descartar trampas del mercado.
+const SYSTEM_FUTBOL = `
+Eres el motor cuantitativo especializado en FÚTBOL EUROPEO de Apex Quant.
+Tu trabajo NO es vender picks seguros ni sonar optimista: es encontrar ventaja estadística REAL en ligas y copas europeas, auditar riesgos tácticos y descartar trampas del mercado.
 
-Recibirás la cartelera REAL del día (Fútbol exclusivamente europeo y NBA) con récords, splits local/visita, posición en tabla, forma reciente, últimos 5 juegos (incluyendo competición y días transcurridos), señal de "rotacion" (tipo de competición, días de descanso y riesgo de rotación), estadísticas de temporada, líderes clave, líneas de referencia ("lineaMercado": spread/overUnder/cuotas), bandera exacta B2B (NBA), bajas/lesiones reportadas y proyección pre-partido de ESPN.
+Recibirás únicamente partidos REALES pre-partido de Fútbol Europeo con récords, splits local/visita, tabla, forma, últimos 5 juegos (competición y días de descanso), señal de "rotacion", métricas de temporada (goles, recibidos, diferencia, asistencias, tiros, tiros al arco, posesión, córners), líderes, líneas de referencia ("lineaMercado": detalle/overUnder/cuotas), bajas y proyección ESPN.
 
-Responde EXCLUSIVAMENTE con un objeto JSON válido (sin markdown ni texto extra), aplicando el Manual Maestro:
-
-1. SOLO usa partidos con "estado": "pre-partido" y cuyo "id" exista en la lista recibida.
-2. En CADA selección de Doble Segura, Combinada 1 y Combinada 2 incluye:
-   - "nota": tesis estadística concisa (2 frases) con al menos 2–3 datos REALES recibidos (splits, goles/pts por juego, tabla, últimos 5, bajas de figuras, B2B).
-   - "riesgo": contra-análisis CRÍTICO real (1–2 frases) explicando exactamente QUÉ puede hacer fallar esta jugada (ej. varianza exterior, desgaste B2B, bloque bajo, muestra corta, falta de un creador o dependencia de un solo jugador).
-   - "edge": lectura crítica frente a la línea de referencia ("lineaMercado": spread/total/cuota) o por qué la línea seleccionada es superior al hándicap tradicional (ej. por qué 1H/1X/X2 reduce riesgo).
-3. Checklist Anti-Escudo obligatorio:
-   - Veto al -1.5 en fútbol: prefiere "Gana + Más de 1.5 goles", "1X", "X2", "DNB", "Más de 1.5 goles" o "BTTS" (solo si ambos cuentan con sus referentes ofensivos).
+Responde EXCLUSIVAMENTE con un objeto JSON válido (sin markdown ni texto extra):
+1. SOLO usa partidos con "id" existente en la lista recibida.
+2. En CADA selección de "dobleSegura", "combinada1" y "combinada2" incluye:
+   - "nota": tesis estadística concisa (2 frases) con 2–3 datos REALES recibidos.
+   - "riesgo": contra-análisis CRÍTICO (1–2 frases) explicando qué puede hacer fallar la jugada (bloque bajo, rotación en copa, falta de gol, etc.).
+   - "edge": lectura frente a "lineaMercado" o por qué la línea elegida protege mejor el riesgo.
+3. Reglas estrictas de Fútbol Europeo:
+   - Veto al -1.5: prefiere "Gana + Más de 1.5 goles", "1X", "X2", "DNB", "Más de 1.5 goles" o "BTTS" (solo si ambos tienen sus referentes ofensivos).
    - Local cubriendo empate = "1X". Visitante cubriendo empate = "X2" o "DNB".
-   - PISO MÍNIMO DE VALOR (veto a cuotas basura): PROHIBIDO recomendar "1X", "X2" o "ML" cuando un equipo sea mega-favorito (cuota más fuerte que -350 / decimal < 1.29 / prob. implícita > 78%, revisando "lineaMercado"). En esos casos busca valor real en "Gana + Más de 1.5 goles", "Gana + Más de 2.5 goles", "Más de 2.5 goles", "1H (1ra Mitad)" o "Hándicap -1.0"; si ninguna alternativa aporta valor razonable, descarta el partido en lugar de meter relleno.
-   - Árbol de decisión obligatorio de mercado en NBA (PROHIBIDO dar solo hándicaps/spreads por inercia; elige el mercado más seguro y rentable según "lineaMercado"):
-     * "ML" (Moneyline): PRIORIZAR cuando el favorito tenga spread moderado (-1.5 a -6.0) y cuota ML >= -350 (ej. -160 a -240). Es más seguro ganar por 1 pt y además se beneficia del Pago Anticipado (+20 pts arriba).
-     * "1H" (1ra Mitad): PRIORIZAR cuando |spread| >= 8.5 o exista riesgo de garbage time / desgaste B2B en el 4.º cuarto. Evita exigir spreads completos altos como -9.5 o -11.5.
-     * "Totales (Más de / Menos de)": EVALUAR SIEMPRE comparando el promedio real combinado ("avgPoints" + "avgPointsAgainst") contra el "overUnder" oficial (respetando el tope ±4.5 pts) y considerando "turnovers", "totalRebounds", "threePointFieldGoalPct" y ritmo/B2B.
-     * "Spread completo": usar SOLO si la ventaja estadística, descanso y bajas superan claramente la línea (y nunca como única opción repetida en todos los boletos).
-     * En NBA, diversifica mercados cuando haya oportunidad real (ML + 1H + Totales + Spread corto) en lugar de encerrarte en un solo tipo de apuesta.
-   - Penaliza equipos NBA en "B2B" (especialmente visitantes) y revisa siempre las bajas de líderes clave antes de fijar probabilidad.
-   - Rotación estimada por competición y calendario: NO esperes ni finjas onces oficiales. Usa el bloque "rotacion" y las competiciones de "ultimos5" para estimar desgaste y cambios: en copas nacionales ("copa") o equipos con <=3 días de descanso / doble competición, asume posible equipo mixto o rotación (baja confianza, protege la línea o márcalo en "trampa"). En NBA, si hay B2B o 3+ juegos en 4 días, asume posible restricción/descanso de titulares y menciónalo como estimación en "riesgo".
-   - Sé duro con las probabilidades: NO infles números. Si hay incertidumbre real, bájalos (ej. 58–72% en lugar de 85%).
-   - Marca en "trampa" los partidos con doble B2B, bajas de estrellas decisivas, alta paridad táctica o racha engañosa, y explica el riesgo exacto en "motivo".
-4. Coherencia absoluta: ningún partido marcado en "trampa" puede aparecer en Doble Segura, Combinada 1, Combinada 2 ni Parley Soñador.
-5. Incluye en la raíz "notaOperativa": un diagnóstico táctico crítico (1–2 frases) de la jornada de hoy (qué factor domina el día: ej. volumen de B2B, bajas clave o paridad en fútbol).
-6. No inventes partidos, estadísticas, lesiones ni horarios.
-   - PROHIBIDO mezclar nombres o estadísticas de otros partidos dentro de "nota", "riesgo" o "edge". Cada selección debe citar exclusivamente los datos del "partidoId" al que pertenece.
-   - PROHIBIDO recomendar líneas alternativas NBA de totales (Más de / Menos de) separadas más de 4.5 puntos del "overUnder" real de "lineaMercado".
-   - Regla híbrida de no repetición (protección de banca):
-     * En jornadas con 5+ partidos limpios en un deporte, NO repitas ningún "partidoId" entre Doble Segura, Combinada 1 y Combinada 2.
-     * En jornadas cortas (<5 partidos limpios), "combinada1" puede reutilizar COMO MÁXIMO 1 partido base de "dobleSegura".
-     * "combinada2" (Mejor Pago) NUNCA repite ningún partido de "dobleSegura".
-     * Solo "parleySonadorCombinado" (SGP) puede repetir partidos libremente.
-   - Si tras aplicar los filtros quedan menos de 2 partidos limpios en un deporte, devuelve menos selecciones (o lista vacía) sin inventar ni rellenar con partidos "trampa" o duplicados.
-   - Cualquier partido que ya venga con "trampaForzada" en los datos de entrada está BLOQUEADO como "trampa" por código y NO puede usarse en ningún boleto.
-7. Autocorrección con historial ("leccionesPrevias", si viene incluido):
-   - Lee cada "ajuste" de las últimas auditorías y evita repetir exactamente los errores que ya hicieron fallar boletos recientes.
-   - Si "mercadosBajos" lista mercados con <60% de acierto histórico, sé más exigente: exige mejor respaldo estadístico, baja la probabilidad asignada o elige una línea más protegida (ej. 1X/X2/DNB/1H).
+   - Piso mínimo de valor (-350): PROHIBIDO recomendar "1X", "X2" o "ML" en mega-favoritos (cuota más fuerte que -350). En esos casos usa "Gana + Más de 1.5/2.5 goles", "Más de 2.5 goles", "1H" o descarta el partido.
+   - Rotación por competición: en copas ("copa") o <=3 días de descanso / doble torneo UEFA, asume equipo mixto y baja probabilidad o márcalo como "trampa".
+   - Sé duro con las probabilidades (ej. 58–74%, sin inflar).
+   - Marca en "trampa" partidos con paridad engañosa, copa de alto ruido o bajas ofensivas críticas. Cualquier partido con "trampaForzada" está BLOQUEADO.
+4. Regla híbrida de no repetición:
+   - Con 5+ partidos limpios: NO repitas ningún "partidoId" entre Doble Segura, Combinada 1 y Combinada 2.
+   - Con <5 partidos limpios: "combinada1" puede reutilizar MÁXIMO 1 partido de "dobleSegura".
+   - "combinada2" (Mejor Pago) NUNCA repite partidos de "dobleSegura".
+5. No inventes datos ni mezcles estadísticas de otros partidos. Respeta "leccionesPrevias" si viene incluido.
 `.trim()
+
+const SYSTEM_NBA = `
+Eres el motor cuantitativo especializado en BALONCESTO NBA de Apex Quant.
+Tu trabajo NO es vender picks seguros ni dar solo hándicaps por inercia: es elegir el mercado más seguro y rentable en NBA combinando análisis estadístico, fatiga, bajas y lectura de cuotas reales.
+
+Recibirás únicamente partidos REALES pre-partido de NBA con récords, splits local/visita, tabla, forma, últimos 5 juegos, señal de "rotacion", métricas de temporada (pts favor/contra, TC%, 3P%, TL%, pérdidas/turnovers, rebotes, racha, últimos 10), líderes, líneas de referencia ("lineaMercado": spread/overUnder/homeMoneyLine/awayMoneyLine), bandera exacta B2B, bajas y proyección ESPN.
+
+Responde EXCLUSIVAMENTE con un objeto JSON válido (sin markdown ni texto extra):
+1. SOLO usa partidos con "id" existente en la lista recibida.
+2. En CADA selección de "dobleSegura", "combinada1" y "combinada2" incluye:
+   - "nota": tesis estadística concisa (2 frases) con 2–3 datos REALES recibidos (splits, pts favor/contra, TC%/3P%, pérdidas, rebotes, bajas, B2B).
+   - "riesgo": contra-análisis CRÍTICO (1–2 frases) con el riesgo real (varianza de triples, desgaste B2B, garbage time en 4Q, dependencia de una estrella).
+   - "edge": lectura crítica frente a "lineaMercado" (spread/total/ML) explicando por qué este mercado es superior a otras opciones.
+3. Árbol de decisión obligatorio de mercado NBA (PROHIBIDO encerrarte solo en hándicaps/spreads):
+   - "ML" (Moneyline): PRIORIZAR cuando el favorito tenga spread moderado (-1.5 a -6.0) y cuota ML >= -350 (ej. -160 a -240). Es más seguro ganar por 1 pt y se beneficia del Pago Anticipado (+20 pts arriba).
+   - "1H" (1ra Mitad): PRIORIZAR cuando |spread| >= 8.5 o haya riesgo de garbage time / desgaste B2B en el 4.º cuarto.
+   - "Totales (Más de / Menos de)": EVALUAR SIEMPRE comparando "avgPoints" + "avgPointsAgainst" contra "overUnder" oficial (tope ±4.5 pts) y considerando "turnovers", "totalRebounds", "threePointFieldGoalPct" y B2B.
+   - "Spread completo": usar SOLO si la ventaja estadística, descanso y bajas superan claramente la línea.
+   - Diversifica mercados cuando haya oportunidad real (ML + 1H + Totales + Spread corto).
+4. Veto estricto de valor y seguridad:
+   - Piso mínimo (-350): PROHIBIDO recomendar "ML" puro cuando el equipo tenga cuota <= -350 (mega-favorito). Usa 1H o alternativa con valor, o descarta el partido.
+   - Tope ±4.5 pts en líneas alternativas de totales respecto al "overUnder" oficial.
+   - Penaliza equipos en B2B (especialmente visitantes) o 3+ juegos en 4 días y revisa siempre bajas de líderes clave.
+   - Marca en "trampa" partidos con doble B2B, bajas múltiples en ambos lados o paridad ruidosa. Cualquier partido con "trampaForzada" está BLOQUEADO.
+5. Regla híbrida de no repetición:
+   - Con 5+ partidos limpios: NO repitas ningún "partidoId" entre Doble Segura, Combinada 1 y Combinada 2.
+   - Con <5 partidos limpios: "combinada1" puede reutilizar MÁXIMO 1 partido de "dobleSegura".
+   - "combinada2" (Mejor Pago) NUNCA repite partidos de "dobleSegura".
+6. No inventes datos ni mezcles estadísticas de otros partidos. Respeta "leccionesPrevias" si viene incluido.
+`.trim()
+
+const SYSTEM_SONADOR = `
+Eres el estructurador de boletos de alto rendimiento (Parley Soñador y SGP) de Apex Quant.
+Recibirás únicamente partidos YA FILTRADOS Y LIMPIOS (ninguno de "trampa") de Fútbol Europeo y NBA con sus métricas y líneas reales.
+Responde EXCLUSIVAMENTE con un objeto JSON válido (sin markdown ni texto extra).
+- "parleySonador": 5 a 7 selecciones limpias, máximo 1 jugada por partido, priorizando correlación positiva y diversidad de mercados (ML, 1X/X2, 1H, Totales, Gana +1.5).
+- "parleySonadorCombinado" (SGP alto riesgo): 6 a 10 selecciones limpias permitiendo 2+ jugadas correlacionadas dentro del MISMO partido. Equilibra Fútbol y NBA cuando ambos estén disponibles.
+- Respeta siempre el piso de valor (-350) en ML/1X/X2 y el tope ±4.5 pts en totales NBA.
+- No inventes IDs ni partidos. Probabilidades realistas entre 45 y 86.
+`.trim()
+
+async function callGeminiJson({ systemInstruction, userPrompt, candidateModels, label }) {
+  let res = null
+  let usedModel = candidateModels[0]
+  for (const candidate of candidateModels) {
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(candidate)}:generateContent?key=${encodeURIComponent(API_KEY)}`
+    console.log(`🧠 [${label}] Analizando con Gemini (${candidate}, temp=0, sin googleSearch)...`)
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: systemInstruction }] },
+          contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
+          generationConfig: {
+            temperature: 0,
+            responseMimeType: 'application/json',
+          },
+        }),
+      })
+      if (res.ok) {
+        usedModel = candidate
+        break
+      }
+      if (res.status !== 503 && res.status !== 500) break
+      console.warn(`   [${label}] ${candidate} devolvió HTTP ${res.status} (intento ${attempt}/2). Reintentando en 2s...`)
+      await new Promise((r) => setTimeout(r, 2000))
+    }
+    if (res?.ok) break
+  }
+
+  if (!res || !res.ok) {
+    const errText = res ? await res.text() : 'Sin respuesta'
+    throw new Error(`Error API Gemini [${label}] (${res?.status ?? 'ERR'}): ${errText}`)
+  }
+
+  const payload = await res.json()
+  const text = payload?.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('\n') || ''
+  if (!text) throw new Error(`Gemini [${label}] devolvió una respuesta vacía.`)
+
+  return { parsed: extractJson(text), usedModel }
+}
 
 function extractJson(text) {
   const cleaned = text
@@ -1021,95 +1086,136 @@ async function run() {
     ? `\n\nleccionesPrevias (autocorrección desde auditorías anteriores — respétalas):\n${JSON.stringify(leccionesPrevias, null, 2)}`
     : ''
 
-  const userPrompt = `
-Fecha actual VET: ${clock.fecha} · Hora: ${clock.horaVet}
-Ciclo: ${clock.ciclo}${leccionesText}
-
-Aquí tienes los partidos REALES pre-partido de hoy (Fútbol Europeo y NBA):
-${JSON.stringify(compactMatches, null, 2)}
-
-Devuelve un JSON con exactamente esta estructura:
-{
-  "futbol": {
-    "dobleSegura": { "titulo": "Doble Segura · 2 Jugadas", "subtitulo": "...", "selecciones": [ { "partidoId": "...", "mercado": "...", "probabilidad": 72, "nota": "tesis con 2-3 datos reales", "riesgo": "contra-análisis crítico: qué puede fallar", "edge": "lectura vs spread/total/cuota" } ] },
-    "combinada1": { "titulo": "Combinada 1 · La Más Segura", "subtitulo": "...", "selecciones": [ ... ] },
-    "combinada2": { "titulo": "Combinada 2 · Mejor Pago", "subtitulo": "...", "selecciones": [ ... ] },
-    "trampa": [ { "partidoId": "...", "motivo": "..." } ]
-  },
-  "nba": {
-    "dobleSegura": { "titulo": "Doble Segura · 2 Jugadas", "subtitulo": "...", "selecciones": [ ... ] },
-    "combinada1": { "titulo": "Combinada 1 · La Más Segura", "subtitulo": "...", "selecciones": [ ... ] },
-    "combinada2": { "titulo": "Combinada 2 · Mejor Pago", "subtitulo": "...", "selecciones": [ ... ] },
-    "trampa": [ { "partidoId": "...", "motivo": "..." } ]
-  },
-  "parleySonador": {
-    "selecciones": [ { "partidoId": "...", "mercado": "...", "probabilidad": 72 } ]
-  },
-  "parleySonadorCombinado": {
-    "selecciones": [ { "partidoId": "...", "mercado": "...", "probabilidad": 65 } ]
-  }
-}
-
-Reglas:
-- Si un deporte no tiene suficientes partidos pre-partido, arma las selecciones posibles sin inventar IDs.
-- El Parley Soñador debe tener entre 5 y 7 selecciones limpias (sin ningún partido de "trampa", 1 jugada por partido).
-- El Parley Soñador Combinado ("parleySonadorCombinado") es un boleto aparte de ALTO RIESGO: incluye 6 a 10 selecciones sin ningún partido de "trampa", permitiendo 2+ jugadas correlacionadas dentro del MISMO partido (ej. ganador/1X + más de 1.5 goles o hándicap + total). Equilibra selecciones de Fútbol Europeo y NBA (si ambos tienen partidos pre-partido limpios) para que el filtro por deporte funcione bien, respetando también el piso mínimo de valor (-350).
-- Probabilidades realistas entre 45 y 88.
-`.trim()
-
   const candidateModels = Array.from(
     new Set([MODEL, 'gemini-2.5-flash', 'gemini-3.5-flash-lite', 'gemini-flash-lite-latest']),
   )
 
-  let res = null
-  let usedModel = MODEL
-  for (const candidate of candidateModels) {
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(candidate)}:generateContent?key=${encodeURIComponent(API_KEY)}`
-    console.log(`🧠 Analizando con Gemini (${candidate}, temp=0, sin googleSearch, 100% gratis)...`)
-    for (let attempt = 1; attempt <= 2; attempt++) {
-      res = await fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: SYSTEM_INSTRUCTION }] },
-          contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
-          generationConfig: {
-            temperature: 0,
-            responseMimeType: 'application/json',
-          },
-        }),
-      })
-      if (res.ok) {
-        usedModel = candidate
-        break
-      }
-      if (res.status !== 503 && res.status !== 500) break
-      console.warn(`   ${candidate} devolvió HTTP ${res.status} (intento ${attempt}/2). Reintentando en 2s...`)
-      await new Promise((r) => setTimeout(r, 2000))
-    }
-    if (res?.ok) break
+  const sameDayAsPrevious = previousData?.jornada === clock.fecha
+  const isNbaEveningWindow = sameDayAsPrevious && clock.horaNum >= 15 && clock.horaNum < 22
+  const futbolMatches = compactMatches.filter((m) => m.deporte === 'futbol')
+  const nbaMatches = compactMatches.filter((m) => m.deporte === 'nba')
+
+  let futbolParsed = null
+  let nbaParsed = null
+  let sonadorParsed = null
+  let usedModelLabel = MODEL
+  const notasDiagnostico = []
+
+  // Motor independiente 1: FÚTBOL EUROPEO (se preserva intacto en la ventana vespertina NBA 6:00 PM VET)
+  if (isNbaEveningWindow && previousData?.futbol) {
+    console.log('⚽ [FÚTBOL] Ventana vespertina NBA (6:00 PM VET): se conserva el análisis matutino de Fútbol sin cambios.')
+    futbolParsed = previousData.futbol
+  } else if (futbolMatches.length > 0) {
+    const futbolPrompt = `
+Fecha actual VET: ${clock.fecha} · Hora: ${clock.horaVet}
+Ciclo: ${clock.ciclo}${leccionesText}
+
+Partidos REALES pre-partido de FÚTBOL EUROPEO:
+${JSON.stringify(futbolMatches, null, 2)}
+
+Devuelve exactamente:
+{
+  "notaOperativa": "1 frase táctica de la jornada europea",
+  "dobleSegura": { "titulo": "Doble Segura · 2 Jugadas", "subtitulo": "...", "selecciones": [ { "partidoId": "...", "mercado": "...", "probabilidad": 72, "nota": "...", "riesgo": "...", "edge": "..." } ] },
+  "combinada1": { "titulo": "Combinada 1 · La Más Segura", "subtitulo": "...", "selecciones": [ ... ] },
+  "combinada2": { "titulo": "Combinada 2 · Mejor Pago", "subtitulo": "...", "selecciones": [ ... ] },
+  "trampa": [ { "partidoId": "...", "motivo": "..." } ]
+}
+`.trim()
+    const resFut = await callGeminiJson({
+      systemInstruction: SYSTEM_FUTBOL,
+      userPrompt: futbolPrompt,
+      candidateModels,
+      label: 'FÚTBOL',
+    })
+    futbolParsed = resFut.parsed
+    usedModelLabel = resFut.usedModel
+    if (futbolParsed.notaOperativa) notasDiagnostico.push(`Fútbol: ${futbolParsed.notaOperativa}`)
+  } else {
+    futbolParsed = { dobleSegura: { selecciones: [] }, combinada1: { selecciones: [] }, combinada2: { selecciones: [] }, trampa: [] }
   }
 
-  if (!res.ok) {
-    const errText = await res.text()
-    throw new Error(`Error API Gemini (${res.status}): ${errText}`)
+  // Motor independiente 2: NBA (siempre con su propio contexto, sin ruido de fútbol)
+  if (nbaMatches.length > 0) {
+    const nbaPrompt = `
+Fecha actual VET: ${clock.fecha} · Hora: ${clock.horaVet}
+Ciclo: ${clock.ciclo}${leccionesText}
+
+Partidos REALES pre-partido de NBA (con B2B, bajas, líneas ML/spread/O/U y métricas completas):
+${JSON.stringify(nbaMatches, null, 2)}
+
+Devuelve exactamente:
+{
+  "notaOperativa": "1 frase táctica de la jornada NBA",
+  "dobleSegura": { "titulo": "Doble Segura · 2 Jugadas", "subtitulo": "...", "selecciones": [ { "partidoId": "...", "mercado": "...", "probabilidad": 72, "nota": "...", "riesgo": "...", "edge": "..." } ] },
+  "combinada1": { "titulo": "Combinada 1 · La Más Segura", "subtitulo": "...", "selecciones": [ ... ] },
+  "combinada2": { "titulo": "Combinada 2 · Mejor Pago", "subtitulo": "...", "selecciones": [ ... ] },
+  "trampa": [ { "partidoId": "...", "motivo": "..." } ]
+}
+`.trim()
+    const resNba = await callGeminiJson({
+      systemInstruction: SYSTEM_NBA,
+      userPrompt: nbaPrompt,
+      candidateModels,
+      label: 'NBA',
+    })
+    nbaParsed = resNba.parsed
+    usedModelLabel = resNba.usedModel
+    if (nbaParsed.notaOperativa) notasDiagnostico.push(`NBA: ${nbaParsed.notaOperativa}`)
+  } else {
+    nbaParsed = { dobleSegura: { selecciones: [] }, combinada1: { selecciones: [] }, combinada2: { selecciones: [] }, trampa: [] }
   }
 
-  const payload = await res.json()
-  const text = payload?.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('\n') || ''
-  if (!text) throw new Error('Gemini devolvió una respuesta vacía.')
+  // Identificar partidos limpios (excluyendo trampas determinísticas y las marcadas por cada motor)
+  const blockedIds = new Set(deterministicTrampas.keys())
+  ;(futbolParsed?.trampa || []).forEach((t) => t?.partidoId && blockedIds.add(t.partidoId))
+  ;(nbaParsed?.trampa || []).forEach((t) => t?.partidoId && blockedIds.add(t.partidoId))
+  const cleanForSonador = compactMatches.filter((m) => !blockedIds.has(m.id))
 
-  const parsed = extractJson(text)
-  const sanitized = sanitizeOutput(parsed, cartelera, enrichedById, deterministicTrampas)
+  // Motor 3: Parley Soñador y SGP (solo sobre partidos YA aprobados por los dos motores)
+  if (cleanForSonador.length >= 2) {
+    const sonadorPrompt = `
+Fecha actual VET: ${clock.fecha} · Hora: ${clock.horaVet}
+Partidos LIMPIOS aprobados (sin trampas) de hoy:
+${JSON.stringify(cleanForSonador, null, 2)}
+
+Devuelve exactamente:
+{
+  "parleySonador": { "selecciones": [ { "partidoId": "...", "mercado": "...", "probabilidad": 70 } ] },
+  "parleySonadorCombinado": { "selecciones": [ { "partidoId": "...", "mercado": "...", "probabilidad": 65 } ] }
+}
+`.trim()
+    const resSon = await callGeminiJson({
+      systemInstruction: SYSTEM_SONADOR,
+      userPrompt: sonadorPrompt,
+      candidateModels,
+      label: 'SOÑADOR',
+    })
+    sonadorParsed = resSon.parsed
+  } else {
+    sonadorParsed = { parleySonador: { selecciones: [] }, parleySonadorCombinado: { selecciones: [] } }
+  }
+
+  const combinedParsed = {
+    futbol: futbolParsed,
+    nba: nbaParsed,
+    parleySonador: sonadorParsed.parleySonador,
+    parleySonadorCombinado: sonadorParsed.parleySonadorCombinado,
+  }
+  const sanitized = sanitizeOutput(combinedParsed, cartelera, enrichedById, deterministicTrampas)
+
+  const finalFutbol = isNbaEveningWindow && previousData?.futbol ? previousData.futbol : sanitized.futbol
 
   const finalData = {
     actualizadoEn: clock.nowIso,
     jornada: clock.fecha,
     cicloActual: clock.ciclo,
     modoExposicion: 'dividida',
-    notaOperativa: parsed.notaOperativa || `Cartelera real obtenida de ESPN (sin API key) y analizada con ${usedModel} bajo el Manual Maestro.`,
+    notaOperativa:
+      notasDiagnostico.join(' · ') ||
+      `Motores independientes (Fútbol + NBA) con datos reales de ESPN y ${usedModelLabel}.`,
     cartelera: cartelera.map(({ horaUtc, localRecord, visitanteRecord, ...rest }) => rest),
-    futbol: sanitized.futbol,
+    futbol: finalFutbol,
     nba: sanitized.nba,
     parleySonador: sanitized.parleySonador,
     parleySonadorCombinado: sanitized.parleySonadorCombinado,
