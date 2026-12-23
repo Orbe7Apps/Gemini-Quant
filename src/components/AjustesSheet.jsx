@@ -173,7 +173,7 @@ export function AjustesSheet({
               </span>
             </div>
             <p className="text-[10.5px] leading-snug text-slate-400">
-              Elige qué ligas ves en Cartelera, Fútbol, Live y Soñador (0 tokens extra).
+              Elige qué ligas ves en Cartelera, Fútbol, Live y Múltiple (0 tokens extra).
             </p>
             <div className="space-y-1.5">
               {LEAGUE_GROUPS.map((group) => {

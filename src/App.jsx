@@ -43,7 +43,7 @@ const TABS = [
   { id: 'live', label: 'Apuestas Live', icon: Radio },
   { id: 'futbol', label: 'Fútbol', icon: SoccerBallIcon },
   { id: 'nba', label: 'Basket', icon: Dribbble },
-  { id: 'sonador', label: 'Parley Soñador', icon: Sparkles },
+  { id: 'sonador', label: 'Parley Múltiple', icon: Sparkles },
   { id: 'resultados', label: 'Resultados', icon: CheckCheck },
   { id: 'calibracion', label: 'Calibración', icon: BarChart3 },
   { id: 'siglas', label: 'Siglas', icon: BookOpen },
