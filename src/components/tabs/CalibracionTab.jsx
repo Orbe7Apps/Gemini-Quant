@@ -158,11 +158,9 @@ export function CalibracionTab({ calibracion }) {
       null,
     )
     const serie = calibracion.evolucionBankroll || []
-    const inicial = serie[0]?.bankroll || 0
-    const final = serie.at(-1)?.bankroll || 0
-    const roiPct = inicial > 0 ? ((final - inicial) / inicial) * 100 : 0
     const uInicial = serie[0]?.unidades || 100
     const uFinal = serie.at(-1)?.unidades || 100
+    const roiPct = uInicial > 0 ? ((uFinal - uInicial) / uInicial) * 100 : 0
     const unidadesNetas = uFinal - uInicial
 
     // Acierto vs Fallo total para el donut
@@ -191,8 +189,8 @@ export function CalibracionTab({ calibracion }) {
       totalMuestra,
       aciertoGlobal,
       mejor,
-      inicial,
-      final,
+      uInicial,
+      uFinal,
       roiPct,
       unidadesNetas,
       aciertosRound,
@@ -262,7 +260,7 @@ export function CalibracionTab({ calibracion }) {
             Calibración y Métricas de Acierto
           </h2>
           <p className="text-xs text-slate-400">
-            Porcentajes reales por mercado, deporte y boleto, más evolución de banca.
+            Porcentajes reales por mercado, deporte y boleto, más rendimiento acumulado en unidades.
           </p>
         </div>
 
@@ -343,7 +341,9 @@ export function CalibracionTab({ calibracion }) {
             {kpis.roiPct >= 0 ? '+' : ''}
             {kpis.roiPct.toFixed(1)}%
           </p>
-          <p className="font-mono-num text-[10px] text-slate-400">{formatBs(kpis.final)}</p>
+          <p className="font-mono-num text-[10px] text-slate-400">
+            Base {kpis.uInicial.toFixed(1)} U → {kpis.uFinal.toFixed(1)} U
+          </p>
         </div>
 
         <div className="gq-card gq-card-hover rounded-2xl border border-[#00C8FF]/35 p-3.5">
@@ -523,7 +523,7 @@ export function CalibracionTab({ calibracion }) {
               <BarChart3 className="h-3.5 w-3.5 text-[#7DD3FC]" />
               Acierto por Mercado (%)
             </h3>
-            <div className="flex flex-wrap items-center gap-2.5 text-[10px] font-bold text-white/95">
+            <div className="flex items-center gap-2.5 text-[10px] font-bold text-white/95">
               <span className="inline-flex items-center gap-1">
                 <span className="h-2 w-2 rounded-full bg-[#00C8FF] ring-1 ring-white/50" /> Fútbol
               </span>
@@ -687,17 +687,17 @@ export function CalibracionTab({ calibracion }) {
         </section>
       </div>
 
-      {/* Fila 3: Evolución Bankroll + Variación por Jornada (U) */}
+      {/* Fila 3: Rendimiento Acumulado (U) + Variación por Jornada (U) */}
       <div className="grid gap-4 lg:grid-cols-3">
         <section className="gq-card overflow-hidden rounded-[22px] lg:col-span-2">
           <div className="flex flex-wrap items-center justify-between gap-2 px-4 pt-4 pb-2.5">
             <h3 className="flex items-center gap-2 text-xs font-bold tracking-tight text-white sm:text-sm">
               <span className="h-2 w-2 rounded-full bg-purple-400 shadow-[0_0_8px_#C084FC]" />
               <TrendingUp className="h-3.5 w-3.5 text-purple-300" />
-              Evolución del Bankroll (Bs)
+              Rendimiento Acumulado (U)
             </h3>
             <span className="gq-dark-pill font-mono-num rounded-full px-3 py-0.5 text-[11px] font-extrabold text-white">
-              Cierre: {formatBs(kpis.final)}
+              Cierre: {kpis.uFinal.toFixed(1)} U
             </span>
           </div>
 
@@ -725,16 +725,16 @@ export function CalibracionTab({ calibracion }) {
                   tick={{ fill: '#94A3B8', fontSize: 10 }}
                   axisLine={false}
                   tickLine={false}
-                  domain={['dataMin - 250', 'dataMax + 250']}
-                  tickFormatter={(v) => `${(v / 1000).toFixed(1)}k`}
+                  domain={['dataMin - 2', 'dataMax + 2']}
+                  tickFormatter={(v) => `${Number(v).toFixed(0)} U`}
                 />
-                {kpis.inicial > 0 && (
+                {kpis.uInicial > 0 && (
                   <ReferenceLine
-                    y={kpis.inicial}
+                    y={kpis.uInicial}
                     stroke="#94A3B8"
                     strokeDasharray="4 4"
                     label={{
-                      value: `Inicio ${formatBs(kpis.inicial)}`,
+                      value: `Inicio ${kpis.uInicial.toFixed(0)} U`,
                       position: 'insideBottomRight',
                       fill: '#94A3B8',
                       fontSize: 10,
@@ -745,14 +745,14 @@ export function CalibracionTab({ calibracion }) {
                   contentStyle={tooltipStyle}
                   itemStyle={tooltipItemStyle}
                   labelStyle={tooltipLabelStyle}
-                  formatter={(v, _, props) => [
-                    `${formatBs(Number(v))} (${props.payload.unidades?.toFixed?.(1) ?? '—'} U)`,
-                    'Bankroll',
+                  formatter={(v) => [
+                    `${Number(v).toFixed(2)} U`,
+                    'Acumulado',
                   ]}
                 />
                 <Area
                   type="monotone"
-                  dataKey="bankroll"
+                  dataKey="unidades"
                   stroke="#00C8FF"
                   strokeWidth={2.8}
                   fillOpacity={1}
