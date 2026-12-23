@@ -44,8 +44,8 @@ const DEFAULT_PREFS = {
 const TABS = [
   { id: 'cartelera', label: 'Cartelera (VET)', icon: Calendar },
   { id: 'live', label: 'Apuestas Live', icon: Radio },
-  { id: 'futbol', label: 'Fútbol', icon: SoccerBallIcon },
-  { id: 'nba', label: 'NBA (Basket)', icon: Dribbble },
+  { id: 'futbol', label: 'Fútbol Europeo', icon: SoccerBallIcon },
+  { id: 'nba', label: 'Basket', icon: Dribbble },
   { id: 'sonador', label: 'Parley Soñador', icon: Sparkles },
   { id: 'resultados', label: 'Resultados', icon: CheckCheck },
   { id: 'banca', label: 'Banca / +EV', icon: Calculator },

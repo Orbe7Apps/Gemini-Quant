@@ -173,7 +173,7 @@ export function CarteleraTab({ cartelera, onSelectMatch, onLiveCountChange, onOp
             {[
               { id: 'todos', label: 'Todos' },
               { id: 'futbol', label: 'Fútbol' },
-              { id: 'nba', label: 'NBA' },
+              { id: 'nba', label: 'Basket' },
               { id: 'lvbp', label: 'LVBP' },
             ].map((item) => {
               const count = filterCounts[item.id] ?? 0
@@ -258,7 +258,11 @@ export function CarteleraTab({ cartelera, onSelectMatch, onLiveCountChange, onOp
           <section key={group.key} className="gq-card overflow-hidden rounded-[22px]">
             <div className="flex items-center justify-between gap-2 px-4 pt-4 pb-2.5 sm:px-5">
               <div className="flex items-center gap-2">
-                <span className="text-sm">{group.icon}</span>
+                {group.key === 'nba' ? (
+                  <LeagueBadge liga="NBA" size="md" />
+                ) : (
+                  <span className="text-sm">{group.icon}</span>
+                )}
                 <h3 className="text-[13px] font-bold tracking-tight text-white sm:text-base">
                   {group.label}
                 </h3>
