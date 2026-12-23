@@ -829,6 +829,85 @@ body {
   box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14) !important;
 }
 
+/* Splash screen animado + destello de marcador en vivo */
+.gq-splash {
+  background-color: #060B17;
+  background-image: radial-gradient(circle at 50% 44%, rgba(var(--gq-accent-rgb), 0.16), transparent 58%);
+  transition: opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1), transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme="light"] .gq-splash {
+  background-color: #F4F7FC;
+  background-image: radial-gradient(circle at 50% 44%, rgba(var(--gq-accent-rgb), 0.12), transparent 58%);
+}
+
+.gq-splash-exit {
+  opacity: 0;
+  transform: scale(1.03);
+  pointer-events: none;
+}
+
+.gq-splash-logo {
+  animation: gqSplashLogo 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.gq-splash-ring {
+  border: 1.5px solid rgba(var(--gq-accent-rgb), 0.45);
+  animation: gqSplashRing 1.3s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.gq-splash-text {
+  animation: gqFadeUp 0.55s 0.18s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.gq-splash-progress {
+  background: linear-gradient(90deg, rgba(var(--gq-accent-rgb), 0.35), var(--gq-accent));
+  transform-origin: left center;
+  animation: gqBarGrow 1.05s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes gqSplashLogo {
+  from {
+    opacity: 0;
+    transform: scale(0.78) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes gqSplashRing {
+  0% {
+    opacity: 0.7;
+    transform: scale(0.88);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.38);
+  }
+}
+
+@keyframes gqScoreFlash {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.65);
+    border-color: rgba(52, 211, 153, 0.85);
+    background-color: rgba(16, 185, 129, 0.28);
+  }
+  35% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 10px rgba(52, 211, 153, 0);
+  }
+}
+
+.gq-score-flash {
+  animation: gqScoreFlash 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 [data-theme="light"] .gq-skeleton {
   background: linear-gradient(90deg, rgba(226, 232, 240, 0.85) 25%, rgba(var(--gq-accent-rgb), 0.16) 50%, rgba(226, 232, 240, 0.85) 75%);
   background-size: 200% 100%;

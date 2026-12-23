@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect, useCallback } from 'react'
+import React, { useState, useMemo, useEffect, useCallback, useRef } from 'react'
 import { ShieldAlert, Filter, CheckCircle2, RefreshCw } from 'lucide-react'
 import { MatchupBadges } from '../TeamBadge'
 import { LeagueBadge } from '../LeagueBadge'
@@ -66,6 +66,11 @@ export function CarteleraTab({ cartelera, onSelectMatch, onLiveCountChange, onOp
   const [soloPrepartido, setSoloPrepartido] = useState(false)
   const [liveMap, setLiveMap] = useState(new Map())
   const [refreshing, setRefreshing] = useState(false)
+  const [flashIds, setFlashIds] = useState(() => new Set())
+  const prevScoresRef = useRef(new Map())
+  const flashTimerRef = useRef(null)
+
+  useEffect(() => () => window.clearTimeout(flashTimerRef.current), [])
 
   const refreshLiveStatus = useCallback(async () => {
     setRefreshing(true)
@@ -95,7 +100,23 @@ export function CarteleraTab({ cartelera, onSelectMatch, onLiveCountChange, onOp
         }
       }),
     )
-    if (map.size > 0) setLiveMap(map)
+    if (map.size > 0) {
+      const changed = new Set()
+      for (const [id, info] of map.entries()) {
+        const key = `${info.scoreLocal}-${info.scoreVisitante}`
+        const prev = prevScoresRef.current.get(id)
+        if (prev !== undefined && prev !== key && info.estado === 'en-curso') {
+          changed.add(id)
+        }
+        prevScoresRef.current.set(id, key)
+      }
+      setLiveMap(map)
+      if (changed.size > 0) {
+        setFlashIds(changed)
+        window.clearTimeout(flashTimerRef.current)
+        flashTimerRef.current = window.setTimeout(() => setFlashIds(new Set()), 720)
+      }
+    }
     setRefreshing(false)
   }, [])
 
@@ -339,6 +360,8 @@ export function CarteleraTab({ cartelera, onSelectMatch, onLiveCountChange, onOp
                       {hasScore ? (
                         <span
                           className={`font-mono-num rounded-full border px-2.5 py-0.5 text-[11.5px] font-bold ${
+                            flashIds.has(match.id) ? 'gq-score-flash ' : ''
+                          }${
                             isLive
                               ? 'border-[#38BDF8]/35 bg-[#00C8FF]/18 text-[#7DD3FC] shadow-[0_0_12px_rgba(0,200,255,0.2)]'
                               : 'border-white/12 bg-white/8 text-slate-200'

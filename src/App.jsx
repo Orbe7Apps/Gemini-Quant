@@ -16,6 +16,7 @@ import { MobileNav } from './components/MobileNav'
 import { SportTicketsView } from './components/TicketSection'
 import { MatchDetailModal } from './components/MatchDetailModal'
 import { AjustesSheet } from './components/AjustesSheet'
+import { SplashScreen } from './components/SplashScreen'
 import { CarteleraTab } from './components/tabs/CarteleraTab'
 import { ParleySonadorTab } from './components/tabs/ParleySonadorTab'
 import { CalibracionTab } from './components/tabs/CalibracionTab'
@@ -222,6 +223,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col">
+      <SplashScreen ready={Boolean(data) || Boolean(error)} motion={prefs.motion} />
       <Header
         onReload={() => fetchJornada(true)}
         onOpenSettings={() => setSettingsOpen(true)}
