@@ -4,10 +4,38 @@ import { MatchupBadges } from '../TeamBadge'
 import { LeagueBadge } from '../LeagueBadge'
 
 const GROUPS = [
-  { key: 'futbol', label: 'FÚTBOL EUROPA', icon: '⚽' },
-  { key: 'nba', label: 'NBA', icon: '🏀' },
-  { key: 'lvbp', label: 'LVBP', icon: '⚾' },
+  { key: 'futbol', label: 'Fútbol' },
+  { key: 'nba', label: 'NBA' },
+  { key: 'lvbp', label: 'LVBP' },
 ]
+
+function SportIcon({ sport }) {
+  return (
+    <span
+      className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.06] text-slate-200"
+      aria-hidden="true"
+    >
+      {sport === 'futbol' ? (
+        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="12" cy="12" r="9.5" />
+          <polygon points="12,7.2 15.8,9.9 14.3,14.4 9.7,14.4 8.2,9.9" />
+          <path d="M12 7.2V2.5M15.8 9.9l4.5-1.4M14.3 14.4l2.9 4.1M9.7 14.4l-2.9 4.1M8.2 9.9L3.7 8.5" />
+        </svg>
+      ) : sport === 'nba' ? (
+        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="12" cy="12" r="9.5" />
+          <path d="M2.5 12h19M12 2.5v19" />
+          <path d="M5.6 5.2a13 13 0 0 1 0 13.6M18.4 5.2a13 13 0 0 0 0 13.6" />
+        </svg>
+      ) : (
+        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="12" cy="12" r="9.5" />
+          <path d="M6.4 4.6c2.8 4.4 2.8 10.4 0 14.8M17.6 4.6c-2.8 4.4-2.8 10.4 0 14.8" />
+        </svg>
+      )}
+    </span>
+  )
+}
 
 const LIVE_FEEDS = [
   { deporte: 'futbol', url: 'https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard' },
@@ -290,9 +318,9 @@ export function CarteleraTab({ cartelera, onSelectMatch, onLiveCountChange, onOp
         return (
           <section key={group.key} className="gq-card overflow-hidden rounded-[22px]">
             <div className="flex items-center justify-between gap-2 px-4 pt-4 pb-2.5 sm:px-5">
-              <div className="flex items-center gap-2">
-                <span className="text-sm">{group.icon}</span>
-                <h3 className="text-[13px] font-bold tracking-tight text-white sm:text-base">
+              <div className="flex items-center gap-2.5">
+                <SportIcon sport={group.key} />
+                <h3 className="text-[13.5px] font-bold tracking-tight text-white sm:text-[15px]">
                   {group.label}
                 </h3>
               </div>
