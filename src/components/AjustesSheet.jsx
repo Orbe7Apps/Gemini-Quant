@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { X, Palette, Type, Sparkles, Sliders, RotateCcw, RefreshCw, Check, Sun, Moon, Globe, ChevronDown } from 'lucide-react'
 import { LEAGUE_GROUPS, DEFAULT_ENABLED_LEAGUES } from '../utils/leagues'
+import { LeagueBadge } from './LeagueBadge'
 
 const ACCENT_OPTIONS = [
   { id: 'cyan', label: 'Cian', swatch: '#00C8FF' },
@@ -239,7 +240,7 @@ export function AjustesSheet({
                               key={lg.slug}
                               type="button"
                               onClick={() => toggleLeague(lg.name)}
-                              className={`rounded-full border px-2.5 py-1 text-[10.5px] font-semibold transition ${
+                              className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10.5px] font-semibold transition ${
                                 on ? 'text-white' : 'border-white/10 bg-white/[0.03] text-slate-400'
                               }`}
                               style={
@@ -252,7 +253,8 @@ export function AjustesSheet({
                                   : undefined
                               }
                             >
-                              {lg.name}
+                              <LeagueBadge liga={lg.name} size="sm" />
+                              <span>{lg.name}</span>
                             </button>
                           )
                         })}
