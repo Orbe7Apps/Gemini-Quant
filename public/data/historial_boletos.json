@@ -2,7 +2,7 @@
   {
     "fecha": "2026-12-23",
     "auditado": false,
-    "actualizadoEn": "2026-12-23T10:37:39.386Z",
+    "actualizadoEn": "2026-12-23T17:45:39.257Z",
     "futbol": {
       "dobleSegura": {
         "titulo": "Doble Segura · 2 Jugadas",
@@ -13,7 +13,7 @@
         "selecciones": []
       },
       "combinada1": {
-        "titulo": "Combinada 1 · La Más Segura",
+        "titulo": "Combinada 1 · La Más Segura · 3 Jugadas",
         "subtitulo": "Sin jugadas de valor tras filtros de calidad",
         "unidades": 0.5,
         "unidadesUnSoloDeporte": 1,
@@ -21,7 +21,7 @@
         "selecciones": []
       },
       "combinada2": {
-        "titulo": "Combinada 2 · Mejor Pago",
+        "titulo": "Combinada 2 · Mejor Pago · 2 Jugadas",
         "subtitulo": "Sin jugadas de valor tras filtros de calidad",
         "unidades": 0.25,
         "unidadesUnSoloDeporte": 0.5,
