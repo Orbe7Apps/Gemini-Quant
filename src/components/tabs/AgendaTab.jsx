@@ -19,11 +19,11 @@ const SCHEDULE = [
     color: 'border-[#F59E0B]/45 text-amber-400',
   },
   {
-    horaVet: '11:30 PM VET',
-    utc: '03:30 UTC',
-    cron: '30 3 * * *',
+    horaVet: '3:00 AM VET',
+    utc: '07:00 UTC',
+    cron: '0 7 * * *',
     titulo: 'Auditoría Post-Jornada y Calibración',
-    desc: 'Evalúa únicamente juegos finalizados en hora VET, mide acierto por mercado y actualiza la evolución del bankroll.',
+    desc: 'Evalúa todos los juegos finalizados del día anterior (incluidos los de costa oeste), mide acierto por mercado y deja listas las lecciones para las 7:00 AM.',
     color: 'border-[#7C3AED]/55 text-purple-300',
   },
 ]
