@@ -21,7 +21,7 @@ export function BancaTab({ bankroll, modoExposicion, onModoChange }) {
         { label: 'Doble Segura · 2 Jugadas', u: 1.5, color: 'text-[#00C8FF]', dot: 'bg-[#00C8FF]' },
         { label: 'Combinada 1 · La Más Segura', u: 1.0, color: 'text-emerald-400', dot: 'bg-emerald-400' },
         { label: 'Combinada 2 · Mejor Pago', u: 0.5, color: 'text-amber-400', dot: 'bg-amber-400' },
-        { label: 'Parley Múltiple (tope estricto)', u: 0.25, color: 'text-purple-400', dot: 'bg-purple-400' },
+        { label: 'Múltiple (tope estricto)', u: 0.25, color: 'text-purple-400', dot: 'bg-purple-400' },
         { label: 'Parley Combinado SGP (alto riesgo)', u: 0.1, color: 'text-rose-400', dot: 'bg-rose-400' },
       ]
     }
@@ -32,7 +32,7 @@ export function BancaTab({ bankroll, modoExposicion, onModoChange }) {
       { label: 'NBA · Doble Segura', u: 0.75, color: 'text-[#00C8FF]', dot: 'bg-[#00C8FF]' },
       { label: 'NBA · Combinada 1', u: 0.5, color: 'text-emerald-400', dot: 'bg-emerald-400' },
       { label: 'NBA · Combinada 2', u: 0.25, color: 'text-amber-400', dot: 'bg-amber-400' },
-      { label: 'Parley Múltiple Multi-Deporte', u: 0.25, color: 'text-purple-400', dot: 'bg-purple-400' },
+      { label: 'Múltiple Multi-Deporte', u: 0.25, color: 'text-purple-400', dot: 'bg-purple-400' },
       { label: 'Parley Combinado SGP (alto riesgo)', u: 0.1, color: 'text-rose-400', dot: 'bg-rose-400' },
     ]
   }, [modoExposicion])
