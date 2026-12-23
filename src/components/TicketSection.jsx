@@ -1,5 +1,5 @@
 import React from 'react'
-import { ShieldAlert, ChevronRight } from 'lucide-react'
+import { ShieldAlert, ChevronRight, Clock } from 'lucide-react'
 import { MatchupBadges } from './TeamBadge'
 import { formatBs, formatPct } from '../utils/format'
 
@@ -130,6 +130,9 @@ export function SportTicketsView({ title, shortSport, subtitle, icon, data, bank
     data.combinada2.selecciones.length
   const totalTrampas = data.trampa.length
 
+  const isPending = data?.estadoAnalisis === 'pendiente-6pm'
+  const isPartialEarly = data?.estadoAnalisis === 'parcial-temprano'
+
   return (
     <div className="mx-auto max-w-4xl space-y-3.5">
       <div className="flex items-center justify-between gap-3 px-0.5">
@@ -149,6 +152,35 @@ export function SportTicketsView({ title, shortSport, subtitle, icon, data, bank
         </div>
       </div>
 
+      {isPending && (
+        <section className="gq-card rounded-[22px] border border-amber-400/30 bg-amber-500/[0.06] px-5 py-10 text-center">
+          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl border border-amber-400/30 bg-amber-500/15 text-amber-300">
+            <Clock className="h-6 w-6" />
+          </div>
+          <h3 className="text-base font-bold text-white">
+            Aún no se ha analizado la jornada NBA
+          </h3>
+          <p className="mx-auto mt-1.5 max-w-md text-xs leading-relaxed text-amber-100/85">
+            {data.mensajePendiente || 'Análisis NBA programado para las 6:00 PM VET (esperando parte médico oficial y descansos B2B para evitar ruido).'}
+          </p>
+          <p className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-black/25 px-3 py-1 font-mono-num text-[10.5px] font-semibold text-slate-200">
+            <Clock className="h-3 w-3 text-[#38BDF8]" />
+            Próxima actualización: 6:00 PM VET
+          </p>
+        </section>
+      )}
+
+      {isPartialEarly && (
+        <div className="flex items-start gap-2.5 rounded-2xl border border-amber-400/25 bg-amber-500/[0.07] px-3.5 py-2.5 text-[11.5px] text-amber-100/90 backdrop-blur-xl">
+          <Clock className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" />
+          <p className="leading-snug">
+            {data.mensajePendiente || 'Mostrando solo juegos NBA antes de las 6:00 PM VET. El resto se analiza a las 6:00 PM VET.'}
+          </p>
+        </div>
+      )}
+
+      {!isPending && (
+        <>
       {/* Tira compacta de resumen de la jornada */}
       <div className="flex flex-wrap items-center justify-center gap-2 rounded-full border border-white/8 bg-white/[0.03] px-3.5 py-1.5 text-[11px] font-medium text-slate-300 backdrop-blur-xl sm:justify-start">
         <span className="inline-flex items-center gap-1.5">
@@ -240,6 +272,8 @@ export function SportTicketsView({ title, shortSport, subtitle, icon, data, bank
           </div>
         </div>
       </div>
+        </>
+      )}
     </div>
   )
 }
