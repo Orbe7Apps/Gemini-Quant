@@ -265,6 +265,44 @@ body {
   to { transform: scaleX(1); }
 }
 
+@keyframes gqBarGrowRight {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes gqHeroLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-10px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes gqHeroRight {
+  from {
+    opacity: 0;
+    transform: translateX(10px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes gqPlayerRise {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 @keyframes gqShimmer {
   0% { background-position: -200% 0; }
   100% { background-position: 200% 0; }
@@ -338,6 +376,27 @@ body {
   animation: gqBarGrow 0.72s var(--gq-ease-out) both;
 }
 
+.gq-bar-grow-right {
+  transform-origin: right center;
+  animation: gqBarGrowRight 0.72s var(--gq-ease-out) both;
+}
+
+.gq-hero-left {
+  animation: gqHeroLeft 0.46s var(--gq-ease-out) both;
+}
+
+.gq-hero-right {
+  animation: gqHeroRight 0.46s var(--gq-ease-out) both;
+}
+
+.gq-player-rise {
+  animation: gqPlayerRise 0.52s var(--gq-ease-out) both;
+}
+
+.gq-seg-indicator {
+  transition: transform 0.34s var(--gq-ease-out);
+}
+
 .gq-skeleton {
   background: linear-gradient(90deg, rgba(14, 31, 48, 0.85) 25%, rgba(var(--gq-accent-rgb), 0.14) 50%, rgba(14, 31, 48, 0.85) 75%);
   background-size: 200% 100%;
@@ -367,6 +426,10 @@ body {
 [data-motion="reducida"] .gq-sheet-in,
 [data-motion="reducida"] .gq-pulse-glow,
 [data-motion="reducida"] .gq-bar-grow,
+[data-motion="reducida"] .gq-bar-grow-right,
+[data-motion="reducida"] .gq-hero-left,
+[data-motion="reducida"] .gq-hero-right,
+[data-motion="reducida"] .gq-player-rise,
 [data-motion="reducida"] .gq-stagger > *,
 [data-motion="reducida"] .gq-live-dot {
   animation: none !important;
@@ -378,6 +441,10 @@ body {
   .gq-sheet-in,
   .gq-pulse-glow,
   .gq-bar-grow,
+  .gq-bar-grow-right,
+  .gq-hero-left,
+  .gq-hero-right,
+  .gq-player-rise,
   .gq-stagger > *,
   .gq-live-dot {
     animation: none !important;

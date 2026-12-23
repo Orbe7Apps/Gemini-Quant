@@ -65,10 +65,48 @@ const LEADER_LABELS = {
   Assists: 'Asistencias',
   'Total Shots': 'Tiros totales',
   'Shots on Target': 'Tiros al arco',
+  'Accurate Passes': 'Pases precisos',
+  Saves: 'Atajadas',
   Points: 'Puntos',
   Rebounds: 'Rebotes',
   Steals: 'Robos',
   Blocks: 'Tapones',
+}
+
+function formatLeaderDisplay(rawValue, category, sport) {
+  const str = String(rawValue || '').trim()
+  if (!str) return { main: '—', sub: '' }
+  // Formato típico de fútbol ESPN: "Matches: 15, Goals: 9"
+  const mMatches = str.match(/Matches:\s*(\d+)/i)
+  const mGoals = str.match(/Goals:\s*(\d+)/i)
+  const mAssists = str.match(/Assists:\s*(\d+)/i)
+  if (mGoals) {
+    return { main: mGoals[1], sub: mMatches ? `Goles · ${mMatches[1]} PJ` : 'Goles' }
+  }
+  if (mAssists) {
+    return { main: mAssists[1], sub: mMatches ? `Asist. · ${mMatches[1]} PJ` : 'Asistencias' }
+  }
+  if (sport === 'basketball') {
+    const abbr =
+      category === 'Puntos' ? 'PTS'
+        : category === 'Rebotes' ? 'REB'
+          : category === 'Asistencias' ? 'AST'
+            : category === 'Robos' ? 'ROB'
+              : category === 'Tapones' ? 'TAP'
+                : category
+    return { main: str, sub: abbr }
+  }
+  return { main: str, sub: category }
+}
+
+function pickJerseyImage(jerseyImages) {
+  if (!Array.isArray(jerseyImages) || jerseyImages.length === 0) return { dark: null, light: null }
+  const darkObj = jerseyImages.find((im) => im?.rel?.includes('dark') || String(im?.href || '').includes('darkMode=true'))
+  const lightObj = jerseyImages.find((im) => im?.rel?.includes('default') || String(im?.href || '').includes('darkMode=false'))
+  return {
+    dark: darkObj?.href || lightObj?.href || jerseyImages[0]?.href || null,
+    light: lightObj?.href || darkObj?.href || jerseyImages[0]?.href || null,
+  }
 }
 
 const INJURY_STATUS = {
@@ -212,30 +250,67 @@ export async function fetchMatchDetails(partidoId, liga, localCorto, visitanteCo
     : null
 
   const injuries = (j.injuries || [])
-    .map((g) => ({
-      team: g.team?.shortDisplayName || g.team?.displayName || 'Equipo',
-      items: (g.injuries || []).slice(0, 5).map((item) => ({
-        name: item.athlete?.displayName || 'Jugador',
-        status: INJURY_STATUS[item.status] || item.status || 'En duda',
-        detail: item.details?.type || item.shortComment || '',
-      })),
-    }))
+    .map((g) => {
+      const teamId = g.team?.id ? String(g.team.id) : null
+      const side = teamId && homeTeamId && teamId === homeTeamId
+        ? 'home'
+        : teamId && awayTeamId && teamId === awayTeamId
+          ? 'away'
+          : 'neutral'
+      return {
+        team: g.team?.shortDisplayName || g.team?.displayName || 'Equipo',
+        side,
+        items: (g.injuries || []).slice(0, 5).map((item) => ({
+          name: item.athlete?.displayName || 'Jugador',
+          shortName: item.athlete?.shortName || item.athlete?.displayName || 'Jugador',
+          headshot: item.athlete?.headshot?.href || null,
+          jersey: item.athlete?.jersey || '',
+          position: item.athlete?.position?.abbreviation || '',
+          status: INJURY_STATUS[item.status] || item.status || 'En duda',
+          detail: item.details?.type || item.shortComment || '',
+        })),
+      }
+    })
     .filter((g) => g.items.length > 0)
 
   const leaders = (j.leaders || [])
-    .map((g) => ({
-      team: g.team?.shortDisplayName || g.team?.displayName || 'Equipo',
-      items: (g.leaders || []).slice(0, 3).map((cat) => {
-        const top = cat.leaders?.[0]
-        const rawCat = cat.displayName || cat.name
-        return {
-          category: LEADER_LABELS[rawCat] || rawCat,
-          player: top?.athlete?.shortName || top?.athlete?.displayName || '—',
-          value: top?.displayValue || '',
-        }
-      }),
-    }))
+    .map((g) => {
+      const teamId = g.team?.id ? String(g.team.id) : null
+      const side = teamId && homeTeamId && teamId === homeTeamId
+        ? 'home'
+        : teamId && awayTeamId && teamId === awayTeamId
+          ? 'away'
+          : 'neutral'
+      return {
+        team: g.team?.shortDisplayName || g.team?.displayName || 'Equipo',
+        teamAbbr: g.team?.abbreviation || '',
+        side,
+        items: (g.leaders || []).slice(0, 3).map((cat) => {
+          const top = cat.leaders?.[0]
+          const ath = top?.athlete || {}
+          const rawCat = cat.displayName || cat.name
+          const category = LEADER_LABELS[rawCat] || rawCat
+          const formatted = formatLeaderDisplay(top?.displayValue || '', category, mapping.sport)
+          const jerseyImgs = pickJerseyImage(ath.jerseyImage)
+          return {
+            category,
+            player: ath.shortName || ath.displayName || '—',
+            fullName: ath.displayName || ath.shortName || '—',
+            value: top?.displayValue || '',
+            mainValue: formatted.main,
+            subValue: formatted.sub,
+            headshot: ath.headshot?.href || null,
+            jerseyImgDark: jerseyImgs.dark,
+            jerseyImgLight: jerseyImgs.light,
+            jersey: ath.jersey || '',
+            position: ath.position?.abbreviation || '',
+          }
+        }),
+      }
+    })
     .filter((g) => g.items.length > 0)
+
+  const venue = j.gameInfo?.venue?.fullName || ''
 
   const lastFive = (j.lastFiveGames || [])
     .map((entry) => ({
@@ -277,6 +352,8 @@ export async function fetchMatchDetails(partidoId, liga, localCorto, visitanteCo
   }
 
   const parsed = {
+    sport: mapping.sport,
+    venue,
     live,
     keyEvents,
     stats,
