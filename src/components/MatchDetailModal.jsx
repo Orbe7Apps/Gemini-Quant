@@ -142,7 +142,15 @@ function DualArcGauge({ homePct, awayPct, homeLabel, awayLabel, homeColor = '#38
   const total = hp + ap > 0 ? hp + ap : 100
   const normHome = (hp / total) * 100
   const normAway = (ap / total) * 100
+  const homeLen = Math.max(1, normHome - 1)
+  const awayLen = Math.max(1, normAway - 1)
   const trackColor = isLight ? 'rgba(15,23,42,0.1)' : 'rgba(255,255,255,0.1)'
+  const [drawn, setDrawn] = React.useState(false)
+
+  React.useEffect(() => {
+    const id = window.requestAnimationFrame(() => setDrawn(true))
+    return () => window.cancelAnimationFrame(id)
+  }, [])
 
   return (
     <div className="relative overflow-hidden rounded-2xl border border-white/8 bg-white/[0.035] px-3 pt-2.5 pb-2">
@@ -153,6 +161,7 @@ function DualArcGauge({ homePct, awayPct, homeLabel, awayLabel, homeColor = '#38
       </div>
       <div className="relative mx-auto mt-1 flex h-[78px] w-[196px] items-end justify-center">
         <svg viewBox="0 0 200 106" className="h-full w-full overflow-visible">
+          {/* Pista base */}
           <path
             d="M 18 96 A 82 82 0 0 1 182 96"
             fill="none"
@@ -161,6 +170,7 @@ function DualArcGauge({ homePct, awayPct, homeLabel, awayLabel, homeColor = '#38
             strokeLinecap="round"
             pathLength="100"
           />
+          {/* Arco visitante (desde la derecha) */}
           <path
             d="M 182 96 A 82 82 0 0 0 18 96"
             fill="none"
@@ -168,9 +178,11 @@ function DualArcGauge({ homePct, awayPct, homeLabel, awayLabel, homeColor = '#38
             strokeWidth="10"
             strokeLinecap="round"
             pathLength="100"
-            strokeDasharray={`${Math.max(1, normAway - 1)} 100`}
-            className="gq-arc-draw"
+            strokeDasharray="100 100"
+            strokeDashoffset={drawn ? 100 - awayLen : 100}
+            style={{ transition: 'stroke-dashoffset 680ms cubic-bezier(0.22, 1, 0.36, 1)' }}
           />
+          {/* Arco local (desde la izquierda) */}
           <path
             d="M 18 96 A 82 82 0 0 1 182 96"
             fill="none"
@@ -178,8 +190,9 @@ function DualArcGauge({ homePct, awayPct, homeLabel, awayLabel, homeColor = '#38
             strokeWidth="10"
             strokeLinecap="round"
             pathLength="100"
-            strokeDasharray={`${Math.max(1, normHome - 1)} 100`}
-            className="gq-arc-draw"
+            strokeDasharray="100 100"
+            strokeDashoffset={drawn ? 100 - homeLen : 100}
+            style={{ transition: 'stroke-dashoffset 680ms cubic-bezier(0.22, 1, 0.36, 1)' }}
           />
         </svg>
         <div className="pointer-events-none absolute inset-x-0 bottom-1 flex items-baseline justify-center gap-3">
@@ -199,6 +212,13 @@ function DualArcGauge({ homePct, awayPct, homeLabel, awayLabel, homeColor = '#38
 function MiniCompareRing({ label, homeVal, awayVal, homeColor = '#38BDF8', awayColor = '#F59E0B', isLight = false }) {
   const hv = parseStatNum(homeVal)
   const av = parseStatNum(awayVal)
+  const [drawn, setDrawn] = React.useState(false)
+
+  React.useEffect(() => {
+    const id = window.requestAnimationFrame(() => setDrawn(true))
+    return () => window.cancelAnimationFrame(id)
+  }, [])
+
   if (hv === null || av === null || hv + av <= 0) return null
   const hp = (hv / (hv + av)) * 100
   const trackColor = isLight ? 'rgba(15,23,42,0.1)' : 'rgba(255,255,255,0.1)'
@@ -227,8 +247,9 @@ function MiniCompareRing({ label, homeVal, awayVal, homeColor = '#38BDF8', awayC
             strokeWidth="4"
             strokeLinecap="round"
             pathLength="100"
-            strokeDasharray={`${hp} 100`}
-            className="gq-arc-draw"
+            strokeDasharray="100 100"
+            strokeDashoffset={drawn ? 100 - hp : 100}
+            style={{ transition: 'stroke-dashoffset 680ms cubic-bezier(0.22, 1, 0.36, 1)' }}
           />
         </svg>
         <div className="absolute inset-0 flex items-center justify-center font-mono-num text-[9.5px] font-extrabold text-white">
@@ -328,12 +349,20 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
   const [modalTabExiting, setModalTabExiting] = useState(false)
   const [duelIdx, setDuelIdx] = useState(0)
   const [closing, setClosing] = useState(false)
+  const closeTimerRef = React.useRef(null)
+  const tabTimerRef = React.useRef(null)
   const closeMs = motion === 'reducida' ? 20 : motion === 'rapida' ? 165 : 295
+
+  React.useEffect(() => () => {
+    window.clearTimeout(closeTimerRef.current)
+    window.clearTimeout(tabTimerRef.current)
+  }, [])
 
   const handleClose = () => {
     if (closing) return
     setClosing(true)
-    window.setTimeout(() => {
+    window.clearTimeout(closeTimerRef.current)
+    closeTimerRef.current = window.setTimeout(() => {
       setClosing(false)
       onClose()
     }, closeMs)
@@ -341,10 +370,12 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
   const switchModalTab = (next) => {
     if (next === modalTab) return
     setModalTabExiting(true)
-    window.setTimeout(() => {
+    window.clearTimeout(tabTimerRef.current)
+    const dur = motion === 'reducida' ? 10 : 140
+    tabTimerRef.current = window.setTimeout(() => {
       setModalTab(next)
       setModalTabExiting(false)
-    }, 110)
+    }, dur)
   }
 
   const match = data?.cartelera?.find((m) => m.id === partidoId) || null
@@ -409,6 +440,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
   const homeGlow = safeGlowColor(local?.color, '#00C8FF')
   const awayGlow = safeGlowColor(visitante?.color, '#F59E0B')
 
+  // Duelo interactivo de figuras (permite alternar categorías de ESPN)
   const homeLeaderGroup = liveStats?.leaders?.find((g) => g.side === 'home') || liveStats?.leaders?.[0] || null
   const awayLeaderGroup = liveStats?.leaders?.find((g) => g.side === 'away') || (liveStats?.leaders?.length > 1 ? liveStats.leaders[1] : null)
   const duelCats = Array.from(
@@ -426,6 +458,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
   const formHome = liveStats?.formLocal || []
   const formAway = liveStats?.formVisita || []
 
+  // Métricas porcentuales rápidas para los anillos en Stats
   const ringCandidates = ['possessionPct', 'fieldGoalPct', 'threePointFieldGoalPct', 'freeThrowPct']
   const pctRings = (liveStats?.stats || [])
     .filter((s) => ringCandidates.includes(s.name))
@@ -475,6 +508,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                 : `radial-gradient(ellipse 58% 120% at 8% 50%, ${homeGlow}36, transparent 62%), radial-gradient(ellipse 58% 120% at 92% 50%, ${awayGlow}36, transparent 62%), rgba(255,255,255,0.035)`,
             }}
           >
+            {/* Destello sutil tipo transmisión */}
             <div className="gq-beam-sweep pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-transparent via-white/[0.08] to-transparent" />
 
             <div className="relative z-10 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2">
@@ -541,6 +575,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
               </div>
             </div>
 
+            {/* Pulso de forma (últimos 5) compacto en el hero */}
             {(formHome.length > 0 || formAway.length > 0) && (
               <div className="relative z-10 mt-2.5 flex items-center justify-between gap-2 border-t border-white/6 pt-2">
                 <div className="flex items-center gap-1">
@@ -553,6 +588,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
               </div>
             )}
 
+            {/* Micro-barra de dominio en vivo */}
             {(() => {
               const dom = liveStats?.stats?.find((s) => s.name === 'possessionPct' || s.name === 'fieldGoalPct')
               if (!dom || (liveStats?.live?.state !== 'in' && liveStats?.live?.state !== 'post')) return null
@@ -604,6 +640,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
         <div className="space-y-3 p-3.5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
           {modalTab === 'resumen' && (
             <div className={modalTabExiting ? 'gq-fade-out space-y-2.5' : 'gq-fade-up space-y-2.5'}>
+              {/* ESCENARIO CREATIVO: Duelo de Estrellas interactivo (sin numeritos en las fotos) */}
               {hasStarDuel && (
                 <div
                   className="gq-player-rise relative overflow-hidden rounded-[22px] border border-white/10 p-3"
@@ -613,6 +650,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                       : `linear-gradient(115deg, ${homeGlow}26 0%, rgba(10,19,36,0.72) 48%, ${awayGlow}26 100%)`,
                   }}
                 >
+                  {/* Encabezado con selector interactivo de categoría */}
                   <div className="relative z-10 mb-2 flex items-center justify-between gap-2">
                     <span className="inline-flex items-center gap-1 text-[9.5px] font-bold uppercase tracking-[0.14em] text-slate-300">
                       <Sparkles className="h-3 w-3 text-[#38BDF8]" />
@@ -642,7 +680,9 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                     )}
                   </div>
 
+                  {/* Escenario frente a frente con luz central */}
                   <div className="relative grid grid-cols-[minmax(0,1fr)_28px_minmax(0,1fr)] items-end gap-1">
+                    {/* Jugador Local */}
                     <div key={`h-${activeCat}-${homeStar?.player}`} className="gq-hero-left flex flex-col items-center text-center">
                       <PlayerVisual
                         item={homeStar}
@@ -666,6 +706,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                       </div>
                     </div>
 
+                    {/* Columna central de energía */}
                     <div className="flex h-full flex-col items-center justify-center pb-8">
                       <div className="gq-center-pulse h-14 w-px bg-gradient-to-b from-transparent via-[#38BDF8] to-transparent" />
                       <span className="my-1 inline-flex h-6 w-6 items-center justify-center rounded-full border border-white/14 bg-black/35 text-[#7DD3FC] backdrop-blur-sm">
@@ -674,6 +715,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                       <div className="gq-center-pulse h-10 w-px bg-gradient-to-b from-transparent via-amber-400 to-transparent" />
                     </div>
 
+                    {/* Jugador Visitante */}
                     <div key={`a-${activeCat}-${awayStar?.player}`} className="gq-hero-right flex flex-col items-center text-center">
                       <PlayerVisual
                         item={awayStar}
@@ -990,6 +1032,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                 </div>
               ) : liveStats ? (
                 <>
+                  {/* Arco radial dual de probabilidad */}
                   {liveStats.predictor && (
                     <DualArcGauge
                       homePct={liveStats.predictor.home}
@@ -1002,6 +1045,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                     />
                   )}
 
+                  {/* Anillos bento de porcentajes clave */}
                   {pctRings.length > 0 && (
                     <div className={`grid gap-2 ${pctRings.length === 1 ? 'grid-cols-1' : pctRings.length === 2 ? 'grid-cols-2' : 'grid-cols-3'}`}>
                       {pctRings.map((s) => (
@@ -1018,6 +1062,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                     </div>
                   )}
 
+                  {/* Barras espejo con eje central 50/50 */}
                   {(() => {
                     const statsRows = buildStatsWithAverages(match, liveStats, local, visitante)
                     if (statsRows.length === 0) return null
