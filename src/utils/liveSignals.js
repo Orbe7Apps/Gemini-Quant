@@ -110,9 +110,9 @@ export function generateLiveSignals(match, liveStats) {
       })
     }
 
-    // 4. Festival de córners
+    // 4. Festival de córners (evita ruido temprano antes del 20')
     const totalCorners = (corners.h ?? 0) + (corners.a ?? 0)
-    if (min <= 72 && ((min <= 50 && totalCorners >= 5) || totalCorners >= 8)) {
+    if (min >= 20 && min <= 72 && ((min <= 45 && totalCorners >= 6) || (min > 45 && totalCorners >= 9))) {
       const target = totalCorners + (min <= 45 ? 4.5 : 2.5)
       signals.push({
         mercado: `Más de ${target.toFixed(1)} córners`,
@@ -137,14 +137,16 @@ export function generateLiveSignals(match, liveStats) {
     }
   } else if (match.deporte === 'nba') {
     const elapsed = parseNbaElapsedMinutes(detail)
+    const isOT = /\bOT\b|OVERTIME/i.test(String(detail || ''))
     const fg = getStat(stats, 'fieldGoalPct')
     const to = getStat(stats, 'turnovers')
     const ou = liveStats.odds?.overUnder ? Number(liveStats.odds.overUnder) : null
     const totalPts = scoreH + scoreA
     const diff = scoreH - scoreA
+    const isGarbageTime = elapsed !== null && elapsed >= 34 && Math.abs(diff) >= 20
 
-    // 1. Ritmo proyectado vs O/U pre-partido
-    if (elapsed && elapsed >= 6 && elapsed <= 42 && ou) {
+    // 1. Ritmo proyectado vs O/U pre-partido (ignora OT y palizas / garbage time)
+    if (!isOT && !isGarbageTime && elapsed && elapsed >= 6 && elapsed <= 42 && ou) {
       const proj = (totalPts / elapsed) * 48
       const delta = proj - ou
       if (delta >= 7) {
@@ -168,8 +170,8 @@ export function generateLiveSignals(match, liveStats) {
       }
     }
 
-    // 2. Brecha de efectividad TC%
-    if (fg.h !== null && fg.a !== null && Math.abs(fg.h - fg.a) >= 7 && Math.abs(diff) <= 8) {
+    // 2. Brecha de efectividad TC% (solo en juego competitivo)
+    if (!isGarbageTime && fg.h !== null && fg.a !== null && Math.abs(fg.h - fg.a) >= 7 && Math.abs(diff) <= 8) {
       const better = fg.h > fg.a ? hName : aName
       const bestPct = fg.h > fg.a ? fg.h : fg.a
       const worstPct = fg.h > fg.a ? fg.a : fg.h

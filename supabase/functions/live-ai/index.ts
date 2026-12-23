@@ -1,7 +1,7 @@
 // Edge Function portable para "Consultar con IA" en vivo (Apex Quant)
 // Comparte el mismo criterio estricto Anti-Trampa, piso -350 y temperatura 0 del motor principal.
 // Secret requerido en Supabase: GEMINI_API_KEY
-// Variable opcional: GEMINI_MODEL (por defecto gemini-flash-lite-latest para ~1s)
+// Variable opcional: GEMINI_MODEL (por defecto gemini-flash-lite-latest, respaldo gemini-flash-latest)
 
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
@@ -29,24 +29,6 @@ Responde siempre en español, directo, profesional y usando EXACTAMENTE este for
 3) Prob. estimada: [XX% o "—"] · Confianza: [Alta / Media / Baja]
 4) Razón: [1–2 líneas concretas citando marcador, minuto y métricas reales]
 5) Riesgo: [1 línea clara con el principal riesgo a vigilar]`
-
-async function callGemini(model: string, apiKey: string, prompt: string) {
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`
-  const body: Record<string, unknown> = {
-    systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
-    contents: [{ role: 'user', parts: [{ text: prompt }] }],
-    generationConfig: {
-      temperature: 0,
-      maxOutputTokens: 450,
-      ...(model.includes('flash-lite') ? {} : { thinkingConfig: { thinkingBudget: 0 } }),
-    },
-  }
-  return fetch(url, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(body),
-  })
-}
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') {
@@ -91,24 +73,37 @@ Deno.serve(async (req) => {
       }
     }
 
-    const custom = Deno.env.get('GEMINI_MODEL')
-    const models = custom
-      ? [custom, 'gemini-flash-lite-latest', 'gemini-flash-latest']
-      : ['gemini-flash-lite-latest', 'gemini-flash-latest']
-
+    const primaryModel = Deno.env.get('GEMINI_MODEL') || 'gemini-flash-lite-latest'
+    const models = Array.from(new Set([primaryModel, 'gemini-flash-latest']))
     let resp: Response | null = null
-    let usedModel = models[0]
     let lastErr = ''
-    for (const m of models) {
-      usedModel = m
-      resp = await callGemini(m, apiKey, prompt)
+
+    for (const model of models) {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`
+      const generationConfig: Record<string, unknown> = {
+        temperature: 0,
+        maxOutputTokens: 450,
+      }
+      if (!model.includes('flash-lite')) {
+        generationConfig.thinkingConfig = { thinkingBudget: 0 }
+      }
+
+      resp = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
+          contents: [{ role: 'user', parts: [{ text: prompt }] }],
+          generationConfig,
+        }),
+      })
+
       if (resp.ok) break
       lastErr = await resp.text()
-      resp = null
     }
 
-    if (!resp) {
-      return new Response(JSON.stringify({ error: 'Gemini no respondió', detail: lastErr.slice(0, 200) }), {
+    if (!resp || !resp.ok) {
+      return new Response(JSON.stringify({ error: `Gemini HTTP ${resp?.status ?? 502}`, detail: lastErr.slice(0, 200) }), {
         status: 502,
         headers: { ...CORS_HEADERS, 'Content-Type': 'application/json' },
       })
@@ -126,7 +121,7 @@ Deno.serve(async (req) => {
       cache.set(matchId, { ts: Date.now(), analysis })
     }
 
-    return new Response(JSON.stringify({ analysis, cached: false, model: usedModel }), {
+    return new Response(JSON.stringify({ analysis, cached: false }), {
       status: 200,
       headers: { ...CORS_HEADERS, 'Content-Type': 'application/json' },
     })
