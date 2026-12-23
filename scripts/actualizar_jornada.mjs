@@ -121,8 +121,13 @@ function hexColor(raw, fallback) {
 
 function mapTeam(comp) {
   const t = comp?.team || {}
+  const nombre = t.shortDisplayName || t.displayName || 'Equipo'
+  const nombreCompleto = t.displayName && t.displayName !== nombre ? t.displayName : undefined
+  const ciudad = t.location && t.location !== nombre ? t.location : undefined
   return {
-    nombre: t.shortDisplayName || t.displayName || 'Equipo',
+    nombre,
+    ...(nombreCompleto ? { nombreCompleto } : {}),
+    ...(ciudad ? { ciudad } : {}),
     corto: (t.abbreviation || t.shortDisplayName?.slice(0, 3) || 'EQ').toUpperCase().slice(0, 3),
     color: hexColor(t.color, '#1E293B'),
     secundario: hexColor(t.alternateColor, '#FFFFFF'),

@@ -2,6 +2,7 @@ import React, { useState, useMemo, useEffect, useCallback, useRef } from 'react'
 import { ShieldAlert, Filter, CheckCircle2, RefreshCw, Search, X } from 'lucide-react'
 import { MatchupBadges } from '../TeamBadge'
 import { LeagueBadge } from '../LeagueBadge'
+import { matchesSearchQuery } from '../../utils/teamSearch'
 
 const GROUPS = [
   { key: 'futbol', label: 'Fútbol' },
@@ -170,21 +171,10 @@ export function CarteleraTab({ cartelera, onSelectMatch, onLiveCountChange, onOp
   }, [cartelera, liveMap])
 
   const filtered = useMemo(() => {
-    const q = searchQuery
-      .trim()
-      .toLowerCase()
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')
     return enrichedCartelera.filter((p) => {
       if (deporteFiltro !== 'todos' && p.deporte !== deporteFiltro) return false
       if (soloPrepartido && p.estado !== 'pre-partido') return false
-      if (q) {
-        const hay = `${p.local?.nombre || ''} ${p.visitante?.nombre || ''} ${p.liga || ''}`
-          .toLowerCase()
-          .normalize('NFD')
-          .replace(/[\u0300-\u036f]/g, '')
-        if (!hay.includes(q)) return false
-      }
+      if (searchQuery.trim() && !matchesSearchQuery(p, searchQuery)) return false
       return true
     })
   }, [enrichedCartelera, deporteFiltro, soloPrepartido, searchQuery])
@@ -299,23 +289,23 @@ export function CarteleraTab({ cartelera, onSelectMatch, onLiveCountChange, onOp
         />
       </div>
 
-      {/* Buscador rápido por equipo o liga */}
+      {/* Buscador rápido por equipo, ciudad o liga */}
       <div className="relative !mt-2">
-        <Search className="pointer-events-none absolute left-3.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
         <input
           type="text"
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          placeholder="Buscar equipo o liga..."
-          aria-label="Buscar equipo o liga"
+          placeholder="Buscar equipo, ciudad o liga..."
+          aria-label="Buscar equipo, ciudad o liga"
           className="w-full rounded-full border border-white/12 bg-white/[0.045] py-2 pl-9 pr-9 text-xs text-white placeholder-slate-400 backdrop-blur-xl transition focus:border-[#38BDF8]/45 focus:outline-none sm:text-[12.5px]"
         />
+        <Search className="pointer-events-none absolute left-3.5 top-1/2 z-10 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
         {searchQuery && (
           <button
             type="button"
             onClick={() => setSearchQuery('')}
             aria-label="Limpiar búsqueda"
-            className="absolute right-2.5 top-1/2 inline-flex h-5 w-5 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-slate-300 transition hover:bg-white/20 hover:text-white"
+            className="absolute right-2.5 top-1/2 z-10 inline-flex h-5 w-5 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-slate-300 transition hover:bg-white/20 hover:text-white"
           >
             <X className="h-3 w-3" />
           </button>
