@@ -1,4 +1,4 @@
-// Catálogo central de ligas y competiciones soportadas por Apex Quant (sin Liga MX)
+// Catálogo central de ligas y competiciones soportadas por Apex Quant
 export const LEAGUE_GROUPS = [
   {
     id: 'europa',
@@ -42,10 +42,11 @@ export const LEAGUE_GROUPS = [
   },
   {
     id: 'america',
-    label: 'América (sin Liga MX)',
+    label: 'América',
     icon: '🌎',
     defaultOn: false,
     leagues: [
+      { name: 'Liga MX', slug: 'mex.1', deporte: 'futbol' },
       { name: 'MLS', slug: 'usa.1', deporte: 'futbol' },
       { name: 'Brasileirão', slug: 'bra.1', deporte: 'futbol' },
       { name: 'Liga Argentina', slug: 'arg.1', deporte: 'futbol' },

@@ -7,6 +7,7 @@ const LEAGUE_SLUGS = {
   'Primeira Liga': { sport: 'soccer', slug: 'por.1' },
   Eredivisie: { sport: 'soccer', slug: 'ned.1' },
   'Saudi Pro League': { sport: 'soccer', slug: 'ksa.1' },
+  'Liga MX': { sport: 'soccer', slug: 'mex.1' },
   MLS: { sport: 'soccer', slug: 'usa.1' },
   Brasileirão: { sport: 'soccer', slug: 'bra.1' },
   'Liga Argentina': { sport: 'soccer', slug: 'arg.1' },
