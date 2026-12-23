@@ -260,7 +260,7 @@ export function CalibracionTab({ calibracion, theme = 'dark' }) {
       calc('dobleSegura', 'Doble Segura (Base)', '#00C8FF'),
       calc('combinada1', 'Combinada 1 · La Más Segura', '#22C55E'),
       calc('combinada2', 'Combinada 2 · Mejor Pago', '#F59E0B'),
-      calc('sonador', 'Parley Soñador (0.25 U)', '#9333EA'),
+      calc('sonador', 'Parley Múltiple (0.25 U)', '#9333EA'),
     ]
   }, [calibracion.auditorias])
 
@@ -888,7 +888,7 @@ export function CalibracionTab({ calibracion, theme = 'dark' }) {
                 { label: 'Doble Segura', value: a.dobleSegura },
                 { label: 'Combinada 1', value: a.combinada1 },
                 { label: 'Combinada 2', value: a.combinada2 },
-                { label: 'Soñador', value: a.sonador },
+                { label: 'Múltiple', value: a.sonador },
               ]
               const statuses = tickets.map((t) => parseAuditStatus(t.value).kind)
               const wins = statuses.filter((s) => s === 'win').length
