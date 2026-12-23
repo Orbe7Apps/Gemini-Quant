@@ -930,6 +930,44 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                     )
                   })()}
 
+                  {liveStats?.leaders?.length > 0 && (
+                    <div className="grid gap-2 sm:grid-cols-2">
+                      {liveStats.leaders.map((group) => {
+                        const isAway = group.side === 'away'
+                        return (
+                          <div key={group.team} className="rounded-2xl border border-white/8 bg-white/[0.035] p-3">
+                            <p className="mb-2 flex items-center gap-1.5 text-[10.5px] font-bold uppercase tracking-wide text-slate-200">
+                              <Trophy className="h-3 w-3 text-amber-400" /> {group.team}
+                            </p>
+                            <div className="space-y-1.5">
+                              {group.items.map((item, i) => (
+                                <div
+                                  key={`${group.team}-l-${i}`}
+                                  style={{ animationDelay: `${i * 55}ms` }}
+                                  className="gq-player-rise flex items-center gap-2 rounded-xl border border-white/6 bg-black/20 p-1.5"
+                                >
+                                  <PlayerVisual item={item} side={isAway ? 'away' : 'home'} size="sm" isLight={isLightTheme} />
+                                  <div className="min-w-0 flex-1">
+                                    <p className="truncate text-[10.5px] font-bold leading-tight text-white">{item.player}</p>
+                                    <p className="truncate text-[9px] text-slate-400">{item.category}</p>
+                                  </div>
+                                  <div className="shrink-0 text-right">
+                                    <p className={`font-mono-num text-[12px] font-extrabold leading-none ${isAway ? 'text-amber-300' : 'text-[#7DD3FC]'}`}>
+                                      {item.mainValue || item.value}
+                                    </p>
+                                    {item.subValue && (
+                                      <p className="mt-0.5 text-[8.5px] font-semibold uppercase text-slate-400">{item.subValue}</p>
+                                    )}
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        )
+                      })}
+                    </div>
+                  )}
+
                   {liveStats.lastFive.length > 0 && (
                     <div className="grid gap-2 sm:grid-cols-2">
                       {liveStats.lastFive.map((group) => (
@@ -953,7 +991,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                     </div>
                   )}
 
-                  {!liveStats.predictor && liveStats.stats.length === 0 && liveStats.lastFive.length === 0 && (
+                  {!liveStats.predictor && liveStats.stats.length === 0 && liveStats.lastFive.length === 0 && !liveStats.leaders?.length && (
                     <p className="rounded-2xl border border-white/8 bg-white/[0.03] px-4 py-5 text-center text-xs text-slate-400">
                       <Activity className="mx-auto mb-1 h-4 w-4 text-slate-500" />
                       Sin estadísticas extendidas disponibles.
@@ -1010,44 +1048,6 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                     <p className="rounded-2xl border border-white/8 bg-white/[0.03] px-4 py-4 text-center text-xs text-slate-400">
                       Sin bajas reportadas en ESPN.
                     </p>
-                  )}
-
-                  {liveStats?.leaders?.length > 0 && (
-                    <div className="grid gap-2 sm:grid-cols-2">
-                      {liveStats.leaders.map((group) => {
-                        const isAway = group.side === 'away'
-                        return (
-                          <div key={group.team} className="rounded-2xl border border-white/8 bg-white/[0.035] p-3">
-                            <p className="mb-2 flex items-center gap-1.5 text-[10.5px] font-bold uppercase tracking-wide text-slate-200">
-                              <Trophy className="h-3 w-3 text-amber-400" /> {group.team}
-                            </p>
-                            <div className="space-y-1.5">
-                              {group.items.map((item, i) => (
-                                <div
-                                  key={`${group.team}-l-${i}`}
-                                  style={{ animationDelay: `${i * 55}ms` }}
-                                  className="gq-player-rise flex items-center gap-2 rounded-xl border border-white/6 bg-black/20 p-1.5"
-                                >
-                                  <PlayerVisual item={item} side={isAway ? 'away' : 'home'} size="sm" isLight={isLightTheme} />
-                                  <div className="min-w-0 flex-1">
-                                    <p className="truncate text-[10.5px] font-bold leading-tight text-white">{item.player}</p>
-                                    <p className="truncate text-[9px] text-slate-400">{item.category}</p>
-                                  </div>
-                                  <div className="shrink-0 text-right">
-                                    <p className={`font-mono-num text-[12px] font-extrabold leading-none ${isAway ? 'text-amber-300' : 'text-[#7DD3FC]'}`}>
-                                      {item.mainValue || item.value}
-                                    </p>
-                                    {item.subValue && (
-                                      <p className="mt-0.5 text-[8.5px] font-semibold uppercase text-slate-400">{item.subValue}</p>
-                                    )}
-                                  </div>
-                                </div>
-                              ))}
-                            </div>
-                          </div>
-                        )
-                      })}
-                    </div>
                   )}
                 </>
               )}
