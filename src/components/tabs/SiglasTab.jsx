@@ -39,7 +39,7 @@ const SIGLAS = [
     nombre: 'Both Teams To Score (Ambos Anotan)',
     categoria: 'Fútbol',
     color: 'text-emerald-400 border-emerald-500/40 bg-emerald-500/10',
-    desc: 'Requiere que ambos equipos marquen al menos 1 gol. En Gemini Quant se filtra si falta un goleador titular.',
+    desc: 'Requiere que ambos equipos marquen al menos 1 gol. En Apex Quant se filtra si falta un goleador titular.',
     ejemplo: 'Betis vs Girona BTTS: aciertas con 1-1, 2-1, 1-2, etc.',
   },
   {
@@ -102,7 +102,7 @@ export function SiglasTab() {
             Glosario de Siglas y Conceptos
           </h2>
           <p className="text-xs text-slate-400">
-            Referencia rápida con ejemplos reales usados en los boletos de Gemini Quant.
+            Referencia rápida con ejemplos reales usados en los boletos de Apex Quant.
           </p>
         </div>
       </div>

@@ -60,6 +60,13 @@ export default function App() {
   const [selectedMatchId, setSelectedMatchId] = useState(null)
   const [settingsOpen, setSettingsOpen] = useState(false)
   const [liveCount, setLiveCount] = useState(0)
+  const [toast, setToast] = useState(null)
+  const toastTimerRef = useRef(null)
+  const showToast = useCallback((msg) => {
+    setToast(msg)
+    window.clearTimeout(toastTimerRef.current)
+    toastTimerRef.current = window.setTimeout(() => setToast(null), 1900)
+  }, [])
   const [prefs, setPrefs] = useState(() => {
     try {
       const raw = JSON.parse(localStorage.getItem(PREFS_KEY) || 'null')
@@ -92,13 +99,18 @@ export default function App() {
 
   const handlePrefsChange = useCallback((patch) => {
     setPrefs((prev) => ({ ...prev, ...patch }))
-  }, [])
+    if (patch.theme) showToast(patch.theme === 'light' ? 'Modo claro activado' : 'Modo oscuro activado')
+    else if (patch.accent) showToast('Color actualizado')
+    else if (patch.enabledLeagues) showToast(`${patch.enabledLeagues.length} ligas activas`)
+    else if (patch.motion) showToast('Animaciones actualizadas')
+  }, [showToast])
 
   const handleResetPrefs = useCallback(() => {
     setPrefs(DEFAULT_PREFS)
-  }, [])
+    showToast('Ajustes restablecidos')
+  }, [showToast])
 
-  const fetchJornada = useCallback(async () => {
+  const fetchJornada = useCallback(async (manual = false) => {
     setLoading(true)
     setError(null)
     try {
@@ -108,12 +120,14 @@ export default function App() {
       if (!res.ok) throw new Error(`HTTP ${res.status}`)
       const json = await res.json()
       setData(json)
+      if (manual) showToast('Jornada actualizada')
     } catch (err) {
       setError(`No se pudo cargar /data/jornada.json (${err.message}).`)
+      if (manual) showToast('Error al actualizar')
     } finally {
       setLoading(false)
     }
-  }, [])
+  }, [showToast])
 
   useEffect(() => {
     fetchJornada()
@@ -121,6 +135,7 @@ export default function App() {
 
   useEffect(() => () => {
     window.clearTimeout(tabTimerRef.current)
+    window.clearTimeout(toastTimerRef.current)
   }, [])
 
   const handleSelectTab = useCallback((nextTab) => {
@@ -208,7 +223,7 @@ export default function App() {
   return (
     <div className="min-h-screen flex flex-col">
       <Header
-        onReload={fetchJornada}
+        onReload={() => fetchJornada(true)}
         onOpenSettings={() => setSettingsOpen(true)}
         loading={loading}
         activeTab={activeTab}
@@ -248,17 +263,51 @@ export default function App() {
         )}
 
         {!data && loading ? (
-          <div className="gq-card flex h-64 items-center justify-center rounded-2xl text-sm text-slate-400">
-            Cargando datos cuantitativos de la jornada…
+          <div className="mx-auto max-w-4xl space-y-4">
+            <div className="flex items-center justify-between gap-3">
+              <div className="gq-skeleton h-7 w-32 rounded-full" />
+              <div className="gq-skeleton h-8 w-44 rounded-full" />
+            </div>
+            {[0, 1].map((card) => (
+              <div key={card} className="gq-card rounded-[22px] p-4 space-y-3">
+                <div className="flex items-center justify-between">
+                  <div className="gq-skeleton h-4 w-36 rounded-full" />
+                  <div className="gq-skeleton h-5 w-8 rounded-full" />
+                </div>
+                {[0, 1, 2].map((row) => (
+                  <div key={row} className="flex items-center justify-between gap-3 py-1.5">
+                    <div className="flex items-center gap-3 flex-1 min-w-0">
+                      <div className="gq-skeleton h-7 w-14 shrink-0 rounded-full" />
+                      <div className="space-y-1.5 flex-1">
+                        <div className="gq-skeleton h-3.5 w-3/4 rounded-full" />
+                        <div className="gq-skeleton h-2.5 w-1/3 rounded-full" />
+                      </div>
+                    </div>
+                    <div className="gq-skeleton h-4 w-11 shrink-0 rounded-full" />
+                  </div>
+                ))}
+              </div>
+            ))}
           </div>
         ) : data ? (
           <>
             {data.cicloActual && (
-              <div className="mb-3.5 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1.5 text-center text-[11px] text-slate-400 sm:justify-start sm:text-left">
+              <div className="mb-3.5 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1.5 text-center text-[11px] text-slate-400 sm:justify-between sm:text-left">
                 <div className="inline-flex min-w-0 items-center gap-1.5">
                   <Info className="h-3 w-3 shrink-0 text-[#38BDF8]/80" />
                   <span className="truncate">{data.cicloActual}</span>
                 </div>
+                {data.actualizadoEn && (() => {
+                  const dt = new Date(data.actualizadoEn)
+                  if (Number.isNaN(dt.getTime())) return null
+                  const hora = dt.toLocaleTimeString('es-VE', { timeZone: 'America/Caracas', hour: '2-digit', minute: '2-digit' })
+                  return (
+                    <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 font-mono-num text-[10px] text-slate-300">
+                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                      {hora} VET
+                    </span>
+                  )
+                })()}
               </div>
             )}
 
@@ -346,6 +395,18 @@ export default function App() {
         motion={prefs.motion}
         liveCount={liveCount}
       />
+
+      {toast && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="gq-fade-up pointer-events-none fixed inset-x-0 bottom-24 z-50 flex justify-center px-4 md:bottom-6"
+        >
+          <div className="rounded-full border border-white/16 bg-[#0B1426]/92 px-4 py-2 text-[12px] font-semibold text-white shadow-[0_12px_32px_rgba(0,0,0,0.45)] backdrop-blur-md">
+            {toast}
+          </div>
+        </div>
+      )}
     </div>
   )
 }

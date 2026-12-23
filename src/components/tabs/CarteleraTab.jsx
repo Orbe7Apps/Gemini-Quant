@@ -238,13 +238,25 @@ export function CarteleraTab({ cartelera, onSelectMatch, onLiveCountChange, onOp
       </div>
 
       {filtered.length === 0 && (
-        <div className="gq-card rounded-2xl border border-slate-700/60 px-4 py-10 text-center">
-          <p className="text-sm font-semibold text-slate-200">
-            No hay partidos para este filtro hoy.
+        <div className="gq-card rounded-[22px] border border-white/10 px-5 py-10 text-center">
+          <div className="mx-auto mb-2.5 flex h-10 w-10 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.05] text-slate-400">
+            <Filter className="h-4.5 w-4.5" />
+          </div>
+          <p className="text-sm font-semibold text-white">
+            No hay partidos para este filtro hoy
           </p>
           <p className="mt-1 text-xs text-slate-400">
-            Prueba cambiar a <strong className="text-[#00C8FF]">Todos</strong> o desactivar <strong className="text-[#00C8FF]">Solo pre-partido</strong>.
+            Cambia a todos los deportes o desactiva el filtro pre-partido.
           </p>
+          {(deporteFiltro !== 'todos' || soloPrepartido) && (
+            <button
+              type="button"
+              onClick={() => { setDeporteFiltro('todos'); setSoloPrepartido(false) }}
+              className="mt-3.5 inline-flex items-center rounded-full border border-[#38BDF8]/35 bg-[#00C8FF]/15 px-4 py-1.5 text-xs font-semibold text-[#7DD3FC] transition active:scale-95"
+            >
+              Ver todos los partidos
+            </button>
+          )}
         </div>
       )}
 
