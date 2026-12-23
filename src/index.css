@@ -97,9 +97,15 @@
   --gq-backdrop-dur: 0.01s;
 }
 
+html {
+  scrollbar-gutter: stable;
+  overflow-y: scroll;
+}
+
 html, body {
   touch-action: manipulation;
   overscroll-behavior-y: none;
+  overflow-x: clip;
 }
 
 button, a, input, select {
@@ -751,10 +757,12 @@ body {
   stroke: rgba(15, 23, 42, 0.45) !important;
 }
 
-/* Mantiene blanco el texto dentro del tooltip oscuro de Recharts */
-[data-theme="light"] .recharts-default-tooltip .recharts-tooltip-label,
+/* Mantiene oscuro y legible el texto dentro del tooltip claro de Recharts */
+[data-theme="light"] .recharts-default-tooltip .recharts-tooltip-label {
+  color: #0284C7 !important;
+}
 [data-theme="light"] .recharts-default-tooltip .recharts-tooltip-item {
-  color: #F8FAFC !important;
+  color: #0F172A !important;
 }
 
 /* Superficies oscuras internas convertidas a tonos claros sutiles */
