@@ -260,7 +260,7 @@ export function CalibracionTab({ calibracion, theme = 'dark' }) {
       calc('dobleSegura', 'Doble Segura (Base)', '#00C8FF'),
       calc('combinada1', 'Combinada 1 · La Más Segura', '#22C55E'),
       calc('combinada2', 'Combinada 2 · Mejor Pago', '#F59E0B'),
-      calc('sonador', 'Parley Múltiple (0.25 U)', '#9333EA'),
+      calc('sonador', 'Múltiple (0.25 U)', '#9333EA'),
     ]
   }, [calibracion.auditorias])
 
