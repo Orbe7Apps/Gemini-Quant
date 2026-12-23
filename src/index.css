@@ -509,15 +509,19 @@ body {
   }
 }
 
-/* Propaga el color principal elegido a todos los acentos cian de la app */
-[data-accent]:not([data-accent="cyan"]) .text-\[\#38BDF8\],
-[data-accent]:not([data-accent="cyan"]) .text-\[\#00C8FF\],
-[data-accent]:not([data-accent="cyan"]) .text-\[\#7DD3FC\] {
+/* Propaga el color principal elegido a acentos cian de la UI (sin cambiar números ni degradados) */
+[data-accent]:not([data-accent="cyan"]) body {
+  background-image: linear-gradient(180deg, #060B17 0%, #091225 50%, #060A16 100%);
+}
+
+[data-accent]:not([data-accent="cyan"]) .text-\[\#38BDF8\]:not(.font-mono-num),
+[data-accent]:not([data-accent="cyan"]) .text-\[\#00C8FF\]:not(.font-mono-num),
+[data-accent]:not([data-accent="cyan"]) .text-\[\#7DD3FC\]:not(.font-mono-num) {
   color: var(--gq-accent-light) !important;
 }
 
-[data-accent]:not([data-accent="cyan"]) .text-\[\#38BDF8\]\/80,
-[data-accent]:not([data-accent="cyan"]) .text-\[\#7DD3FC\]\/90 {
+[data-accent]:not([data-accent="cyan"]) .text-\[\#38BDF8\]\/80:not(.font-mono-num),
+[data-accent]:not([data-accent="cyan"]) .text-\[\#7DD3FC\]\/90:not(.font-mono-num) {
   color: rgba(var(--gq-accent-rgb), 0.85) !important;
 }
 
@@ -559,21 +563,6 @@ body {
   box-shadow: 0 0 12px rgba(var(--gq-accent-rgb), 0.8) !important;
 }
 
-[data-accent]:not([data-accent="cyan"]) .from-\[\#0284C7\] {
-  --tw-gradient-from: rgba(var(--gq-accent-rgb), 0.7) !important;
-  --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position)) !important;
-}
-
-[data-accent]:not([data-accent="cyan"]) .via-\[\#00C8FF\],
-[data-accent]:not([data-accent="cyan"]) .via-\[\#38BDF8\] {
-  --tw-gradient-via: var(--gq-accent) !important;
-}
-
-[data-accent]:not([data-accent="cyan"]) .to-\[\#7DD3FC\],
-[data-accent]:not([data-accent="cyan"]) .to-\[\#38BDF8\] {
-  --tw-gradient-to: var(--gq-accent-light) !important;
-}
-
 .gq-scrollbar::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -612,6 +601,10 @@ body {
     radial-gradient(circle at 94% 68%, rgba(var(--gq-accent-rgb), 0.07), transparent 46%),
     linear-gradient(180deg, #F8FAFC 0%, #F1F5F9 55%, #EBF0F7 100%);
   color: #0F172A;
+}
+
+[data-theme="light"][data-accent]:not([data-accent="cyan"]) body {
+  background-image: linear-gradient(180deg, #F8FAFC 0%, #F1F5F9 55%, #EBF0F7 100%);
 }
 
 /* Tarjetas glass blancas */
