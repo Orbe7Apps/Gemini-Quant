@@ -1,7 +1,8 @@
-import React from 'react'
-import { ShieldAlert, ChevronRight, Clock } from 'lucide-react'
+import React, { useState } from 'react'
+import { ShieldAlert, ChevronRight, Clock, Share2 } from 'lucide-react'
 import { MatchupBadges } from './TeamBadge'
 import { formatPct } from '../utils/format'
+import { shareTicketAsImage } from '../utils/shareTicket'
 
 const BLOCK_STYLES = {
   doble: {
@@ -30,9 +31,33 @@ const BLOCK_STYLES = {
   },
 }
 
-function TicketCard({ ticket, variant, shortTitle, showNoteMobile = true, onSelectMatch }) {
+function TicketCard({ ticket, variant, shortTitle, fecha, theme = 'dark', showNoteMobile = true, onSelectMatch, onToast }) {
+  const [sharing, setSharing] = useState(false)
   const style = BLOCK_STYLES[variant]
   const units = Number(ticket.unidades) || 0
+
+  const handleShare = async () => {
+    if (sharing || ticket.selecciones.length === 0) return
+    setSharing(true)
+    try {
+      const res = await shareTicketAsImage({
+        ticket,
+        title: shortTitle || ticket.titulo,
+        fecha,
+        variant,
+        theme,
+      })
+      if (res?.ok && res.mode === 'download') {
+        onToast?.('Tarjeta descargada')
+      } else if (res?.ok && res.mode === 'share') {
+        onToast?.('Lista para compartir')
+      }
+    } catch {
+      onToast?.('No se pudo generar la tarjeta')
+    } finally {
+      setSharing(false)
+    }
+  }
 
   return (
     <div className="gq-card overflow-hidden rounded-[22px]">
@@ -43,9 +68,23 @@ function TicketCard({ ticket, variant, shortTitle, showNoteMobile = true, onSele
             {shortTitle || ticket.titulo}
           </h3>
         </div>
-        <span className="gq-dark-pill shrink-0 whitespace-nowrap font-mono-num rounded-full px-2.5 py-1 text-[10.5px] font-semibold text-slate-200 sm:text-xs">
-          {units.toFixed(2)} U
-        </span>
+        <div className="flex shrink-0 items-center gap-1.5">
+          {ticket.selecciones.length > 0 && (
+            <button
+              type="button"
+              onClick={handleShare}
+              disabled={sharing}
+              aria-label="Compartir boleto como imagen"
+              title="Compartir como imagen"
+              className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-white/12 bg-white/[0.05] text-slate-300 transition hover:border-white/25 hover:text-white active:scale-95 disabled:opacity-50"
+            >
+              <Share2 className="h-3.5 w-3.5" />
+            </button>
+          )}
+          <span className="gq-dark-pill shrink-0 whitespace-nowrap font-mono-num rounded-full px-2.5 py-1 text-[10.5px] font-semibold text-slate-200 sm:text-xs">
+            {units.toFixed(2)} U
+          </span>
+        </div>
       </div>
 
       <div className="divide-y divide-white/6 px-2 pb-2 sm:px-3">
@@ -110,7 +149,7 @@ function TicketCard({ ticket, variant, shortTitle, showNoteMobile = true, onSele
   )
 }
 
-export function SportTicketsView({ title, shortSport, subtitle, icon, data, showNoteMobile = true, onSelectMatch }) {
+export function SportTicketsView({ title, shortSport, subtitle, icon, data, fecha, theme = 'dark', showNoteMobile = true, onSelectMatch, onToast }) {
   const totalU =
     (Number(data.dobleSegura.unidades) || 0) +
     (Number(data.combinada1.unidades) || 0) +
@@ -186,23 +225,32 @@ export function SportTicketsView({ title, shortSport, subtitle, icon, data, show
         <TicketCard
           ticket={data.dobleSegura}
           shortTitle={`Doble Segura · ${shortSport || title}`}
+          fecha={fecha}
+          theme={theme}
           variant="doble"
           showNoteMobile={showNoteMobile}
           onSelectMatch={onSelectMatch}
+          onToast={onToast}
         />
         <TicketCard
           ticket={data.combinada1}
           shortTitle="Combinada 1 · Segura"
+          fecha={fecha}
+          theme={theme}
           variant="comb1"
           showNoteMobile={showNoteMobile}
           onSelectMatch={onSelectMatch}
+          onToast={onToast}
         />
         <TicketCard
           ticket={data.combinada2}
           shortTitle="Combinada 2 · Mejor Pago"
+          fecha={fecha}
+          theme={theme}
           variant="comb2"
           showNoteMobile={showNoteMobile}
           onSelectMatch={onSelectMatch}
+          onToast={onToast}
         />
 
         <div className="gq-card overflow-hidden rounded-[22px] border border-rose-400/20 bg-rose-500/[0.04]">

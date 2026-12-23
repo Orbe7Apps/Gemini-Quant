@@ -63,6 +63,8 @@ export default function App() {
   const [liveCount, setLiveCount] = useState(0)
   const [toast, setToast] = useState(null)
   const toastTimerRef = useRef(null)
+  const lastFetchAtRef = useRef(0)
+  const lastUpdatedRef = useRef(null)
   const showToast = useCallback((msg) => {
     setToast(msg)
     window.clearTimeout(toastTimerRef.current)
@@ -111,27 +113,47 @@ export default function App() {
     showToast('Ajustes restablecidos')
   }, [showToast])
 
-  const fetchJornada = useCallback(async (manual = false) => {
-    setLoading(true)
-    setError(null)
+  const fetchJornada = useCallback(async (manual = false, silent = false) => {
+    if (!silent) setLoading(true)
+    if (!silent) setError(null)
     try {
       const res = await fetch(`./data/jornada.json?t=${Date.now()}`, {
         cache: 'no-store',
       })
       if (!res.ok) throw new Error(`HTTP ${res.status}`)
       const json = await res.json()
+      const prevStamp = lastUpdatedRef.current
+      lastFetchAtRef.current = Date.now()
+      lastUpdatedRef.current = json?.actualizadoEn || null
       setData(json)
       if (manual) showToast('Jornada actualizada')
+      else if (silent && prevStamp && json?.actualizadoEn && json.actualizadoEn !== prevStamp) {
+        showToast('Nueva jornada actualizada')
+      }
     } catch (err) {
-      setError(`No se pudo cargar /data/jornada.json (${err.message}).`)
+      if (!silent) {
+        setError(`No se pudo cargar /data/jornada.json (${err.message}).`)
+      }
       if (manual) showToast('Error al actualizar')
     } finally {
-      setLoading(false)
+      if (!silent) setLoading(false)
     }
   }, [showToast])
 
   useEffect(() => {
     fetchJornada()
+  }, [fetchJornada])
+
+  useEffect(() => {
+    const onVisibility = () => {
+      if (document.visibilityState !== 'visible') return
+      const elapsed = Date.now() - lastFetchAtRef.current
+      if (elapsed >= 120000) {
+        fetchJornada(false, true)
+      }
+    }
+    document.addEventListener('visibilitychange', onVisibility)
+    return () => document.removeEventListener('visibilitychange', onVisibility)
   }, [fetchJornada])
 
   useEffect(() => () => {
@@ -335,8 +357,11 @@ export default function App() {
                   shortSport="FÚTBOL"
                   icon="⚽"
                   data={filteredData.futbol}
+                  fecha={data.fecha}
+                  theme={prefs.theme}
                   showNoteMobile={prefs.showNoteMobile}
                   onSelectMatch={setSelectedMatchId}
+                  onToast={showToast}
                 />
               )}
               {activeTab === 'nba' && (
@@ -345,8 +370,11 @@ export default function App() {
                   shortSport="NBA"
                   icon="🏀"
                   data={filteredData.nba}
+                  fecha={data.fecha}
+                  theme={prefs.theme}
                   showNoteMobile={prefs.showNoteMobile}
                   onSelectMatch={setSelectedMatchId}
+                  onToast={showToast}
                 />
               )}
               {activeTab === 'sonador' && (
@@ -361,7 +389,7 @@ export default function App() {
                 <ResultadosTab />
               )}
               {activeTab === 'calibracion' && (
-                <CalibracionTab calibracion={data.calibracion} />
+                <CalibracionTab calibracion={data.calibracion} theme={prefs.theme} />
               )}
               {activeTab === 'siglas' && <SiglasTab />}
               {activeTab === 'agenda' && <AgendaTab />}

@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useEffect, useCallback, useRef } from 'react'
-import { ShieldAlert, Filter, CheckCircle2, RefreshCw } from 'lucide-react'
+import { ShieldAlert, Filter, CheckCircle2, RefreshCw, Search, X } from 'lucide-react'
 import { MatchupBadges } from '../TeamBadge'
 import { LeagueBadge } from '../LeagueBadge'
 
@@ -92,6 +92,7 @@ function getTodayCompactVet() {
 export function CarteleraTab({ cartelera, onSelectMatch, onLiveCountChange, onOpenLive }) {
   const [deporteFiltro, setDeporteFiltro] = useState('todos')
   const [soloPrepartido, setSoloPrepartido] = useState(false)
+  const [searchQuery, setSearchQuery] = useState('')
   const [liveMap, setLiveMap] = useState(new Map())
   const [refreshing, setRefreshing] = useState(false)
   const [flashIds, setFlashIds] = useState(() => new Set())
@@ -169,12 +170,24 @@ export function CarteleraTab({ cartelera, onSelectMatch, onLiveCountChange, onOp
   }, [cartelera, liveMap])
 
   const filtered = useMemo(() => {
+    const q = searchQuery
+      .trim()
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
     return enrichedCartelera.filter((p) => {
       if (deporteFiltro !== 'todos' && p.deporte !== deporteFiltro) return false
       if (soloPrepartido && p.estado !== 'pre-partido') return false
+      if (q) {
+        const hay = `${p.local?.nombre || ''} ${p.visitante?.nombre || ''} ${p.liga || ''}`
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+        if (!hay.includes(q)) return false
+      }
       return true
     })
-  }, [enrichedCartelera, deporteFiltro, soloPrepartido])
+  }, [enrichedCartelera, deporteFiltro, soloPrepartido, searchQuery])
 
   const liveCount = useMemo(
     () => enrichedCartelera.filter((p) => p.estado === 'en-curso').length,
@@ -286,21 +299,48 @@ export function CarteleraTab({ cartelera, onSelectMatch, onLiveCountChange, onOp
         />
       </div>
 
+      {/* Buscador rápido por equipo o liga */}
+      <div className="relative !mt-2">
+        <Search className="pointer-events-none absolute left-3.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+        <input
+          type="text"
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+          placeholder="Buscar equipo o liga..."
+          aria-label="Buscar equipo o liga"
+          className="w-full rounded-full border border-white/12 bg-white/[0.045] py-2 pl-9 pr-9 text-xs text-white placeholder-slate-400 backdrop-blur-xl transition focus:border-[#38BDF8]/45 focus:outline-none sm:text-[12.5px]"
+        />
+        {searchQuery && (
+          <button
+            type="button"
+            onClick={() => setSearchQuery('')}
+            aria-label="Limpiar búsqueda"
+            className="absolute right-2.5 top-1/2 inline-flex h-5 w-5 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-slate-300 transition hover:bg-white/20 hover:text-white"
+          >
+            <X className="h-3 w-3" />
+          </button>
+        )}
+      </div>
+
       {filtered.length === 0 && (
         <div className="gq-card rounded-[22px] border border-white/10 px-5 py-10 text-center">
           <div className="mx-auto mb-2.5 flex h-10 w-10 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.05] text-slate-400">
             <Filter className="h-4.5 w-4.5" />
           </div>
           <p className="text-sm font-semibold text-white">
-            No hay partidos para este filtro hoy
+            {searchQuery.trim()
+              ? `Sin resultados para "${searchQuery.trim()}"`
+              : 'No hay partidos para este filtro hoy'}
           </p>
           <p className="mt-1 text-xs text-slate-400">
-            Cambia a todos los deportes o desactiva el filtro pre-partido.
+            {searchQuery.trim()
+              ? 'Prueba con otro equipo, liga o limpia la búsqueda.'
+              : 'Cambia a todos los deportes o desactiva el filtro pre-partido.'}
           </p>
-          {(deporteFiltro !== 'todos' || soloPrepartido) && (
+          {(deporteFiltro !== 'todos' || soloPrepartido || searchQuery.trim()) && (
             <button
               type="button"
-              onClick={() => { setDeporteFiltro('todos'); setSoloPrepartido(false) }}
+              onClick={() => { setDeporteFiltro('todos'); setSoloPrepartido(false); setSearchQuery('') }}
               className="mt-3.5 inline-flex items-center rounded-full border border-[#38BDF8]/35 bg-[#00C8FF]/15 px-4 py-1.5 text-xs font-semibold text-[#7DD3FC] transition active:scale-95"
             >
               Ver todos los partidos
