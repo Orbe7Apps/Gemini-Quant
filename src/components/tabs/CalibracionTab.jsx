@@ -125,7 +125,26 @@ function AuditTicketRow({ label, value }) {
   )
 }
 
-export function CalibracionTab({ calibracion }) {
+export function CalibracionTab({ calibracion, theme = 'dark' }) {
+  const isLight = theme === 'light'
+  const chartTooltipStyle = isLight
+    ? {
+        backgroundColor: 'rgba(255, 255, 255, 0.96)',
+        border: '1px solid rgba(15, 23, 42, 0.14)',
+        borderRadius: '12px',
+        color: '#0F172A',
+        fontSize: '12px',
+        boxShadow: '0 10px 26px rgba(15, 23, 42, 0.14)',
+      }
+    : tooltipStyle
+  const chartTooltipItemStyle = isLight ? { color: '#0F172A', fontWeight: 600 } : tooltipItemStyle
+  const chartTooltipLabelStyle = isLight ? { color: '#0284C7', fontWeight: 700, marginBottom: '2px' } : tooltipLabelStyle
+  const axisTickColor = isLight ? '#334155' : '#CBD5E1'
+  const axisMutedColor = isLight ? '#64748B' : '#94A3B8'
+  const gridStroke = isLight ? 'rgba(15,23,42,0.08)' : 'rgba(255,255,255,0.06)'
+  const labelFill = isLight ? '#0F172A' : '#E2E8F0'
+  const refLineColor = isLight ? '#0284C7' : '#7DD3FC'
+  const legendColor = isLight ? '#334155' : '#CBD5E1'
   const [filtro, setFiltro] = useState('Todos')
   const [openAuditKey, setOpenAuditKey] = useState(null)
 
@@ -402,9 +421,9 @@ export function CalibracionTab({ calibracion }) {
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>
                 <Tooltip
-                  contentStyle={tooltipStyle}
-                  itemStyle={tooltipItemStyle}
-                  labelStyle={tooltipLabelStyle}
+                  contentStyle={chartTooltipStyle}
+                  itemStyle={chartTooltipItemStyle}
+                  labelStyle={chartTooltipLabelStyle}
                 />
                 <Pie
                   data={donutData}
@@ -431,12 +450,16 @@ export function CalibracionTab({ calibracion }) {
               </span>
             </div>
           </div>
-          <div className="flex items-center justify-center gap-5 border-t border-slate-800/80 bg-[#081523] py-2 text-[11px] font-semibold">
-            <span className="inline-flex items-center gap-1.5 text-emerald-300">
+          <div
+            className={`flex items-center justify-center gap-5 border-t py-2 text-[11px] font-semibold ${
+              isLight ? 'border-slate-200 bg-slate-50/90' : 'border-slate-800/80 bg-[#081523]'
+            }`}
+          >
+            <span className={`inline-flex items-center gap-1.5 ${isLight ? 'text-emerald-700' : 'text-emerald-300'}`}>
               <span className="h-2.5 w-2.5 rounded-full bg-[#22C55E]" />
               {kpis.aciertosRound} Aciertos
             </span>
-            <span className="inline-flex items-center gap-1.5 text-rose-300">
+            <span className={`inline-flex items-center gap-1.5 ${isLight ? 'text-rose-700' : 'text-rose-300'}`}>
               <span className="h-2.5 w-2.5 rounded-full bg-[#F43F5E]" />
               {kpis.fallosRound} Fallos
             </span>
@@ -512,7 +535,13 @@ export function CalibracionTab({ calibracion }) {
                 </div>
               </div>
             ))}
-            <p className="rounded-xl border border-slate-800 bg-[#081523] px-3 py-2 text-[10.5px] text-slate-400">
+            <p
+              className={`rounded-xl border px-3 py-2 text-[10.5px] ${
+                isLight
+                  ? 'border-slate-200 bg-slate-50 text-slate-600'
+                  : 'border-slate-800 bg-[#081523] text-slate-400'
+              }`}
+            >
               Cálculo ponderado según el volumen real de selecciones auditadas en cada deporte.
             </p>
           </div>
@@ -561,30 +590,30 @@ export function CalibracionTab({ calibracion }) {
                     <stop offset="100%" stopColor="#D97706" stopOpacity={0.35} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" vertical={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke={gridStroke} vertical={false} />
                 <XAxis
                   dataKey="etiqueta"
                   interval={0}
                   angle={-28}
                   textAnchor="end"
                   height={48}
-                  tick={{ fill: '#CBD5E1', fontSize: 9 }}
-                  axisLine={{ stroke: 'rgba(255,255,255,0.08)' }}
+                  tick={{ fill: axisTickColor, fontSize: 9 }}
+                  axisLine={{ stroke: gridStroke }}
                   tickLine={false}
                 />
                 <YAxis
                   domain={[0, 100]}
-                  tick={{ fill: '#94A3B8', fontSize: 10 }}
+                  tick={{ fill: axisMutedColor, fontSize: 10 }}
                   axisLine={false}
                   tickLine={false}
                   tickFormatter={(v) => `${v}%`}
                 />
-                <ReferenceLine y={60} stroke="#7DD3FC" strokeDasharray="4 4" strokeOpacity={0.55} />
+                <ReferenceLine y={60} stroke={refLineColor} strokeDasharray="4 4" strokeOpacity={0.55} />
                 <Tooltip
-                  contentStyle={tooltipStyle}
-                  itemStyle={tooltipItemStyle}
-                  labelStyle={tooltipLabelStyle}
-                  cursor={{ fill: 'rgba(255, 255, 255, 0.04)' }}
+                  contentStyle={chartTooltipStyle}
+                  itemStyle={chartTooltipItemStyle}
+                  labelStyle={chartTooltipLabelStyle}
+                  cursor={{ fill: isLight ? 'rgba(15, 23, 42, 0.04)' : 'rgba(255, 255, 255, 0.04)' }}
                   formatter={(v, _, props) => [
                     `${v}% (${props.payload.muestra} jugadas)`,
                     props.payload.deporte,
@@ -607,7 +636,7 @@ export function CalibracionTab({ calibracion }) {
                     dataKey="acierto"
                     position="top"
                     formatter={(v) => `${v}%`}
-                    style={{ fill: '#E2E8F0', fontSize: 9.5, fontWeight: 700 }}
+                    style={{ fill: labelFill, fontSize: 9.5, fontWeight: 700 }}
                   />
                 </Bar>
               </BarChart>
@@ -635,10 +664,10 @@ export function CalibracionTab({ calibracion }) {
                 cy="50%"
                 margin={{ top: 18, right: 16, bottom: 8, left: 16 }}
               >
-                <PolarGrid stroke="rgba(148,163,184,0.22)" />
+                <PolarGrid stroke={isLight ? 'rgba(15,23,42,0.12)' : 'rgba(148,163,184,0.22)'} />
                 <PolarAngleAxis
                   dataKey="metrica"
-                  tick={{ fill: '#E2E8F0', fontSize: 10.5, fontWeight: 600 }}
+                  tick={{ fill: labelFill, fontSize: 10.5, fontWeight: 600 }}
                 />
                 <PolarRadiusAxis
                   angle={90}
@@ -648,9 +677,9 @@ export function CalibracionTab({ calibracion }) {
                   axisLine={false}
                 />
                 <Tooltip
-                  contentStyle={tooltipStyle}
-                  itemStyle={tooltipItemStyle}
-                  labelStyle={tooltipLabelStyle}
+                  contentStyle={chartTooltipStyle}
+                  itemStyle={chartTooltipItemStyle}
+                  labelStyle={chartTooltipLabelStyle}
                 />
                 {(filtro === 'Todos' || filtro === 'Fútbol') && (
                   <Radar
@@ -685,7 +714,7 @@ export function CalibracionTab({ calibracion }) {
                     dot={{ r: 3, fill: '#F59E0B' }}
                   />
                 )}
-                <Legend wrapperStyle={{ fontSize: '11px', color: '#CBD5E1' }} />
+                <Legend wrapperStyle={{ fontSize: '11px', color: legendColor }} />
               </RadarChart>
             </ResponsiveContainer>
           </div>
@@ -719,15 +748,15 @@ export function CalibracionTab({ calibracion }) {
                     <stop offset="100%" stopColor="#38BDF8" stopOpacity={0} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" vertical={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke={gridStroke} vertical={false} />
                 <XAxis
                   dataKey="fecha"
-                  tick={{ fill: '#CBD5E1', fontSize: 10 }}
-                  axisLine={{ stroke: 'rgba(148,163,184,0.22)' }}
+                  tick={{ fill: axisTickColor, fontSize: 10 }}
+                  axisLine={{ stroke: isLight ? 'rgba(15,23,42,0.14)' : 'rgba(148,163,184,0.22)' }}
                   tickLine={false}
                 />
                 <YAxis
-                  tick={{ fill: '#94A3B8', fontSize: 10 }}
+                  tick={{ fill: axisMutedColor, fontSize: 10 }}
                   axisLine={false}
                   tickLine={false}
                   domain={['dataMin - 2', 'dataMax + 2']}
@@ -736,20 +765,20 @@ export function CalibracionTab({ calibracion }) {
                 {kpis.uInicial > 0 && (
                   <ReferenceLine
                     y={kpis.uInicial}
-                    stroke="#94A3B8"
+                    stroke={axisMutedColor}
                     strokeDasharray="4 4"
                     label={{
                       value: `Inicio ${kpis.uInicial.toFixed(0)} U`,
                       position: 'insideBottomRight',
-                      fill: '#94A3B8',
+                      fill: axisMutedColor,
                       fontSize: 10,
                     }}
                   />
                 )}
                 <Tooltip
-                  contentStyle={tooltipStyle}
-                  itemStyle={tooltipItemStyle}
-                  labelStyle={tooltipLabelStyle}
+                  contentStyle={chartTooltipStyle}
+                  itemStyle={chartTooltipItemStyle}
+                  labelStyle={chartTooltipLabelStyle}
                   formatter={(v) => [
                     `${Number(v).toFixed(2)} U`,
                     'Acumulado',
@@ -794,23 +823,23 @@ export function CalibracionTab({ calibracion }) {
                     <stop offset="100%" stopColor="#E11D48" stopOpacity={0.35} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" vertical={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke={gridStroke} vertical={false} />
                 <XAxis
                   dataKey="fecha"
-                  tick={{ fill: '#CBD5E1', fontSize: 10 }}
-                  axisLine={{ stroke: 'rgba(255,255,255,0.08)' }}
+                  tick={{ fill: axisTickColor, fontSize: 10 }}
+                  axisLine={{ stroke: gridStroke }}
                   tickLine={false}
                 />
                 <YAxis
-                  tick={{ fill: '#94A3B8', fontSize: 10 }}
+                  tick={{ fill: axisMutedColor, fontSize: 10 }}
                   axisLine={false}
                   tickLine={false}
                 />
-                <ReferenceLine y={0} stroke="rgba(255,255,255,0.18)" />
+                <ReferenceLine y={0} stroke={isLight ? 'rgba(15,23,42,0.18)' : 'rgba(255,255,255,0.18)'} />
                 <Tooltip
-                  contentStyle={tooltipStyle}
-                  itemStyle={tooltipItemStyle}
-                  labelStyle={tooltipLabelStyle}
+                  contentStyle={chartTooltipStyle}
+                  itemStyle={chartTooltipItemStyle}
+                  labelStyle={chartTooltipLabelStyle}
                   formatter={(v) => [`${Number(v) >= 0 ? '+' : ''}${v} U`, 'Cambio']}
                 />
                 <Bar dataKey="delta" radius={[6, 6, 2, 2]} maxBarSize={28} isAnimationActive={false}>

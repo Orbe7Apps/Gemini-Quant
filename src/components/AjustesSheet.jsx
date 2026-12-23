@@ -88,7 +88,7 @@ export function AjustesSheet({
 
   return (
     <div
-      className={`fixed inset-0 z-50 flex items-end justify-center bg-black/55 p-0 backdrop-blur-md sm:items-center sm:p-4 ${
+      className={`fixed inset-0 z-50 flex items-end justify-center bg-black/68 p-0 sm:items-center sm:p-4 ${
         closing ? 'gq-backdrop-out' : 'gq-backdrop-in'
       }`}
       onClick={handleClose}
@@ -97,13 +97,13 @@ export function AjustesSheet({
       aria-label="Ajustes y apariencia"
     >
       <div
-        className={`gq-scrollbar relative max-h-[84vh] w-full max-w-md overflow-y-auto overflow-x-hidden rounded-t-[28px] border border-white/14 bg-gradient-to-b from-[#0E182B]/90 to-[#070D1B]/95 shadow-[0_-16px_64px_rgba(0,0,0,0.68),inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-2xl sm:rounded-[26px] ${
+        className={`gq-scrollbar relative max-h-[84vh] w-full max-w-md overflow-y-auto overflow-x-hidden rounded-t-[28px] border border-white/14 bg-gradient-to-b from-[#0E182B]/97 to-[#070D1B]/99 shadow-[0_-16px_48px_rgba(0,0,0,0.68),inset_0_1px_0_rgba(255,255,255,0.12)] sm:rounded-[26px] ${
           closing ? 'gq-modal-out' : 'gq-modal-in'
         }`}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Cabecera */}
-        <div className="sticky top-0 z-10 border-b border-white/8 bg-[#0B1426]/85 px-4 pt-2.5 pb-3 backdrop-blur-2xl">
+        <div className="sticky top-0 z-10 border-b border-white/8 bg-[#0B1426]/92 px-4 pt-2.5 pb-3 backdrop-blur-md">
           <div className="mx-auto mb-2.5 h-1 w-10 rounded-full bg-white/20 sm:hidden" />
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
