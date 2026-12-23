@@ -932,7 +932,9 @@ function sanitizeOutput(analysis, cartelera, enrichedById = new Map(), determini
   const cintillo =
     sportsInSonador.size === 1 && sportsInSonador.has('Fútbol')
       ? 'FÚTBOL EUROPEO'
-      : 'COMBINADO MULTI-DEPORTE'
+      : sportsInSonador.size === 1 && sportsInSonador.has('NBA')
+        ? 'NBA'
+        : 'COMBINADO MULTI-DEPORTE'
 
   const futbolTickets = sanitizeSportTickets(
     'futbol',
