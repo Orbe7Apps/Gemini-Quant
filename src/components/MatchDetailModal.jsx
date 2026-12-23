@@ -840,7 +840,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                 <div className="space-y-2.5 rounded-2xl border border-white/8 bg-white/[0.035] p-3.5">
                   <div className="flex items-center justify-between text-[11px] font-semibold text-[#7DD3FC]">
                     <span className="inline-flex items-center gap-2"><Loader2 className="h-3.5 w-3.5 animate-spin" />Cargando métricas…</span>
-                    <span className="font-mono-num text-[9.5px] uppercase text-slate-400">ESPN</span>
+                    <span className="font-mono-num text-[9.5px] uppercase text-slate-400">DATA</span>
                   </div>
                   <div className="relative h-1 w-full overflow-hidden rounded-full bg-white/10">
                     <div className="gq-scan-bar h-full w-2/5 rounded-full bg-gradient-to-r from-transparent via-[#38BDF8] to-transparent" />
@@ -1046,7 +1046,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                     </div>
                   ) : (
                     <p className="rounded-2xl border border-white/8 bg-white/[0.03] px-4 py-4 text-center text-xs text-slate-400">
-                      Sin bajas reportadas en ESPN.
+                      Sin bajas reportadas por ahora.
                     </p>
                   )}
                 </>

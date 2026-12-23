@@ -424,7 +424,7 @@ export function ResultadosTab({ bankroll }) {
             onClick={() => fetchScores(selectedFecha)}
             disabled={loadingScores || !selectedFecha}
             className="inline-flex h-9 items-center gap-1.5 rounded-full border border-white/12 bg-white/6 px-3.5 text-xs font-semibold text-slate-200 backdrop-blur-xl transition hover:border-[#38BDF8]/40 hover:text-[#7DD3FC] disabled:opacity-50"
-            title="Refrescar marcadores reales desde ESPN"
+            title="Refrescar marcadores oficiales en vivo"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${loadingScores ? 'animate-spin' : ''}`} />
             Actualizar
@@ -446,7 +446,7 @@ export function ResultadosTab({ bankroll }) {
           <div className="flex items-center justify-center gap-2 rounded-2xl border border-[#38BDF8]/20 bg-[#00C8FF]/8 px-3.5 py-2 text-center text-[11px] text-slate-200 backdrop-blur-xl sm:justify-start sm:text-left">
             <Info className="h-3.5 w-3.5 shrink-0 text-[#00C8FF]" />
             <span>
-              Boletos del <strong className="font-mono-num text-white">{snapshot.fecha}</strong> · Validado en vivo con ESPN.
+              Boletos del <strong className="font-mono-num text-white">{snapshot.fecha}</strong> · Validado en vivo con marcadores oficiales.
             </span>
           </div>
 

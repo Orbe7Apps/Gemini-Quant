@@ -399,7 +399,7 @@ export function LiveTab({ cartelera, appData, onSelectMatch }) {
       <div className="flex items-start gap-2.5 rounded-2xl border border-white/8 bg-white/[0.03] px-3.5 py-2.5 text-[11px] text-slate-300 backdrop-blur-xl">
         <Radio className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#38BDF8]" />
         <p className="leading-snug">
-          Las señales de cada partido se calculan en código con métricas reales de ESPN (<strong className="text-white">0 tokens</strong>). Toca <strong className="text-white">Consultar con IA</strong> para un veredicto profesional en vivo bajo demanda.
+          Las señales de cada partido se calculan en código con métricas oficiales en tiempo real (<strong className="text-white">0 tokens</strong>). Toca <strong className="text-white">Consultar con IA</strong> para un veredicto profesional en vivo bajo demanda.
         </p>
       </div>
 

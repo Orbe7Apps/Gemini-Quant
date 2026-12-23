@@ -7,7 +7,7 @@ const SCHEDULE = [
     utc: '11:00 UTC',
     cron: '0 11 * * *',
     titulo: 'Estudio Inicial, Auditoría y Cartelera Oficial',
-    desc: 'Audita la jornada anterior, alimenta lecciones previas, descarga calendario real de ESPN (Fútbol Europa y NBA) y genera los boletos oficiales.',
+    desc: 'Audita la jornada anterior, alimenta lecciones previas, descarga calendario oficial en tiempo real (Fútbol y NBA) y genera los boletos oficiales.',
     color: 'border-[#00C8FF]/45 text-[#00C8FF]',
   },
   {
