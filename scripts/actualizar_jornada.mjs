@@ -27,8 +27,9 @@ const FEEDS = [
   { deporte: 'futbol', sport: 'soccer', slug: 'fra.1', liga: 'Ligue 1', url: 'https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard' },
   { deporte: 'futbol', region: 'europa', sport: 'soccer', slug: 'por.1', liga: 'Primeira Liga', url: 'https://site.api.espn.com/apis/site/v2/sports/soccer/por.1/scoreboard' },
   { deporte: 'futbol', region: 'europa', sport: 'soccer', slug: 'ned.1', liga: 'Eredivisie', url: 'https://site.api.espn.com/apis/site/v2/sports/soccer/ned.1/scoreboard' },
-  // Liga Árabe y América (sin Liga MX) — se analizan en bloque aislado para cero ruido en Europa
+  // Liga Árabe y América — se analizan en bloque aislado para cero ruido en Europa
   { deporte: 'futbol', region: 'arabe', sport: 'soccer', slug: 'ksa.1', liga: 'Saudi Pro League', url: 'https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/scoreboard' },
+  { deporte: 'futbol', region: 'america', sport: 'soccer', slug: 'mex.1', liga: 'Liga MX', url: 'https://site.api.espn.com/apis/site/v2/sports/soccer/mex.1/scoreboard' },
   { deporte: 'futbol', region: 'america', sport: 'soccer', slug: 'usa.1', liga: 'MLS', url: 'https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/scoreboard' },
   { deporte: 'futbol', region: 'america', sport: 'soccer', slug: 'bra.1', liga: 'Brasileirão', url: 'https://site.api.espn.com/apis/site/v2/sports/soccer/bra.1/scoreboard' },
   { deporte: 'futbol', region: 'america', sport: 'soccer', slug: 'arg.1', liga: 'Liga Argentina', url: 'https://site.api.espn.com/apis/site/v2/sports/soccer/arg.1/scoreboard' },
@@ -529,7 +530,7 @@ Responde EXCLUSIVAMENTE con un objeto JSON válido (sin markdown ni texto extra)
 `.trim()
 
 const SYSTEM_INTERNACIONAL = `
-Eres el motor cuantitativo especializado en FÚTBOL INTERNACIONAL (Saudi Pro League, MLS, Brasileirão, Liga Argentina, Copa Libertadores y Copa Sudamericana) de Apex Quant.
+Eres el motor cuantitativo especializado en FÚTBOL INTERNACIONAL (Saudi Pro League, Liga MX, MLS, Brasileirão, Liga Argentina, Copa Libertadores y Copa Sudamericana) de Apex Quant.
 Aplica rigor EXTRA anti-ruido porque estas ligas tienen mayor varianza de viaje, altura, localía y menor cobertura de cuotas/bajas en ESPN:
 - Si un partido NO trae "lineaMercado" ni estadísticas suficientes, NO inventes datos ni fuerces jugada: márcalo en "trampa" o descártalo.
 - Veto al -1.5: prefiere "1X", "X2", "DNB", "Gana + Más de 1.5 goles" o "Más de 1.5/2.5 goles" cuando haya respaldo real.
@@ -1182,13 +1183,13 @@ Devuelve exactamente:
     futbolParsed = { dobleSegura: { selecciones: [] }, combinada1: { selecciones: [] }, combinada2: { selecciones: [] }, trampa: [] }
   }
 
-  // Motor independiente 1B: FÚTBOL INTERNACIONAL (Árabe + América, sin Liga MX) — aislado de Europa
+  // Motor independiente 1B: FÚTBOL INTERNACIONAL (Árabe + América) — aislado de Europa
   if (!isNbaEveningWindow && intlMatches.length > 0) {
     const intlPrompt = `
 Fecha actual VET: ${clock.fecha} · Hora: ${clock.horaVet}
 Ciclo: ${clock.ciclo}${leccionesText}
 
-Partidos REALES pre-partido de LIGA ÁRABE y AMÉRICA (sin Liga MX):
+Partidos REALES pre-partido de LIGA ÁRABE y AMÉRICA:
 ${JSON.stringify(intlMatches, null, 2)}
 
 Devuelve exactamente:
