@@ -31,6 +31,7 @@ const MODO_KEY = 'gemini_quant_modo_v1'
 const PREFS_KEY = 'gemini_quant_prefs_v1'
 
 const DEFAULT_PREFS = {
+  theme: 'dark',
   accent: 'cyan',
   numFont: 'outfit',
   motion: 'suave',
@@ -90,10 +91,15 @@ export default function App() {
 
   useEffect(() => {
     const root = document.documentElement
+    root.dataset.theme = prefs.theme || 'dark'
     root.dataset.accent = prefs.accent
     root.dataset.numfont = prefs.numFont
     root.dataset.motion = prefs.motion
     root.dataset.density = prefs.density
+    const metaTheme = document.querySelector('meta[name="theme-color"]')
+    if (metaTheme) {
+      metaTheme.setAttribute('content', prefs.theme === 'light' ? '#F3F6FB' : '#07131F')
+    }
     try {
       localStorage.setItem(PREFS_KEY, JSON.stringify(prefs))
     } catch {

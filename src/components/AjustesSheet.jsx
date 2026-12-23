@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { X, Palette, Type, Sparkles, Sliders, RotateCcw, RefreshCw, Check } from 'lucide-react'
+import { X, Palette, Type, Sparkles, Sliders, RotateCcw, RefreshCw, Check, Sun, Moon } from 'lucide-react'
 
 const ACCENT_OPTIONS = [
   { id: 'cyan', label: 'Cian', swatch: '#00C8FF' },
@@ -123,6 +123,40 @@ export function AjustesSheet({
         </div>
 
         <div className="space-y-4 px-4 py-4 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+          {/* Apariencia Oscuro / Claro */}
+          <section className="rounded-2xl border border-white/8 bg-white/[0.035] p-3.5">
+            <div className="mb-2.5 flex items-center gap-2 text-xs font-bold text-white">
+              {prefs.theme === 'light' ? (
+                <Sun className="h-3.5 w-3.5" style={{ color: 'var(--gq-accent-light)' }} />
+              ) : (
+                <Moon className="h-3.5 w-3.5" style={{ color: 'var(--gq-accent-light)' }} />
+              )}
+              <span>Apariencia</span>
+            </div>
+            <div className="grid grid-cols-2 gap-1 rounded-full border border-white/10 bg-black/25 p-1">
+              {[
+                { id: 'dark', label: 'Oscuro', icon: Moon },
+                { id: 'light', label: 'Claro (Blanco)', icon: Sun },
+              ].map((opt) => {
+                const Icon = opt.icon
+                const active = (prefs.theme || 'dark') === opt.id
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => onPrefsChange({ theme: opt.id })}
+                    className={`inline-flex items-center justify-center gap-1.5 rounded-full py-1.5 text-[11px] font-semibold transition ${
+                      active ? 'bg-white/14 text-white' : 'text-slate-400 hover:text-white'
+                    }`}
+                  >
+                    <Icon className="h-3.5 w-3.5" />
+                    <span>{opt.label}</span>
+                  </button>
+                )
+              })}
+            </div>
+          </section>
+
           {/* Tema de color */}
           <section className="rounded-2xl border border-white/8 bg-white/[0.035] p-3.5">
             <div className="mb-2.5 flex items-center gap-2 text-xs font-bold text-white">
@@ -188,7 +222,7 @@ export function AjustesSheet({
                       style={{
                         fontFamily: opt.family,
                         fontVariantNumeric: 'tabular-nums',
-                        color: active ? 'var(--gq-accent-light)' : '#E2E8F0',
+                        color: active ? 'var(--gq-accent-light)' : 'inherit',
                       }}
                     >
                       14.500 · 82%
