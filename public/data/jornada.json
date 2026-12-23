@@ -1,24 +1,24 @@
 {
-  "actualizadoEn": "2026-12-22T17:52:01.580Z",
+  "actualizadoEn": "2026-12-23T01:55:38.675Z",
   "jornada": "2026-12-22",
-  "cicloActual": "Revisión previa Fútbol Europeo (12:00 PM VET)",
+  "cicloActual": "Auditoría post-jornada y calibración (9:00 PM VET)",
   "modoExposicion": "dividida",
-  "notaOperativa": "Jornada dominada por paridad artificial y alertas críticas de bajas: se descartan tres encuentros por trampas estadísticas severas (Braga con cuota inflada ante paridad de récord; Wizards-Raptors y Thunder-Pistons por ausencias de múltiples referentes). El valor legítimo se concentra en los diferenciales de calidad en Lisboa, la inercia anotadora de la Supercoppa y la fortaleza local de Warriors en 1H.",
+  "notaOperativa": "Jornada nocturna con cartelera reducida a un único evento NBA pre-partido, el cual queda totalmente descartado por bajas estructurales de primer orden (Curry, Green y Horford descartados en Golden State). Cero exposición operativa ante la falta de partidos limpios.",
   "cartelera": [
     {
       "id": "futbol-401885363",
       "deporte": "futbol",
       "liga": "Primeira Liga",
       "horaVet": "2:45 PM VET",
-      "estado": "pre-partido",
-      "estadoTexto": "Pre-partido · Sujeto a onces",
+      "estado": "finalizado",
+      "estadoTexto": "Finalizado · Bloqueado pre-partido",
       "local": {
         "nombre": "Braga",
         "corto": "SCB",
         "color": "#DE1F26",
         "secundario": "#2B6A36",
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
-        "record": "6-3-5"
+        "record": "7-3-5"
       },
       "visitante": {
         "nombre": "Académico",
@@ -26,19 +26,18 @@
         "color": "#000000",
         "secundario": "#C60000",
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21607.png",
-        "record": "6-3-5"
+        "record": "6-3-6"
       },
-      "contexto": "Estádio Municipal de Braga · Récord 6-3-5 vs 6-3-5",
-      "filtro": "trampa",
-      "linea": "SCB -220 · O/U 3.5"
+      "contexto": "Estádio Municipal de Braga · Récord 7-3-5 vs 6-3-6 · Marcador: 3-2",
+      "filtro": "bloqueado"
     },
     {
       "id": "futbol-401928184",
       "deporte": "futbol",
       "liga": "Supercoppa Italiana",
       "horaVet": "4:00 PM VET",
-      "estado": "pre-partido",
-      "estadoTexto": "Pre-partido · Sujeto a onces",
+      "estado": "finalizado",
+      "estadoTexto": "Finalizado · Bloqueado pre-partido",
       "local": {
         "nombre": "Inter Milan",
         "corto": "INT",
@@ -55,24 +54,23 @@
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/112.png",
         "record": ""
       },
-      "contexto": "San Siro",
-      "filtro": "aprobado",
-      "linea": "INT -120 · O/U 3.5"
+      "contexto": "San Siro · Marcador: 1-2",
+      "filtro": "bloqueado"
     },
     {
       "id": "futbol-401885358",
       "deporte": "futbol",
       "liga": "Primeira Liga",
       "horaVet": "4:45 PM VET",
-      "estado": "pre-partido",
-      "estadoTexto": "Pre-partido · Sujeto a onces",
+      "estado": "finalizado",
+      "estadoTexto": "Finalizado · Bloqueado pre-partido",
       "local": {
         "nombre": "Sporting",
         "corto": "SCP",
         "color": "#008127",
         "secundario": "#FFFFFF",
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2250.png",
-        "record": "9-3-2"
+        "record": "10-3-2"
       },
       "visitante": {
         "nombre": "Estoril",
@@ -80,19 +78,18 @@
         "color": "#FFEA01",
         "secundario": "#293DC2",
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12216.png",
-        "record": "1-3-9"
+        "record": "1-3-10"
       },
-      "contexto": "Estádio José Alvalade · Récord 9-3-2 vs 1-3-9",
-      "filtro": "aprobado",
-      "linea": "SCP -550 · O/U 3.5"
+      "contexto": "Estádio José Alvalade · Récord 10-3-2 vs 1-3-10 · Marcador: 3-1",
+      "filtro": "bloqueado"
     },
     {
       "id": "nba-401910169",
       "deporte": "nba",
       "liga": "NBA",
       "horaVet": "8:00 PM VET",
-      "estado": "pre-partido",
-      "estadoTexto": "Pre-partido · Revisar parte médico",
+      "estado": "en-curso",
+      "estadoTexto": "En curso · Bloqueado pre-partido",
       "local": {
         "nombre": "Wizards",
         "corto": "WSH",
@@ -109,17 +106,16 @@
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/tor.png",
         "record": "12-16"
       },
-      "contexto": "Capital One Arena · Récord 10-19 vs 12-16",
-      "filtro": "trampa",
-      "linea": "WSH -1.5 · O/U 222.5"
+      "contexto": "Capital One Arena · Récord 10-19 vs 12-16 · Marcador: 73-74",
+      "filtro": "bloqueado"
     },
     {
       "id": "nba-401910170",
       "deporte": "nba",
       "liga": "NBA",
       "horaVet": "9:00 PM VET",
-      "estado": "pre-partido",
-      "estadoTexto": "Pre-partido · Revisar parte médico",
+      "estado": "en-curso",
+      "estadoTexto": "En curso · Bloqueado pre-partido",
       "local": {
         "nombre": "Thunder",
         "corto": "OKC",
@@ -136,9 +132,8 @@
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/det.png",
         "record": "16-12"
       },
-      "contexto": "Paycom Center · Récord 15-13 vs 16-12",
-      "filtro": "trampa",
-      "linea": "OKC -1.5 · O/U 219.5"
+      "contexto": "Paycom Center · Récord 15-13 vs 16-12 · Marcador: 42-40",
+      "filtro": "bloqueado"
     },
     {
       "id": "nba-401910171",
@@ -164,357 +159,83 @@
         "record": "16-11"
       },
       "contexto": "Chase Center · Récord 15-13 vs 16-11",
-      "filtro": "aprobado",
-      "linea": "GS -3.5 · O/U 227.5"
+      "filtro": "trampa",
+      "linea": "DAL -3.5 · O/U 221.5"
     }
   ],
   "futbol": {
     "dobleSegura": {
       "titulo": "Doble Segura · 2 Jugadas",
-      "subtitulo": "Solidez local del Sporting y caudal ofensivo en la Supercoppa Italiana",
+      "subtitulo": "Sin jugadas de valor tras filtros de calidad",
       "unidades": 1,
       "unidadesUnSoloDeporte": 1.5,
-      "probConjunta": 60.8,
-      "selecciones": [
-        {
-          "partidoId": "futbol-401885358",
-          "liga": "Primeira Liga",
-          "local": {
-            "nombre": "Sporting",
-            "corto": "SCP",
-            "color": "#008127",
-            "secundario": "#FFFFFF",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2250.png",
-            "record": "9-3-2"
-          },
-          "visitante": {
-            "nombre": "Estoril",
-            "corto": "EPF",
-            "color": "#FFEA01",
-            "secundario": "#293DC2",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12216.png",
-            "record": "1-3-9"
-          },
-          "mercado": "Sporting gana y Más de 1.5 goles",
-          "probabilidad": 79,
-          "nota": "Sporting suma 30 puntos con balance demoledor de 31 goles a favor y 9 victorias en 14 fechas, apoyado en el rendimiento de Luis Suárez (9 dianas). Estoril es penúltimo con solo 1 triunfo (1-3-9) y 23 goles concedidos, viniendo de recibir goleadas recientes fuera de casa.",
-          "riesgo": "Desgaste tras doble competición con 6 días de descanso y la posibilidad de que Estoril plantee un cerrojo ultradefensivo para congelar el ritmo.",
-          "edge": "El ML seco de Sporting (-550) rompe el piso de valor; combinarlo con Más de 1.5 goles monetiza la brecha cualitativa (+16 vs -15 de gol diferencia) eludiendo el peligroso spread de -2.5."
-        },
-        {
-          "partidoId": "futbol-401928184",
-          "liga": "Supercoppa Italiana",
-          "local": {
-            "nombre": "Inter Milan",
-            "corto": "INT",
-            "color": "#00239C",
-            "secundario": "#FFFFFF",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/110.png",
-            "record": ""
-          },
-          "visitante": {
-            "nombre": "Lazio",
-            "corto": "LAZ",
-            "color": "#74BDE7",
-            "secundario": "#FFFFFF",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/112.png",
-            "record": ""
-          },
-          "mercado": "Más de 1.5 goles",
-          "probabilidad": 77,
-          "nota": "Inter llega tras choques de alto octanaje ofensivo (5-1, 3-3 y 4-4 en sus últimas presentaciones de Serie A), mientras que Lazio anotó al menos dos tantos en 4 de sus 5 juegos recientes, incluyendo un 6-2 contundente. Ambos llegan con 4 días de descanso y esquemas dinámicos.",
-          "riesgo": "La tensión propia de una eliminatoria de copa en terreno neutral puede forzar cautela táctica inicial si el marcador se mantiene en cero durante la primera mitad.",
-          "edge": "Con una línea general en 3.5 goles (+120), rebajar la exigencia a Más de 1.5 goles absorbe el 80% de los escenarios de gol mutuo sin asumir la varianza extrema del Over largo."
-        }
-      ]
+      "probConjunta": 0,
+      "selecciones": []
     },
     "combinada1": {
       "titulo": "Combinada 1 · La Más Segura",
-      "subtitulo": "Cobertura táctica en Supercoppa y volumen goleador en Alvalade",
+      "subtitulo": "Sin jugadas de valor tras filtros de calidad",
       "unidades": 0.5,
       "unidadesUnSoloDeporte": 1,
-      "probConjunta": 51.1,
-      "selecciones": [
-        {
-          "partidoId": "futbol-401928184",
-          "liga": "Supercoppa Italiana",
-          "local": {
-            "nombre": "Inter Milan",
-            "corto": "INT",
-            "color": "#00239C",
-            "secundario": "#FFFFFF",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/110.png",
-            "record": ""
-          },
-          "visitante": {
-            "nombre": "Lazio",
-            "corto": "LAZ",
-            "color": "#74BDE7",
-            "secundario": "#FFFFFF",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/112.png",
-            "record": ""
-          },
-          "mercado": "1X (Inter o empate)",
-          "probabilidad": 72,
-          "nota": "Inter sostiene una estructura competitiva de élite en duelos decisivos y cuenta con una línea de favoritismo DraftKings (-120, spread -0.5). Lazio, pese a su buen momento en liga (4 victorias en 5 juegos), suele conceder transiciones ante planteles con la pegada del conjunto nerazzurro.",
-          "riesgo": "Lazio llega en racha de 5 partidos sin perder en todas las competiciones y su eficacia en contragolpe puede complicar la posesión de Inter.",
-          "edge": "Cubrir la doble oportunidad 1X protege el capital frente al empate reglamentario en un torneo de eliminación directa donde el empate es altamente probable."
-        },
-        {
-          "partidoId": "futbol-401885358",
-          "liga": "Primeira Liga",
-          "local": {
-            "nombre": "Sporting",
-            "corto": "SCP",
-            "color": "#008127",
-            "secundario": "#FFFFFF",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2250.png",
-            "record": "9-3-2"
-          },
-          "visitante": {
-            "nombre": "Estoril",
-            "corto": "EPF",
-            "color": "#FFEA01",
-            "secundario": "#293DC2",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12216.png",
-            "record": "1-3-9"
-          },
-          "mercado": "Más de 2.5 goles",
-          "probabilidad": 71,
-          "nota": "Sporting promedia 2.21 goles por partido en liga y viene de golear 7-1 y 4-0 en sus compromisos domésticos recientes. Estoril ha encajado 23 goles en 14 jornadas y en sus visitas a rivales del top 4 ha concedido 3 o más anotaciones.",
-          "riesgo": "Un repliegue masivo visitante que reduzca los espacios interiores de Sporting y ralentice la transición ofensiva.",
-          "edge": "El mercado ofrece cuota atractiva en el total frente a un -2.5 de hándicap que obligaría a Sporting a no recibir goles para cobrar."
-        }
-      ]
+      "probConjunta": 0,
+      "selecciones": []
     },
     "combinada2": {
       "titulo": "Combinada 2 · Mejor Pago",
-      "subtitulo": "Dominio temprano de los Leones y cruce abierto en Arabia",
+      "subtitulo": "Sin jugadas de valor tras filtros de calidad",
       "unidades": 0.25,
       "unidadesUnSoloDeporte": 0.5,
-      "probConjunta": 45.6,
-      "selecciones": [
-        {
-          "partidoId": "futbol-401885358",
-          "liga": "Primeira Liga",
-          "local": {
-            "nombre": "Sporting",
-            "corto": "SCP",
-            "color": "#008127",
-            "secundario": "#FFFFFF",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2250.png",
-            "record": "9-3-2"
-          },
-          "visitante": {
-            "nombre": "Estoril",
-            "corto": "EPF",
-            "color": "#FFEA01",
-            "secundario": "#293DC2",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12216.png",
-            "record": "1-3-9"
-          },
-          "mercado": "Sporting gana 1ra Mitad",
-          "probabilidad": 68,
-          "nota": "Sporting acostumbra a resolver trámites ante rivales de zona baja desde el pitazo inicial, habiendo marcado 11 goles en sus últimos 2 juegos oficiales. Estoril ha estado en desventaja al descanso en la mayoría de sus derrotas ligueras.",
-          "riesgo": "Falta de precisión o juego físico brusco del visitante en los primeros 20 minutos que congele el marcador al descanso.",
-          "edge": "Evita el riesgo de rotaciones y relajación en los últimos 20 minutos del segundo tiempo, donde Sporting suele guardar piezas cuando tiene doble competencia."
-        },
-        {
-          "partidoId": "futbol-401928184",
-          "liga": "Supercoppa Italiana",
-          "local": {
-            "nombre": "Inter Milan",
-            "corto": "INT",
-            "color": "#00239C",
-            "secundario": "#FFFFFF",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/110.png",
-            "record": ""
-          },
-          "visitante": {
-            "nombre": "Lazio",
-            "corto": "LAZ",
-            "color": "#74BDE7",
-            "secundario": "#FFFFFF",
-            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/112.png",
-            "record": ""
-          },
-          "mercado": "Más de 2.0 goles (Línea asiática)",
-          "probabilidad": 67,
-          "nota": "Los últimos 5 duelos de Inter acumulan un promedio superior a los 4.2 goles totales, mientras que Lazio promedia 2.8 goles anotados en ese mismo lapso. El poderío ofensivo demostrado supera con creces el promedio defensivo de ambos.",
-          "riesgo": "Que ambos técnicos prioricen el orden defensivo en el mediocampo anulando la creatividad de los volantes.",
-          "edge": "La línea fijada en 3.5 por DraftKings deja amplio margen de valor al situar el umbral en 2.0 con protección de push en caso de exactamente dos goles."
-        }
-      ]
+      "probConjunta": 0,
+      "selecciones": []
     },
-    "trampa": [
-      {
-        "partidoId": "futbol-401885363",
-        "liga": "Primeira Liga",
-        "local": {
-          "nombre": "Braga",
-          "corto": "SCB",
-          "color": "#DE1F26",
-          "secundario": "#2B6A36",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
-          "record": "6-3-5"
-        },
-        "visitante": {
-          "nombre": "Académico",
-          "corto": "ACV",
-          "color": "#000000",
-          "secundario": "#C60000",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21607.png",
-          "record": "6-3-5"
-        },
-        "motivo": "Filtro automático Anti-Trampa: paridad real en récords (6-3-5 vs 6-3-5) con cuota favorita excesiva (SCB -220)."
-      }
-    ]
+    "trampa": []
   },
   "nba": {
     "dobleSegura": {
-      "titulo": "Doble Segura · 1 Jugada Disponible",
-      "subtitulo": "Colchón en primera mitad para el dominante registro local de Warriors",
+      "titulo": "Doble Segura · 2 Jugadas",
+      "subtitulo": "Sin jugadas de valor tras filtros de calidad",
       "unidades": 0.75,
       "unidadesUnSoloDeporte": 1.5,
-      "probConjunta": 66,
-      "selecciones": [
-        {
-          "partidoId": "nba-401910171",
-          "liga": "NBA",
-          "local": {
-            "nombre": "Warriors",
-            "corto": "GS",
-            "color": "#FDB927",
-            "secundario": "#1D428A",
-            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/gs.png",
-            "record": "15-13"
-          },
-          "visitante": {
-            "nombre": "Mavericks",
-            "corto": "DAL",
-            "color": "#0064B1",
-            "secundario": "#BBC4CA",
-            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/dal.png",
-            "record": "16-11"
-          },
-          "mercado": "Warriors 1H (1ra Mitad) +1.5",
-          "probabilidad": 66,
-          "nota": "Golden State ostenta un sobresaliente récord de 10-2 como local en el Chase Center frente a unos Mavericks que caen a 6-6 en la carretera. El predictor de ESPN sitúa a Warriors con 59.2% de probabilidad y su ofensiva suele ser letal en los primeros dos cuartos.",
-          "riesgo": "Las dudas físicas en el reporte de lesionados con Stephen Curry y Gary Payton II en estatus Day-To-Day podrían limitar la rotación exterior ante la producción de Cooper Flagg (26.6 ppp).",
-          "edge": "Operar con +1.5 en la primera mitad neutraliza la volatilidad de los cierres de juego ante el spread de -3.5 asignado por DraftKings, aprovechando la intensidad de arranque en casa."
-        }
-      ]
+      "probConjunta": 0,
+      "selecciones": []
     },
     "combinada1": {
       "titulo": "Combinada 1 · La Más Segura",
-      "subtitulo": "Ritmo de anotación controlado en San Francisco",
+      "subtitulo": "Sin jugadas de valor tras filtros de calidad",
       "unidades": 0.5,
       "unidadesUnSoloDeporte": 1,
-      "probConjunta": 62,
-      "selecciones": [
-        {
-          "partidoId": "nba-401910171",
-          "liga": "NBA",
-          "local": {
-            "nombre": "Warriors",
-            "corto": "GS",
-            "color": "#FDB927",
-            "secundario": "#1D428A",
-            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/gs.png",
-            "record": "15-13"
-          },
-          "visitante": {
-            "nombre": "Mavericks",
-            "corto": "DAL",
-            "color": "#0064B1",
-            "secundario": "#BBC4CA",
-            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/dal.png",
-            "record": "16-11"
-          },
-          "mercado": "Más de 224.5 puntos",
-          "probabilidad": 62,
-          "nota": "Tanto Warriors como Mavericks promedian por encima de los 113 puntos anotados por encuentro (113.2 y 113.7 respectivamente) con un Dallas que viene de anotar 128 puntos hace 3 días. Ninguna de las dos defensas se ubica en el top 10 de eficiencia defensiva permitiendo más de 111 puntos por noche.",
-          "riesgo": "Un ritmo cortado por faltas o baja efectividad desde el perímetro de Dallas, que apenas promedia un 34% en triples.",
-          "edge": "Ajustar la línea a 224.5 se mantiene dentro del rango permitido respecto a los 227.5 de DraftKings, ganando 3 puntos de seguridad clave."
-        }
-      ]
+      "probConjunta": 0,
+      "selecciones": []
     },
     "combinada2": {
       "titulo": "Combinada 2 · Mejor Pago",
-      "subtitulo": "Imposición del Chase Center",
+      "subtitulo": "Sin jugadas de valor tras filtros de calidad",
       "unidades": 0.25,
       "unidadesUnSoloDeporte": 0.5,
-      "probConjunta": 58,
-      "selecciones": [
-        {
-          "partidoId": "nba-401910171",
-          "liga": "NBA",
-          "local": {
-            "nombre": "Warriors",
-            "corto": "GS",
-            "color": "#FDB927",
-            "secundario": "#1D428A",
-            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/gs.png",
-            "record": "15-13"
-          },
-          "visitante": {
-            "nombre": "Mavericks",
-            "corto": "DAL",
-            "color": "#0064B1",
-            "secundario": "#BBC4CA",
-            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/dal.png",
-            "record": "16-11"
-          },
-          "mercado": "Warriors Hándicap -2.5",
-          "probabilidad": 58,
-          "nota": "Golden State ha ganado el 83.3% de sus juegos en casa (10-2) y viene de vencer con holgura 116-101 a su último rival con 2 días completos de descanso. Dallas muestra inconsistencia a domicilio (6-6) y acumula bajas de rotación profunda en su segunda unidad.",
-          "riesgo": "Dependencia del estado físico final de Stephen Curry y la capacidad anotadora de Cooper Flagg para mantener a Dallas en partido cerrado.",
-          "edge": "Descontar un punto del spread de DraftKings (-3.5 a -2.5) mejora la probabilidad de acierto en finales decididos por una sola posesión."
-        }
-      ]
+      "probConjunta": 0,
+      "selecciones": []
     },
     "trampa": [
       {
-        "partidoId": "nba-401910169",
+        "partidoId": "nba-401910171",
         "liga": "NBA",
         "local": {
-          "nombre": "Wizards",
-          "corto": "WSH",
-          "color": "#E31837",
-          "secundario": "#002B5C",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/wsh.png",
-          "record": "10-19"
-        },
-        "visitante": {
-          "nombre": "Raptors",
-          "corto": "TOR",
-          "color": "#D91244",
-          "secundario": "#000000",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/tor.png",
-          "record": "12-16"
-        },
-        "motivo": "Filtro automático Anti-Trampa: partido cerrado (spread 1.5) con múltiples bajas confirmadas en ambos equipos (2 vs 3 Out)."
-      },
-      {
-        "partidoId": "nba-401910170",
-        "liga": "NBA",
-        "local": {
-          "nombre": "Thunder",
-          "corto": "OKC",
-          "color": "#007AC1",
-          "secundario": "#EF3B24",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/okc.png",
+          "nombre": "Warriors",
+          "corto": "GS",
+          "color": "#FDB927",
+          "secundario": "#1D428A",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/gs.png",
           "record": "15-13"
         },
         "visitante": {
-          "nombre": "Pistons",
-          "corto": "DET",
-          "color": "#1D428A",
-          "secundario": "#C8102E",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/det.png",
-          "record": "16-12"
+          "nombre": "Mavericks",
+          "corto": "DAL",
+          "color": "#0064B1",
+          "secundario": "#BBC4CA",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/dal.png",
+          "record": "16-11"
         },
-        "motivo": "Filtro automático Anti-Trampa: partido cerrado (spread 1.5) con múltiples bajas confirmadas en ambos equipos (3 vs 3 Out)."
+        "motivo": "Filtro automático Anti-Trampa: partido cerrado (spread 3.5) con múltiples bajas confirmadas en ambos equipos (3 vs 3 Out)."
       }
     ]
   },
@@ -522,221 +243,12 @@
     "cintillo": "COMBINADO MULTI-DEPORTE",
     "subtitulo": "Correlación positiva, cero relleno · Tope estricto de banca",
     "unidades": 0.25,
-    "selecciones": [
-      {
-        "partidoId": "futbol-401885358",
-        "deporte": "Fútbol",
-        "liga": "Primeira Liga",
-        "local": {
-          "nombre": "Sporting",
-          "corto": "SCP",
-          "color": "#008127",
-          "secundario": "#FFFFFF",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2250.png",
-          "record": "9-3-2"
-        },
-        "visitante": {
-          "nombre": "Estoril",
-          "corto": "EPF",
-          "color": "#FFEA01",
-          "secundario": "#293DC2",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12216.png",
-          "record": "1-3-9"
-        },
-        "mercado": "Sporting gana y Más de 1.5 goles",
-        "probabilidad": 79
-      },
-      {
-        "partidoId": "futbol-401928184",
-        "deporte": "Fútbol",
-        "liga": "Supercoppa Italiana",
-        "local": {
-          "nombre": "Inter Milan",
-          "corto": "INT",
-          "color": "#00239C",
-          "secundario": "#FFFFFF",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/110.png",
-          "record": ""
-        },
-        "visitante": {
-          "nombre": "Lazio",
-          "corto": "LAZ",
-          "color": "#74BDE7",
-          "secundario": "#FFFFFF",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/112.png",
-          "record": ""
-        },
-        "mercado": "Más de 1.5 goles",
-        "probabilidad": 77
-      },
-      {
-        "partidoId": "nba-401910171",
-        "deporte": "NBA",
-        "liga": "NBA",
-        "local": {
-          "nombre": "Warriors",
-          "corto": "GS",
-          "color": "#FDB927",
-          "secundario": "#1D428A",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/gs.png",
-          "record": "15-13"
-        },
-        "visitante": {
-          "nombre": "Mavericks",
-          "corto": "DAL",
-          "color": "#0064B1",
-          "secundario": "#BBC4CA",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/dal.png",
-          "record": "16-11"
-        },
-        "mercado": "Warriors 1H +1.5",
-        "probabilidad": 66
-      }
-    ]
+    "selecciones": []
   },
   "parleySonadorCombinado": {
     "subtitulo": "Alto riesgo: jugadas combinadas del mismo partido y más encuentros",
     "unidades": 0.1,
-    "selecciones": [
-      {
-        "partidoId": "futbol-401885358",
-        "deporte": "Fútbol",
-        "liga": "Primeira Liga",
-        "local": {
-          "nombre": "Sporting",
-          "corto": "SCP",
-          "color": "#008127",
-          "secundario": "#FFFFFF",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2250.png",
-          "record": "9-3-2"
-        },
-        "visitante": {
-          "nombre": "Estoril",
-          "corto": "EPF",
-          "color": "#FFEA01",
-          "secundario": "#293DC2",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12216.png",
-          "record": "1-3-9"
-        },
-        "mercado": "Sporting gana y Más de 1.5 goles",
-        "probabilidad": 79
-      },
-      {
-        "partidoId": "futbol-401885358",
-        "deporte": "Fútbol",
-        "liga": "Primeira Liga",
-        "local": {
-          "nombre": "Sporting",
-          "corto": "SCP",
-          "color": "#008127",
-          "secundario": "#FFFFFF",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2250.png",
-          "record": "9-3-2"
-        },
-        "visitante": {
-          "nombre": "Estoril",
-          "corto": "EPF",
-          "color": "#FFEA01",
-          "secundario": "#293DC2",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12216.png",
-          "record": "1-3-9"
-        },
-        "mercado": "Más de 2.5 goles",
-        "probabilidad": 71
-      },
-      {
-        "partidoId": "futbol-401928184",
-        "deporte": "Fútbol",
-        "liga": "Supercoppa Italiana",
-        "local": {
-          "nombre": "Inter Milan",
-          "corto": "INT",
-          "color": "#00239C",
-          "secundario": "#FFFFFF",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/110.png",
-          "record": ""
-        },
-        "visitante": {
-          "nombre": "Lazio",
-          "corto": "LAZ",
-          "color": "#74BDE7",
-          "secundario": "#FFFFFF",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/112.png",
-          "record": ""
-        },
-        "mercado": "1X (Inter o empate)",
-        "probabilidad": 72
-      },
-      {
-        "partidoId": "futbol-401928184",
-        "deporte": "Fútbol",
-        "liga": "Supercoppa Italiana",
-        "local": {
-          "nombre": "Inter Milan",
-          "corto": "INT",
-          "color": "#00239C",
-          "secundario": "#FFFFFF",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/110.png",
-          "record": ""
-        },
-        "visitante": {
-          "nombre": "Lazio",
-          "corto": "LAZ",
-          "color": "#74BDE7",
-          "secundario": "#FFFFFF",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/112.png",
-          "record": ""
-        },
-        "mercado": "Más de 1.5 goles",
-        "probabilidad": 77
-      },
-      {
-        "partidoId": "nba-401910171",
-        "deporte": "NBA",
-        "liga": "NBA",
-        "local": {
-          "nombre": "Warriors",
-          "corto": "GS",
-          "color": "#FDB927",
-          "secundario": "#1D428A",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/gs.png",
-          "record": "15-13"
-        },
-        "visitante": {
-          "nombre": "Mavericks",
-          "corto": "DAL",
-          "color": "#0064B1",
-          "secundario": "#BBC4CA",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/dal.png",
-          "record": "16-11"
-        },
-        "mercado": "Warriors 1H +1.5",
-        "probabilidad": 66
-      },
-      {
-        "partidoId": "nba-401910171",
-        "deporte": "NBA",
-        "liga": "NBA",
-        "local": {
-          "nombre": "Warriors",
-          "corto": "GS",
-          "color": "#FDB927",
-          "secundario": "#1D428A",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/gs.png",
-          "record": "15-13"
-        },
-        "visitante": {
-          "nombre": "Mavericks",
-          "corto": "DAL",
-          "color": "#0064B1",
-          "secundario": "#BBC4CA",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/dal.png",
-          "record": "16-11"
-        },
-        "mercado": "Más de 224.5 puntos",
-        "probabilidad": 62
-      }
-    ]
+    "selecciones": []
   },
   "calibracion": {
     "aciertoPorMercado": [
