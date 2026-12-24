@@ -17,6 +17,7 @@ import { SportTicketsView } from './components/TicketSection'
 import { MatchDetailModal } from './components/MatchDetailModal'
 import { AjustesSheet } from './components/AjustesSheet'
 import { SplashScreen } from './components/SplashScreen'
+import { OnboardingTour, ONBOARDING_STORAGE_KEY } from './components/OnboardingTour'
 import { CarteleraTab } from './components/tabs/CarteleraTab'
 import { ParleySonadorTab } from './components/tabs/ParleySonadorTab'
 import { CalibracionTab } from './components/tabs/CalibracionTab'
@@ -60,6 +61,7 @@ export default function App() {
   const [error, setError] = useState(null)
   const [selectedMatchId, setSelectedMatchId] = useState(null)
   const [settingsOpen, setSettingsOpen] = useState(false)
+  const [tourOpen, setTourOpen] = useState(false)
   const [liveCount, setLiveCount] = useState(0)
   const [toast, setToast] = useState(null)
   const toastTimerRef = useRef(null)
@@ -175,6 +177,20 @@ export default function App() {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' })
   }, [activeTab])
+
+  useEffect(() => {
+    if (!data) return
+    let alreadyDone = false
+    try {
+      alreadyDone = localStorage.getItem(ONBOARDING_STORAGE_KEY) === '1'
+    } catch {
+      alreadyDone = false
+    }
+    if (alreadyDone) return
+    const waitMs = prefs.motion === 'reducida' ? 280 : 1550
+    const id = window.setTimeout(() => setTourOpen(true), waitMs)
+    return () => window.clearTimeout(id)
+  }, [data, prefs.motion])
 
   const trampaIds = useMemo(() => {
     const ids = new Set()
@@ -412,6 +428,14 @@ export default function App() {
         prefs={prefs}
         onPrefsChange={handlePrefsChange}
         onResetPrefs={handleResetPrefs}
+        onReplayTour={() => setTourOpen(true)}
+      />
+
+      <OnboardingTour
+        open={tourOpen}
+        onClose={() => setTourOpen(false)}
+        onSelectTab={handleSelectTab}
+        motion={prefs.motion}
       />
 
       <footer className="border-t border-white/8 bg-[#060B17]/30 px-4 py-3 pb-28 text-center text-[11px] text-slate-500 md:pb-3">

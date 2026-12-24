@@ -35,6 +35,7 @@ export function AjustesSheet({
   prefs,
   onPrefsChange,
   onResetPrefs,
+  onReplayTour,
 }) {
   const [closing, setClosing] = useState(false)
   const [openGroup, setOpenGroup] = useState(null)
@@ -398,23 +399,38 @@ export function AjustesSheet({
           </section>
 
           {/* Mantenimiento */}
-          <div className="grid grid-cols-2 gap-2">
-            <button
-              type="button"
-              onClick={onResetPrefs}
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.04] py-2.5 text-xs font-semibold text-slate-300 transition hover:bg-white/8 hover:text-white"
-            >
-              <RotateCcw className="h-3.5 w-3.5" />
-              Restablecer
-            </button>
-            <button
-              type="button"
-              onClick={hardReload}
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.04] py-2.5 text-xs font-semibold text-slate-300 transition hover:bg-white/8 hover:text-white"
-            >
-              <RefreshCw className="h-3.5 w-3.5" />
-              Limpiar caché
-            </button>
+          <div className="space-y-2">
+            {onReplayTour && (
+              <button
+                type="button"
+                onClick={() => {
+                  handleClose()
+                  window.setTimeout(() => onReplayTour(), closeMs + 40)
+                }}
+                className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-[#38BDF8]/30 bg-[#00C8FF]/10 py-2.5 text-xs font-semibold text-[#7DD3FC] transition hover:bg-[#00C8FF]/16"
+              >
+                <Sparkles className="h-3.5 w-3.5" />
+                Ver guía paso a paso
+              </button>
+            )}
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onClick={onResetPrefs}
+                className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.04] py-2.5 text-xs font-semibold text-slate-300 transition hover:bg-white/8 hover:text-white"
+              >
+                <RotateCcw className="h-3.5 w-3.5" />
+                Restablecer
+              </button>
+              <button
+                type="button"
+                onClick={hardReload}
+                className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.04] py-2.5 text-xs font-semibold text-slate-300 transition hover:bg-white/8 hover:text-white"
+              >
+                <RefreshCw className="h-3.5 w-3.5" />
+                Limpiar caché
+              </button>
+            </div>
           </div>
         </div>
       </div>
