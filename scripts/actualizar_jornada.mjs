@@ -1082,7 +1082,41 @@ async function run() {
   await saveHistorial(historial)
 
   if (prePartidos.length === 0) {
-    console.warn('⚠️ No hay partidos pre-partido para analizar; se actualiza solo la cartelera y la auditoría.')
+    const isNewDay = previousData?.jornada !== clock.fecha
+    console.warn(
+      isNewDay
+        ? '⚠️ Nuevo día sin partidos pre-partido: se limpian los parleys del día anterior y se actualiza la auditoría.'
+        : '⚠️ No hay partidos pre-partido para analizar; se actualiza solo la cartelera y la auditoría.',
+    )
+    const emptySport = (dobleU, dobleSingleU) => ({
+      estadoAnalisis: 'sin-partidos',
+      mensajePendiente: 'Sin partidos programados para la jornada de hoy. Los boletos anteriores están en Resultados y Auditoría.',
+      dobleSegura: {
+        titulo: 'Doble Segura · 2 Jugadas',
+        subtitulo: 'Sin partidos programados hoy',
+        unidades: dobleU,
+        unidadesUnSoloDeporte: dobleSingleU,
+        probConjunta: 0,
+        selecciones: [],
+      },
+      combinada1: {
+        titulo: 'Combinada 1 · La Más Segura · 3 Jugadas',
+        subtitulo: 'Sin partidos programados hoy',
+        unidades: 0.5,
+        unidadesUnSoloDeporte: 1.0,
+        probConjunta: 0,
+        selecciones: [],
+      },
+      combinada2: {
+        titulo: 'Combinada 2 · Mejor Pago · 2 Jugadas',
+        subtitulo: 'Sin partidos programados hoy',
+        unidades: 0.25,
+        unidadesUnSoloDeporte: 0.5,
+        probConjunta: 0,
+        selecciones: [],
+      },
+      trampa: [],
+    })
     const fallback = {
       ...(previousData || {}),
       actualizadoEn: clock.nowIso,
@@ -1090,6 +1124,23 @@ async function run() {
       cicloActual: clock.ciclo,
       cartelera: cartelera.map(({ horaUtc, localRecord, visitanteRecord, ...rest }) => rest),
       calibracion,
+      ...(isNewDay
+        ? {
+            futbol: emptySport(1.0, 1.5),
+            nba: emptySport(0.75, 1.5),
+            parleySonador: {
+              cintillo: 'SIN JORNADA',
+              subtitulo: 'Sin partidos programados hoy',
+              unidades: 0.25,
+              selecciones: [],
+            },
+            parleySonadorCombinado: {
+              subtitulo: 'Sin partidos programados hoy',
+              unidades: 0.1,
+              selecciones: [],
+            },
+          }
+        : {}),
     }
     await fs.writeFile(OUTPUT_PATH, JSON.stringify(fallback, null, 2) + '\n', 'utf8')
     return

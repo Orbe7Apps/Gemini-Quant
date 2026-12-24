@@ -88,8 +88,10 @@ function evaluateSelection(sel, scoreInfo) {
   const overMatch = m.match(/(?:más de|mas de|over|\+)\s*(\d+(?:\.\d+)?)/)
   const underMatch = m.match(/(?:menos de|under)\s*(\d+(?:\.\d+)?)/)
 
+  const isMl = m.includes('ml') || m.includes('moneyline') || m.includes('gana') || m.includes('a ganar') || m.includes('victoria')
+
   // Combinada "Gana + Más de 1.5 goles"
-  if ((m.includes('gana') || m.includes('a ganar')) && (m.includes('más de') || m.includes('mas de') || m.includes('over')) && overMatch) {
+  if (isMl && (m.includes('más de') || m.includes('mas de') || m.includes('over')) && overMatch) {
     const line = Number(overMatch[1])
     const sideWin = hasVisit && !hasLocal ? a > h : h > a
     return sideWin && total > line
@@ -165,8 +167,8 @@ function evaluateSelection(sel, scoreInfo) {
     }
   }
 
-  // ML / Gana directo (1H o partido completo)
-  if (isFirstHalf && (m.includes('ml') || m.includes('gana') || m.includes('a ganar'))) {
+  // ML / Moneyline / Gana directo (1H o partido completo)
+  if (isFirstHalf && isMl) {
     if (!has1H) return { status: 'manual', label: `Final ${h}-${a} (sin 1H)` }
     const pickIsAway = hasVisit && !hasLocal
     const diff = pickIsAway ? a1 - h1 : h1 - a1
@@ -181,7 +183,7 @@ function evaluateSelection(sel, scoreInfo) {
       : { status: 'manual', label: `Final ${h}-${a} (revisar 1H)` }
   }
 
-  if (m.includes('ml') || m.includes('gana') || m.includes('a ganar')) {
+  if (isMl) {
     const sideWin = hasVisit && !hasLocal ? a > h : hasLocal ? h > a : null
     if (sideWin !== null) {
       return sideWin ? { status: 'win', label: 'Se dio' } : { status: 'loss', label: 'No se dio' }
