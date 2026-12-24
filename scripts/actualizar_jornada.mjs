@@ -1057,14 +1057,39 @@ async function run() {
     `   Encontrados ${cartelera.length} partidos reales (${prePartidos.length} pre-partido).`,
   )
 
+  let calibracion = previousData?.calibracion || {
+    aciertoPorMercado: [],
+    radarDeportes: [],
+    evolucionBankroll: [],
+    auditorias: [],
+  }
+
+  // 1. Auditar jornadas anteriores SIEMPRE (incluso si hoy no hay partidos pre-partido)
+  let historial = await loadHistorial()
+  if (previousData?.jornada) {
+    historial = registrarBoletosJornada(historial, previousData)
+  }
+  const auditRes = await auditarPendientes({
+    historial,
+    calibracion,
+    feeds: FEEDS,
+    fechaHoy: clock.fecha,
+    apiKey: API_KEY,
+    model: MODEL,
+  })
+  historial = auditRes.historial
+  calibracion = auditRes.calibracion
+  await saveHistorial(historial)
+
   if (prePartidos.length === 0) {
-    console.warn('⚠️ No hay partidos pre-partido para analizar; se actualiza solo la cartelera.')
+    console.warn('⚠️ No hay partidos pre-partido para analizar; se actualiza solo la cartelera y la auditoría.')
     const fallback = {
       ...(previousData || {}),
       actualizadoEn: clock.nowIso,
       jornada: clock.fecha,
       cicloActual: clock.ciclo,
       cartelera: cartelera.map(({ horaUtc, localRecord, visitanteRecord, ...rest }) => rest),
+      calibracion,
     }
     await fs.writeFile(OUTPUT_PATH, JSON.stringify(fallback, null, 2) + '\n', 'utf8')
     return
@@ -1118,29 +1143,6 @@ async function run() {
     }
     return em
   })
-
-  let calibracion = previousData?.calibracion || {
-    aciertoPorMercado: [],
-    radarDeportes: [],
-    evolucionBankroll: [],
-    auditorias: [],
-  }
-
-  // 1. Auditar jornadas anteriores ANTES de analizar hoy para que Gemini aprenda de sus fallos
-  let historial = await loadHistorial()
-  if (previousData?.jornada) {
-    historial = registrarBoletosJornada(historial, previousData)
-  }
-  const auditRes = await auditarPendientes({
-    historial,
-    calibracion,
-    feeds: FEEDS,
-    fechaHoy: clock.fecha,
-    apiKey: API_KEY,
-    model: MODEL,
-  })
-  historial = auditRes.historial
-  calibracion = auditRes.calibracion
 
   const leccionesPrevias = buildLessonsBlock(calibracion)
   const leccionesText = leccionesPrevias
