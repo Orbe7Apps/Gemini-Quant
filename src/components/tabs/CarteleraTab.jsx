@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useEffect, useCallback, useRef } from 'react'
-import { ShieldAlert, Filter, CheckCircle2, RefreshCw, Search, X, ChevronRight } from 'lucide-react'
+import { ShieldAlert, Filter, CheckCircle2, RefreshCw, Search, X } from 'lucide-react'
 import { MatchupBadges } from '../TeamBadge'
 import { LeagueBadge } from '../LeagueBadge'
 import { matchesSearchQuery } from '../../utils/teamSearch'
@@ -346,11 +346,11 @@ export function CarteleraTab({ cartelera, onSelectMatch, onLiveCountChange, onOp
         if (items.length === 0) return null
 
         return (
-          <section key={group.key} className="gq-card overflow-hidden rounded-[24px]">
+          <section key={group.key} className="gq-card overflow-hidden rounded-[22px]">
             <div className="flex items-center justify-between gap-2 px-4 pt-4 pb-2.5 sm:px-5">
               <div className="flex items-center gap-2.5">
                 <SportIcon sport={group.key} />
-                <h3 className="text-[14px] font-bold tracking-tight text-white sm:text-[15px]">
+                <h3 className="text-[13.5px] font-bold tracking-tight text-white sm:text-[15px]">
                   {group.label}
                 </h3>
               </div>
@@ -359,7 +359,7 @@ export function CarteleraTab({ cartelera, onSelectMatch, onLiveCountChange, onOp
               </span>
             </div>
 
-            <div className="divide-y aq-divide px-2 pb-2 sm:px-3">
+            <div className="divide-y divide-white/6 px-2 pb-2 sm:px-3">
               {items.map((match) => {
                 const isTrampa = match.filtro === 'trampa'
                 const isLive = match.estado === 'en-curso'
@@ -370,39 +370,31 @@ export function CarteleraTab({ cartelera, onSelectMatch, onLiveCountChange, onOp
                   match.scoreLocal !== undefined &&
                   match.scoreVisitante !== null &&
                   match.scoreVisitante !== undefined
-                const hasRecords = Boolean(match.local?.record && match.visitante?.record)
 
                 return (
                   <button
                     key={match.id}
                     type="button"
                     onClick={() => onSelectMatch?.(match.id)}
-                    className={`aq-match-row group flex w-full cursor-pointer items-center justify-between gap-3 rounded-2xl px-2.5 py-3 text-left active:scale-[0.99] sm:px-3 ${
+                    className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-2xl px-2.5 py-3 text-left transition active:scale-[0.99] sm:px-3 ${
                       isTrampa
-                        ? 'hover:bg-rose-500/[0.08]'
+                        ? 'hover:bg-rose-500/10'
                         : isLive
-                          ? 'bg-[#00C8FF]/[0.06] hover:bg-[#00C8FF]/[0.11]'
+                          ? 'bg-[#00C8FF]/[0.06] hover:bg-[#00C8FF]/12'
                           : isFinal
-                            ? 'opacity-70 hover:opacity-95'
-                            : ''
+                            ? 'opacity-65 hover:opacity-90'
+                            : 'hover:bg-white/6'
                     }`}
                   >
                     <div className="flex min-w-0 items-center gap-3">
                       <MatchupBadges local={match.local} visitante={match.visitante} size="sm" />
                       <div className="min-w-0">
-                        <p className="truncate text-[13.5px] font-semibold tracking-tight text-white sm:text-[14px]">
-                          {match.local.nombre}{' '}
-                          <span className="font-normal text-slate-400">vs</span>{' '}
-                          {match.visitante.nombre}
+                        <p className="truncate text-[13.5px] font-semibold text-white sm:text-[14px]">
+                          {match.local.nombre} vs {match.visitante.nombre}
                         </p>
                         <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[10.5px] text-slate-400">
                           <LeagueBadge liga={match.liga} size="xs" />
                           <span className="truncate">{match.liga}</span>
-                          {hasRecords && (
-                            <span className="font-mono-num text-[10px] text-slate-400/90">
-                              · {match.local.record} / {match.visitante.record}
-                            </span>
-                          )}
                           {isTrampa && (
                             <span className="inline-flex items-center gap-0.5 rounded-full border border-rose-400/25 bg-rose-500/12 px-1.5 py-0.2 text-[9.5px] font-semibold text-rose-300">
                               <ShieldAlert className="h-2.5 w-2.5" /> Trampa
@@ -410,8 +402,7 @@ export function CarteleraTab({ cartelera, onSelectMatch, onLiveCountChange, onOp
                           )}
                           {isLive && (
                             <span className="inline-flex items-center gap-1 rounded-full border border-[#38BDF8]/35 bg-[#00C8FF]/15 px-1.5 py-0.2 text-[9.5px] font-semibold text-[#7DD3FC]">
-                              <span className="gq-live-dot h-1.5 w-1.5 rounded-full bg-[#38BDF8]" />
-                              {match.liveDetail || 'En vivo'}
+                              <span className="gq-live-dot h-1.5 w-1.5 rounded-full bg-[#38BDF8]" /> En vivo
                             </span>
                           )}
                           {isFinal && (
@@ -426,22 +417,22 @@ export function CarteleraTab({ cartelera, onSelectMatch, onLiveCountChange, onOp
                     <div className="flex shrink-0 items-center gap-1.5">
                       {hasScore ? (
                         <span
-                          className={`font-mono-num rounded-full px-2.5 py-0.5 text-[11.5px] font-bold ${
+                          className={`font-mono-num rounded-full border px-2.5 py-0.5 text-[11.5px] font-bold ${
                             flashIds.has(match.id) ? 'gq-score-flash ' : ''
                           }${
                             isLive
-                              ? 'gq-pill-glow text-[#7DD3FC]'
-                              : 'aq-pill text-slate-200'
+                              ? 'border-[#38BDF8]/35 bg-[#00C8FF]/18 text-[#7DD3FC] shadow-[0_0_12px_rgba(0,200,255,0.2)]'
+                              : 'border-white/12 bg-white/8 text-slate-200'
                           }`}
                         >
-                          {match.scoreLocal}–{match.scoreVisitante}
+                          {match.scoreLocal}-{match.scoreVisitante}
                         </span>
                       ) : (
-                        <span className="aq-pill font-mono-num rounded-full px-2.5 py-0.5 text-[11px] font-semibold text-slate-200">
+                        <span className="font-mono-num text-[11.5px] font-semibold text-slate-200">
                           {match.horaVet.replace(' VET', '')}
                         </span>
                       )}
-                      <ChevronRight className="h-3.5 w-3.5 text-slate-500 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-slate-300" />
+                      <span className="text-sm font-semibold text-slate-500">›</span>
                     </div>
                   </button>
                 )
