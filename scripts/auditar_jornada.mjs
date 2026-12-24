@@ -34,6 +34,8 @@ export function registrarBoletosJornada(historial, jornadaData) {
   if (!jornadaData?.jornada) return historial
   const exists = historial.findIndex((h) => h.fecha === jornadaData.jornada)
   const prev = exists >= 0 ? historial[exists] : null
+  const incomingIds = collectPartidoIds(jornadaData)
+  if (incomingIds.size === 0 && !prev) return historial
   const snapshot = {
     fecha: jornadaData.jornada,
     auditado: prev ? prev.auditado : false,
