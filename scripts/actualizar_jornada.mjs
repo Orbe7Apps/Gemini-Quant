@@ -589,28 +589,42 @@ Responde EXCLUSIVAMENTE con un objeto JSON válido (sin markdown ni texto extra)
 
 async function callGeminiJson({ systemInstruction, userPrompt, candidateModels, label }) {
   let res = null
+  let lastErr = null
   let usedModel = candidateModels[0]
   for (const candidate of candidateModels) {
     const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(candidate)}:generateContent?key=${encodeURIComponent(API_KEY)}`
     console.log(`🧠 [${label}] Analizando con Gemini (${candidate}, temp=0, sin googleSearch)...`)
     for (let attempt = 1; attempt <= 2; attempt++) {
-      res = await fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: systemInstruction }] },
-          contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
-          generationConfig: {
-            temperature: 0,
-            responseMimeType: 'application/json',
-          },
-        }),
-      })
+      try {
+        res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: AbortSignal.timeout(60000),
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: systemInstruction }] },
+            contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
+            generationConfig: {
+              temperature: 0,
+              responseMimeType: 'application/json',
+            },
+          }),
+        })
+        lastErr = null
+      } catch (err) {
+        res = null
+        lastErr = err
+        console.warn(`   [${label}] ${candidate} fallo de red/timeout (intento ${attempt}/2): ${err?.message || err}.`)
+        if (attempt < 2) {
+          await new Promise((r) => setTimeout(r, 2000))
+          continue
+        }
+        break
+      }
       if (res.ok) {
         usedModel = candidate
         break
       }
-      if (res.status !== 503 && res.status !== 500) break
+      if (res.status !== 503 && res.status !== 500 && res.status !== 429) break
       console.warn(`   [${label}] ${candidate} devolvió HTTP ${res.status} (intento ${attempt}/2). Reintentando en 2s...`)
       await new Promise((r) => setTimeout(r, 2000))
     }
@@ -618,7 +632,7 @@ async function callGeminiJson({ systemInstruction, userPrompt, candidateModels, 
   }
 
   if (!res || !res.ok) {
-    const errText = res ? await res.text() : 'Sin respuesta'
+    const errText = res ? await res.text() : (lastErr?.message || 'Sin respuesta')
     throw new Error(`Error API Gemini [${label}] (${res?.status ?? 'ERR'}): ${errText}`)
   }
 
