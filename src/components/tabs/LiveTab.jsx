@@ -371,7 +371,7 @@ export function LiveTab({ cartelera, appData, onSelectMatch }) {
               Apuestas <span style={{ color: 'var(--gq-accent-light)' }}>Live</span>
             </h2>
             <p className="truncate text-[11px] text-slate-400">
-              Motor cuantitativo en vivo (0 tokens) · auto 30 s
+              En vivo · auto 30 s
             </p>
           </div>
         </div>
@@ -396,20 +396,12 @@ export function LiveTab({ cartelera, appData, onSelectMatch }) {
         />
       </div>
 
-      {/* Aviso breve del modo híbrido */}
-      <div className="flex items-start gap-2.5 rounded-2xl border border-white/8 bg-white/[0.03] px-3.5 py-2.5 text-[11px] text-slate-300 backdrop-blur-xl">
-        <Radio className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#38BDF8]" />
-        <p className="leading-snug">
-          Las señales de cada partido se calculan en código con métricas oficiales en tiempo real (<strong className="text-white">0 tokens</strong>). Toca <strong className="text-white">Consultar con IA</strong> para un veredicto profesional en vivo bajo demanda.
-        </p>
-      </div>
-
       {/* Tarjetas en vivo */}
       {liveMatches.length === 0 ? (
         <div className="gq-card rounded-[22px] px-4 py-8 text-center">
-          <p className="text-sm font-bold text-white">No hay partidos en vivo ahora mismo</p>
+          <p className="text-sm font-bold text-white">Sin partidos en vivo</p>
           <p className="mt-1 text-xs text-slate-400">
-            Cuando inicie el próximo juego de la cartelera, aparecerá aquí con sus señales automáticas.
+            Aparecerán aquí al iniciar el juego.
           </p>
         </div>
       ) : (

@@ -302,7 +302,7 @@ export function CalibracionTab({ calibracion, theme = 'dark' }) {
             Calibración y Métricas de Acierto
           </h2>
           <p className="text-xs text-slate-400">
-            Porcentajes reales por mercado, deporte y boleto, más rendimiento acumulado en unidades.
+            Rendimiento por mercado, deporte y boleto.
           </p>
         </div>
 
@@ -553,15 +553,6 @@ export function CalibracionTab({ calibracion, theme = 'dark' }) {
                 </div>
               </div>
             ))}
-            <p
-              className={`rounded-xl border px-3 py-2 text-[10.5px] ${
-                isLight
-                  ? 'border-slate-200 bg-slate-50 text-slate-600'
-                  : 'border-slate-800 bg-[#081523] text-slate-400'
-              }`}
-            >
-              Cálculo ponderado según el volumen real de selecciones auditadas en cada deporte.
-            </p>
           </div>
         </section>
       </div>
@@ -884,7 +875,7 @@ export function CalibracionTab({ calibracion, theme = 'dark' }) {
                 Historial de auditorías
               </h3>
               <p className="truncate text-[10.5px] text-slate-400">
-                Toca una fecha para ver boletos y ajuste aprendido
+                Toca una fecha para ver el detalle
               </p>
             </div>
           </div>

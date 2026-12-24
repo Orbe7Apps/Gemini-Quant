@@ -74,7 +74,7 @@ export function AgendaTab() {
               Programaciones Diarias Oficiales (VET / UTC-4)
             </h2>
             <p className="text-xs text-slate-400">
-              Ejecución automática vía GitHub Actions en 3 ventanas clave del día.
+              3 ciclos automáticos diarios.
             </p>
           </div>
         </div>
@@ -109,7 +109,7 @@ export function AgendaTab() {
                 Checklist Obligatorio Anti-Escudo y Anti-Ruido
               </h3>
               <p className="text-xs text-slate-400">
-                Reglas aplicadas sin excepción antes de publicar cualquier pronóstico.
+                Filtros previos a cada pronóstico.
               </p>
             </div>
           </div>

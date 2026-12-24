@@ -102,7 +102,7 @@ export function SiglasTab() {
             Glosario de Siglas y Conceptos
           </h2>
           <p className="text-xs text-slate-400">
-            Referencia rápida con ejemplos reales usados en los boletos de Apex Quant.
+            Referencia rápida de siglas.
           </p>
         </div>
       </div>

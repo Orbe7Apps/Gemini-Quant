@@ -289,7 +289,7 @@ export function ParleySonadorTab({ sonador, sonadorCombinado, trampaIds, onSelec
             <div className="flex items-start gap-2 rounded-2xl border border-amber-400/20 bg-amber-500/[0.07] px-3.5 py-2.5 text-[11px] text-amber-100/90 backdrop-blur-xl">
               <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-400" />
               <p className="leading-snug">
-                <strong className="text-amber-300">Alto riesgo:</strong> combina varias patas del mismo partido. Tope sugerido: <strong>{comboUnits.toFixed(2)} U</strong>.
+                <strong className="text-amber-300">Alto riesgo:</strong> varias patas del mismo partido · Máx. <strong>{comboUnits.toFixed(2)} U</strong>.
               </p>
             </div>
 

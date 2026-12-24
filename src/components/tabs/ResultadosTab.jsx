@@ -440,17 +440,10 @@ export function ResultadosTab() {
         </div>
       ) : !snapshot ? (
         <div className="gq-card rounded-2xl p-6 text-center text-xs text-slate-400">
-          Todavía no hay boletos guardados en el historial. Se guardarán automáticamente en cada corrida del script.
+          Sin boletos en el historial.
         </div>
       ) : (
         <>
-          <div className="flex items-center justify-center gap-2 rounded-2xl border border-[#38BDF8]/20 bg-[#00C8FF]/8 px-3.5 py-2 text-center text-[11px] text-slate-200 backdrop-blur-xl sm:justify-start sm:text-left">
-            <Info className="h-3.5 w-3.5 shrink-0 text-[#00C8FF]" />
-            <span>
-              Boletos del <strong className="font-mono-num text-white">{snapshot.fecha}</strong> · Validado en vivo con marcadores oficiales.
-            </span>
-          </div>
-
           <div className="space-y-4">
             <TicketResultCard
               title="Fútbol · Doble Segura"

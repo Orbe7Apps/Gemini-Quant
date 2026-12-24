@@ -415,7 +415,7 @@ export default function App() {
       />
 
       <footer className="border-t border-white/8 bg-[#060B17]/30 px-4 py-3 pb-28 text-center text-[11px] text-slate-500 md:pb-3">
-        Apex Quant · Análisis cuantitativo · Solo con fines informativos.
+        Apex Quant · Solo informativo.
       </footer>
 
       <MobileNav
