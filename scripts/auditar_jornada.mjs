@@ -36,6 +36,12 @@ export function registrarBoletosJornada(historial, jornadaData) {
   const prev = exists >= 0 ? historial[exists] : null
   const incomingIds = collectPartidoIds(jornadaData)
   if (incomingIds.size === 0 && !prev) return historial
+  if (!prev && historial.length > 0) {
+    const prevIds = collectPartidoIds(historial[0])
+    if (prevIds.size > 0 && prevIds.size === incomingIds.size && [...incomingIds].every((id) => prevIds.has(id))) {
+      return historial
+    }
+  }
   const snapshot = {
     fecha: jornadaData.jornada,
     auditado: prev ? prev.auditado : false,
@@ -611,6 +617,7 @@ Devuelve EXCLUSIVAMENTE JSON válido:
       const res = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        signal: AbortSignal.timeout(45000),
         body: JSON.stringify({
           contents: [{ role: 'user', parts: [{ text: prompt }] }],
           generationConfig: { temperature: 0, responseMimeType: 'application/json' },
