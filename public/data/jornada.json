@@ -1,5 +1,5 @@
 {
-  "actualizadoEn": "2026-12-24T13:03:06.719Z",
+  "actualizadoEn": "2026-12-24T13:05:17.737Z",
   "jornada": "2026-12-24",
   "cicloActual": "Estudio inicial y auditoría (7:00 AM VET)",
   "modoExposicion": "dividida",
@@ -661,58 +661,28 @@
   "calibracion": {
     "aciertoPorMercado": [
       {
-        "mercado": "1X / X2",
-        "deporte": "Fútbol",
-        "acierto": 74,
-        "muestra": 27
-      },
-      {
-        "mercado": "Goles +1.5",
-        "deporte": "Fútbol",
-        "acierto": 71,
-        "muestra": 31
-      },
-      {
-        "mercado": "DNB",
-        "deporte": "Fútbol",
-        "acierto": 68,
-        "muestra": 19
-      },
-      {
-        "mercado": "BTTS",
-        "deporte": "Fútbol",
-        "acierto": 58,
-        "muestra": 24
-      },
-      {
-        "mercado": "1H (1ra Mitad)",
-        "deporte": "NBA",
-        "acierto": 69,
-        "muestra": 26
-      },
-      {
         "mercado": "ML",
         "deporte": "NBA",
-        "acierto": 64,
-        "muestra": 30
+        "acierto": 50,
+        "muestra": 12
       },
       {
         "mercado": "Under/Over",
         "deporte": "NBA",
-        "acierto": 61,
-        "muestra": 22
+        "acierto": 67,
+        "muestra": 3
       },
       {
-        "mercado": "ML",
-        "deporte": "LVBP",
-        "acierto": 62,
-        "muestra": 16
+        "mercado": "1H (1ra Mitad)",
+        "deporte": "NBA",
+        "acierto": 50,
+        "muestra": 2
       },
       {
-        "mercado": "F5 / Under",
-        "deporte": "LVBP",
-        "acierto": 65,
-        "muestra": 14
+        "mercado": "Spread",
+        "deporte": "NBA",
+        "acierto": 0,
+        "muestra": 1
       }
     ],
     "radarDeportes": [
@@ -786,6 +756,16 @@
     ],
     "auditorias": [
       {
+        "fecha": "2026-12-23",
+        "deporte": "NBA",
+        "dobleSegura": "Fallada (0/1)",
+        "combinada1": "Fallada (0/1)",
+        "combinada2": "Fallada (0/1)",
+        "sonador": "Fallada (4/6 patas)",
+        "sgp": "Fallada (3/8 patas)",
+        "ajuste": "Falló la sobreexposición en favoritos como Knicks y Lakers que sufrieron colapsos defensivos, por lo que se debe evitar duplicar selecciones de alto riesgo entre boletos y ajustar el modelo contra rachas negativas de visitantes en plazas complejas."
+      },
+      {
         "fecha": "2026-12-21",
         "deporte": "Fútbol + NBA",
         "dobleSegura": "Acertada (Porto X2 y Más de 1.5 goles en Athletic-Betis)",
@@ -821,6 +801,32 @@
         "sonador": "Fallada (-0.25 U)",
         "ajuste": "Se aplica filtro BTTS más estricto cuando falta el goleador titular."
       }
-    ]
+    ],
+    "estadisticasReales": {
+      "NBA|ML": {
+        "deporte": "NBA",
+        "mercado": "ML",
+        "wins": 6,
+        "total": 12
+      },
+      "NBA|1H (1ra Mitad)": {
+        "deporte": "NBA",
+        "mercado": "1H (1ra Mitad)",
+        "wins": 1,
+        "total": 2
+      },
+      "NBA|Under/Over": {
+        "deporte": "NBA",
+        "mercado": "Under/Over",
+        "wins": 2,
+        "total": 3
+      },
+      "NBA|Spread": {
+        "deporte": "NBA",
+        "mercado": "Spread",
+        "wins": 0,
+        "total": 1
+      }
+    }
   }
 }
