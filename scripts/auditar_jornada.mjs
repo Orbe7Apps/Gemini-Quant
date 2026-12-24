@@ -475,15 +475,29 @@ function updateRealMarketStats(calibracion, allEvaluatedLegs) {
   }
 
   calibracion.estadisticasReales = realMap
-  const updatedRows = Object.values(realMap)
-    .filter((r) => r.total > 0)
-    .map((r) => ({
+  const merged = new Map()
+  for (const row of Array.isArray(calibracion.aciertoPorMercado) ? calibracion.aciertoPorMercado : []) {
+    if (!row?.mercado || !row?.deporte) continue
+    const dep = row.deporte === 'LVBP' ? 'Baseball' : row.deporte
+    const key = `${dep}|${row.mercado}`
+    merged.set(key, { ...row, deporte: dep })
+  }
+
+  for (const r of Object.values(realMap)) {
+    if (!r || r.total <= 0) continue
+    const dep = r.deporte === 'LVBP' ? 'Baseball' : r.deporte
+    const key = `${dep}|${r.mercado}`
+    merged.set(key, {
       mercado: r.mercado,
-      deporte: r.deporte,
+      deporte: dep,
       acierto: Math.round((r.wins / r.total) * 100),
       muestra: r.total,
-    }))
-    .sort((a, b) => a.deporte.localeCompare(b.deporte) || b.muestra - a.muestra)
+    })
+  }
+
+  const updatedRows = Array.from(merged.values()).sort(
+    (a, b) => a.deporte.localeCompare(b.deporte) || (b.muestra || 0) - (a.muestra || 0),
+  )
 
   if (updatedRows.length > 0) {
     calibracion.aciertoPorMercado = updatedRows

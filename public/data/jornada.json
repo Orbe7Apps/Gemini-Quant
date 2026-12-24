@@ -78,6 +78,42 @@
     "aciertoPorMercado": [
       {
         "mercado": "ML",
+        "deporte": "Baseball",
+        "acierto": 62,
+        "muestra": 16
+      },
+      {
+        "mercado": "F5 / Under",
+        "deporte": "Baseball",
+        "acierto": 65,
+        "muestra": 14
+      },
+      {
+        "mercado": "Goles +1.5",
+        "deporte": "Fútbol",
+        "acierto": 71,
+        "muestra": 31
+      },
+      {
+        "mercado": "1X / X2",
+        "deporte": "Fútbol",
+        "acierto": 74,
+        "muestra": 27
+      },
+      {
+        "mercado": "BTTS",
+        "deporte": "Fútbol",
+        "acierto": 58,
+        "muestra": 24
+      },
+      {
+        "mercado": "DNB",
+        "deporte": "Fútbol",
+        "acierto": 68,
+        "muestra": 19
+      },
+      {
+        "mercado": "ML",
         "deporte": "NBA",
         "acierto": 50,
         "muestra": 12
