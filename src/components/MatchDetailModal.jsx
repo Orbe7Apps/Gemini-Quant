@@ -53,14 +53,14 @@ function ResultPill({ r }) {
 
 function FormOrb({ r }) {
   const bg = r === 'G'
-    ? 'bg-emerald-400'
+    ? 'bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.55)]'
     : r === 'P'
-      ? 'bg-rose-400'
-      : 'bg-amber-400'
+      ? 'bg-rose-400 shadow-[0_0_8px_rgba(251,113,133,0.45)]'
+      : 'bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.45)]'
   return (
     <span
       title={r === 'G' ? 'Victoria' : r === 'P' ? 'Derrota' : 'Empate'}
-      className={`h-[7px] w-[7px] rounded-full ${bg}`}
+      className={`h-2 w-2 rounded-full ${bg}`}
     />
   )
 }
@@ -680,11 +680,11 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                 </>
               ) : (
                 <>
-                  <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-slate-400">
-                    VS
+                  <span className="aq-pill rounded-full px-3 py-1 text-[10px] font-extrabold uppercase tracking-[0.2em] text-slate-200">
+                    vs
                   </span>
                   {match?.horaVet && (
-                    <span className="mt-1.5 font-mono-num text-[12px] font-semibold text-slate-300">
+                    <span className="mt-2 font-mono-num text-[12px] font-semibold text-slate-200">
                       {match.horaVet.replace(' VET', '')}
                     </span>
                   )}
@@ -762,11 +762,11 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
           })()}
         </div>
 
-        {/* Control segmentado estilo iOS / visionOS */}
+        {/* Control segmentado Liquid Glass */}
         <div className="px-4 pt-3.5 pb-1">
-          <div className="aq-seg-track relative grid grid-cols-3 rounded-[14px] p-1">
+          <div className="aq-seg-track relative grid grid-cols-3 rounded-full p-1">
             <div
-              className="aq-seg-thumb pointer-events-none absolute top-1 bottom-1 left-1 rounded-[10px]"
+              className="aq-seg-thumb pointer-events-none absolute top-1 bottom-1 left-1 rounded-full"
               style={{
                 width: 'calc((100% - 8px) / 3)',
                 transform: `translateX(${activeTabIdx * 100}%)`,
@@ -779,8 +779,8 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
                   key={t.id}
                   type="button"
                   onClick={() => switchModalTab(t.id)}
-                  className={`relative z-10 inline-flex items-center justify-center gap-1.5 rounded-[10px] py-1.5 text-[12px] font-semibold tracking-tight transition-colors ${
-                    active ? 'text-white' : 'text-slate-400 hover:text-slate-200'
+                  className={`relative z-10 inline-flex items-center justify-center gap-1.5 rounded-full py-1.5 text-[12px] font-semibold tracking-tight transition-colors ${
+                    active ? 'text-[#7DD3FC]' : 'text-slate-400 hover:text-white'
                   }`}
                 >
                   <span>{t.label}</span>
@@ -914,8 +914,7 @@ export function MatchDetailModal({ open, onClose, partidoId, data, motion = 'sua
 
               {/* Alerta No Tocar · Trampa */}
               {trampaInfo && (
-                <section className="relative overflow-hidden rounded-[20px] border border-rose-400/25 bg-rose-500/[0.08] py-3.5 pr-4 pl-4">
-                  <span className="absolute top-3 bottom-3 left-0 w-[3px] rounded-r-full bg-rose-400" />
+                <section className="rounded-[22px] border border-rose-400/25 bg-rose-500/[0.09] p-4 backdrop-blur-md">
                   <p className="flex items-center gap-1.5 text-[12px] font-bold tracking-tight text-rose-300">
                     <ShieldAlert className="h-3.5 w-3.5 shrink-0" />
                     No Tocar · Partido Trampa
