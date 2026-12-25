@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
-import { X, Palette, Type, Sparkles, Sliders, RotateCcw, RefreshCw, Check, Sun, Moon, Globe, ChevronDown } from 'lucide-react'
+import { X, Palette, Type, Sparkles, Sliders, RotateCcw, RefreshCw, Check, Sun, Moon, Globe, ChevronDown, Wallet } from 'lucide-react'
 import { LEAGUE_GROUPS, DEFAULT_ENABLED_LEAGUES } from '../utils/leagues'
+import { formatStakeAmount } from '../utils/format'
 import { LeagueBadge } from './LeagueBadge'
 
 const ACCENT_OPTIONS = [
@@ -159,6 +160,57 @@ export function AjustesSheet({
                   </button>
                 )
               })}
+            </div>
+          </section>
+
+          {/* Mi Banca (1 U = 1%) */}
+          <section className="rounded-2xl border border-white/8 bg-white/[0.035] p-3.5">
+            <div className="mb-2.5 flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2 text-xs font-bold text-white">
+                <Wallet className="h-3.5 w-3.5" style={{ color: 'var(--gq-accent-light)' }} />
+                <span>Mi Banca (1 U = 1%)</span>
+              </div>
+              <span className="font-mono-num rounded-full border border-white/10 bg-black/25 px-2 py-0.5 text-[10px] font-semibold text-slate-300">
+                {formatStakeAmount(1, prefs.bankroll, prefs.bankrollCurrency)
+                  ? `1 U = ${formatStakeAmount(1, prefs.bankroll, prefs.bankrollCurrency)}`
+                  : 'Opcional'}
+              </span>
+            </div>
+            <div className="flex items-center gap-2">
+              <input
+                type="number"
+                min="0"
+                step="any"
+                inputMode="decimal"
+                value={Number(prefs.bankroll) > 0 ? prefs.bankroll : ''}
+                onChange={(e) => {
+                  const val = e.target.value === '' ? 0 : Math.max(0, Number(e.target.value) || 0)
+                  onPrefsChange({ bankroll: val })
+                }}
+                placeholder="Ej: 100"
+                aria-label="Monto total de tu banca"
+                className="font-mono-num min-w-0 flex-1 rounded-full border border-white/12 bg-black/25 px-3.5 py-2 text-xs font-semibold text-white placeholder-slate-500 outline-none focus:border-[#38BDF8]/60"
+              />
+              <div className="inline-flex shrink-0 rounded-full border border-white/10 bg-black/25 p-0.5">
+                {[
+                  { id: 'USD', label: 'USD $' },
+                  { id: 'Bs', label: 'Bs' },
+                ].map((cur) => {
+                  const active = (prefs.bankrollCurrency || 'USD') === cur.id
+                  return (
+                    <button
+                      key={cur.id}
+                      type="button"
+                      onClick={() => onPrefsChange({ bankrollCurrency: cur.id })}
+                      className={`rounded-full px-2.5 py-1.5 text-[10.5px] font-bold transition ${
+                        active ? 'bg-white/16 text-white' : 'text-slate-400 hover:text-white'
+                      }`}
+                    >
+                      {cur.label}
+                    </button>
+                  )
+                })}
+              </div>
             </div>
           </section>
 

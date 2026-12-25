@@ -36,6 +36,8 @@ const DEFAULT_PREFS = {
   motion: 'suave',
   density: 'comoda',
   showNoteMobile: true,
+  bankroll: 0,
+  bankrollCurrency: 'USD',
   enabledLeagues: DEFAULT_ENABLED_LEAGUES,
 }
 
@@ -396,6 +398,8 @@ export default function App() {
                   fecha={data.fecha}
                   theme={prefs.theme}
                   showNoteMobile={prefs.showNoteMobile}
+                  bankroll={prefs.bankroll}
+                  bankrollCurrency={prefs.bankrollCurrency}
                   onSelectMatch={setSelectedMatchId}
                   onToast={showToast}
                 />
@@ -409,6 +413,8 @@ export default function App() {
                   fecha={data.fecha}
                   theme={prefs.theme}
                   showNoteMobile={prefs.showNoteMobile}
+                  bankroll={prefs.bankroll}
+                  bankrollCurrency={prefs.bankrollCurrency}
                   onSelectMatch={setSelectedMatchId}
                   onToast={showToast}
                 />
@@ -418,11 +424,16 @@ export default function App() {
                   sonador={filteredData.parleySonador}
                   sonadorCombinado={filteredData.parleySonadorCombinado}
                   trampaIds={trampaIds}
+                  bankroll={prefs.bankroll}
+                  bankrollCurrency={prefs.bankrollCurrency}
                   onSelectMatch={setSelectedMatchId}
                 />
               )}
               {activeTab === 'resultados' && (
-                <ResultadosTab />
+                <ResultadosTab
+                  bankroll={prefs.bankroll}
+                  bankrollCurrency={prefs.bankrollCurrency}
+                />
               )}
               {activeTab === 'calibracion' && (
                 <CalibracionTab calibracion={data.calibracion} theme={prefs.theme} />

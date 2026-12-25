@@ -12,7 +12,7 @@ import {
   X,
 } from 'lucide-react'
 import { MatchupBadges } from '../TeamBadge'
-import { formatBs } from '../../utils/format'
+import { formatStakeAmount } from '../../utils/format'
 
 const SCOREBOARD_FEEDS = [
   { deporte: 'futbol', url: 'https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard' },
@@ -241,9 +241,10 @@ function LegBadge({ evaluation }) {
   )
 }
 
-function TicketResultCard({ title, barClass, borderClass, titleTextClass = 'text-white', ticket, scoresMap }) {
+function TicketResultCard({ title, barClass, borderClass, titleTextClass = 'text-white', ticket, scoresMap, bankroll = 0, bankrollCurrency = 'USD' }) {
   if (!ticket?.selecciones?.length) return null
   const units = Number(ticket.unidades) || 0
+  const stakeLabel = formatStakeAmount(units, bankroll, bankrollCurrency)
 
   const evals = ticket.selecciones.map((sel) => evaluateSelection(sel, scoresMap.get(sel.partidoId)))
   const ticketState = getTicketStatus(evals)
@@ -269,6 +270,9 @@ function TicketResultCard({ title, barClass, borderClass, titleTextClass = 'text
           </h3>
           <p className="whitespace-nowrap text-[10.5px] font-mono-num text-slate-400">
             {units.toFixed(2)} U
+            {stakeLabel && (
+              <span className="text-[#7DD3FC]"> · {stakeLabel}</span>
+            )}
             {hasResolvedLeg && (
               <span className="ml-1.5 text-slate-300/90">
                 · {winCount}/{totalLegs} {totalLegs === 1 ? 'pata' : 'patas'}
@@ -332,7 +336,7 @@ function TicketResultCard({ title, barClass, borderClass, titleTextClass = 'text
   )
 }
 
-export function ResultadosTab() {
+export function ResultadosTab({ bankroll = 0, bankrollCurrency = 'USD' }) {
   const [historial, setHistorial] = useState([])
   const [selectedFecha, setSelectedFecha] = useState('')
   const [scoresMap, setScoresMap] = useState(new Map())
@@ -642,6 +646,8 @@ export function ResultadosTab() {
               titleTextClass={entry.titleTextClass}
               ticket={entry.ticket}
               scoresMap={scoresMap}
+              bankroll={bankroll}
+              bankrollCurrency={bankrollCurrency}
             />
           ))}
         </div>

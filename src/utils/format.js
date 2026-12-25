@@ -13,6 +13,23 @@ export function formatUnits(u) {
   return `${num.toFixed(2).replace(/\.00$/, '.0')} U`
 }
 
+export function formatStakeAmount(units, bankroll, currency = 'USD') {
+  const br = Number(bankroll)
+  const u = Number(units)
+  if (!Number.isFinite(br) || br <= 0 || !Number.isFinite(u) || u <= 0) return null
+  const amount = br * 0.01 * u
+  if (currency === 'Bs') {
+    return `${amount.toLocaleString('es-VE', {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    })} Bs`
+  }
+  return `$${amount.toLocaleString('en-US', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  })}`
+}
+
 export function formatPct(p, decimals = 1) {
   const num = Number.isFinite(p) ? p : 0
   return `${num.toFixed(decimals)}%`

@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { ShieldAlert, ChevronRight, Clock, Share2 } from 'lucide-react'
 import { MatchupBadges } from './TeamBadge'
-import { formatPct } from '../utils/format'
+import { formatPct, formatStakeAmount } from '../utils/format'
 import { shareTicketAsImage } from '../utils/shareTicket'
 
 const BLOCK_STYLES = {
@@ -31,10 +31,11 @@ const BLOCK_STYLES = {
   },
 }
 
-function TicketCard({ ticket, variant, shortTitle, fecha, theme = 'dark', showNoteMobile = true, onSelectMatch, onToast }) {
+function TicketCard({ ticket, variant, shortTitle, fecha, theme = 'dark', showNoteMobile = true, bankroll = 0, bankrollCurrency = 'USD', onSelectMatch, onToast }) {
   const [sharing, setSharing] = useState(false)
   const style = BLOCK_STYLES[variant]
   const units = Number(ticket.unidades) || 0
+  const stakeLabel = formatStakeAmount(units, bankroll, bankrollCurrency)
 
   const handleShare = async () => {
     if (sharing || ticket.selecciones.length === 0) return
@@ -83,6 +84,7 @@ function TicketCard({ ticket, variant, shortTitle, fecha, theme = 'dark', showNo
           )}
           <span className="gq-dark-pill shrink-0 whitespace-nowrap font-mono-num rounded-full px-2.5 py-1 text-[10.5px] font-semibold text-slate-200 sm:text-xs">
             {units.toFixed(2)} U
+            {stakeLabel && <span className="text-[#7DD3FC]"> · {stakeLabel}</span>}
           </span>
         </div>
       </div>
@@ -149,11 +151,12 @@ function TicketCard({ ticket, variant, shortTitle, fecha, theme = 'dark', showNo
   )
 }
 
-export function SportTicketsView({ title, shortSport, subtitle, icon, data, fecha, theme = 'dark', showNoteMobile = true, onSelectMatch, onToast }) {
+export function SportTicketsView({ title, shortSport, subtitle, icon, data, fecha, theme = 'dark', showNoteMobile = true, bankroll = 0, bankrollCurrency = 'USD', onSelectMatch, onToast }) {
   const totalU =
     (Number(data.dobleSegura.unidades) || 0) +
     (Number(data.combinada1.unidades) || 0) +
     (Number(data.combinada2.unidades) || 0)
+  const totalStakeLabel = formatStakeAmount(totalU, bankroll, bankrollCurrency)
 
   const totalPicks =
     data.dobleSegura.selecciones.length +
@@ -174,8 +177,11 @@ export function SportTicketsView({ title, shortSport, subtitle, icon, data, fech
           </h2>
           {subtitle && <p className="text-xs text-slate-400">{subtitle}</p>}
         </div>
-        <div className="gq-pill-glow shrink-0 rounded-full px-3.5 py-1.5 text-[11.5px] font-semibold whitespace-nowrap">
-          <span className="font-mono-num text-[#7DD3FC]">{totalU.toFixed(2)} U</span>
+        <div className="gq-pill-glow shrink-0 rounded-full px-3 py-1.5 text-[11px] font-semibold whitespace-nowrap sm:px-3.5 sm:text-[11.5px]">
+          <span className="font-mono-num text-[#7DD3FC]">
+            {totalU.toFixed(2)} U
+            {totalStakeLabel && <span className="text-white/90"> · {totalStakeLabel}</span>}
+          </span>
         </div>
       </div>
 
@@ -225,6 +231,8 @@ export function SportTicketsView({ title, shortSport, subtitle, icon, data, fech
           theme={theme}
           variant="doble"
           showNoteMobile={showNoteMobile}
+          bankroll={bankroll}
+          bankrollCurrency={bankrollCurrency}
           onSelectMatch={onSelectMatch}
           onToast={onToast}
         />
@@ -235,6 +243,8 @@ export function SportTicketsView({ title, shortSport, subtitle, icon, data, fech
           theme={theme}
           variant="comb1"
           showNoteMobile={showNoteMobile}
+          bankroll={bankroll}
+          bankrollCurrency={bankrollCurrency}
           onSelectMatch={onSelectMatch}
           onToast={onToast}
         />
@@ -245,6 +255,8 @@ export function SportTicketsView({ title, shortSport, subtitle, icon, data, fech
           theme={theme}
           variant="comb2"
           showNoteMobile={showNoteMobile}
+          bankroll={bankroll}
+          bankrollCurrency={bankrollCurrency}
           onSelectMatch={onSelectMatch}
           onToast={onToast}
         />

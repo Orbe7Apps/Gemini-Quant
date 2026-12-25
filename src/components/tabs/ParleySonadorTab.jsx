@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react'
 import { AlertTriangle, Flame, Sparkles } from 'lucide-react'
 import { MatchupBadges } from '../TeamBadge'
-import { formatPct, getTrafficLight } from '../../utils/format'
+import { formatPct, formatStakeAmount, getTrafficLight } from '../../utils/format'
 
 const SPORT_GROUPS = [
   {
@@ -27,7 +27,7 @@ const SPORT_GROUPS = [
   },
 ]
 
-export function ParleySonadorTab({ sonador, sonadorCombinado, trampaIds, onSelectMatch }) {
+export function ParleySonadorTab({ sonador, sonadorCombinado, trampaIds, bankroll = 0, bankrollCurrency = 'USD', onSelectMatch }) {
   const [viewMode, setViewMode] = useState('estandar')
   const [modeExiting, setModeExiting] = useState(false)
   const [hasSwitchedMode, setHasSwitchedMode] = useState(false)
@@ -46,6 +46,8 @@ export function ParleySonadorTab({ sonador, sonadorCombinado, trampaIds, onSelec
   const units = Math.min(0.25, Number(sonador.unidades) || 0.25)
 
   const comboUnits = Math.min(0.15, Number(sonadorCombinado?.unidades) || 0.1)
+  const stdStake = formatStakeAmount(units, bankroll, bankrollCurrency)
+  const comboStake = formatStakeAmount(comboUnits, bankroll, bankrollCurrency)
   const comboSels = Array.isArray(sonadorCombinado?.selecciones)
     ? sonadorCombinado.selecciones
     : []
@@ -199,6 +201,15 @@ export function ParleySonadorTab({ sonador, sonadorCombinado, trampaIds, onSelec
           </div>
         </div>
       </div>
+
+      {(isCombo ? comboStake : stdStake) && (
+        <div className="flex justify-center">
+          <span className="font-mono-num rounded-full border border-white/10 bg-white/[0.045] px-3 py-1 text-[10.5px] font-semibold text-slate-200 backdrop-blur-xl">
+            Apuesta sugerida ({isCombo ? 'SGP' : 'Estándar'}):{' '}
+            <span className="text-[#7DD3FC]">{isCombo ? comboStake : stdStake}</span>
+          </span>
+        </div>
+      )}
 
       {/* Contenido con transición solo al alternar Estándar vs SGP (evita doble animación al entrar) */}
       <div className={modeExiting ? 'gq-fade-out space-y-3.5' : hasSwitchedMode ? 'gq-fade-up space-y-3.5' : 'space-y-3.5'}>
