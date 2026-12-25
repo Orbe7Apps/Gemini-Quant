@@ -2,7 +2,7 @@
   {
     "fecha": "2026-12-25",
     "auditado": false,
-    "actualizadoEn": "2026-12-25T17:30:01.531Z",
+    "actualizadoEn": "2026-12-25T14:26:15.189Z",
     "futbol": {
       "dobleSegura": {
         "titulo": "Doble Segura · 2 Jugadas",
@@ -32,9 +32,68 @@
     "nba": {
       "dobleSegura": {
         "titulo": "Doble Segura · 2 Jugadas",
-        "subtitulo": "Selección con base en solidez local y rachas de 10 victorias",
+        "subtitulo": "Selecciones con alta eficiencia y menor exposición a spreads largos.",
         "unidades": 0.75,
         "unidadesUnSoloDeporte": 1.5,
+        "probConjunta": 53.3,
+        "selecciones": [
+          {
+            "partidoId": "nba-401909098",
+            "liga": "NBA",
+            "local": {
+              "nombre": "Celtics",
+              "corto": "BOS",
+              "color": "#008348",
+              "secundario": "#FFFFFF",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bos.png",
+              "record": "22-8"
+            },
+            "visitante": {
+              "nombre": "Heat",
+              "corto": "MIA",
+              "color": "#98002E",
+              "secundario": "#000000",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mia.png",
+              "record": "20-10"
+            },
+            "mercado": "ML Boston Celtics",
+            "probabilidad": 75,
+            "nota": "Los Celtics llegan con una racha de 10 victorias consecutivas y un registro de 12-2 en casa, respaldados por una sólida defensa que permite 104.5 puntos por juego. Enfrentan a un Heat que viene de permitir 143 puntos y cuya defensiva visitante flaquea con 116.8 puntos en contra por noche.",
+            "riesgo": "Miami cuenta con talento ofensivo desequilibrante en su perímetro que puede disparar la varianza de triples si Boston relaja la marca en el perímetro. La ausencia de rotación profunda en ambos lados exige mantener la intensidad en el clutch.",
+            "edge": "La cuota ML de -230 supera el límite de -350 pero refleja fielmente la superioridad local y el momento de 10-0 en los últimos diez juegos, siendo más seguro que cubrir el -6.5."
+          },
+          {
+            "partidoId": "nba-401909097",
+            "liga": "NBA",
+            "local": {
+              "nombre": "Knicks",
+              "corto": "NY",
+              "color": "#1D428A",
+              "secundario": "#F58426",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ny.png",
+              "record": "15-15"
+            },
+            "visitante": {
+              "nombre": "Spurs",
+              "corto": "SA",
+              "color": "#000000",
+              "secundario": "#C4CED4",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
+              "record": "26-6"
+            },
+            "mercado": "Menos de 213.5 Puntos",
+            "probabilidad": 71,
+            "nota": "San Antonio ostenta una excelente defensa que limita a sus rivales a 105.7 puntos por encuentro, mientras que los Knicks promedian 109.2 puntos a favor y sufren una racha de 3 derrotas con problemas de efectividad en tiro de campo (45%).",
+            "riesgo": "Wembanyama puede generar rachas de anotación explosivas y faltas que lleven al equipo a la línea de tiros libres, inflando el tanteador en el último cuarto. La baja de jugadores clave en New York altera la fluidez ofensiva pero puede desacelerar el ritmo general.",
+            "edge": "La línea de 213.5 puntos está ligeramente por encima de la suma combinada esperada de defensas sólidas y ataques controlados, ofreciendo valor en el Under."
+          }
+        ]
+      },
+      "combinada1": {
+        "titulo": "Combinada 1 · La Más Segura",
+        "subtitulo": "Acumulada balanceada basada en rachas de local y solidez defensiva.",
+        "unidades": 0.5,
+        "unidadesUnSoloDeporte": 1,
         "probConjunta": 75,
         "selecciones": [
           {
@@ -56,45 +115,11 @@
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mia.png",
               "record": "20-10"
             },
-            "mercado": "ML (Boston Celtics)",
+            "mercado": "ML Boston Celtics",
             "probabilidad": 75,
-            "nota": "Los Celtics acumulan una racha de 10 victorias seguidas y un sólido registro local de 12-2, respaldados por una defensa que permite solo 104.5 puntos por juego. Enfrentan a un Miami Heat que viene de encajar 143 puntos y presenta un balance visitante de 7-6.",
-            "riesgo": "Miami posee armas ofensivas de peso y un 47% en tiros de campo que puede explotar si los Celtics relajan la marca exterior.",
-            "edge": "Con una cuota ML de -230 que se sitúa por encima del piso mínimo de -350, el triunfo simple de Boston es estadísticamente superior al spread de -6.5."
-          }
-        ]
-      },
-      "combinada1": {
-        "titulo": "Combinada 1 · La Más Segura",
-        "subtitulo": "Apuesta combinada basada en el rendimiento en casa",
-        "unidades": 0.5,
-        "unidadesUnSoloDeporte": 1,
-        "probConjunta": 72,
-        "selecciones": [
-          {
-            "partidoId": "nba-401909098",
-            "liga": "NBA",
-            "local": {
-              "nombre": "Celtics",
-              "corto": "BOS",
-              "color": "#008348",
-              "secundario": "#FFFFFF",
-              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bos.png",
-              "record": "22-8"
-            },
-            "visitante": {
-              "nombre": "Heat",
-              "corto": "MIA",
-              "color": "#98002E",
-              "secundario": "#000000",
-              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mia.png",
-              "record": "20-10"
-            },
-            "mercado": "1H (Boston Celtics -3.5 o similar / ML 1ra Mitad)",
-            "probabilidad": 72,
-            "nota": "Boston domina sus partidos desde el inicio gracias a los 27.7 puntos y 6.8 asistencias promedio de J. Tatum, aprovechando los 2 días de descanso completo. La defensa interior neutraliza la fragilidad defensiva visitante de 116.8 puntos en contra por juego.",
-            "riesgo": "El Heat puede ajustar en la primera mitad y mantener el marcador cerrado si su efectividad de triples supera el 35%.",
-            "edge": "La opción de la primera mitad mitiga el riesgo de varianza y posibles colapsos defensivos en el último cuarto, cumpliendo con las lecciones previas."
+            "nota": "Boston mantiene un paso perfecto de 10-0 en sus últimos diez partidos y un diferencial claro en su feudo con récord de 12-2. Su media defensiva de 104.5 puntos contrasta con la fragilidad defensiva reciente del Heat.",
+            "riesgo": "El potencial ofensivo visitante puede recortar diferencias si los Celtics bajan la intensidad defensiva en la segunda mitad. Cualquier ajuste táctico de Miami en el perímetro pondría en aprietos la ventaja.",
+            "edge": "El mercado de dinero (ML) evita el riesgo de la línea de 6.5 puntos y capitaliza la consistencia absoluta de Boston en casa."
           }
         ]
       },

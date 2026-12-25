@@ -1207,6 +1207,30 @@ async function run() {
   const sameDayAsPrevious = previousData?.jornada === clock.fecha
   const isNbaEveningWindow = sameDayAsPrevious && clock.horaNum >= 15 && clock.horaNum < 22
   const isBeforeEveningWindow = clock.horaNum >= 5 && clock.horaNum < 15
+  const hasExistingMorningPicks =
+    sameDayAsPrevious &&
+    isBeforeEveningWindow &&
+    (
+      (previousData?.futbol?.dobleSegura?.selecciones?.length || 0) > 0 ||
+      (previousData?.nba?.dobleSegura?.selecciones?.length || 0) > 0 ||
+      (previousData?.nba?.combinada1?.selecciones?.length || 0) > 0 ||
+      (previousData?.parleySonador?.selecciones?.length || 0) > 0
+    )
+
+  if (hasExistingMorningPicks) {
+    console.log('🛡️ Ya existe una lectura matutina publicada para hoy; se actualiza solo la cartelera y la auditoría sin borrar jugadas ya emitidas.')
+    const kept = {
+      ...(previousData || {}),
+      actualizadoEn: clock.nowIso,
+      jornada: clock.fecha,
+      cicloActual: clock.ciclo,
+      cartelera: cartelera.map(({ horaUtc, localRecord, visitanteRecord, ...rest }) => rest),
+      calibracion,
+    }
+    await fs.writeFile(OUTPUT_PATH, JSON.stringify(kept, null, 2) + '\n', 'utf8')
+    return
+  }
+
   const futbolMatches = compactMatches.filter((m) => m.deporte === 'futbol' && m.region === 'europa')
   const intlMatches = compactMatches.filter((m) => m.deporte === 'futbol' && (m.region === 'arabe' || m.region === 'america'))
   const nbaMatches = compactMatches.filter((m) => m.deporte === 'nba')
