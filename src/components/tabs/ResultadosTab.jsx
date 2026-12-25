@@ -13,6 +13,7 @@ import {
 } from 'lucide-react'
 import { MatchupBadges } from '../TeamBadge'
 import { formatStakeAmount } from '../../utils/format'
+import { normalizeSearchText, buildMatchSearchIndex } from '../../utils/teamSearch'
 
 const SCOREBOARD_FEEDS = [
   { deporte: 'futbol', url: 'https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard' },
@@ -487,18 +488,24 @@ export function ResultadosTab({ bankroll = 0, bankrollCurrency = 'USD' }) {
           evaluateSelection(sel, scoresMap.get(sel.partidoId)),
         )
         const status = getTicketStatus(evals).key
-        const searchBlob = [
-          d.title,
-          ...d.ticket.selecciones.flatMap((s) => [
-            s.mercado,
-            s.liga,
-            s.local?.nombre,
-            s.visitante?.nombre,
-          ]),
-        ]
-          .filter(Boolean)
-          .join(' ')
-          .toLowerCase()
+        const searchBlob = normalizeSearchText(
+          [
+            d.title,
+            ...d.ticket.selecciones.flatMap((s) => {
+              const pid = String(s.partidoId || '').toLowerCase()
+              const rawDep = String(s.deporte || s.liga || '').toLowerCase()
+              const normDeporte =
+                pid.startsWith('nba-') || rawDep.includes('nba') || rawDep.includes('basket')
+                  ? 'nba'
+                  : pid.startsWith('lvbp-') || rawDep.includes('baseball') || rawDep.includes('lvbp') || rawDep.includes('mlb')
+                    ? 'lvbp'
+                    : 'futbol'
+              return [s.mercado, buildMatchSearchIndex({ ...s, deporte: normDeporte })]
+            }),
+          ]
+            .filter(Boolean)
+            .join(' '),
+        )
         return { ...d, status, searchBlob }
       })
   }, [snapshot, scoresMap])
@@ -513,12 +520,12 @@ export function ResultadosTab({ bankroll = 0, bankrollCurrency = 'USD' }) {
   }, [ticketEntries])
 
   const filteredTickets = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase()
+    const tokens = normalizeSearchText(searchQuery).split(' ').filter(Boolean)
     return ticketEntries.filter((t) => {
       if (statusFiltro === 'win' && t.status !== 'win') return false
       if (statusFiltro === 'loss' && t.status !== 'loss') return false
       if (statusFiltro === 'live' && t.status !== 'live' && t.status !== 'pending') return false
-      if (q && !t.searchBlob.includes(q)) return false
+      if (tokens.length > 0 && !tokens.every((token) => t.searchBlob.includes(token))) return false
       return true
     })
   }, [ticketEntries, statusFiltro, searchQuery])
@@ -600,7 +607,7 @@ export function ResultadosTab({ bankroll = 0, bankrollCurrency = 'USD' }) {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Buscar equipo o mercado..."
+              placeholder="Buscar equipo, ciudad o mercado..."
               aria-label="Buscar boleto por equipo, liga o mercado"
               className="w-full rounded-full border border-white/12 bg-white/[0.045] py-2 pl-9 pr-9 text-xs text-white placeholder-slate-400/80 outline-none backdrop-blur-xl transition focus:border-[#38BDF8]/55 focus:bg-white/[0.07]"
             />
