@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { ShieldAlert, ChevronRight, Clock, Share2 } from 'lucide-react'
+import { ShieldAlert, ChevronRight, ChevronDown, Clock, Share2 } from 'lucide-react'
 import { MatchupBadges } from './TeamBadge'
 import { formatPct, formatStakeAmount } from '../utils/format'
 import { shareTicketAsImage } from '../utils/shareTicket'
@@ -34,9 +34,20 @@ const BLOCK_STYLES = {
 function TicketCard({ ticket, variant, shortTitle, fecha, theme = 'dark', showNoteMobile = true, bankroll = 0, bankrollCurrency = 'USD', onSelectMatch, onToast }) {
   const [sharing, setSharing] = useState(false)
   const [shareMenuOpen, setShareMenuOpen] = useState(false)
+  const [expandedNotes, setExpandedNotes] = useState(() => new Set())
   const style = BLOCK_STYLES[variant]
   const units = Number(ticket.unidades) || 0
   const stakeLabel = formatStakeAmount(units, bankroll, bankrollCurrency)
+
+  const toggleNote = (noteKey, e) => {
+    e.stopPropagation()
+    setExpandedNotes((prev) => {
+      const next = new Set(prev)
+      if (next.has(noteKey)) next.delete(noteKey)
+      else next.add(noteKey)
+      return next
+    })
+  }
 
   const handleShare = async (format = 'card') => {
     setShareMenuOpen(false)
@@ -124,49 +135,76 @@ function TicketCard({ ticket, variant, shortTitle, fecha, theme = 'dark', showNo
             Sin jugadas de valor hoy tras aplicar filtros de calidad.
           </p>
         ) : (
-          ticket.selecciones.map((sel, idx) => (
-            <button
-              key={`${sel.partidoId}-${idx}`}
-              type="button"
-              onClick={() => onSelectMatch?.(sel.partidoId)}
-              className="gq-ticket-row flex w-full cursor-pointer flex-col gap-2 rounded-2xl px-2.5 py-3 text-left transition hover:bg-white/6 active:scale-[0.99] sm:px-3 sm:py-3.5"
-            >
-              <div className="flex w-full items-center justify-between gap-3">
-                <div className="flex min-w-0 items-center gap-3">
-                  <MatchupBadges local={sel.local} visitante={sel.visitante} size="md" />
-                  <div className="min-w-0">
-                    <p className="text-[14px] font-semibold leading-snug text-white sm:text-[15px]">
-                      {sel.mercado}
-                    </p>
-                    <p className="truncate text-[11.5px] text-slate-400">
-                      {sel.local.nombre} vs {sel.visitante.nombre}
-                    </p>
-                    {sel.nota && (
-                      <p className={`mt-0.5 text-[11px] leading-relaxed text-slate-400/85 sm:text-[11.5px] ${showNoteMobile ? 'line-clamp-1 sm:line-clamp-none' : 'hidden sm:block'}`}>
-                        {sel.nota}
+          ticket.selecciones.map((sel, idx) => {
+            const noteKey = `${sel.partidoId}-${idx}`
+            const noteOpen = expandedNotes.has(noteKey)
+            return (
+              <div
+                key={noteKey}
+                role="button"
+                tabIndex={0}
+                onClick={() => onSelectMatch?.(sel.partidoId)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault()
+                    onSelectMatch?.(sel.partidoId)
+                  }
+                }}
+                className="gq-ticket-row flex w-full cursor-pointer flex-col gap-2 rounded-2xl px-2.5 py-3 text-left transition hover:bg-white/6 active:scale-[0.99] sm:px-3 sm:py-3.5"
+              >
+                <div className="flex w-full items-center justify-between gap-3">
+                  <div className="flex min-w-0 items-center gap-3">
+                    <MatchupBadges local={sel.local} visitante={sel.visitante} size="md" />
+                    <div className="min-w-0">
+                      <p className="text-[15.5px] font-bold leading-snug tracking-tight text-white sm:text-[16.5px]">
+                        {sel.mercado}
                       </p>
-                    )}
+                      <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                        <p className="truncate text-[11.5px] text-slate-400">
+                          {sel.local.nombre} vs {sel.visitante.nombre}
+                        </p>
+                        {sel.nota && showNoteMobile && (
+                          <button
+                            type="button"
+                            onClick={(e) => toggleNote(noteKey, e)}
+                            aria-expanded={noteOpen}
+                            className="inline-flex shrink-0 items-center gap-0.5 rounded-full border border-white/10 bg-white/[0.05] px-1.5 py-0.2 text-[9.5px] font-semibold text-slate-300 transition hover:bg-white/12 hover:text-white"
+                          >
+                            <span>{noteOpen ? 'Ocultar' : 'Nota'}</span>
+                            <ChevronDown
+                              className={`h-2.5 w-2.5 transition-transform duration-200 ${noteOpen ? 'rotate-180' : ''}`}
+                            />
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex shrink-0 items-center gap-1.5">
+                    <span
+                      className={`font-mono-num rounded-full border px-3 py-1.5 text-[14px] font-extrabold leading-none sm:text-[15px] ${style.probBg}`}
+                    >
+                      {sel.probabilidad}%
+                    </span>
+                    <ChevronRight className="h-4 w-4 text-slate-500" />
                   </div>
                 </div>
 
-                <div className="flex shrink-0 items-center gap-1.5">
-                  <span
-                    className={`font-mono-num rounded-full border px-2.5 py-1 text-[12px] font-bold ${style.probBg}`}
-                  >
-                    {sel.probabilidad}%
-                  </span>
-                  <ChevronRight className="h-4 w-4 text-slate-500" />
+                {sel.nota && noteOpen && (
+                  <p className="gq-row gq-fade-up rounded-xl px-3 py-2 text-[11.5px] leading-relaxed text-slate-200/90">
+                    {sel.nota}
+                  </p>
+                )}
+
+                <div className="h-[3px] w-full overflow-hidden rounded-full bg-white/[0.06]">
+                  <div
+                    className={`gq-bar-grow h-full rounded-full bg-gradient-to-r ${style.bar}`}
+                    style={{ width: `${Math.max(0, Math.min(100, Number(sel.probabilidad) || 0))}%` }}
+                  />
                 </div>
               </div>
-
-              <div className="h-[3px] w-full overflow-hidden rounded-full bg-white/[0.06]">
-                <div
-                  className={`gq-bar-grow h-full rounded-full bg-gradient-to-r ${style.bar}`}
-                  style={{ width: `${Math.max(0, Math.min(100, Number(sel.probabilidad) || 0))}%` }}
-                />
-              </div>
-            </button>
-          ))
+            )
+          })
         )}
       </div>
 
