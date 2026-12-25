@@ -592,6 +592,20 @@ export function CalibracionTab({ calibracion, theme = 'dark' }) {
                 </div>
               </div>
             ))}
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-white/6 pt-2.5 text-[10px] leading-relaxed text-slate-400">
+              <span className="inline-flex items-center gap-1">
+                <span className="rounded-full border border-emerald-400/30 bg-emerald-500/12 px-1.5 py-0.2 text-[8.5px] font-bold uppercase text-emerald-300">
+                  Real
+                </span>
+                <span>Picks auditados del sistema</span>
+              </span>
+              <span className="inline-flex items-center gap-1">
+                <span className="rounded-full border border-white/15 bg-white/[0.06] px-1.5 py-0.2 text-[8.5px] font-semibold uppercase text-slate-300">
+                  Base
+                </span>
+                <span>Referencia histórica inicial</span>
+              </span>
+            </div>
           </div>
         </section>
       </div>
@@ -692,6 +706,11 @@ export function CalibracionTab({ calibracion, theme = 'dark' }) {
           </div>
 
           <div className="border-t border-white/6 px-3 pb-3 pt-2.5 sm:px-4">
+            <p className="mb-2 text-[10px] text-slate-400">
+              <span className="font-semibold text-emerald-300">REAL</span> = auditados ·{' '}
+              <span className="font-semibold text-slate-300">BASE</span> = histórico inicial ·{' '}
+              <span className="font-mono-num">n</span> = jugadas
+            </p>
             <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
               {marketData.map((m) => (
                 <div

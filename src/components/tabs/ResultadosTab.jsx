@@ -8,6 +8,8 @@ import {
   CalendarDays,
   Loader2,
   Info,
+  Search,
+  X,
 } from 'lucide-react'
 import { MatchupBadges } from '../TeamBadge'
 import { formatBs } from '../../utils/format'
@@ -336,6 +338,8 @@ export function ResultadosTab() {
   const [scoresMap, setScoresMap] = useState(new Map())
   const [loading, setLoading] = useState(true)
   const [loadingScores, setLoadingScores] = useState(false)
+  const [statusFiltro, setStatusFiltro] = useState('todos')
+  const [searchQuery, setSearchQuery] = useState('')
 
   const loadHistorial = async () => {
     setLoading(true)
@@ -410,6 +414,111 @@ export function ResultadosTab() {
     [historial, selectedFecha],
   )
 
+  const ticketEntries = useMemo(() => {
+    if (!snapshot) return []
+    const defs = [
+      {
+        key: 'fut-ds',
+        title: 'Fútbol · Doble Segura',
+        barClass: 'bg-gradient-to-r from-[#00B4FF] via-[#00C8FF] to-[#0EA5E9]',
+        borderClass: 'border-[#00C8FF]/55',
+        ticket: snapshot.futbol?.dobleSegura,
+      },
+      {
+        key: 'fut-c1',
+        title: 'Fútbol · Combinada 1',
+        barClass: 'bg-gradient-to-r from-[#16A34A] via-[#22C55E] to-[#16A34A]',
+        borderClass: 'border-[#22C55E]/55',
+        ticket: snapshot.futbol?.combinada1,
+      },
+      {
+        key: 'fut-c2',
+        title: 'Fútbol · Combinada 2',
+        barClass: 'bg-gradient-to-r from-[#F59E0B] via-[#FBBF24] to-[#F59E0B]',
+        borderClass: 'border-[#F59E0B]/60',
+        titleTextClass: 'text-[#07131F]',
+        ticket: snapshot.futbol?.combinada2,
+      },
+      {
+        key: 'nba-ds',
+        title: 'NBA · Doble Segura',
+        barClass: 'bg-gradient-to-r from-[#00B4FF] via-[#00C8FF] to-[#0EA5E9]',
+        borderClass: 'border-[#00C8FF]/55',
+        ticket: snapshot.nba?.dobleSegura,
+      },
+      {
+        key: 'nba-c1',
+        title: 'NBA · Combinada 1',
+        barClass: 'bg-gradient-to-r from-[#16A34A] via-[#22C55E] to-[#16A34A]',
+        borderClass: 'border-[#22C55E]/55',
+        ticket: snapshot.nba?.combinada1,
+      },
+      {
+        key: 'nba-c2',
+        title: 'NBA · Combinada 2',
+        barClass: 'bg-gradient-to-r from-[#F59E0B] via-[#FBBF24] to-[#F59E0B]',
+        borderClass: 'border-[#F59E0B]/60',
+        titleTextClass: 'text-[#07131F]',
+        ticket: snapshot.nba?.combinada2,
+      },
+      {
+        key: 'sonador',
+        title: `Múltiple · ${snapshot.parleySonador?.cintillo || 'MULTI-DEPORTE'}`,
+        barClass: 'bg-gradient-to-r from-[#7C3AED] via-[#8B5CF6] to-[#9333EA]',
+        borderClass: 'border-[#9333EA]/60',
+        ticket: snapshot.parleySonador,
+      },
+      {
+        key: 'sonador-sgp',
+        title: 'Parley Combinado · SGP (Alto Riesgo)',
+        barClass: 'bg-gradient-to-r from-[#E11D48] via-[#F43F5E] to-[#BE123C]',
+        borderClass: 'border-[#F43F5E]/60',
+        ticket: snapshot.parleySonadorCombinado,
+      },
+    ]
+    return defs
+      .filter((d) => d.ticket?.selecciones?.length > 0)
+      .map((d) => {
+        const evals = d.ticket.selecciones.map((sel) =>
+          evaluateSelection(sel, scoresMap.get(sel.partidoId)),
+        )
+        const status = getTicketStatus(evals).key
+        const searchBlob = [
+          d.title,
+          ...d.ticket.selecciones.flatMap((s) => [
+            s.mercado,
+            s.liga,
+            s.local?.nombre,
+            s.visitante?.nombre,
+          ]),
+        ]
+          .filter(Boolean)
+          .join(' ')
+          .toLowerCase()
+        return { ...d, status, searchBlob }
+      })
+  }, [snapshot, scoresMap])
+
+  const statusCounts = useMemo(() => {
+    return {
+      todos: ticketEntries.length,
+      win: ticketEntries.filter((t) => t.status === 'win').length,
+      loss: ticketEntries.filter((t) => t.status === 'loss').length,
+      live: ticketEntries.filter((t) => t.status === 'live' || t.status === 'pending').length,
+    }
+  }, [ticketEntries])
+
+  const filteredTickets = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase()
+    return ticketEntries.filter((t) => {
+      if (statusFiltro === 'win' && t.status !== 'win') return false
+      if (statusFiltro === 'loss' && t.status !== 'loss') return false
+      if (statusFiltro === 'live' && t.status !== 'live' && t.status !== 'pending') return false
+      if (q && !t.searchBlob.includes(q)) return false
+      return true
+    })
+  }, [ticketEntries, statusFiltro, searchQuery])
+
   return (
     <div className="mx-auto max-w-4xl space-y-4">
       <div className="flex flex-col items-center gap-2.5 text-center sm:flex-row sm:items-center sm:justify-between sm:text-left">
@@ -446,6 +555,69 @@ export function ResultadosTab() {
         </div>
       </div>
 
+      {!loading && snapshot && ticketEntries.length > 0 && (
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex justify-center sm:justify-start">
+            <div className="inline-flex max-w-full flex-nowrap items-center rounded-full border border-white/12 bg-white/5 p-1 backdrop-blur-xl">
+              {[
+                { id: 'todos', label: 'Todos', count: statusCounts.todos },
+                { id: 'win', label: 'Ganadas', count: statusCounts.win },
+                { id: 'loss', label: 'Falladas', count: statusCounts.loss },
+                { id: 'live', label: 'Curso', count: statusCounts.live },
+              ].map((item) => {
+                const active = statusFiltro === item.id
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => setStatusFiltro(item.id)}
+                    className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] font-semibold transition sm:px-3 sm:text-xs ${
+                      active
+                        ? 'bg-[#00C8FF]/22 text-[#7DD3FC] ring-1 ring-[#38BDF8]/35'
+                        : 'text-slate-400 hover:text-white'
+                    }`}
+                  >
+                    <span>{item.label}</span>
+                    <span
+                      className={`font-mono-num text-[9.5px] ${
+                        active ? 'text-[#BAE6FD]' : 'text-slate-500'
+                      }`}
+                    >
+                      {item.count}
+                    </span>
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+
+          <div className="relative w-full sm:w-64">
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Buscar equipo o mercado..."
+              aria-label="Buscar boleto por equipo, liga o mercado"
+              className="w-full rounded-full border border-white/12 bg-white/[0.045] py-2 pl-9 pr-9 text-xs text-white placeholder-slate-400/80 outline-none backdrop-blur-xl transition focus:border-[#38BDF8]/55 focus:bg-white/[0.07]"
+            />
+            <Search
+              className="pointer-events-none absolute left-3 top-1/2 z-10 h-3.5 w-3.5 -translate-y-1/2 text-slate-400"
+              aria-hidden="true"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery('')}
+                aria-label="Limpiar búsqueda"
+                className="absolute right-2.5 top-1/2 z-10 inline-flex h-5 w-5 -translate-y-1/2 items-center justify-center rounded-full text-slate-400 transition hover:bg-white/10 hover:text-white"
+              >
+                <X className="h-3 w-3" />
+              </button>
+            )}
+          </div>
+        </div>
+      )}
+
       {loading ? (
         <div className="gq-card flex h-48 items-center justify-center gap-2 rounded-2xl text-xs text-slate-400">
           <Loader2 className="h-4 w-4 animate-spin text-[#00C8FF]" />
@@ -455,69 +627,24 @@ export function ResultadosTab() {
         <div className="gq-card rounded-2xl p-6 text-center text-xs text-slate-400">
           Sin boletos en el historial.
         </div>
+      ) : filteredTickets.length === 0 ? (
+        <div className="gq-card rounded-2xl p-6 text-center text-xs text-slate-400">
+          No hay boletos que coincidan con el filtro actual.
+        </div>
       ) : (
-        <>
-          <div className="space-y-4">
+        <div className="space-y-4">
+          {filteredTickets.map((entry) => (
             <TicketResultCard
-              title="Fútbol · Doble Segura"
-              barClass="bg-gradient-to-r from-[#00B4FF] via-[#00C8FF] to-[#0EA5E9]"
-              borderClass="border-[#00C8FF]/55"
-              ticket={snapshot.futbol?.dobleSegura}
+              key={entry.key}
+              title={entry.title}
+              barClass={entry.barClass}
+              borderClass={entry.borderClass}
+              titleTextClass={entry.titleTextClass}
+              ticket={entry.ticket}
               scoresMap={scoresMap}
             />
-            <TicketResultCard
-              title="Fútbol · Combinada 1"
-              barClass="bg-gradient-to-r from-[#16A34A] via-[#22C55E] to-[#16A34A]"
-              borderClass="border-[#22C55E]/55"
-              ticket={snapshot.futbol?.combinada1}
-              scoresMap={scoresMap}
-            />
-            <TicketResultCard
-              title="Fútbol · Combinada 2"
-              barClass="bg-gradient-to-r from-[#F59E0B] via-[#FBBF24] to-[#F59E0B]"
-              borderClass="border-[#F59E0B]/60"
-              titleTextClass="text-[#07131F]"
-              ticket={snapshot.futbol?.combinada2}
-              scoresMap={scoresMap}
-            />
-            <TicketResultCard
-              title="NBA · Doble Segura"
-              barClass="bg-gradient-to-r from-[#00B4FF] via-[#00C8FF] to-[#0EA5E9]"
-              borderClass="border-[#00C8FF]/55"
-              ticket={snapshot.nba?.dobleSegura}
-              scoresMap={scoresMap}
-            />
-            <TicketResultCard
-              title="NBA · Combinada 1"
-              barClass="bg-gradient-to-r from-[#16A34A] via-[#22C55E] to-[#16A34A]"
-              borderClass="border-[#22C55E]/55"
-              ticket={snapshot.nba?.combinada1}
-              scoresMap={scoresMap}
-            />
-            <TicketResultCard
-              title="NBA · Combinada 2"
-              barClass="bg-gradient-to-r from-[#F59E0B] via-[#FBBF24] to-[#F59E0B]"
-              borderClass="border-[#F59E0B]/60"
-              titleTextClass="text-[#07131F]"
-              ticket={snapshot.nba?.combinada2}
-              scoresMap={scoresMap}
-            />
-            <TicketResultCard
-              title={`Múltiple · ${snapshot.parleySonador?.cintillo || 'MULTI-DEPORTE'}`}
-              barClass="bg-gradient-to-r from-[#7C3AED] via-[#8B5CF6] to-[#9333EA]"
-              borderClass="border-[#9333EA]/60"
-              ticket={snapshot.parleySonador}
-              scoresMap={scoresMap}
-            />
-            <TicketResultCard
-              title="Parley Combinado · SGP (Alto Riesgo)"
-              barClass="bg-gradient-to-r from-[#E11D48] via-[#F43F5E] to-[#BE123C]"
-              borderClass="border-[#F43F5E]/60"
-              ticket={snapshot.parleySonadorCombinado}
-              scoresMap={scoresMap}
-            />
-          </div>
-        </>
+          ))}
+        </div>
       )}
     </div>
   )
