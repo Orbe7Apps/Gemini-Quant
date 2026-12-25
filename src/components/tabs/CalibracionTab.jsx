@@ -715,7 +715,7 @@ export function CalibracionTab({ calibracion, theme = 'dark' }) {
               {marketData.map((m) => (
                 <div
                   key={`${m.deporte}-${m.mercado}`}
-                  className="flex items-center justify-between gap-2 rounded-xl border border-white/7 bg-white/[0.025] px-2.5 py-1.5 text-[11px]"
+                  className="gq-row flex items-center justify-between gap-2 rounded-xl px-2.5 py-1.5 text-[11px]"
                 >
                   <div className="flex min-w-0 items-center gap-1.5">
                     <span
