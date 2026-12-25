@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useEffect, useCallback, useRef } from 'react'
-import { ShieldAlert, Filter, CheckCircle2, RefreshCw, Search, X } from 'lucide-react'
+import { ShieldAlert, Filter, CheckCircle2, RefreshCw, Search, X, Target } from 'lucide-react'
 import { MatchupBadges } from '../TeamBadge'
 import { LeagueBadge } from '../LeagueBadge'
 import { matchesSearchQuery } from '../../utils/teamSearch'
@@ -90,7 +90,7 @@ function getTodayCompactVet() {
   }
 }
 
-export function CarteleraTab({ cartelera, onSelectMatch, onLiveCountChange, onOpenLive }) {
+export function CarteleraTab({ cartelera, pickMatchIds, onSelectMatch, onLiveCountChange, onOpenLive }) {
   const [deporteFiltro, setDeporteFiltro] = useState('todos')
   const [soloPrepartido, setSoloPrepartido] = useState(false)
   const [searchQuery, setSearchQuery] = useState('')
@@ -362,6 +362,11 @@ export function CarteleraTab({ cartelera, onSelectMatch, onLiveCountChange, onOp
             <div className="divide-y divide-white/6 px-2 pb-2 sm:px-3">
               {items.map((match) => {
                 const isTrampa = match.filtro === 'trampa'
+                const isPick = Boolean(pickMatchIds?.has(match.id))
+                const b2bTeams = [
+                  match.b2bLocal ? match.local?.nombre : null,
+                  match.b2bVisita ? match.visitante?.nombre : null,
+                ].filter(Boolean)
                 const isLive = match.estado === 'en-curso'
                 const isFinal = match.estado === 'finalizado'
                 const hasScore =
@@ -395,6 +400,19 @@ export function CarteleraTab({ cartelera, onSelectMatch, onLiveCountChange, onOp
                         <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[10.5px] text-slate-400">
                           <LeagueBadge liga={match.liga} size="xs" />
                           <span className="truncate">{match.liga}</span>
+                          {isPick && !isTrampa && (
+                            <span className="inline-flex items-center gap-0.5 rounded-full border border-[#38BDF8]/30 bg-[#00C8FF]/12 px-1.5 py-0.2 text-[9.5px] font-semibold text-[#7DD3FC]">
+                              <Target className="h-2.5 w-2.5" /> Pick
+                            </span>
+                          )}
+                          {b2bTeams.length > 0 && (
+                            <span
+                              title={`Back-to-back (jugó ayer): ${b2bTeams.join(', ')}`}
+                              className="inline-flex items-center rounded-full border border-amber-400/25 bg-amber-500/12 px-1.5 py-0.2 text-[9.5px] font-semibold text-amber-300"
+                            >
+                              B2B
+                            </span>
+                          )}
                           {isTrampa && (
                             <span className="inline-flex items-center gap-0.5 rounded-full border border-rose-400/25 bg-rose-500/12 px-1.5 py-0.2 text-[9.5px] font-semibold text-rose-300">
                               <ShieldAlert className="h-2.5 w-2.5" /> Trampa

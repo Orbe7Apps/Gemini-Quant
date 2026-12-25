@@ -259,6 +259,25 @@ export default function App() {
     }
   }, [data, prefs.enabledLeagues])
 
+  const pickMatchIds = useMemo(() => {
+    const ids = new Set()
+    if (!filteredData) return ids
+    const addTicket = (t) => {
+      for (const s of t?.selecciones || []) {
+        if (s?.partidoId) ids.add(s.partidoId)
+      }
+    }
+    addTicket(filteredData.futbol?.dobleSegura)
+    addTicket(filteredData.futbol?.combinada1)
+    addTicket(filteredData.futbol?.combinada2)
+    addTicket(filteredData.nba?.dobleSegura)
+    addTicket(filteredData.nba?.combinada1)
+    addTicket(filteredData.nba?.combinada2)
+    addTicket(filteredData.parleySonador)
+    addTicket(filteredData.parleySonadorCombinado)
+    return ids
+  }, [filteredData])
+
   return (
     <div className="min-h-screen flex flex-col">
       <SplashScreen ready={Boolean(data) || Boolean(error)} motion={prefs.motion} />
@@ -355,6 +374,7 @@ export default function App() {
               {activeTab === 'cartelera' && (
                 <CarteleraTab
                   cartelera={filteredData.cartelera}
+                  pickMatchIds={pickMatchIds}
                   onSelectMatch={setSelectedMatchId}
                   onLiveCountChange={setLiveCount}
                   onOpenLive={() => handleSelectTab('live')}

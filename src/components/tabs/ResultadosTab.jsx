@@ -245,6 +245,9 @@ function TicketResultCard({ title, barClass, borderClass, titleTextClass = 'text
 
   const evals = ticket.selecciones.map((sel) => evaluateSelection(sel, scoresMap.get(sel.partidoId)))
   const ticketState = getTicketStatus(evals)
+  const winCount = evals.filter((e) => e.status === 'win').length
+  const totalLegs = ticket.selecciones.length
+  const hasResolvedLeg = evals.some((e) => e.status === 'win' || e.status === 'loss' || e.status === 'push')
 
   const statePillClass =
     ticketState.key === 'win'
@@ -264,6 +267,11 @@ function TicketResultCard({ title, barClass, borderClass, titleTextClass = 'text
           </h3>
           <p className="whitespace-nowrap text-[10.5px] font-mono-num text-slate-400">
             {units.toFixed(2)} U
+            {hasResolvedLeg && (
+              <span className="ml-1.5 text-slate-300/90">
+                · {winCount}/{totalLegs} {totalLegs === 1 ? 'pata' : 'patas'}
+              </span>
+            )}
           </p>
         </div>
         <span className={`shrink-0 whitespace-nowrap rounded-full px-2.5 py-1 text-[10.5px] font-bold tracking-wide sm:px-3 sm:text-[11px] ${statePillClass}`}>
