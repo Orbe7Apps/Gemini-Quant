@@ -33,11 +33,13 @@ const BLOCK_STYLES = {
 
 function TicketCard({ ticket, variant, shortTitle, fecha, theme = 'dark', showNoteMobile = true, bankroll = 0, bankrollCurrency = 'USD', onSelectMatch, onToast }) {
   const [sharing, setSharing] = useState(false)
+  const [shareMenuOpen, setShareMenuOpen] = useState(false)
   const style = BLOCK_STYLES[variant]
   const units = Number(ticket.unidades) || 0
   const stakeLabel = formatStakeAmount(units, bankroll, bankrollCurrency)
 
-  const handleShare = async () => {
+  const handleShare = async (format = 'card') => {
+    setShareMenuOpen(false)
     if (sharing || ticket.selecciones.length === 0) return
     setSharing(true)
     try {
@@ -47,11 +49,13 @@ function TicketCard({ ticket, variant, shortTitle, fecha, theme = 'dark', showNo
         fecha,
         variant,
         theme,
+        format,
+        stakeLabel,
       })
       if (res?.ok && res.mode === 'download') {
-        onToast?.('Tarjeta descargada')
+        onToast?.(format === 'story' ? 'Story 9:16 descargada' : 'Tarjeta descargada')
       } else if (res?.ok && res.mode === 'share') {
-        onToast?.('Lista para compartir')
+        onToast?.(format === 'story' ? 'Story lista para compartir' : 'Lista para compartir')
       }
     } catch {
       onToast?.('No se pudo generar la tarjeta')
@@ -69,18 +73,43 @@ function TicketCard({ ticket, variant, shortTitle, fecha, theme = 'dark', showNo
             {shortTitle || ticket.titulo}
           </h3>
         </div>
-        <div className="flex shrink-0 items-center gap-1.5">
+        <div className="relative flex shrink-0 items-center gap-1.5">
           {ticket.selecciones.length > 0 && (
-            <button
-              type="button"
-              onClick={handleShare}
-              disabled={sharing}
-              aria-label="Compartir boleto como imagen"
-              title="Compartir como imagen"
-              className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-white/12 bg-white/[0.05] text-slate-300 transition hover:border-white/25 hover:text-white active:scale-95 disabled:opacity-50"
-            >
-              <Share2 className="h-3.5 w-3.5" />
-            </button>
+            <>
+              <button
+                type="button"
+                onClick={() => setShareMenuOpen((v) => !v)}
+                disabled={sharing}
+                aria-label="Compartir boleto como imagen"
+                aria-expanded={shareMenuOpen}
+                title="Compartir como imagen"
+                className={`inline-flex h-7 w-7 items-center justify-center rounded-full border transition active:scale-95 disabled:opacity-50 ${
+                  shareMenuOpen
+                    ? 'border-[#38BDF8]/45 bg-[#00C8FF]/18 text-[#7DD3FC]'
+                    : 'border-white/12 bg-white/[0.05] text-slate-300 hover:border-white/25 hover:text-white'
+                }`}
+              >
+                <Share2 className="h-3.5 w-3.5" />
+              </button>
+              {shareMenuOpen && (
+                <div className="absolute right-0 top-9 z-20 flex items-center gap-1 rounded-full border border-white/15 bg-[#0B1526]/95 p-1 shadow-[0_12px_32px_rgba(0,0,0,0.55)] backdrop-blur-xl">
+                  <button
+                    type="button"
+                    onClick={() => handleShare('card')}
+                    className="whitespace-nowrap rounded-full px-2.5 py-1 text-[10.5px] font-semibold text-slate-200 transition hover:bg-white/12 hover:text-white"
+                  >
+                    Tarjeta
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleShare('story')}
+                    className="whitespace-nowrap rounded-full bg-[#00C8FF]/18 px-2.5 py-1 text-[10.5px] font-bold text-[#7DD3FC] ring-1 ring-[#38BDF8]/35 transition hover:bg-[#00C8FF]/28"
+                  >
+                    Story 9:16
+                  </button>
+                </div>
+              )}
+            </>
           )}
           <span className="gq-dark-pill shrink-0 whitespace-nowrap font-mono-num rounded-full px-2.5 py-1 text-[10.5px] font-semibold text-slate-200 sm:text-xs">
             {units.toFixed(2)} U
