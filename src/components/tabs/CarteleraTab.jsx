@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useEffect, useCallback, useRef } from 'react'
-import { ShieldAlert, Filter, CheckCircle2, RefreshCw, Search, X, Target } from 'lucide-react'
+import { ShieldAlert, Filter, CheckCircle2, RefreshCw, Search, X, Target, CalendarClock, Loader2 } from 'lucide-react'
 import { MatchupBadges } from '../TeamBadge'
 import { LeagueBadge } from '../LeagueBadge'
 import { matchesSearchQuery } from '../../utils/teamSearch'
@@ -90,6 +90,41 @@ function getTodayCompactVet() {
   }
 }
 
+const NEXT_DAY_FEEDS = [
+  { deporte: 'futbol', liga: 'Premier League', url: 'https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard' },
+  { deporte: 'futbol', liga: 'LaLiga', url: 'https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard' },
+  { deporte: 'futbol', liga: 'Serie A', url: 'https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard' },
+  { deporte: 'futbol', liga: 'Bundesliga', url: 'https://site.api.espn.com/apis/site/v2/sports/soccer/ger.1/scoreboard' },
+  { deporte: 'futbol', liga: 'Ligue 1', url: 'https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard' },
+  { deporte: 'futbol', liga: 'Champions League', url: 'https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard' },
+  { deporte: 'nba', liga: 'NBA', url: 'https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard' },
+]
+
+function getNextDayVet() {
+  const tomorrow = new Date(Date.now() + 24 * 60 * 60 * 1000)
+  try {
+    const parts = Object.fromEntries(
+      new Intl.DateTimeFormat('es-VE', {
+        timeZone: 'America/Caracas',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+      })
+        .formatToParts(tomorrow)
+        .map((p) => [p.type, p.value]),
+    )
+    const label = tomorrow.toLocaleDateString('es-VE', {
+      timeZone: 'America/Caracas',
+      weekday: 'short',
+      day: 'numeric',
+      month: 'short',
+    })
+    return { compact: `${parts.year}${parts.month}${parts.day}`, label }
+  } catch {
+    return { compact: tomorrow.toISOString().slice(0, 10).replaceAll('-', ''), label: 'Mañana' }
+  }
+}
+
 export function CarteleraTab({ cartelera, pickMatchIds, onSelectMatch, onLiveCountChange, onOpenLive }) {
   const [deporteFiltro, setDeporteFiltro] = useState('todos')
   const [soloPrepartido, setSoloPrepartido] = useState(false)
@@ -99,6 +134,8 @@ export function CarteleraTab({ cartelera, pickMatchIds, onSelectMatch, onLiveCou
   const [flashIds, setFlashIds] = useState(() => new Set())
   const prevScoresRef = useRef(new Map())
   const flashTimerRef = useRef(null)
+  const nextDayCacheRef = useRef(new Map())
+  const [nextDay, setNextDay] = useState({ status: 'idle', label: '', items: [] })
 
   useEffect(() => () => window.clearTimeout(flashTimerRef.current), [])
 
@@ -199,6 +236,88 @@ export function CarteleraTab({ cartelera, pickMatchIds, onSelectMatch, onLiveCou
       lvbp: base.filter((p) => p.deporte === 'lvbp').length,
     }
   }, [enrichedCartelera, soloPrepartido])
+
+  useEffect(() => {
+    if (filtered.length > 0 || searchQuery.trim()) {
+      setNextDay((prev) => (prev.status === 'idle' ? prev : { status: 'idle', label: '', items: [] }))
+      return
+    }
+    if (deporteFiltro === 'lvbp') {
+      setNextDay({ status: 'idle', label: '', items: [] })
+      return
+    }
+    const cacheKey = deporteFiltro
+    const cached = nextDayCacheRef.current.get(cacheKey)
+    if (cached) {
+      setNextDay(cached)
+      return
+    }
+
+    let cancelled = false
+    const { compact, label } = getNextDayVet()
+    const feeds = NEXT_DAY_FEEDS.filter(
+      (f) => deporteFiltro === 'todos' || f.deporte === deporteFiltro,
+    )
+    setNextDay({ status: 'loading', label, items: [] })
+
+    Promise.all(
+      feeds.map(async (f) => {
+        try {
+          const res = await fetch(`${f.url}?dates=${compact}`)
+          if (!res.ok) return []
+          const j = await res.json()
+          return (j.events || []).map((ev) => {
+            const c = ev.competitions?.[0]
+            const h = c?.competitors?.find((x) => x.homeAway === 'home') || c?.competitors?.[0]
+            const a = c?.competitors?.find((x) => x.homeAway === 'away') || c?.competitors?.[1]
+            if (!h?.team || !a?.team) return null
+            const horaVet = (() => {
+              try {
+                return new Date(ev.date).toLocaleTimeString('es-VE', {
+                  timeZone: 'America/Caracas',
+                  hour: 'numeric',
+                  minute: '2-digit',
+                })
+              } catch {
+                return ''
+              }
+            })()
+            return {
+              id: `${f.deporte}-${ev.id}`,
+              deporte: f.deporte,
+              liga: f.liga,
+              ts: new Date(ev.date).getTime() || 0,
+              horaVet,
+              local: {
+                nombre: h.team.shortDisplayName || h.team.displayName || h.team.name,
+                siglas: h.team.abbreviation || '',
+                logo: h.team.logo || h.team.logos?.[0]?.href || '',
+                color: h.team.color ? `#${h.team.color}` : '#1e293b',
+              },
+              visitante: {
+                nombre: a.team.shortDisplayName || a.team.displayName || a.team.name,
+                siglas: a.team.abbreviation || '',
+                logo: a.team.logo || a.team.logos?.[0]?.href || '',
+                color: a.team.color ? `#${a.team.color}` : '#1e293b',
+              },
+            }
+          }).filter(Boolean)
+        } catch {
+          return []
+        }
+      }),
+    ).then((groups) => {
+      if (cancelled) return
+      const merged = groups.flat().sort((x, y) => x.ts - y.ts).slice(0, 8)
+      const result = { status: 'loaded', label, items: merged }
+      nextDayCacheRef.current.set(cacheKey, result)
+      setNextDay(result)
+    })
+
+    return () => {
+      cancelled = true
+    }
+  }, [filtered.length, searchQuery, deporteFiltro])
 
   return (
     <div className="mx-auto max-w-4xl space-y-4">
@@ -337,6 +456,62 @@ export function CarteleraTab({ cartelera, pickMatchIds, onSelectMatch, onLiveCou
             </button>
           )}
         </div>
+      )}
+
+      {filtered.length === 0 && !searchQuery.trim() && nextDay.status !== 'idle' && (
+        <section className="gq-card overflow-hidden rounded-[22px]">
+          <div className="flex items-center justify-between gap-2 px-4 pt-3.5 pb-2.5 sm:px-5">
+            <div className="flex min-w-0 items-center gap-2">
+              <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-[#38BDF8]/25 bg-[#00C8FF]/12 text-[#7DD3FC]">
+                <CalendarClock className="h-3.5 w-3.5" />
+              </span>
+              <h3 className="truncate text-[13px] font-bold tracking-tight text-white sm:text-[14px]">
+                Próxima jornada · {nextDay.label}
+              </h3>
+            </div>
+            {nextDay.status === 'loaded' && (
+              <span className="gq-dark-pill font-mono-num shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold text-slate-300">
+                {nextDay.items.length}
+              </span>
+            )}
+          </div>
+
+          {nextDay.status === 'loading' ? (
+            <div className="flex items-center justify-center gap-2 px-4 py-6 text-xs text-slate-400">
+              <Loader2 className="h-3.5 w-3.5 animate-spin text-[#00C8FF]" />
+              Buscando próximos partidos…
+            </div>
+          ) : nextDay.items.length === 0 ? (
+            <p className="px-4 pb-5 pt-1 text-center text-xs text-slate-400">
+              No hay partidos programados para mañana en estas ligas.
+            </p>
+          ) : (
+            <div className="divide-y divide-white/6 px-2 pb-2 sm:px-3">
+              {nextDay.items.map((m) => (
+                <div
+                  key={m.id}
+                  className="flex items-center justify-between gap-3 px-2.5 py-2.5 sm:px-3"
+                >
+                  <div className="flex min-w-0 items-center gap-3">
+                    <MatchupBadges local={m.local} visitante={m.visitante} size="sm" />
+                    <div className="min-w-0">
+                      <p className="truncate text-[13px] font-semibold text-white">
+                        {m.local.nombre} vs {m.visitante.nombre}
+                      </p>
+                      <div className="mt-0.5 flex items-center gap-1.5 text-[10.5px] text-slate-400">
+                        <LeagueBadge liga={m.liga} size="xs" />
+                        <span className="truncate">{m.liga}</span>
+                      </div>
+                    </div>
+                  </div>
+                  <span className="font-mono-num shrink-0 whitespace-nowrap rounded-full border border-white/10 bg-white/[0.04] px-2 py-0.5 text-[10.5px] font-semibold text-slate-300">
+                    {m.horaVet || 'TBD'}
+                  </span>
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
       )}
 
       <div className="space-y-4 !mt-2.5">
