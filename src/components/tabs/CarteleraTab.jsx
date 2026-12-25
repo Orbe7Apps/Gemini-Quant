@@ -544,6 +544,12 @@ export function CarteleraTab({ cartelera, pickMatchIds, onSelectMatch, onLiveCou
                 ].filter(Boolean)
                 const isLive = match.estado === 'en-curso'
                 const isFinal = match.estado === 'finalizado'
+                const isEnAnalisis =
+                  !isLive &&
+                  !isFinal &&
+                  !isTrampa &&
+                  !isPick &&
+                  /revisar|pendiente|an[aá]lisis/i.test(String(match.estadoTexto || ''))
                 const hasScore =
                   (isLive || isFinal) &&
                   match.scoreLocal !== null &&
@@ -586,6 +592,11 @@ export function CarteleraTab({ cartelera, pickMatchIds, onSelectMatch, onLiveCou
                               className="inline-flex items-center rounded-full border border-amber-400/25 bg-amber-500/12 px-1.5 py-0.2 text-[9.5px] font-semibold text-amber-300"
                             >
                               B2B
+                            </span>
+                          )}
+                          {isEnAnalisis && (
+                            <span className="inline-flex items-center rounded-full border border-white/12 bg-white/[0.06] px-1.5 py-0.2 text-[9.5px] font-medium text-slate-300">
+                              En análisis
                             </span>
                           )}
                           {isTrampa && (

@@ -10,6 +10,7 @@ import {
   Info,
   Search,
   X,
+  ShieldCheck,
 } from 'lucide-react'
 import { MatchupBadges } from '../TeamBadge'
 import { formatStakeAmount } from '../../utils/format'
@@ -345,6 +346,7 @@ export function ResultadosTab({ bankroll = 0, bankrollCurrency = 'USD' }) {
   const [loadingScores, setLoadingScores] = useState(false)
   const [statusFiltro, setStatusFiltro] = useState('todos')
   const [searchQuery, setSearchQuery] = useState('')
+  const [lastCheckedAt, setLastCheckedAt] = useState(null)
 
   const loadHistorial = async () => {
     setLoading(true)
@@ -407,6 +409,7 @@ export function ResultadosTab({ bankroll = 0, bankrollCurrency = 'USD' }) {
       }),
     )
     setScoresMap(map)
+    setLastCheckedAt(new Date())
     setLoadingScores(false)
   }
 
@@ -565,6 +568,24 @@ export function ResultadosTab({ bankroll = 0, bankrollCurrency = 'USD' }) {
           </button>
         </div>
       </div>
+
+      {lastCheckedAt && (
+        <div className="flex justify-center sm:justify-start">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/20 bg-emerald-500/[0.08] px-2.5 py-0.5 text-[10px] font-semibold text-emerald-300">
+            <ShieldCheck className="h-3 w-3 shrink-0" />
+            <span>Verificado ESPN</span>
+            <span className="text-emerald-200/70">·</span>
+            <span className="font-mono-num text-emerald-100/90">
+              {lastCheckedAt.toLocaleTimeString('es-VE', {
+                timeZone: 'America/Caracas',
+                hour: 'numeric',
+                minute: '2-digit',
+              })}{' '}
+              VET
+            </span>
+          </span>
+        </div>
+      )}
 
       {!loading && snapshot && ticketEntries.length > 0 && (
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
