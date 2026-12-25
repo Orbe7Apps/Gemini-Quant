@@ -287,18 +287,20 @@ function TicketResultCard({ title, barClass, borderClass, titleTextClass = 'text
           return (
             <div
               key={`${sel.partidoId}-${idx}`}
-              className="flex flex-col gap-2 px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
+              className="flex items-start justify-between gap-3 px-3.5 py-3 sm:items-center sm:px-4"
             >
-              <div className="flex items-center gap-3 min-w-0">
-                <MatchupBadges local={sel.local} visitante={sel.visitante} size="sm" />
-                <div className="min-w-0">
-                  <p className="text-sm font-semibold text-white">
+              <div className="flex min-w-0 flex-1 items-start gap-3 sm:items-center">
+                <div className="shrink-0 pt-0.5 sm:pt-0">
+                  <MatchupBadges local={sel.local} visitante={sel.visitante} size="sm" />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className="text-[13.5px] font-semibold leading-snug text-white sm:text-sm">
                     {sel.mercado}{' '}
                     <span className="font-normal text-slate-300/85">
                       ({sel.local?.nombre} vs {sel.visitante?.nombre})
                     </span>
                   </p>
-                  <p className="text-[11px] text-slate-400">
+                  <p className="mt-0.5 text-[11px] text-slate-400">
                     {sel.liga}{' '}
                     {hasScore ? (
                       <span className="font-mono-num font-bold text-slate-200">
@@ -312,9 +314,12 @@ function TicketResultCard({ title, barClass, borderClass, titleTextClass = 'text
                       <span>· Pendiente de marcador oficial</span>
                     )}
                   </p>
+                  <div className="mt-2 sm:hidden">
+                    <LegBadge evaluation={ev} />
+                  </div>
                 </div>
               </div>
-              <div className="shrink-0 pl-1 sm:pl-0">
+              <div className="hidden shrink-0 sm:block">
                 <LegBadge evaluation={ev} />
               </div>
             </div>

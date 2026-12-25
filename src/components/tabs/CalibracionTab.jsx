@@ -148,6 +148,8 @@ export function CalibracionTab({ calibracion, theme = 'dark' }) {
   const [filtro, setFiltro] = useState('Todos')
   const [openAuditKey, setOpenAuditKey] = useState(null)
 
+  const realesMap = calibracion.estadisticasReales || {}
+
   const marketData = useMemo(() => {
     const base =
       filtro === 'Todos'
@@ -159,13 +161,17 @@ export function CalibracionTab({ calibracion, theme = 'dark' }) {
           )
     return base.map((m) => {
       const depLabel = m.deporte === 'LVBP' ? 'Baseball' : m.deporte
+      const esReal = Boolean(
+        realesMap[`${depLabel}|${m.mercado}`] || realesMap[`${m.deporte}|${m.mercado}`],
+      )
       return {
         ...m,
         deporte: depLabel,
+        esReal,
         etiqueta: m.mercado === 'ML' ? `ML (${depLabel})` : m.mercado,
       }
     })
-  }, [calibracion.aciertoPorMercado, filtro])
+  }, [calibracion.aciertoPorMercado, filtro, realesMap])
 
   const auditoriasFiltradas = useMemo(() => {
     if (filtro === 'Todos') return calibracion.auditorias
@@ -252,14 +258,26 @@ export function CalibracionTab({ calibracion, theme = 'dark' }) {
         muestra > 0
           ? items.reduce((s, m) => s + m.acierto * (m.muestra || 0), 0) / muestra
           : 0
+      const realCount = items.filter((m) =>
+        Boolean(realesMap[`${dep}|${m.mercado}`] || realesMap[`${m.deporte}|${m.mercado}`]),
+      ).length
+      const origen =
+        items.length === 0
+          ? 'sin'
+          : realCount === items.length
+            ? 'real'
+            : realCount === 0
+              ? 'base'
+              : 'mixto'
       return {
         deporte: dep,
         acierto: Number(acierto.toFixed(1)),
         muestra,
+        origen,
         color: SPORT_COLORS[dep],
       }
     })
-  }, [calibracion.aciertoPorMercado])
+  }, [calibracion.aciertoPorMercado, realesMap])
 
   const ticketRates = useMemo(() => {
     const auds = calibracion.auditorias || []
@@ -464,7 +482,11 @@ export function CalibracionTab({ calibracion, theme = 'dark' }) {
                 {animAcierto.toFixed(1)}%
               </span>
               <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
-                Acierto Real
+                {marketData.length > 0 && marketData.every((m) => m.esReal)
+                  ? 'Acierto Real'
+                  : marketData.some((m) => m.esReal)
+                    ? 'Real + Base'
+                    : 'Base Histórica'}
               </span>
             </div>
           </div>
@@ -527,18 +549,35 @@ export function CalibracionTab({ calibracion, theme = 'dark' }) {
               Acierto por Deporte
             </h3>
             <span className="gq-dark-pill font-mono-num rounded-full px-2 py-0.5 text-[10px] font-bold text-white">
-              HISTÓRICO
+              REAL / BASE
             </span>
           </div>
           <div className="space-y-4 p-4">
             {sportBreakdown.map((sp) => (
               <div key={sp.deporte} className="space-y-1.5">
-                <div className="flex items-center justify-between text-xs">
-                  <span className="font-bold text-white">{sp.deporte}</span>
-                  <span className="font-mono-num font-bold text-slate-100">
+                <div className="flex items-center justify-between gap-2 text-xs">
+                  <div className="flex min-w-0 items-center gap-1.5">
+                    <span className="font-bold text-white">{sp.deporte}</span>
+                    {sp.origen === 'real' && (
+                      <span className="rounded-full border border-emerald-400/30 bg-emerald-500/12 px-1.5 py-0.2 text-[9px] font-bold uppercase tracking-wide text-emerald-300">
+                        Real
+                      </span>
+                    )}
+                    {sp.origen === 'base' && (
+                      <span className="rounded-full border border-white/15 bg-white/[0.06] px-1.5 py-0.2 text-[9px] font-semibold uppercase tracking-wide text-slate-300">
+                        Base
+                      </span>
+                    )}
+                    {sp.origen === 'mixto' && (
+                      <span className="rounded-full border border-[#38BDF8]/30 bg-[#00C8FF]/12 px-1.5 py-0.2 text-[9px] font-bold uppercase tracking-wide text-[#7DD3FC]">
+                        Mixto
+                      </span>
+                    )}
+                  </div>
+                  <span className="font-mono-num shrink-0 font-bold text-slate-100">
                     {sp.acierto}%{' '}
                     <span className="text-[10px] font-normal text-slate-400">
-                      ({sp.muestra} jugadas)
+                      (n={sp.muestra})
                     </span>
                   </span>
                 </div>
@@ -624,7 +663,7 @@ export function CalibracionTab({ calibracion, theme = 'dark' }) {
                   labelStyle={chartTooltipLabelStyle}
                   cursor={{ fill: isLight ? 'rgba(15, 23, 42, 0.04)' : 'rgba(255, 255, 255, 0.04)' }}
                   formatter={(v, _, props) => [
-                    `${v}% (${props.payload.muestra} jugadas)`,
+                    `${v}% · ${props.payload.esReal ? 'Real' : 'Base'} (n=${props.payload.muestra})`,
                     props.payload.deporte,
                   ]}
                 />
@@ -650,6 +689,38 @@ export function CalibracionTab({ calibracion, theme = 'dark' }) {
                 </Bar>
               </BarChart>
             </ResponsiveContainer>
+          </div>
+
+          <div className="border-t border-white/6 px-3 pb-3 pt-2.5 sm:px-4">
+            <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
+              {marketData.map((m) => (
+                <div
+                  key={`${m.deporte}-${m.mercado}`}
+                  className="flex items-center justify-between gap-2 rounded-xl border border-white/7 bg-white/[0.025] px-2.5 py-1.5 text-[11px]"
+                >
+                  <div className="flex min-w-0 items-center gap-1.5">
+                    <span
+                      className="h-2 w-2 shrink-0 rounded-full"
+                      style={{ backgroundColor: SPORT_COLORS[m.deporte] || '#38BDF8' }}
+                    />
+                    <span className="truncate font-semibold text-slate-100">{m.etiqueta}</span>
+                    <span
+                      className={`shrink-0 rounded-full border px-1.5 py-0.2 text-[8.5px] font-bold uppercase tracking-wide ${
+                        m.esReal
+                          ? 'border-emerald-400/30 bg-emerald-500/12 text-emerald-300'
+                          : 'border-white/15 bg-white/[0.06] text-slate-300'
+                      }`}
+                    >
+                      {m.esReal ? 'Real' : 'Base'}
+                    </span>
+                  </div>
+                  <div className="flex shrink-0 items-center gap-1.5 font-mono-num">
+                    <span className="text-[10px] text-slate-400">n={m.muestra}</span>
+                    <span className="w-8 text-right font-bold text-white">{m.acierto}%</span>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
 
