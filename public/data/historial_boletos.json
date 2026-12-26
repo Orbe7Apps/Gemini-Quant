@@ -1,7 +1,555 @@
 [
   {
-    "fecha": "2026-12-25",
+    "fecha": "2026-12-26",
     "auditado": false,
+    "actualizadoEn": "2026-12-26T12:00:51.609Z",
+    "futbol": {
+      "dobleSegura": {
+        "titulo": "Doble Segura · 2 Jugadas",
+        "subtitulo": "Selecciones con alta fiabilidad estadística y cobertura de empate.",
+        "unidades": 1,
+        "unidadesUnSoloDeporte": 1.5,
+        "probConjunta": 50.4,
+        "selecciones": [
+          {
+            "partidoId": "futbol-401878737",
+            "liga": "Premier League",
+            "local": {
+              "nombre": "Aston Villa",
+              "corto": "AVL",
+              "color": "#660E36",
+              "secundario": "#000000",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png",
+              "record": "6-7-3"
+            },
+            "visitante": {
+              "nombre": "Leeds",
+              "corto": "LEE",
+              "color": "#FFFFFF",
+              "secundario": "#FFCD00",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png",
+              "record": "7-6-3"
+            },
+            "mercado": "1X",
+            "probabilidad": 72,
+            "nota": "Aston Villa mantiene una sólida forma como local respaldada por los 9 goles de N. Jackson y 7 asistencias de J. Manzambi. El Leeds visita con buen ritmo pero el registro en casa de los villanos protege el resultado.",
+            "riesgo": "Leeds United cuenta con D. Calvert-Lewin en buen momento ofensivo y podría sorprender si el Aston Villa acusa desgaste en mediocampo.",
+            "edge": "La cuota y el split local cubren la paridad ante un rival directo en la tabla."
+          },
+          {
+            "partidoId": "futbol-401878734",
+            "liga": "Premier League",
+            "local": {
+              "nombre": "Fulham",
+              "corto": "FUL",
+              "color": "#FFFFFF",
+              "secundario": "#CC0000",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/370.png",
+              "record": "2-7-7"
+            },
+            "visitante": {
+              "nombre": "Brighton",
+              "corto": "BHA",
+              "color": "#0606FA",
+              "secundario": "#005F60",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/331.png",
+              "record": "9-3-4"
+            },
+            "mercado": "X2",
+            "probabilidad": 70,
+            "nota": "Brighton & Hove Albion acumula 30 puntos con una diferencia de goles de +21 y un ataque liderado por P. Gross. Fulham atraviesa una racha negativa severa con 2 empates y 3 derrotas recientes.",
+            "riesgo": "Brighton suele empatar en plazas complicadas y la falta de contundencia en algunos tramos de visitante puede complicar la victoria directa.",
+            "edge": "La doble oportunidad X2 protege eficientemente frente al flojo momento del Fulham."
+          }
+        ]
+      },
+      "combinada1": {
+        "titulo": "Combinada 1 · La Más Segura",
+        "subtitulo": "Sin jugadas de valor tras filtros de calidad",
+        "unidades": 0.5,
+        "unidadesUnSoloDeporte": 1,
+        "probConjunta": 0,
+        "selecciones": []
+      },
+      "combinada2": {
+        "titulo": "Combinada 2 · Mejor Pago",
+        "subtitulo": "Búsqueda de mayor dividendo con análisis riguroso de desenlaces.",
+        "unidades": 0.25,
+        "unidadesUnSoloDeporte": 0.5,
+        "probConjunta": 44.2,
+        "selecciones": [
+          {
+            "partidoId": "futbol-401878733",
+            "liga": "Premier League",
+            "local": {
+              "nombre": "Hull",
+              "corto": "HUL",
+              "color": "#F28800",
+              "secundario": "#FFFFFF",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/306.png",
+              "record": "6-6-4"
+            },
+            "visitante": {
+              "nombre": "Liverpool",
+              "corto": "LIV",
+              "color": "#D11317",
+              "secundario": "#FFFFFF",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
+              "record": "8-5-3"
+            },
+            "mercado": "Gana Liverpool",
+            "probabilidad": 65,
+            "nota": "Liverpool cuenta con A. Isak (7 goles) y F. Wirtz (6 asistencias) para doblegar a un Hull City irregular en defensa. La jerarquía visitante suele imponerse en estos escenarios.",
+            "riesgo": "Hull City ha mostrado capacidad de anotación en casa con O. McBurnie y podría aprovechar cualquier desconcentración defensiva de los reds.",
+            "edge": "Cuota atractiva para un visitante superior que busca escalar posiciones en la tabla alta."
+          },
+          {
+            "partidoId": "futbol-401878732",
+            "liga": "Premier League",
+            "local": {
+              "nombre": "Newcastle",
+              "corto": "NEW",
+              "color": "#000000",
+              "secundario": "#0B1B3D",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/361.png",
+              "record": "7-4-5"
+            },
+            "visitante": {
+              "nombre": "Man City",
+              "corto": "MNC",
+              "color": "#99C5EA",
+              "secundario": "#000000",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png",
+              "record": "9-4-3"
+            },
+            "mercado": "Más de 2.5 goles",
+            "probabilidad": 68,
+            "nota": "Newcastle y Manchester City garantizan volumen ofensivo con H. Barnes y E. Haaland (15 goles). Ambos equipos superan la media de anotación en sus últimos compromisos.",
+            "riesgo": "Un duelo táctico cerrado por parte de ambos entrenadores podría retrasar la apertura del marcador.",
+            "edge": "La cuota al over protege el potencial ofensivo de ambas plantillas sin depender del ganador."
+          }
+        ]
+      }
+    },
+    "nba": {
+      "dobleSegura": {
+        "titulo": "Doble Segura · 2 Jugadas",
+        "subtitulo": "Selecciones con lectura estadística sólida y control de riesgos",
+        "unidades": 0.75,
+        "unidadesUnSoloDeporte": 1.5,
+        "probConjunta": 49,
+        "selecciones": [
+          {
+            "partidoId": "nba-401910188",
+            "liga": "NBA",
+            "local": {
+              "nombre": "Hawks",
+              "corto": "ATL",
+              "color": "#C8102E",
+              "secundario": "#FDB927",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/atl.png",
+              "record": "18-11"
+            },
+            "visitante": {
+              "nombre": "Hornets",
+              "corto": "CHA",
+              "color": "#008CA8",
+              "secundario": "#1D1060",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cha.png",
+              "record": "11-18"
+            },
+            "mercado": "Hawks Moneyline",
+            "probabilidad": 72,
+            "nota": "Los Hawks poseen récord local de 8-6 y promedian 114.2 puntos por juego, enfrentando a unos Hornets con pobre registro de visita (3-9) y un promedio ofensivo de 104.8 puntos. Atlanta cuenta con una ventaja clara en el predictor de victoria (74.1%) respaldada por su solidez en conferencia (15-5).",
+            "riesgo": "Las bajas sensibles de Jalen Johnson y CJ McCollum en Atlanta pueden mermar la rotación y permitir que Charlotte mantenga el marcador cerrado durante los primeros parciales.",
+            "edge": "La cuota ML de -204 se encuentra dentro del rango permitido (superior a -350) y evita el riesgo de la línea corta de spread (-5.5), apostando por la superioridad global del local en su feudo."
+          },
+          {
+            "partidoId": "nba-401910187",
+            "liga": "NBA",
+            "local": {
+              "nombre": "Wizards",
+              "corto": "WSH",
+              "color": "#E31837",
+              "secundario": "#002B5C",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/wsh.png",
+              "record": "11-20"
+            },
+            "visitante": {
+              "nombre": "Trail Blazers",
+              "corto": "POR",
+              "color": "#E03A3E",
+              "secundario": "#000000",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/por.png",
+              "record": "17-13"
+            },
+            "mercado": "Menos de 223.5 Puntos",
+            "probabilidad": 68,
+            "nota": "Wizards promedia 108.9 puntos a favor y 115.1 en contra, mientras que Trail Blazers anota 112.9 y permite 110.4. Sumando las medias ofensivas y defensivas, la proyección se alinea de forma estricta por debajo de la línea oficial de 223.5 puntos.",
+            "riesgo": "La volatilidad en los porcentajes de triples de ambos equipos (35% y 34%) y posibles minutos de alta anotación en un tramo final de garbage time si el juego se rompe.",
+            "edge": "El total de 223.5 se sitúa por encima de la suma combinada esperada de eficiencia anotadora, aprovechando el tope de ±4.5 puntos recomendado por el modelo para este enfrentamiento."
+          }
+        ]
+      },
+      "combinada1": {
+        "titulo": "Combinada 1 · La Más Segura",
+        "subtitulo": "Combinación equilibrada de baja exposición",
+        "unidades": 0.5,
+        "unidadesUnSoloDeporte": 1,
+        "probConjunta": 65,
+        "selecciones": [
+          {
+            "partidoId": "nba-401910188",
+            "liga": "NBA",
+            "local": {
+              "nombre": "Hawks",
+              "corto": "ATL",
+              "color": "#C8102E",
+              "secundario": "#FDB927",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/atl.png",
+              "record": "18-11"
+            },
+            "visitante": {
+              "nombre": "Hornets",
+              "corto": "CHA",
+              "color": "#008CA8",
+              "secundario": "#1D1060",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cha.png",
+              "record": "11-18"
+            },
+            "mercado": "Hawks -5.5",
+            "probabilidad": 65,
+            "nota": "Atlanta promedia 114.2 puntos con un 45% en tiros de campo y recibe a unos Hornets con apenas 3 victorias como visitantes y un 43% de efectividad en TC. El diferencial de rendimiento en conferencia (15-5 vs 9-13) justifica cubrir el margen corto.",
+            "riesgo": "Charlotte llega con una racha de dos victorias y podría sostener la competitividad mediante los aportes exteriores de B. Miller.",
+            "edge": "El spread de -5.5 refleja con justeza la localía y el diferencial estadístico global sin sobreexponer el boleto a una victoria por la mínima."
+          }
+        ]
+      },
+      "combinada2": {
+        "titulo": "Combinada 2 · Mejor Pago",
+        "subtitulo": "Sin jugadas de valor tras filtros de calidad",
+        "unidades": 0.25,
+        "unidadesUnSoloDeporte": 0.5,
+        "probConjunta": 0,
+        "selecciones": []
+      }
+    },
+    "parleySonador": {
+      "cintillo": "COMBINADO MULTI-DEPORTE",
+      "subtitulo": "Correlación positiva, cero relleno · Tope estricto de banca",
+      "unidades": 0.25,
+      "selecciones": [
+        {
+          "partidoId": "futbol-401878737",
+          "deporte": "Fútbol",
+          "liga": "Premier League",
+          "local": {
+            "nombre": "Aston Villa",
+            "corto": "AVL",
+            "color": "#660E36",
+            "secundario": "#000000",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png",
+            "record": "6-7-3"
+          },
+          "visitante": {
+            "nombre": "Leeds",
+            "corto": "LEE",
+            "color": "#FFFFFF",
+            "secundario": "#FFCD00",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png",
+            "record": "7-6-3"
+          },
+          "mercado": "Aston Villa o Empate (1X)",
+          "probabilidad": 75
+        },
+        {
+          "partidoId": "futbol-401878734",
+          "deporte": "Fútbol",
+          "liga": "Premier League",
+          "local": {
+            "nombre": "Fulham",
+            "corto": "FUL",
+            "color": "#FFFFFF",
+            "secundario": "#CC0000",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/370.png",
+            "record": "2-7-7"
+          },
+          "visitante": {
+            "nombre": "Brighton",
+            "corto": "BHA",
+            "color": "#0606FA",
+            "secundario": "#005F60",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/331.png",
+            "record": "9-3-4"
+          },
+          "mercado": "Brighton Gana o Empate (X2)",
+          "probabilidad": 78
+        },
+        {
+          "partidoId": "futbol-401879196",
+          "deporte": "Fútbol",
+          "liga": "Premier League",
+          "local": {
+            "nombre": "Ipswich",
+            "corto": "IPS",
+            "color": "#0000FA",
+            "secundario": "#F5F2DC",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/373.png",
+            "record": "3-3-10"
+          },
+          "visitante": {
+            "nombre": "Brentford",
+            "corto": "BRE",
+            "color": "#F42727",
+            "secundario": "#0F1C3F",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/337.png",
+            "record": "6-7-3"
+          },
+          "mercado": "Brentford Gana Sin Empate (DNB)",
+          "probabilidad": 72
+        },
+        {
+          "partidoId": "futbol-401878733",
+          "deporte": "Fútbol",
+          "liga": "Premier League",
+          "local": {
+            "nombre": "Hull",
+            "corto": "HUL",
+            "color": "#F28800",
+            "secundario": "#FFFFFF",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/306.png",
+            "record": "6-6-4"
+          },
+          "visitante": {
+            "nombre": "Liverpool",
+            "corto": "LIV",
+            "color": "#D11317",
+            "secundario": "#FFFFFF",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
+            "record": "8-5-3"
+          },
+          "mercado": "Liverpool Gana",
+          "probabilidad": 70
+        },
+        {
+          "partidoId": "nba-401910187",
+          "deporte": "NBA",
+          "liga": "NBA",
+          "local": {
+            "nombre": "Wizards",
+            "corto": "WSH",
+            "color": "#E31837",
+            "secundario": "#002B5C",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/wsh.png",
+            "record": "11-20"
+          },
+          "visitante": {
+            "nombre": "Trail Blazers",
+            "corto": "POR",
+            "color": "#E03A3E",
+            "secundario": "#000000",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/por.png",
+            "record": "17-13"
+          },
+          "mercado": "Portland Trail Blazers -5.5",
+          "probabilidad": 68
+        },
+        {
+          "partidoId": "nba-401910188",
+          "deporte": "NBA",
+          "liga": "NBA",
+          "local": {
+            "nombre": "Hawks",
+            "corto": "ATL",
+            "color": "#C8102E",
+            "secundario": "#FDB927",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/atl.png",
+            "record": "18-11"
+          },
+          "visitante": {
+            "nombre": "Hornets",
+            "corto": "CHA",
+            "color": "#008CA8",
+            "secundario": "#1D1060",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cha.png",
+            "record": "11-18"
+          },
+          "mercado": "Atlanta Hawks Gana ML",
+          "probabilidad": 74
+        }
+      ]
+    },
+    "parleySonadorCombinado": {
+      "subtitulo": "Alto riesgo: jugadas combinadas del mismo partido y más encuentros",
+      "unidades": 0.1,
+      "selecciones": [
+        {
+          "partidoId": "futbol-401878732",
+          "deporte": "Fútbol",
+          "liga": "Premier League",
+          "local": {
+            "nombre": "Newcastle",
+            "corto": "NEW",
+            "color": "#000000",
+            "secundario": "#0B1B3D",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/361.png",
+            "record": "7-4-5"
+          },
+          "visitante": {
+            "nombre": "Man City",
+            "corto": "MNC",
+            "color": "#99C5EA",
+            "secundario": "#000000",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png",
+            "record": "9-4-3"
+          },
+          "mercado": "Manchester City Gana",
+          "probabilidad": 65
+        },
+        {
+          "partidoId": "futbol-401878732",
+          "deporte": "Fútbol",
+          "liga": "Premier League",
+          "local": {
+            "nombre": "Newcastle",
+            "corto": "NEW",
+            "color": "#000000",
+            "secundario": "#0B1B3D",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/361.png",
+            "record": "7-4-5"
+          },
+          "visitante": {
+            "nombre": "Man City",
+            "corto": "MNC",
+            "color": "#99C5EA",
+            "secundario": "#000000",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png",
+            "record": "9-4-3"
+          },
+          "mercado": "Más de 2.5 Goles",
+          "probabilidad": 62
+        },
+        {
+          "partidoId": "nba-401910188",
+          "deporte": "NBA",
+          "liga": "NBA",
+          "local": {
+            "nombre": "Hawks",
+            "corto": "ATL",
+            "color": "#C8102E",
+            "secundario": "#FDB927",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/atl.png",
+            "record": "18-11"
+          },
+          "visitante": {
+            "nombre": "Hornets",
+            "corto": "CHA",
+            "color": "#008CA8",
+            "secundario": "#1D1060",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cha.png",
+            "record": "11-18"
+          },
+          "mercado": "Atlanta Hawks -5.5",
+          "probabilidad": 67
+        },
+        {
+          "partidoId": "futbol-401878733",
+          "deporte": "Fútbol",
+          "liga": "Premier League",
+          "local": {
+            "nombre": "Hull",
+            "corto": "HUL",
+            "color": "#F28800",
+            "secundario": "#FFFFFF",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/306.png",
+            "record": "6-6-4"
+          },
+          "visitante": {
+            "nombre": "Liverpool",
+            "corto": "LIV",
+            "color": "#D11317",
+            "secundario": "#FFFFFF",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
+            "record": "8-5-3"
+          },
+          "mercado": "Liverpool Gana o Empate (X2)",
+          "probabilidad": 80
+        },
+        {
+          "partidoId": "futbol-401878733",
+          "deporte": "Fútbol",
+          "liga": "Premier League",
+          "local": {
+            "nombre": "Hull",
+            "corto": "HUL",
+            "color": "#F28800",
+            "secundario": "#FFFFFF",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/306.png",
+            "record": "6-6-4"
+          },
+          "visitante": {
+            "nombre": "Liverpool",
+            "corto": "LIV",
+            "color": "#D11317",
+            "secundario": "#FFFFFF",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
+            "record": "8-5-3"
+          },
+          "mercado": "Más de 1.5 Goles",
+          "probabilidad": 75
+        },
+        {
+          "partidoId": "nba-401910187",
+          "deporte": "NBA",
+          "liga": "NBA",
+          "local": {
+            "nombre": "Wizards",
+            "corto": "WSH",
+            "color": "#E31837",
+            "secundario": "#002B5C",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/wsh.png",
+            "record": "11-20"
+          },
+          "visitante": {
+            "nombre": "Trail Blazers",
+            "corto": "POR",
+            "color": "#E03A3E",
+            "secundario": "#000000",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/por.png",
+            "record": "17-13"
+          },
+          "mercado": "Portland Trail Blazers Gana ML",
+          "probabilidad": 70
+        },
+        {
+          "partidoId": "nba-401910187",
+          "deporte": "NBA",
+          "liga": "NBA",
+          "local": {
+            "nombre": "Wizards",
+            "corto": "WSH",
+            "color": "#E31837",
+            "secundario": "#002B5C",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/wsh.png",
+            "record": "11-20"
+          },
+          "visitante": {
+            "nombre": "Trail Blazers",
+            "corto": "POR",
+            "color": "#E03A3E",
+            "secundario": "#000000",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/por.png",
+            "record": "17-13"
+          },
+          "mercado": "Menos de 227.5 Puntos",
+          "probabilidad": 64
+        }
+      ]
+    }
+  },
+  {
+    "fecha": "2026-12-25",
+    "auditado": true,
     "actualizadoEn": "2026-12-26T01:58:41.059Z",
     "futbol": {
       "dobleSegura": {

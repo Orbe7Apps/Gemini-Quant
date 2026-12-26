@@ -1,120 +1,404 @@
 {
-  "actualizadoEn": "2026-12-26T01:58:41.059Z",
-  "jornada": "2026-12-25",
-  "cicloActual": "Parte médico vespertino NBA (6:00 PM VET)",
+  "actualizadoEn": "2026-12-26T12:00:51.609Z",
+  "jornada": "2026-12-26",
+  "cicloActual": "Estudio inicial y auditoría (7:00 AM VET)",
   "modoExposicion": "dividida",
-  "notaOperativa": "NBA: Jornada navideña de alta complejidad con bajas críticas de figuras estelares, exigiendo máxima cautela táctica en los mercados de hándicap y totales.",
+  "notaOperativa": "Fútbol: Jornada de Boxing Day en la Premier League con exigencia física extrema y riesgo latente de rotaciones tácticas. · NBA: Jornada selectiva en la NBA con pocos encuentros limpios, priorizando los registros en casa y el control del ritmo frente a planteles diezmados.",
   "cartelera": [
     {
-      "id": "nba-401909097",
-      "deporte": "nba",
-      "region": "nba",
-      "liga": "NBA",
-      "horaVet": "1:00 PM VET",
-      "estado": "finalizado",
-      "estadoTexto": "Finalizado · Bloqueado pre-partido",
+      "id": "futbol-401878737",
+      "deporte": "futbol",
+      "region": "europa",
+      "liga": "Premier League",
+      "horaVet": "8:30 AM VET",
+      "estado": "pre-partido",
+      "estadoTexto": "Pre-partido · Sujeto a onces",
       "local": {
-        "nombre": "Knicks",
-        "corto": "NY",
-        "color": "#1D428A",
-        "secundario": "#F58426",
-        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ny.png",
-        "record": "15-16"
-      },
-      "visitante": {
-        "nombre": "Spurs",
-        "corto": "SA",
-        "color": "#000000",
-        "secundario": "#C4CED4",
-        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
-        "record": "27-6"
-      },
-      "contexto": "Madison Square Garden · Récord 15-16 vs 27-6 · Marcador: 91-93",
-      "filtro": "bloqueado"
-    },
-    {
-      "id": "nba-401909098",
-      "deporte": "nba",
-      "region": "nba",
-      "liga": "NBA",
-      "horaVet": "3:30 PM VET",
-      "estado": "finalizado",
-      "estadoTexto": "Finalizado · Bloqueado pre-partido",
-      "local": {
-        "nombre": "Celtics",
-        "corto": "BOS",
-        "color": "#008348",
-        "secundario": "#FFFFFF",
-        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bos.png",
-        "record": "23-8"
-      },
-      "visitante": {
-        "nombre": "Heat",
-        "corto": "MIA",
-        "color": "#98002E",
+        "nombre": "Aston Villa",
+        "corto": "AVL",
+        "color": "#660E36",
         "secundario": "#000000",
-        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mia.png",
-        "record": "20-11"
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png",
+        "record": "6-7-3"
       },
-      "contexto": "TD Garden · Récord 23-8 vs 20-11 · Marcador: 131-85",
-      "filtro": "bloqueado"
+      "visitante": {
+        "nombre": "Leeds",
+        "corto": "LEE",
+        "color": "#FFFFFF",
+        "secundario": "#FFCD00",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png",
+        "record": "7-6-3"
+      },
+      "contexto": "Villa Park · Récord 6-7-3 vs 7-6-3",
+      "filtro": "aprobado",
+      "linea": "AVL +110 · O/U 2.5"
     },
     {
-      "id": "nba-401909099",
+      "id": "futbol-401879197",
+      "deporte": "futbol",
+      "region": "europa",
+      "liga": "Premier League",
+      "horaVet": "11:00 AM VET",
+      "estado": "pre-partido",
+      "estadoTexto": "Pre-partido · Sujeto a onces",
+      "local": {
+        "nombre": "Everton",
+        "corto": "EVE",
+        "color": "#0606FA",
+        "secundario": "#FFFFFF",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png",
+        "record": "4-6-6"
+      },
+      "visitante": {
+        "nombre": "Sunderland",
+        "corto": "SUN",
+        "color": "#EB172B",
+        "secundario": "#FFB6C1",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png",
+        "record": "3-5-8"
+      },
+      "contexto": "Hill Dickinson Stadium · Récord 4-6-6 vs 3-5-8",
+      "filtro": "trampa",
+      "linea": "EVE -105 · O/U 2.5"
+    },
+    {
+      "id": "futbol-401878734",
+      "deporte": "futbol",
+      "region": "europa",
+      "liga": "Premier League",
+      "horaVet": "11:00 AM VET",
+      "estado": "pre-partido",
+      "estadoTexto": "Pre-partido · Sujeto a onces",
+      "local": {
+        "nombre": "Fulham",
+        "corto": "FUL",
+        "color": "#FFFFFF",
+        "secundario": "#CC0000",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/370.png",
+        "record": "2-7-7"
+      },
+      "visitante": {
+        "nombre": "Brighton",
+        "corto": "BHA",
+        "color": "#0606FA",
+        "secundario": "#005F60",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/331.png",
+        "record": "9-3-4"
+      },
+      "contexto": "Craven Cottage · Récord 2-7-7 vs 9-3-4",
+      "filtro": "aprobado",
+      "linea": "BHA -120 · O/U 2.5"
+    },
+    {
+      "id": "futbol-401879196",
+      "deporte": "futbol",
+      "region": "europa",
+      "liga": "Premier League",
+      "horaVet": "11:00 AM VET",
+      "estado": "pre-partido",
+      "estadoTexto": "Pre-partido · Sujeto a onces",
+      "local": {
+        "nombre": "Ipswich",
+        "corto": "IPS",
+        "color": "#0000FA",
+        "secundario": "#F5F2DC",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/373.png",
+        "record": "3-3-10"
+      },
+      "visitante": {
+        "nombre": "Brentford",
+        "corto": "BRE",
+        "color": "#F42727",
+        "secundario": "#0F1C3F",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/337.png",
+        "record": "6-7-3"
+      },
+      "contexto": "Portman Road · Récord 3-3-10 vs 6-7-3",
+      "filtro": "aprobado",
+      "linea": "BRE -145 · O/U 3.5"
+    },
+    {
+      "id": "futbol-401878731",
+      "deporte": "futbol",
+      "region": "europa",
+      "liga": "Premier League",
+      "horaVet": "11:00 AM VET",
+      "estado": "pre-partido",
+      "estadoTexto": "Pre-partido · Sujeto a onces",
+      "local": {
+        "nombre": "Spurs",
+        "corto": "TOT",
+        "color": "#FFFFFF",
+        "secundario": "#0B1426",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/367.png",
+        "record": "5-5-6"
+      },
+      "visitante": {
+        "nombre": "Bournemouth",
+        "corto": "BOU",
+        "color": "#F42727",
+        "secundario": "#B57EDC",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/349.png",
+        "record": "6-5-5"
+      },
+      "contexto": "Tottenham Hotspur Stadium · Récord 5-5-6 vs 6-5-5",
+      "filtro": "trampa",
+      "linea": "TOT +125 · O/U 2.5"
+    },
+    {
+      "id": "futbol-401878733",
+      "deporte": "futbol",
+      "region": "europa",
+      "liga": "Premier League",
+      "horaVet": "1:30 PM VET",
+      "estado": "pre-partido",
+      "estadoTexto": "Pre-partido · Sujeto a onces",
+      "local": {
+        "nombre": "Hull",
+        "corto": "HUL",
+        "color": "#F28800",
+        "secundario": "#FFFFFF",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/306.png",
+        "record": "6-6-4"
+      },
+      "visitante": {
+        "nombre": "Liverpool",
+        "corto": "LIV",
+        "color": "#D11317",
+        "secundario": "#FFFFFF",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
+        "record": "8-5-3"
+      },
+      "contexto": "The MKM Stadium · Récord 6-6-4 vs 8-5-3",
+      "filtro": "aprobado",
+      "linea": "LIV -215 · O/U 3.5"
+    },
+    {
+      "id": "nba-401910187",
+      "deporte": "nba",
+      "region": "nba",
+      "liga": "NBA",
+      "horaVet": "2:00 PM VET",
+      "estado": "pre-partido",
+      "estadoTexto": "Pre-partido · Revisar parte médico",
+      "local": {
+        "nombre": "Wizards",
+        "corto": "WSH",
+        "color": "#E31837",
+        "secundario": "#002B5C",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/wsh.png",
+        "record": "11-20"
+      },
+      "visitante": {
+        "nombre": "Trail Blazers",
+        "corto": "POR",
+        "color": "#E03A3E",
+        "secundario": "#000000",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/por.png",
+        "record": "17-13"
+      },
+      "contexto": "Capital One Arena · Récord 11-20 vs 17-13",
+      "filtro": "aprobado",
+      "linea": "POR -5.5 · O/U 223.5"
+    },
+    {
+      "id": "futbol-401878732",
+      "deporte": "futbol",
+      "region": "europa",
+      "liga": "Premier League",
+      "horaVet": "4:00 PM VET",
+      "estado": "pre-partido",
+      "estadoTexto": "Pre-partido · Sujeto a onces",
+      "local": {
+        "nombre": "Newcastle",
+        "corto": "NEW",
+        "color": "#000000",
+        "secundario": "#0B1B3D",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/361.png",
+        "record": "7-4-5"
+      },
+      "visitante": {
+        "nombre": "Man City",
+        "corto": "MNC",
+        "color": "#99C5EA",
+        "secundario": "#000000",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png",
+        "record": "9-4-3"
+      },
+      "contexto": "St. James' Park · Récord 7-4-5 vs 9-4-3",
+      "filtro": "aprobado",
+      "linea": "MNC +105 · O/U 3.5"
+    },
+    {
+      "id": "nba-401910188",
+      "deporte": "nba",
+      "region": "nba",
+      "liga": "NBA",
+      "horaVet": "4:30 PM VET",
+      "estado": "pre-partido",
+      "estadoTexto": "Pre-partido · Revisar parte médico",
+      "local": {
+        "nombre": "Hawks",
+        "corto": "ATL",
+        "color": "#C8102E",
+        "secundario": "#FDB927",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/atl.png",
+        "record": "18-11"
+      },
+      "visitante": {
+        "nombre": "Hornets",
+        "corto": "CHA",
+        "color": "#008CA8",
+        "secundario": "#1D1060",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cha.png",
+        "record": "11-18"
+      },
+      "contexto": "State Farm Arena · Récord 18-11 vs 11-18",
+      "filtro": "aprobado",
+      "linea": "ATL -5.5 · O/U 215.5"
+    },
+    {
+      "id": "nba-401910189",
       "deporte": "nba",
       "region": "nba",
       "liga": "NBA",
       "horaVet": "6:00 PM VET",
-      "estado": "finalizado",
-      "estadoTexto": "Finalizado · Bloqueado pre-partido",
+      "estado": "pre-partido",
+      "estadoTexto": "Pre-partido · Revisar parte médico",
       "local": {
-        "nombre": "Lakers",
-        "corto": "LAL",
-        "color": "#552583",
-        "secundario": "#FDB927",
-        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lal.png",
-        "record": "23-8"
+        "nombre": "Jazz",
+        "corto": "UTA",
+        "color": "#4E008E",
+        "secundario": "#79A3DC",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/utah.png",
+        "record": "8-23"
       },
       "visitante": {
-        "nombre": "76ers",
-        "corto": "PHI",
-        "color": "#1D428A",
-        "secundario": "#E01234",
-        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phi.png",
-        "record": "20-11"
+        "nombre": "Pacers",
+        "corto": "IND",
+        "color": "#0C2340",
+        "secundario": "#FFD520",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ind.png",
+        "record": "13-17"
       },
-      "contexto": "crypto.com Arena · Récord 23-8 vs 20-11 · Marcador: 104-126",
-      "filtro": "bloqueado"
+      "contexto": "Delta Center · Récord 8-23 vs 13-17",
+      "filtro": "trampa",
+      "linea": "IND -3.5 · O/U 232.5"
     },
     {
-      "id": "nba-401909100",
+      "id": "nba-401910190",
+      "deporte": "nba",
+      "region": "nba",
+      "liga": "NBA",
+      "horaVet": "7:00 PM VET",
+      "estado": "pre-partido",
+      "estadoTexto": "Pre-partido · Revisar parte médico",
+      "local": {
+        "nombre": "Nets",
+        "corto": "BKN",
+        "color": "#000000",
+        "secundario": "#FFFFFF",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bkn.png",
+        "record": "11-19"
+      },
+      "visitante": {
+        "nombre": "Pelicans",
+        "corto": "NO",
+        "color": "#0A2240",
+        "secundario": "#B4975A",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/no.png",
+        "record": "8-24"
+      },
+      "contexto": "Barclays Center · Récord 11-19 vs 8-24",
+      "filtro": "aprobado",
+      "linea": "BKN -2.5 · O/U 225.5"
+    },
+    {
+      "id": "nba-401910191",
+      "deporte": "nba",
+      "region": "nba",
+      "liga": "NBA",
+      "horaVet": "8:00 PM VET",
+      "estado": "pre-partido",
+      "estadoTexto": "Pre-partido · Revisar parte médico",
+      "local": {
+        "nombre": "Magic",
+        "corto": "ORL",
+        "color": "#0150B5",
+        "secundario": "#9CA0A3",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/orl.png",
+        "record": "15-14"
+      },
+      "visitante": {
+        "nombre": "Raptors",
+        "corto": "TOR",
+        "color": "#D91244",
+        "secundario": "#000000",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/tor.png",
+        "record": "12-18"
+      },
+      "contexto": "Kia Center · Récord 15-14 vs 12-18",
+      "filtro": "trampa",
+      "linea": "ORL -3.5 · O/U 216.5"
+    },
+    {
+      "id": "nba-401910192",
       "deporte": "nba",
       "region": "nba",
       "liga": "NBA",
       "horaVet": "9:00 PM VET",
-      "estado": "en-curso",
-      "estadoTexto": "En curso · Bloqueado pre-partido",
+      "estado": "pre-partido",
+      "estadoTexto": "Pre-partido · Revisar parte médico",
       "local": {
-        "nombre": "Timberwolves",
-        "corto": "MIN",
-        "color": "#266092",
-        "secundario": "#79BC43",
-        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/min.png",
-        "record": "21-10"
+        "nombre": "Bulls",
+        "corto": "CHI",
+        "color": "#CE1141",
+        "secundario": "#000000",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/chi.png",
+        "record": "13-17"
       },
       "visitante": {
-        "nombre": "Thunder",
-        "corto": "OKC",
-        "color": "#007AC1",
-        "secundario": "#EF3B24",
-        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/okc.png",
-        "record": "16-14"
+        "nombre": "Pistons",
+        "corto": "DET",
+        "color": "#1D428A",
+        "secundario": "#C8102E",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/det.png",
+        "record": "17-13"
       },
-      "contexto": "Target Center · Récord 21-10 vs 16-14 · Marcador: 47-42",
-      "filtro": "bloqueado"
+      "contexto": "United Center · Récord 13-17 vs 17-13",
+      "filtro": "trampa",
+      "linea": "DET -3.5 · O/U 226.5"
     },
     {
-      "id": "nba-401909101",
+      "id": "nba-401910193",
+      "deporte": "nba",
+      "region": "nba",
+      "liga": "NBA",
+      "horaVet": "9:00 PM VET",
+      "estado": "pre-partido",
+      "estadoTexto": "Pre-partido · Revisar parte médico",
+      "local": {
+        "nombre": "Mavericks",
+        "corto": "DAL",
+        "color": "#0064B1",
+        "secundario": "#BBC4CA",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/dal.png",
+        "record": "18-11"
+      },
+      "visitante": {
+        "nombre": "Suns",
+        "corto": "PHX",
+        "color": "#29127A",
+        "secundario": "#E56020",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phx.png",
+        "record": "15-15"
+      },
+      "contexto": "American Airlines Center · Récord 18-11 vs 15-15",
+      "filtro": "trampa",
+      "linea": "DAL -3.5 · O/U 221.5"
+    },
+    {
+      "id": "nba-401910194",
       "deporte": "nba",
       "region": "nba",
       "liga": "NBA",
@@ -122,61 +406,85 @@
       "estado": "pre-partido",
       "estadoTexto": "Pre-partido · Revisar parte médico",
       "local": {
-        "nombre": "Warriors",
-        "corto": "GS",
-        "color": "#FDB927",
-        "secundario": "#1D428A",
-        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/gs.png",
-        "record": "15-15"
+        "nombre": "Clippers",
+        "corto": "LAC",
+        "color": "#12173F",
+        "secundario": "#C8102E",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lac.png",
+        "record": "6-23"
       },
       "visitante": {
-        "nombre": "Nuggets",
-        "corto": "DEN",
-        "color": "#0E2240",
-        "secundario": "#FEC524",
-        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/den.png",
-        "record": "16-12"
+        "nombre": "Grizzlies",
+        "corto": "MEM",
+        "color": "#5D76A9",
+        "secundario": "#12173F",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mem.png",
+        "record": "21-11"
       },
-      "contexto": "Chase Center · Récord 15-15 vs 16-12",
-      "filtro": "trampa",
-      "linea": "DEN -4.5 · O/U 235.5"
+      "contexto": "Intuit Dome · Récord 6-23 vs 21-11",
+      "filtro": "aprobado",
+      "linea": "MEM -8.5 · O/U 220.5"
     }
   ],
   "futbol": {
     "dobleSegura": {
       "titulo": "Doble Segura · 2 Jugadas",
-      "subtitulo": "Sin jugadas de valor tras filtros de calidad",
+      "subtitulo": "Selecciones con alta fiabilidad estadística y cobertura de empate.",
       "unidades": 1,
       "unidadesUnSoloDeporte": 1.5,
-      "probConjunta": 0,
-      "selecciones": []
-    },
-    "combinada1": {
-      "titulo": "Combinada 1 · La Más Segura · 3 Jugadas",
-      "subtitulo": "Sin jugadas de valor tras filtros de calidad",
-      "unidades": 0.5,
-      "unidadesUnSoloDeporte": 1,
-      "probConjunta": 0,
-      "selecciones": []
-    },
-    "combinada2": {
-      "titulo": "Combinada 2 · Mejor Pago · 2 Jugadas",
-      "subtitulo": "Sin jugadas de valor tras filtros de calidad",
-      "unidades": 0.25,
-      "unidadesUnSoloDeporte": 0.5,
-      "probConjunta": 0,
-      "selecciones": []
-    },
-    "trampa": []
-  },
-  "nba": {
-    "dobleSegura": {
-      "titulo": "Doble Segura · 2 Jugadas",
-      "subtitulo": "Sin jugadas de valor tras filtros de calidad",
-      "unidades": 0.75,
-      "unidadesUnSoloDeporte": 1.5,
-      "probConjunta": 0,
-      "selecciones": []
+      "probConjunta": 50.4,
+      "selecciones": [
+        {
+          "partidoId": "futbol-401878737",
+          "liga": "Premier League",
+          "local": {
+            "nombre": "Aston Villa",
+            "corto": "AVL",
+            "color": "#660E36",
+            "secundario": "#000000",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png",
+            "record": "6-7-3"
+          },
+          "visitante": {
+            "nombre": "Leeds",
+            "corto": "LEE",
+            "color": "#FFFFFF",
+            "secundario": "#FFCD00",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png",
+            "record": "7-6-3"
+          },
+          "mercado": "1X",
+          "probabilidad": 72,
+          "nota": "Aston Villa mantiene una sólida forma como local respaldada por los 9 goles de N. Jackson y 7 asistencias de J. Manzambi. El Leeds visita con buen ritmo pero el registro en casa de los villanos protege el resultado.",
+          "riesgo": "Leeds United cuenta con D. Calvert-Lewin en buen momento ofensivo y podría sorprender si el Aston Villa acusa desgaste en mediocampo.",
+          "edge": "La cuota y el split local cubren la paridad ante un rival directo en la tabla."
+        },
+        {
+          "partidoId": "futbol-401878734",
+          "liga": "Premier League",
+          "local": {
+            "nombre": "Fulham",
+            "corto": "FUL",
+            "color": "#FFFFFF",
+            "secundario": "#CC0000",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/370.png",
+            "record": "2-7-7"
+          },
+          "visitante": {
+            "nombre": "Brighton",
+            "corto": "BHA",
+            "color": "#0606FA",
+            "secundario": "#005F60",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/331.png",
+            "record": "9-3-4"
+          },
+          "mercado": "X2",
+          "probabilidad": 70,
+          "nota": "Brighton & Hove Albion acumula 30 puntos con una diferencia de goles de +21 y un ataque liderado por P. Gross. Fulham atraviesa una racha negativa severa con 2 empates y 3 derrotas recientes.",
+          "riesgo": "Brighton suele empatar en plazas complicadas y la falta de contundencia en algunos tramos de visitante puede complicar la victoria directa.",
+          "edge": "La doble oportunidad X2 protege eficientemente frente al flojo momento del Fulham."
+        }
+      ]
     },
     "combinada1": {
       "titulo": "Combinada 1 · La Más Segura",
@@ -188,6 +496,204 @@
     },
     "combinada2": {
       "titulo": "Combinada 2 · Mejor Pago",
+      "subtitulo": "Búsqueda de mayor dividendo con análisis riguroso de desenlaces.",
+      "unidades": 0.25,
+      "unidadesUnSoloDeporte": 0.5,
+      "probConjunta": 44.2,
+      "selecciones": [
+        {
+          "partidoId": "futbol-401878733",
+          "liga": "Premier League",
+          "local": {
+            "nombre": "Hull",
+            "corto": "HUL",
+            "color": "#F28800",
+            "secundario": "#FFFFFF",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/306.png",
+            "record": "6-6-4"
+          },
+          "visitante": {
+            "nombre": "Liverpool",
+            "corto": "LIV",
+            "color": "#D11317",
+            "secundario": "#FFFFFF",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
+            "record": "8-5-3"
+          },
+          "mercado": "Gana Liverpool",
+          "probabilidad": 65,
+          "nota": "Liverpool cuenta con A. Isak (7 goles) y F. Wirtz (6 asistencias) para doblegar a un Hull City irregular en defensa. La jerarquía visitante suele imponerse en estos escenarios.",
+          "riesgo": "Hull City ha mostrado capacidad de anotación en casa con O. McBurnie y podría aprovechar cualquier desconcentración defensiva de los reds.",
+          "edge": "Cuota atractiva para un visitante superior que busca escalar posiciones en la tabla alta."
+        },
+        {
+          "partidoId": "futbol-401878732",
+          "liga": "Premier League",
+          "local": {
+            "nombre": "Newcastle",
+            "corto": "NEW",
+            "color": "#000000",
+            "secundario": "#0B1B3D",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/361.png",
+            "record": "7-4-5"
+          },
+          "visitante": {
+            "nombre": "Man City",
+            "corto": "MNC",
+            "color": "#99C5EA",
+            "secundario": "#000000",
+            "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png",
+            "record": "9-4-3"
+          },
+          "mercado": "Más de 2.5 goles",
+          "probabilidad": 68,
+          "nota": "Newcastle y Manchester City garantizan volumen ofensivo con H. Barnes y E. Haaland (15 goles). Ambos equipos superan la media de anotación en sus últimos compromisos.",
+          "riesgo": "Un duelo táctico cerrado por parte de ambos entrenadores podría retrasar la apertura del marcador.",
+          "edge": "La cuota al over protege el potencial ofensivo de ambas plantillas sin depender del ganador."
+        }
+      ]
+    },
+    "trampa": [
+      {
+        "partidoId": "futbol-401878731",
+        "liga": "Premier League",
+        "local": {
+          "nombre": "Spurs",
+          "corto": "TOT",
+          "color": "#FFFFFF",
+          "secundario": "#0B1426",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/367.png",
+          "record": "5-5-6"
+        },
+        "visitante": {
+          "nombre": "Bournemouth",
+          "corto": "BOU",
+          "color": "#F42727",
+          "secundario": "#B57EDC",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/349.png",
+          "record": "6-5-5"
+        },
+        "motivo": "Tottenham y Bournemouth llegan con dinámicas muy irregulares, múltiples bajas y desgaste acumulado, convirtiendo el partido en un duelo de alta volatilidad impredecible."
+      },
+      {
+        "partidoId": "futbol-401879197",
+        "liga": "Premier League",
+        "local": {
+          "nombre": "Everton",
+          "corto": "EVE",
+          "color": "#0606FA",
+          "secundario": "#FFFFFF",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png",
+          "record": "4-6-6"
+        },
+        "visitante": {
+          "nombre": "Sunderland",
+          "corto": "SUN",
+          "color": "#EB172B",
+          "secundario": "#FFB6C1",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png",
+          "record": "3-5-8"
+        },
+        "motivo": "Everton y Sunderland exhiben bajo promedio goleador y planteles limitados, elevando el riesgo de un empate insípido o errores arbitrales decisivos."
+      }
+    ]
+  },
+  "nba": {
+    "dobleSegura": {
+      "titulo": "Doble Segura · 2 Jugadas",
+      "subtitulo": "Selecciones con lectura estadística sólida y control de riesgos",
+      "unidades": 0.75,
+      "unidadesUnSoloDeporte": 1.5,
+      "probConjunta": 49,
+      "selecciones": [
+        {
+          "partidoId": "nba-401910188",
+          "liga": "NBA",
+          "local": {
+            "nombre": "Hawks",
+            "corto": "ATL",
+            "color": "#C8102E",
+            "secundario": "#FDB927",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/atl.png",
+            "record": "18-11"
+          },
+          "visitante": {
+            "nombre": "Hornets",
+            "corto": "CHA",
+            "color": "#008CA8",
+            "secundario": "#1D1060",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cha.png",
+            "record": "11-18"
+          },
+          "mercado": "Hawks Moneyline",
+          "probabilidad": 72,
+          "nota": "Los Hawks poseen récord local de 8-6 y promedian 114.2 puntos por juego, enfrentando a unos Hornets con pobre registro de visita (3-9) y un promedio ofensivo de 104.8 puntos. Atlanta cuenta con una ventaja clara en el predictor de victoria (74.1%) respaldada por su solidez en conferencia (15-5).",
+          "riesgo": "Las bajas sensibles de Jalen Johnson y CJ McCollum en Atlanta pueden mermar la rotación y permitir que Charlotte mantenga el marcador cerrado durante los primeros parciales.",
+          "edge": "La cuota ML de -204 se encuentra dentro del rango permitido (superior a -350) y evita el riesgo de la línea corta de spread (-5.5), apostando por la superioridad global del local en su feudo."
+        },
+        {
+          "partidoId": "nba-401910187",
+          "liga": "NBA",
+          "local": {
+            "nombre": "Wizards",
+            "corto": "WSH",
+            "color": "#E31837",
+            "secundario": "#002B5C",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/wsh.png",
+            "record": "11-20"
+          },
+          "visitante": {
+            "nombre": "Trail Blazers",
+            "corto": "POR",
+            "color": "#E03A3E",
+            "secundario": "#000000",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/por.png",
+            "record": "17-13"
+          },
+          "mercado": "Menos de 223.5 Puntos",
+          "probabilidad": 68,
+          "nota": "Wizards promedia 108.9 puntos a favor y 115.1 en contra, mientras que Trail Blazers anota 112.9 y permite 110.4. Sumando las medias ofensivas y defensivas, la proyección se alinea de forma estricta por debajo de la línea oficial de 223.5 puntos.",
+          "riesgo": "La volatilidad en los porcentajes de triples de ambos equipos (35% y 34%) y posibles minutos de alta anotación en un tramo final de garbage time si el juego se rompe.",
+          "edge": "El total de 223.5 se sitúa por encima de la suma combinada esperada de eficiencia anotadora, aprovechando el tope de ±4.5 puntos recomendado por el modelo para este enfrentamiento."
+        }
+      ]
+    },
+    "combinada1": {
+      "titulo": "Combinada 1 · La Más Segura",
+      "subtitulo": "Combinación equilibrada de baja exposición",
+      "unidades": 0.5,
+      "unidadesUnSoloDeporte": 1,
+      "probConjunta": 65,
+      "selecciones": [
+        {
+          "partidoId": "nba-401910188",
+          "liga": "NBA",
+          "local": {
+            "nombre": "Hawks",
+            "corto": "ATL",
+            "color": "#C8102E",
+            "secundario": "#FDB927",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/atl.png",
+            "record": "18-11"
+          },
+          "visitante": {
+            "nombre": "Hornets",
+            "corto": "CHA",
+            "color": "#008CA8",
+            "secundario": "#1D1060",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cha.png",
+            "record": "11-18"
+          },
+          "mercado": "Hawks -5.5",
+          "probabilidad": 65,
+          "nota": "Atlanta promedia 114.2 puntos con un 45% en tiros de campo y recibe a unos Hornets con apenas 3 victorias como visitantes y un 43% de efectividad en TC. El diferencial de rendimiento en conferencia (15-5 vs 9-13) justifica cubrir el margen corto.",
+          "riesgo": "Charlotte llega con una racha de dos victorias y podría sostener la competitividad mediante los aportes exteriores de B. Miller.",
+          "edge": "El spread de -5.5 refleja con justeza la localía y el diferencial estadístico global sin sobreexponer el boleto a una victoria por la mínima."
+        }
+      ]
+    },
+    "combinada2": {
+      "titulo": "Combinada 2 · Mejor Pago",
       "subtitulo": "Sin jugadas de valor tras filtros de calidad",
       "unidades": 0.25,
       "unidadesUnSoloDeporte": 0.5,
@@ -196,39 +702,404 @@
     },
     "trampa": [
       {
-        "partidoId": "nba-401909101",
+        "partidoId": "nba-401910189",
         "liga": "NBA",
         "local": {
-          "nombre": "Warriors",
-          "corto": "GS",
-          "color": "#FDB927",
-          "secundario": "#1D428A",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/gs.png",
-          "record": "15-15"
+          "nombre": "Jazz",
+          "corto": "UTA",
+          "color": "#4E008E",
+          "secundario": "#79A3DC",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/utah.png",
+          "record": "8-23"
         },
         "visitante": {
-          "nombre": "Nuggets",
-          "corto": "DEN",
-          "color": "#0E2240",
-          "secundario": "#FEC524",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/den.png",
-          "record": "16-12"
+          "nombre": "Pacers",
+          "corto": "IND",
+          "color": "#0C2340",
+          "secundario": "#FFD520",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ind.png",
+          "record": "13-17"
         },
-        "motivo": "Filtro automático Anti-Trampa: partido cerrado (spread 4.5) con múltiples bajas confirmadas en ambos equipos (3 vs 4 Out)."
+        "motivo": "Filtro automático Anti-Trampa: partido cerrado (spread 3.5) con múltiples bajas confirmadas en ambos equipos (2 vs 3 Out)."
+      },
+      {
+        "partidoId": "nba-401910191",
+        "liga": "NBA",
+        "local": {
+          "nombre": "Magic",
+          "corto": "ORL",
+          "color": "#0150B5",
+          "secundario": "#9CA0A3",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/orl.png",
+          "record": "15-14"
+        },
+        "visitante": {
+          "nombre": "Raptors",
+          "corto": "TOR",
+          "color": "#D91244",
+          "secundario": "#000000",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/tor.png",
+          "record": "12-18"
+        },
+        "motivo": "Filtro automático Anti-Trampa: partido cerrado (spread 3.5) con múltiples bajas confirmadas en ambos equipos (3 vs 3 Out)."
+      },
+      {
+        "partidoId": "nba-401910192",
+        "liga": "NBA",
+        "local": {
+          "nombre": "Bulls",
+          "corto": "CHI",
+          "color": "#CE1141",
+          "secundario": "#000000",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/chi.png",
+          "record": "13-17"
+        },
+        "visitante": {
+          "nombre": "Pistons",
+          "corto": "DET",
+          "color": "#1D428A",
+          "secundario": "#C8102E",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/det.png",
+          "record": "17-13"
+        },
+        "motivo": "Filtro automático Anti-Trampa: partido cerrado (spread 3.5) con múltiples bajas confirmadas en ambos equipos (2 vs 3 Out)."
+      },
+      {
+        "partidoId": "nba-401910193",
+        "liga": "NBA",
+        "local": {
+          "nombre": "Mavericks",
+          "corto": "DAL",
+          "color": "#0064B1",
+          "secundario": "#BBC4CA",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/dal.png",
+          "record": "18-11"
+        },
+        "visitante": {
+          "nombre": "Suns",
+          "corto": "PHX",
+          "color": "#29127A",
+          "secundario": "#E56020",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phx.png",
+          "record": "15-15"
+        },
+        "motivo": "Filtro automático Anti-Trampa: partido cerrado (spread 3.5) con múltiples bajas confirmadas en ambos equipos (2 vs 4 Out)."
       }
     ],
-    "estadoAnalisis": "completo"
+    "estadoAnalisis": "parcial-temprano",
+    "mensajePendiente": "Mostrando solo juegos NBA antes de las 6:00 PM VET. Los 6 nocturnos se analizan a las 6:00 PM VET."
   },
   "parleySonador": {
     "cintillo": "COMBINADO MULTI-DEPORTE",
     "subtitulo": "Correlación positiva, cero relleno · Tope estricto de banca",
     "unidades": 0.25,
-    "selecciones": []
+    "selecciones": [
+      {
+        "partidoId": "futbol-401878737",
+        "deporte": "Fútbol",
+        "liga": "Premier League",
+        "local": {
+          "nombre": "Aston Villa",
+          "corto": "AVL",
+          "color": "#660E36",
+          "secundario": "#000000",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png",
+          "record": "6-7-3"
+        },
+        "visitante": {
+          "nombre": "Leeds",
+          "corto": "LEE",
+          "color": "#FFFFFF",
+          "secundario": "#FFCD00",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png",
+          "record": "7-6-3"
+        },
+        "mercado": "Aston Villa o Empate (1X)",
+        "probabilidad": 75
+      },
+      {
+        "partidoId": "futbol-401878734",
+        "deporte": "Fútbol",
+        "liga": "Premier League",
+        "local": {
+          "nombre": "Fulham",
+          "corto": "FUL",
+          "color": "#FFFFFF",
+          "secundario": "#CC0000",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/370.png",
+          "record": "2-7-7"
+        },
+        "visitante": {
+          "nombre": "Brighton",
+          "corto": "BHA",
+          "color": "#0606FA",
+          "secundario": "#005F60",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/331.png",
+          "record": "9-3-4"
+        },
+        "mercado": "Brighton Gana o Empate (X2)",
+        "probabilidad": 78
+      },
+      {
+        "partidoId": "futbol-401879196",
+        "deporte": "Fútbol",
+        "liga": "Premier League",
+        "local": {
+          "nombre": "Ipswich",
+          "corto": "IPS",
+          "color": "#0000FA",
+          "secundario": "#F5F2DC",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/373.png",
+          "record": "3-3-10"
+        },
+        "visitante": {
+          "nombre": "Brentford",
+          "corto": "BRE",
+          "color": "#F42727",
+          "secundario": "#0F1C3F",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/337.png",
+          "record": "6-7-3"
+        },
+        "mercado": "Brentford Gana Sin Empate (DNB)",
+        "probabilidad": 72
+      },
+      {
+        "partidoId": "futbol-401878733",
+        "deporte": "Fútbol",
+        "liga": "Premier League",
+        "local": {
+          "nombre": "Hull",
+          "corto": "HUL",
+          "color": "#F28800",
+          "secundario": "#FFFFFF",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/306.png",
+          "record": "6-6-4"
+        },
+        "visitante": {
+          "nombre": "Liverpool",
+          "corto": "LIV",
+          "color": "#D11317",
+          "secundario": "#FFFFFF",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
+          "record": "8-5-3"
+        },
+        "mercado": "Liverpool Gana",
+        "probabilidad": 70
+      },
+      {
+        "partidoId": "nba-401910187",
+        "deporte": "NBA",
+        "liga": "NBA",
+        "local": {
+          "nombre": "Wizards",
+          "corto": "WSH",
+          "color": "#E31837",
+          "secundario": "#002B5C",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/wsh.png",
+          "record": "11-20"
+        },
+        "visitante": {
+          "nombre": "Trail Blazers",
+          "corto": "POR",
+          "color": "#E03A3E",
+          "secundario": "#000000",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/por.png",
+          "record": "17-13"
+        },
+        "mercado": "Portland Trail Blazers -5.5",
+        "probabilidad": 68
+      },
+      {
+        "partidoId": "nba-401910188",
+        "deporte": "NBA",
+        "liga": "NBA",
+        "local": {
+          "nombre": "Hawks",
+          "corto": "ATL",
+          "color": "#C8102E",
+          "secundario": "#FDB927",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/atl.png",
+          "record": "18-11"
+        },
+        "visitante": {
+          "nombre": "Hornets",
+          "corto": "CHA",
+          "color": "#008CA8",
+          "secundario": "#1D1060",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cha.png",
+          "record": "11-18"
+        },
+        "mercado": "Atlanta Hawks Gana ML",
+        "probabilidad": 74
+      }
+    ]
   },
   "parleySonadorCombinado": {
     "subtitulo": "Alto riesgo: jugadas combinadas del mismo partido y más encuentros",
     "unidades": 0.1,
-    "selecciones": []
+    "selecciones": [
+      {
+        "partidoId": "futbol-401878732",
+        "deporte": "Fútbol",
+        "liga": "Premier League",
+        "local": {
+          "nombre": "Newcastle",
+          "corto": "NEW",
+          "color": "#000000",
+          "secundario": "#0B1B3D",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/361.png",
+          "record": "7-4-5"
+        },
+        "visitante": {
+          "nombre": "Man City",
+          "corto": "MNC",
+          "color": "#99C5EA",
+          "secundario": "#000000",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png",
+          "record": "9-4-3"
+        },
+        "mercado": "Manchester City Gana",
+        "probabilidad": 65
+      },
+      {
+        "partidoId": "futbol-401878732",
+        "deporte": "Fútbol",
+        "liga": "Premier League",
+        "local": {
+          "nombre": "Newcastle",
+          "corto": "NEW",
+          "color": "#000000",
+          "secundario": "#0B1B3D",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/361.png",
+          "record": "7-4-5"
+        },
+        "visitante": {
+          "nombre": "Man City",
+          "corto": "MNC",
+          "color": "#99C5EA",
+          "secundario": "#000000",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png",
+          "record": "9-4-3"
+        },
+        "mercado": "Más de 2.5 Goles",
+        "probabilidad": 62
+      },
+      {
+        "partidoId": "nba-401910188",
+        "deporte": "NBA",
+        "liga": "NBA",
+        "local": {
+          "nombre": "Hawks",
+          "corto": "ATL",
+          "color": "#C8102E",
+          "secundario": "#FDB927",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/atl.png",
+          "record": "18-11"
+        },
+        "visitante": {
+          "nombre": "Hornets",
+          "corto": "CHA",
+          "color": "#008CA8",
+          "secundario": "#1D1060",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cha.png",
+          "record": "11-18"
+        },
+        "mercado": "Atlanta Hawks -5.5",
+        "probabilidad": 67
+      },
+      {
+        "partidoId": "futbol-401878733",
+        "deporte": "Fútbol",
+        "liga": "Premier League",
+        "local": {
+          "nombre": "Hull",
+          "corto": "HUL",
+          "color": "#F28800",
+          "secundario": "#FFFFFF",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/306.png",
+          "record": "6-6-4"
+        },
+        "visitante": {
+          "nombre": "Liverpool",
+          "corto": "LIV",
+          "color": "#D11317",
+          "secundario": "#FFFFFF",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
+          "record": "8-5-3"
+        },
+        "mercado": "Liverpool Gana o Empate (X2)",
+        "probabilidad": 80
+      },
+      {
+        "partidoId": "futbol-401878733",
+        "deporte": "Fútbol",
+        "liga": "Premier League",
+        "local": {
+          "nombre": "Hull",
+          "corto": "HUL",
+          "color": "#F28800",
+          "secundario": "#FFFFFF",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/306.png",
+          "record": "6-6-4"
+        },
+        "visitante": {
+          "nombre": "Liverpool",
+          "corto": "LIV",
+          "color": "#D11317",
+          "secundario": "#FFFFFF",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
+          "record": "8-5-3"
+        },
+        "mercado": "Más de 1.5 Goles",
+        "probabilidad": 75
+      },
+      {
+        "partidoId": "nba-401910187",
+        "deporte": "NBA",
+        "liga": "NBA",
+        "local": {
+          "nombre": "Wizards",
+          "corto": "WSH",
+          "color": "#E31837",
+          "secundario": "#002B5C",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/wsh.png",
+          "record": "11-20"
+        },
+        "visitante": {
+          "nombre": "Trail Blazers",
+          "corto": "POR",
+          "color": "#E03A3E",
+          "secundario": "#000000",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/por.png",
+          "record": "17-13"
+        },
+        "mercado": "Portland Trail Blazers Gana ML",
+        "probabilidad": 70
+      },
+      {
+        "partidoId": "nba-401910187",
+        "deporte": "NBA",
+        "liga": "NBA",
+        "local": {
+          "nombre": "Wizards",
+          "corto": "WSH",
+          "color": "#E31837",
+          "secundario": "#002B5C",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/wsh.png",
+          "record": "11-20"
+        },
+        "visitante": {
+          "nombre": "Trail Blazers",
+          "corto": "POR",
+          "color": "#E03A3E",
+          "secundario": "#000000",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/por.png",
+          "record": "17-13"
+        },
+        "mercado": "Menos de 227.5 Puntos",
+        "probabilidad": 64
+      }
+    ]
   },
   "calibracion": {
     "aciertoPorMercado": [
@@ -277,20 +1148,20 @@
       {
         "mercado": "Under/Over",
         "deporte": "NBA",
-        "acierto": 67,
-        "muestra": 3
+        "acierto": 50,
+        "muestra": 6
+      },
+      {
+        "mercado": "Spread",
+        "deporte": "NBA",
+        "acierto": 17,
+        "muestra": 6
       },
       {
         "mercado": "1H (1ra Mitad)",
         "deporte": "NBA",
         "acierto": 50,
         "muestra": 2
-      },
-      {
-        "mercado": "Spread",
-        "deporte": "NBA",
-        "acierto": 0,
-        "muestra": 1
       }
     ],
     "radarDeportes": [
@@ -364,6 +1235,16 @@
     ],
     "auditorias": [
       {
+        "fecha": "2026-12-25",
+        "deporte": "NBA",
+        "dobleSegura": "Fallada (0/1)",
+        "combinada1": "Fallada (0/1)",
+        "combinada2": "Sin jugadas",
+        "sonador": "Fallada (0/2 patas)",
+        "sgp": "Fallada (2/4 patas)",
+        "ajuste": "Ajuste registrado con resultados reales verificados (sin respuesta IA)."
+      },
+      {
         "fecha": "2026-12-23",
         "deporte": "NBA",
         "dobleSegura": "Fallada (0/1)",
@@ -426,14 +1307,14 @@
       "NBA|Under/Over": {
         "deporte": "NBA",
         "mercado": "Under/Over",
-        "wins": 2,
-        "total": 3
+        "wins": 3,
+        "total": 6
       },
       "NBA|Spread": {
         "deporte": "NBA",
         "mercado": "Spread",
-        "wins": 0,
-        "total": 1
+        "wins": 1,
+        "total": 6
       }
     }
   }
