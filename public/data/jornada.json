@@ -1,5 +1,5 @@
 {
-  "actualizadoEn": "2026-12-26T13:54:50.567Z",
+  "actualizadoEn": "2026-12-26T16:46:40.515Z",
   "jornada": "2026-12-26",
   "cicloActual": "Estudio inicial y auditoría (7:00 AM VET)",
   "modoExposicion": "dividida",
@@ -11,15 +11,15 @@
       "region": "europa",
       "liga": "Premier League",
       "horaVet": "8:30 AM VET",
-      "estado": "en-curso",
-      "estadoTexto": "En curso · Bloqueado pre-partido",
+      "estado": "finalizado",
+      "estadoTexto": "Finalizado · Bloqueado pre-partido",
       "local": {
         "nombre": "Aston Villa",
         "corto": "AVL",
         "color": "#660E36",
         "secundario": "#000000",
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png",
-        "record": "6-7-3"
+        "record": "7-7-3"
       },
       "visitante": {
         "nombre": "Leeds",
@@ -27,9 +27,9 @@
         "color": "#FFFFFF",
         "secundario": "#FFCD00",
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png",
-        "record": "7-6-3"
+        "record": "7-6-4"
       },
-      "contexto": "Villa Park · Récord 6-7-3 vs 7-6-3 · Marcador: 2-0",
+      "contexto": "Villa Park · Récord 7-7-3 vs 7-6-4 · Marcador: 2-0",
       "filtro": "bloqueado"
     },
     {
@@ -38,8 +38,8 @@
       "region": "europa",
       "liga": "Premier League",
       "horaVet": "11:00 AM VET",
-      "estado": "pre-partido",
-      "estadoTexto": "Pre-partido · Sujeto a onces",
+      "estado": "en-curso",
+      "estadoTexto": "En curso · Bloqueado pre-partido",
       "local": {
         "nombre": "Everton",
         "corto": "EVE",
@@ -56,9 +56,8 @@
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png",
         "record": "3-5-8"
       },
-      "contexto": "Hill Dickinson Stadium · Récord 4-6-6 vs 3-5-8",
-      "filtro": "aprobado",
-      "linea": "EVE -120 · O/U 2.5"
+      "contexto": "Hill Dickinson Stadium · Récord 4-6-6 vs 3-5-8 · Marcador: 0-2",
+      "filtro": "bloqueado"
     },
     {
       "id": "futbol-401878734",
@@ -66,8 +65,8 @@
       "region": "europa",
       "liga": "Premier League",
       "horaVet": "11:00 AM VET",
-      "estado": "pre-partido",
-      "estadoTexto": "Pre-partido · Sujeto a onces",
+      "estado": "en-curso",
+      "estadoTexto": "En curso · Bloqueado pre-partido",
       "local": {
         "nombre": "Fulham",
         "corto": "FUL",
@@ -84,9 +83,8 @@
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/331.png",
         "record": "9-3-4"
       },
-      "contexto": "Craven Cottage · Récord 2-7-7 vs 9-3-4",
-      "filtro": "aprobado",
-      "linea": "BHA -135 · O/U 2.5"
+      "contexto": "Craven Cottage · Récord 2-7-7 vs 9-3-4 · Marcador: 0-3",
+      "filtro": "bloqueado"
     },
     {
       "id": "futbol-401879196",
@@ -94,8 +92,8 @@
       "region": "europa",
       "liga": "Premier League",
       "horaVet": "11:00 AM VET",
-      "estado": "pre-partido",
-      "estadoTexto": "Pre-partido · Sujeto a onces",
+      "estado": "en-curso",
+      "estadoTexto": "En curso · Bloqueado pre-partido",
       "local": {
         "nombre": "Ipswich",
         "corto": "IPS",
@@ -112,9 +110,8 @@
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/337.png",
         "record": "6-7-3"
       },
-      "contexto": "Portman Road · Récord 3-3-10 vs 6-7-3",
-      "filtro": "aprobado",
-      "linea": "BRE -140 · O/U 3.5"
+      "contexto": "Portman Road · Récord 3-3-10 vs 6-7-3 · Marcador: 0-0",
+      "filtro": "bloqueado"
     },
     {
       "id": "futbol-401878731",
@@ -122,8 +119,8 @@
       "region": "europa",
       "liga": "Premier League",
       "horaVet": "11:00 AM VET",
-      "estado": "pre-partido",
-      "estadoTexto": "Pre-partido · Sujeto a onces",
+      "estado": "en-curso",
+      "estadoTexto": "En curso · Bloqueado pre-partido",
       "local": {
         "nombre": "Spurs",
         "corto": "TOT",
@@ -140,9 +137,8 @@
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/349.png",
         "record": "6-5-5"
       },
-      "contexto": "Tottenham Hotspur Stadium · Récord 5-5-6 vs 6-5-5",
-      "filtro": "aprobado",
-      "linea": "TOT +125 · O/U 2.5"
+      "contexto": "Tottenham Hotspur Stadium · Récord 5-5-6 vs 6-5-5 · Marcador: 1-0",
+      "filtro": "bloqueado"
     },
     {
       "id": "futbol-401878733",
@@ -170,7 +166,7 @@
       },
       "contexto": "The MKM Stadium · Récord 6-6-4 vs 8-5-3",
       "filtro": "aprobado",
-      "linea": "LIV -215 · O/U 3.5"
+      "linea": "LIV -160 · O/U 3.5"
     },
     {
       "id": "nba-401910187",
@@ -198,7 +194,7 @@
       },
       "contexto": "Capital One Arena · Récord 11-20 vs 17-13",
       "filtro": "aprobado",
-      "linea": "POR -5.5 · O/U 222.5"
+      "linea": "POR -5.5 · O/U 220.5"
     },
     {
       "id": "futbol-401878732",
@@ -226,7 +222,7 @@
       },
       "contexto": "St. James' Park · Récord 7-4-5 vs 9-4-3",
       "filtro": "aprobado",
-      "linea": "MNC +105 · O/U 3.5"
+      "linea": "MNC -105 · O/U 3.5"
     },
     {
       "id": "nba-401910188",
@@ -254,7 +250,7 @@
       },
       "contexto": "State Farm Arena · Récord 18-11 vs 11-18",
       "filtro": "aprobado",
-      "linea": "ATL -5.5 · O/U 214.5"
+      "linea": "ATL -5.5 · O/U 213.5"
     },
     {
       "id": "nba-401910189",
@@ -282,7 +278,7 @@
       },
       "contexto": "Delta Center · Récord 8-23 vs 13-17",
       "filtro": "aprobado",
-      "linea": "IND -2.5 · O/U 232.5"
+      "linea": "IND -2.5 · O/U 233.5"
     },
     {
       "id": "nba-401910190",
@@ -366,7 +362,7 @@
       },
       "contexto": "United Center · Récord 13-17 vs 17-13",
       "filtro": "aprobado",
-      "linea": "DET -3.5 · O/U 225.5"
+      "linea": "DET -4.5 · O/U 224.5"
     },
     {
       "id": "nba-401910193",
@@ -394,7 +390,7 @@
       },
       "contexto": "American Airlines Center · Récord 18-11 vs 15-15",
       "filtro": "aprobado",
-      "linea": "DAL -3.5 · O/U 221.5"
+      "linea": "DAL -2.5 · O/U 221.5"
     },
     {
       "id": "nba-401910194",
@@ -422,7 +418,7 @@
       },
       "contexto": "Intuit Dome · Récord 6-23 vs 21-11",
       "filtro": "aprobado",
-      "linea": "MEM -8.5 · O/U 219.5"
+      "linea": "MEM -9.5 · O/U 220.5"
     }
   ],
   "futbol": {
