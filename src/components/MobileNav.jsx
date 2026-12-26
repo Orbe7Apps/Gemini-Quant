@@ -11,19 +11,19 @@ import {
   CalendarClock,
   Settings,
   Radio,
+  Ticket,
 } from 'lucide-react'
-import { SoccerBallIcon } from './Icons'
+
+const BOLETOS_IDS = ['futbol', 'nba', 'sonador']
 
 const PRIMARY_TABS = [
   { id: 'cartelera', label: 'Cartelera', icon: Calendar },
-  { id: 'futbol', label: 'Fútbol', icon: SoccerBallIcon },
-  { id: 'nba', label: 'Basket', icon: Dribbble },
-  { id: 'sonador', label: 'Múltiple', icon: Sparkles, accent: 'purple' },
+  { id: 'live', label: 'Live', icon: Radio },
+  { id: 'boletos', label: 'Boletos', icon: Ticket, matchIds: BOLETOS_IDS },
+  { id: 'resultados', label: 'Resultados', icon: CheckCheck },
 ]
 
 const MORE_TABS = [
-  { id: 'live', label: 'Apuestas Live', desc: 'Señales tácticas en vivo cada 30s + IA bajo demanda', icon: Radio, color: 'text-rose-300 bg-rose-500/15 border-rose-500/35' },
-  { id: 'resultados', label: 'Resultados', desc: 'Parleys de días anteriores y marcadores', icon: CheckCheck, color: 'text-emerald-400 bg-emerald-500/15 border-emerald-500/35' },
   { id: 'calibracion', label: 'Calibración', desc: 'Gráficos, donut y % de acierto', icon: BarChart3, color: 'text-purple-300 bg-purple-500/15 border-purple-500/35' },
   { id: 'siglas', label: 'Siglas', desc: 'Glosario con ejemplos reales', icon: BookOpen, color: 'text-amber-300 bg-amber-500/15 border-amber-500/35' },
   { id: 'agenda', label: 'Agenda', desc: 'Horarios VET y checklist Anti-Escudo', icon: CalendarClock, color: 'text-cyan-300 bg-cyan-500/15 border-cyan-500/35' },
@@ -153,9 +153,11 @@ export function MobileNav({ activeTab, onSelectTab, onOpenSettings, motion = 'su
       >
         <div className="pointer-events-auto relative mx-auto max-w-md rounded-full border border-white/14 bg-[#0B1426]/76 p-1.5 shadow-[0_12px_40px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-2xl">
           {(() => {
-            const primaryIdx = PRIMARY_TABS.findIndex((t) => t.id === activeTab)
+            const primaryIdx = PRIMARY_TABS.findIndex((t) =>
+              t.matchIds ? t.matchIds.includes(activeTab) : t.id === activeTab,
+            )
             const activeIndex = menuOpen || isMoreActive ? 4 : primaryIdx >= 0 ? primaryIdx : 0
-            const isPurpleActive = !menuOpen && !isMoreActive && PRIMARY_TABS[activeIndex]?.accent === 'purple'
+            const isPurpleActive = !menuOpen && !isMoreActive && activeTab === 'sonador'
             return (
               <div className="relative grid grid-cols-5">
                 <span
@@ -179,22 +181,34 @@ export function MobileNav({ activeTab, onSelectTab, onOpenSettings, motion = 'su
 
                 {PRIMARY_TABS.map((tab) => {
                   const Icon = tab.icon
-                  const active = !menuOpen && !isMoreActive && activeTab === tab.id
-                  const isPurple = tab.accent === 'purple'
+                  const isTabActive =
+                    !menuOpen &&
+                    !isMoreActive &&
+                    (tab.matchIds ? tab.matchIds.includes(activeTab) : activeTab === tab.id)
+                  const isPurple = isTabActive && activeTab === 'sonador'
+                  const targetId = tab.id === 'boletos' ? 'futbol' : tab.id
                   return (
                     <button
                       key={tab.id}
                       type="button"
-                      onClick={() => handleSelect(tab.id)}
+                      onClick={() => handleSelect(targetId)}
                       className={`relative z-10 flex flex-col items-center justify-center gap-0.5 rounded-full py-1.5 text-[10px] font-semibold transition-colors duration-200 ${
-                        active
+                        isTabActive
                           ? isPurple
                             ? 'text-purple-100'
                             : 'text-[#7DD3FC]'
                           : 'text-slate-400 active:scale-95'
                       }`}
                     >
-                      <Icon className="h-[18px] w-[18px]" />
+                      <span className="relative">
+                        <Icon className="h-[18px] w-[18px]" />
+                        {tab.id === 'live' && liveCount > 0 && (
+                          <span
+                            className="gq-live-dot absolute -top-0.5 -right-1 h-2 w-2 rounded-full bg-rose-400 ring-2 ring-[#0B1426]"
+                            aria-hidden="true"
+                          />
+                        )}
+                      </span>
                       <span className="leading-none">{tab.label}</span>
                     </button>
                   )
@@ -211,15 +225,7 @@ export function MobileNav({ activeTab, onSelectTab, onOpenSettings, motion = 'su
                   aria-expanded={menuOpen}
                   aria-label="Abrir más opciones"
                 >
-                  <span className="relative">
-                    <Plus className={`h-[18px] w-[18px] transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] ${menuOpen ? 'rotate-45' : ''}`} />
-                    {liveCount > 0 && !menuOpen && (
-                      <span
-                        className="gq-live-dot absolute -top-0.5 -right-1 h-2 w-2 rounded-full bg-rose-400 ring-2 ring-[#0B1426]"
-                        aria-hidden="true"
-                      />
-                    )}
-                  </span>
+                  <Plus className={`h-[18px] w-[18px] transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] ${menuOpen ? 'rotate-45' : ''}`} />
                   <span className="leading-none">Más</span>
                 </button>
               </div>

@@ -9,6 +9,7 @@ import {
   CheckCheck,
   Info,
   Radio,
+  Ticket,
 } from 'lucide-react'
 import { SoccerBallIcon } from './components/Icons'
 import { Header } from './components/Header'
@@ -41,14 +42,22 @@ const DEFAULT_PREFS = {
   enabledLeagues: DEFAULT_ENABLED_LEAGUES,
 }
 
-const TABS = [
-  { id: 'cartelera', label: 'Cartelera (VET)', icon: Calendar },
-  { id: 'live', label: 'Apuestas Live', icon: Radio },
+const BOLETOS_SUBTABS = [
   { id: 'futbol', label: 'Fútbol', icon: SoccerBallIcon },
   { id: 'nba', label: 'Basket', icon: Dribbble },
   { id: 'sonador', label: 'Múltiple', icon: Sparkles },
+]
+const BOLETOS_IDS = BOLETOS_SUBTABS.map((t) => t.id)
+
+const TABS = [
+  { id: 'cartelera', label: 'Cartelera (VET)', icon: Calendar },
+  { id: 'live', label: 'Live', icon: Radio },
+  { id: 'boletos', label: 'Boletos', icon: Ticket, matchIds: BOLETOS_IDS },
   { id: 'resultados', label: 'Resultados', icon: CheckCheck },
   { id: 'calibracion', label: 'Calibración', icon: BarChart3 },
+]
+
+const SECONDARY_TABS = [
   { id: 'siglas', label: 'Siglas', icon: BookOpen },
   { id: 'agenda', label: 'Agenda', icon: CalendarClock },
 ]
@@ -294,18 +303,41 @@ export default function App() {
         <div className="gq-scrollbar mx-auto flex max-w-7xl justify-center gap-1.5 overflow-x-auto px-4 py-2.5 sm:px-6">
           {TABS.map((tab) => {
             const Icon = tab.icon
-            const active = activeTab === tab.id
-            const isSonador = tab.id === 'sonador'
+            const active = tab.matchIds ? tab.matchIds.includes(activeTab) : activeTab === tab.id
+            const isSonador = active && activeTab === 'sonador'
+            const targetId = tab.id === 'boletos' ? 'futbol' : tab.id
             return (
               <button
                 key={tab.id}
-                onClick={() => handleSelectTab(tab.id)}
+                onClick={() => handleSelectTab(targetId)}
                 className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition ${
                   active
                     ? isSonador
                       ? 'border-[#9333EA]/60 bg-gradient-to-r from-[#7C3AED] to-[#9333EA] text-white shadow-[0_0_16px_rgba(124,58,237,0.35)]'
                       : 'border-[#00C8FF]/60 bg-[#00C8FF]/15 text-[#00C8FF] shadow-[0_0_16px_rgba(0,200,255,0.18)]'
                     : 'border-transparent bg-[#0E1F33]/60 text-slate-300 hover:border-slate-700 hover:text-white'
+                }`}
+              >
+                <Icon className="h-3.5 w-3.5 shrink-0" />
+                <span>{tab.label}</span>
+                {tab.id === 'live' && liveCount > 0 && (
+                  <span className="gq-live-dot ml-0.5 h-1.5 w-1.5 rounded-full bg-rose-400" />
+                )}
+              </button>
+            )
+          })}
+          <span className="mx-1 h-5 w-px shrink-0 bg-white/10" aria-hidden="true" />
+          {SECONDARY_TABS.map((tab) => {
+            const Icon = tab.icon
+            const active = activeTab === tab.id
+            return (
+              <button
+                key={tab.id}
+                onClick={() => handleSelectTab(tab.id)}
+                className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl border px-2.5 py-2 text-[11.5px] font-medium transition ${
+                  active
+                    ? 'border-[#00C8FF]/45 bg-[#00C8FF]/12 text-[#7DD3FC]'
+                    : 'border-transparent text-slate-400 hover:bg-white/[0.05] hover:text-white'
                 }`}
               >
                 <Icon className="h-3.5 w-3.5 shrink-0" />
@@ -369,6 +401,35 @@ export default function App() {
                     </span>
                   )
                 })()}
+              </div>
+            )}
+
+            {BOLETOS_IDS.includes(activeTab) && (
+              <div className="mb-3.5 flex justify-center">
+                <div className="gq-dark-pill inline-flex items-center gap-1 rounded-full p-1">
+                  {BOLETOS_SUBTABS.map((sub) => {
+                    const SubIcon = sub.icon
+                    const active = activeTab === sub.id
+                    const isPurple = sub.id === 'sonador'
+                    return (
+                      <button
+                        key={sub.id}
+                        type="button"
+                        onClick={() => handleSelectTab(sub.id)}
+                        className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-[11.5px] font-semibold transition sm:px-4 sm:text-xs ${
+                          active
+                            ? isPurple
+                              ? 'bg-[#7C3AED]/30 text-purple-100 ring-1 ring-purple-400/40 shadow-[0_0_14px_rgba(124,58,237,0.28)]'
+                              : 'bg-[#00C8FF]/22 text-[#7DD3FC] ring-1 ring-[#38BDF8]/35'
+                            : 'text-slate-400 hover:text-white'
+                        }`}
+                      >
+                        <SubIcon className="h-3.5 w-3.5 shrink-0" />
+                        <span>{sub.label}</span>
+                      </button>
+                    )
+                  })}
+                </div>
               </div>
             )}
 
