@@ -1,9 +1,9 @@
 {
-  "actualizadoEn": "2026-12-25T21:21:56.198Z",
+  "actualizadoEn": "2026-12-26T01:58:41.059Z",
   "jornada": "2026-12-25",
   "cicloActual": "Parte médico vespertino NBA (6:00 PM VET)",
   "modoExposicion": "dividida",
-  "notaOperativa": "NBA: Jornada navideña con múltiples bajas de superestrellas y trampas en líneas cerradas, exigiendo priorizar mercados selectos en el único duelo limpio disponible.",
+  "notaOperativa": "NBA: Jornada navideña de alta complejidad con bajas críticas de figuras estelares, exigiendo máxima cautela táctica en los mercados de hándicap y totales.",
   "cartelera": [
     {
       "id": "nba-401909097",
@@ -38,15 +38,15 @@
       "region": "nba",
       "liga": "NBA",
       "horaVet": "3:30 PM VET",
-      "estado": "en-curso",
-      "estadoTexto": "En curso · Bloqueado pre-partido",
+      "estado": "finalizado",
+      "estadoTexto": "Finalizado · Bloqueado pre-partido",
       "local": {
         "nombre": "Celtics",
         "corto": "BOS",
         "color": "#008348",
         "secundario": "#FFFFFF",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bos.png",
-        "record": "22-8"
+        "record": "23-8"
       },
       "visitante": {
         "nombre": "Heat",
@@ -54,9 +54,9 @@
         "color": "#98002E",
         "secundario": "#000000",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mia.png",
-        "record": "20-10"
+        "record": "20-11"
       },
-      "contexto": "TD Garden · Récord 22-8 vs 20-10 · Marcador: 76-42",
+      "contexto": "TD Garden · Récord 23-8 vs 20-11 · Marcador: 131-85",
       "filtro": "bloqueado"
     },
     {
@@ -65,15 +65,15 @@
       "region": "nba",
       "liga": "NBA",
       "horaVet": "6:00 PM VET",
-      "estado": "pre-partido",
-      "estadoTexto": "Pre-partido · Revisar parte médico",
+      "estado": "finalizado",
+      "estadoTexto": "Finalizado · Bloqueado pre-partido",
       "local": {
         "nombre": "Lakers",
         "corto": "LAL",
         "color": "#552583",
         "secundario": "#FDB927",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lal.png",
-        "record": "23-7"
+        "record": "23-8"
       },
       "visitante": {
         "nombre": "76ers",
@@ -81,11 +81,10 @@
         "color": "#1D428A",
         "secundario": "#E01234",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phi.png",
-        "record": "19-11"
+        "record": "20-11"
       },
-      "contexto": "crypto.com Arena · Récord 23-7 vs 19-11",
-      "filtro": "aprobado",
-      "linea": "LAL -1.5 · O/U 218.5"
+      "contexto": "crypto.com Arena · Récord 23-8 vs 20-11 · Marcador: 104-126",
+      "filtro": "bloqueado"
     },
     {
       "id": "nba-401909100",
@@ -93,8 +92,8 @@
       "region": "nba",
       "liga": "NBA",
       "horaVet": "9:00 PM VET",
-      "estado": "pre-partido",
-      "estadoTexto": "Pre-partido · Revisar parte médico",
+      "estado": "en-curso",
+      "estadoTexto": "En curso · Bloqueado pre-partido",
       "local": {
         "nombre": "Timberwolves",
         "corto": "MIN",
@@ -111,9 +110,8 @@
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/okc.png",
         "record": "16-14"
       },
-      "contexto": "Target Center · Récord 21-10 vs 16-14",
-      "filtro": "trampa",
-      "linea": "MIN -4.5 · O/U 223.5"
+      "contexto": "Target Center · Récord 21-10 vs 16-14 · Marcador: 47-42",
+      "filtro": "bloqueado"
     },
     {
       "id": "nba-401909101",
@@ -174,71 +172,19 @@
   "nba": {
     "dobleSegura": {
       "titulo": "Doble Segura · 2 Jugadas",
-      "subtitulo": "Estrategia de alta probabilidad basada en splits y menor impacto de bajas.",
+      "subtitulo": "Sin jugadas de valor tras filtros de calidad",
       "unidades": 0.75,
       "unidadesUnSoloDeporte": 1.5,
-      "probConjunta": 70,
-      "selecciones": [
-        {
-          "partidoId": "nba-401909099",
-          "liga": "NBA",
-          "local": {
-            "nombre": "Lakers",
-            "corto": "LAL",
-            "color": "#552583",
-            "secundario": "#FDB927",
-            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lal.png",
-            "record": "23-7"
-          },
-          "visitante": {
-            "nombre": "76ers",
-            "corto": "PHI",
-            "color": "#1D428A",
-            "secundario": "#E01234",
-            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phi.png",
-            "record": "19-11"
-          },
-          "mercado": "Menos de 218.5 puntos",
-          "probabilidad": 70,
-          "nota": "Los Lakers promedian 117.1 puntos a favor pero enfrentan a unos 76ers con ofensiva disminuida (110.3 pts) y sin Joel Embiid, sumado al registro defensivo de ambos permitiendo 112.4 puntos por juego. Las ausencias pesadas limitan el ritmo ofensivo esperado por debajo de los 219 puntos.",
-          "riesgo": "La varianza en tiros de tres puntos o un exceso de faltas personales en el último cuarto podrían elevar la línea de totales por encima de lo proyectado.",
-          "edge": "El total de 218.5 puntos está inflado por la media histórica de los locales, ignorando que los 76ers registran un ataque de menor producción y vienen de rachas con marcadores muy por debajo de este umbral."
-        }
-      ]
+      "probConjunta": 0,
+      "selecciones": []
     },
     "combinada1": {
       "titulo": "Combinada 1 · La Más Segura",
-      "subtitulo": "Apuesta moderada apoyada en el rendimiento de local.",
+      "subtitulo": "Sin jugadas de valor tras filtros de calidad",
       "unidades": 0.5,
       "unidadesUnSoloDeporte": 1,
-      "probConjunta": 67,
-      "selecciones": [
-        {
-          "partidoId": "nba-401909099",
-          "liga": "NBA",
-          "local": {
-            "nombre": "Lakers",
-            "corto": "LAL",
-            "color": "#552583",
-            "secundario": "#FDB927",
-            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lal.png",
-            "record": "23-7"
-          },
-          "visitante": {
-            "nombre": "76ers",
-            "corto": "PHI",
-            "color": "#1D428A",
-            "secundario": "#E01234",
-            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phi.png",
-            "record": "19-11"
-          },
-          "mercado": "Lakers ML (-122)",
-          "probabilidad": 67,
-          "nota": "Los Lakers presentan un sólido récord en casa de 10-4 frente a unos 76ers que sufren fuera de su feudo (8-5) y arrastran una racha negativa reciente de 3-7 en sus últimos diez encuentros. A pesar de la ausencia de Luka Doncic, el peso de la localía y la profundidad en rotación respaldan el triunfo simple.",
-          "riesgo": "La dependencia del rendimiento colectivo ante la ausencia de su máxima figura puede generar baches ofensivos prolongados en la segunda mitad.",
-          "edge": "La cuota ML de -122 ofrece un gran margen de seguridad al no exigir cubrir el hándicap corto de -1.5, beneficiando una victoria por cualquier diferencia."
-        }
-      ]
+      "probConjunta": 0,
+      "selecciones": []
     },
     "combinada2": {
       "titulo": "Combinada 2 · Mejor Pago",
@@ -249,27 +195,6 @@
       "selecciones": []
     },
     "trampa": [
-      {
-        "partidoId": "nba-401909100",
-        "liga": "NBA",
-        "local": {
-          "nombre": "Timberwolves",
-          "corto": "MIN",
-          "color": "#266092",
-          "secundario": "#79BC43",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/min.png",
-          "record": "21-10"
-        },
-        "visitante": {
-          "nombre": "Thunder",
-          "corto": "OKC",
-          "color": "#007AC1",
-          "secundario": "#EF3B24",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/okc.png",
-          "record": "16-14"
-        },
-        "motivo": "Filtro automático Anti-Trampa: partido cerrado (spread 4.5) con múltiples bajas confirmadas en ambos equipos (4 vs 4 Out)."
-      },
       {
         "partidoId": "nba-401909101",
         "liga": "NBA",
