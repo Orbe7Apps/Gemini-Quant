@@ -191,6 +191,15 @@ body {
   box-shadow: var(--gq-glass-pill-shadow);
 }
 
+/* Mantiene visibles escudos oscuros (ej. Spurs) sobre tarjetas oscuras sin crear caja */
+.gq-team-logo {
+  filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.55)) drop-shadow(0 0 4px rgba(255, 255, 255, 0.14));
+}
+
+[data-theme="light"] .gq-team-logo {
+  filter: none;
+}
+
 /* Densidad compacta opcional */
 [data-density="compacta"] .gq-ticket-row {
   padding-top: 0.5rem;

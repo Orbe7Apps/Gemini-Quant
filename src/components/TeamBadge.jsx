@@ -32,7 +32,7 @@ export function TeamBadge({ team, size = 'md' }) {
         loading="eager"
         decoding="async"
         draggable={false}
-        className={`shrink-0 object-contain select-none ${sizes[size] || sizes.md}`}
+        className={`gq-team-logo shrink-0 object-contain select-none ${sizes[size] || sizes.md}`}
       />
     )
   }

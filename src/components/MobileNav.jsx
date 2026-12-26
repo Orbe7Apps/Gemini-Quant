@@ -192,7 +192,7 @@ export function MobileNav({ activeTab, onSelectTab, onOpenSettings, motion = 'su
                       key={tab.id}
                       type="button"
                       onClick={() => handleSelect(targetId)}
-                      className={`relative z-10 flex flex-col items-center justify-center gap-0.5 rounded-full py-1.5 text-[10px] font-semibold transition-colors duration-200 ${
+                      className={`relative z-10 flex flex-col items-center justify-center gap-0.5 rounded-full py-1.5 text-[10px] font-semibold transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00C8FF]/60 ${
                         isTabActive
                           ? isPurple
                             ? 'text-purple-100'
@@ -217,7 +217,7 @@ export function MobileNav({ activeTab, onSelectTab, onOpenSettings, motion = 'su
                 <button
                   type="button"
                   onClick={() => (menuOpen ? closeMenu() : setMenuOpen(true))}
-                  className={`relative z-10 flex flex-col items-center justify-center gap-0.5 rounded-full py-1.5 text-[10px] font-semibold transition-colors duration-200 ${
+                  className={`relative z-10 flex flex-col items-center justify-center gap-0.5 rounded-full py-1.5 text-[10px] font-semibold transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00C8FF]/60 ${
                     menuOpen || isMoreActive
                       ? 'text-[#7DD3FC]'
                       : 'text-slate-400 active:scale-95'

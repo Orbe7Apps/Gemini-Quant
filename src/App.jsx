@@ -456,7 +456,7 @@ export default function App() {
                   shortSport="FÚTBOL"
                   icon="⚽"
                   data={filteredData.futbol}
-                  fecha={data.fecha}
+                  fecha={data.fecha || data.jornada}
                   theme={prefs.theme}
                   showNoteMobile={prefs.showNoteMobile}
                   bankroll={prefs.bankroll}
@@ -471,7 +471,7 @@ export default function App() {
                   shortSport="NBA"
                   icon="🏀"
                   data={filteredData.nba}
-                  fecha={data.fecha}
+                  fecha={data.fecha || data.jornada}
                   theme={prefs.theme}
                   showNoteMobile={prefs.showNoteMobile}
                   bankroll={prefs.bankroll}

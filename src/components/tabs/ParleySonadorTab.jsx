@@ -260,7 +260,7 @@ export function ParleySonadorTab({ sonador, sonadorCombinado, trampaIds, bankrol
                               <span className={`h-2 w-2 rounded-full shrink-0 ${light.dot}`} />
                               <MatchupBadges local={sel.local} visitante={sel.visitante} size="sm" />
                               <div className="min-w-0">
-                                <p className="truncate text-[13.5px] font-semibold text-white">{sel.mercado}</p>
+                                <p className="text-[13.5px] font-semibold leading-snug text-white">{sel.mercado}</p>
                                 <p className="truncate text-[11px] text-slate-400">{sel.local.nombre} vs {sel.visitante.nombre}</p>
                               </div>
                             </div>
