@@ -1,5 +1,5 @@
 {
-  "actualizadoEn": "2026-12-26T12:00:51.609Z",
+  "actualizadoEn": "2026-12-26T13:54:50.567Z",
   "jornada": "2026-12-26",
   "cicloActual": "Estudio inicial y auditoría (7:00 AM VET)",
   "modoExposicion": "dividida",
@@ -11,8 +11,8 @@
       "region": "europa",
       "liga": "Premier League",
       "horaVet": "8:30 AM VET",
-      "estado": "pre-partido",
-      "estadoTexto": "Pre-partido · Sujeto a onces",
+      "estado": "en-curso",
+      "estadoTexto": "En curso · Bloqueado pre-partido",
       "local": {
         "nombre": "Aston Villa",
         "corto": "AVL",
@@ -29,9 +29,8 @@
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png",
         "record": "7-6-3"
       },
-      "contexto": "Villa Park · Récord 6-7-3 vs 7-6-3",
-      "filtro": "aprobado",
-      "linea": "AVL +110 · O/U 2.5"
+      "contexto": "Villa Park · Récord 6-7-3 vs 7-6-3 · Marcador: 2-0",
+      "filtro": "bloqueado"
     },
     {
       "id": "futbol-401879197",
@@ -58,8 +57,8 @@
         "record": "3-5-8"
       },
       "contexto": "Hill Dickinson Stadium · Récord 4-6-6 vs 3-5-8",
-      "filtro": "trampa",
-      "linea": "EVE -105 · O/U 2.5"
+      "filtro": "aprobado",
+      "linea": "EVE -120 · O/U 2.5"
     },
     {
       "id": "futbol-401878734",
@@ -87,7 +86,7 @@
       },
       "contexto": "Craven Cottage · Récord 2-7-7 vs 9-3-4",
       "filtro": "aprobado",
-      "linea": "BHA -120 · O/U 2.5"
+      "linea": "BHA -135 · O/U 2.5"
     },
     {
       "id": "futbol-401879196",
@@ -115,7 +114,7 @@
       },
       "contexto": "Portman Road · Récord 3-3-10 vs 6-7-3",
       "filtro": "aprobado",
-      "linea": "BRE -145 · O/U 3.5"
+      "linea": "BRE -140 · O/U 3.5"
     },
     {
       "id": "futbol-401878731",
@@ -142,7 +141,7 @@
         "record": "6-5-5"
       },
       "contexto": "Tottenham Hotspur Stadium · Récord 5-5-6 vs 6-5-5",
-      "filtro": "trampa",
+      "filtro": "aprobado",
       "linea": "TOT +125 · O/U 2.5"
     },
     {
@@ -199,7 +198,7 @@
       },
       "contexto": "Capital One Arena · Récord 11-20 vs 17-13",
       "filtro": "aprobado",
-      "linea": "POR -5.5 · O/U 223.5"
+      "linea": "POR -5.5 · O/U 222.5"
     },
     {
       "id": "futbol-401878732",
@@ -255,7 +254,7 @@
       },
       "contexto": "State Farm Arena · Récord 18-11 vs 11-18",
       "filtro": "aprobado",
-      "linea": "ATL -5.5 · O/U 215.5"
+      "linea": "ATL -5.5 · O/U 214.5"
     },
     {
       "id": "nba-401910189",
@@ -282,8 +281,8 @@
         "record": "13-17"
       },
       "contexto": "Delta Center · Récord 8-23 vs 13-17",
-      "filtro": "trampa",
-      "linea": "IND -3.5 · O/U 232.5"
+      "filtro": "aprobado",
+      "linea": "IND -2.5 · O/U 232.5"
     },
     {
       "id": "nba-401910190",
@@ -338,7 +337,7 @@
         "record": "12-18"
       },
       "contexto": "Kia Center · Récord 15-14 vs 12-18",
-      "filtro": "trampa",
+      "filtro": "aprobado",
       "linea": "ORL -3.5 · O/U 216.5"
     },
     {
@@ -366,8 +365,8 @@
         "record": "17-13"
       },
       "contexto": "United Center · Récord 13-17 vs 17-13",
-      "filtro": "trampa",
-      "linea": "DET -3.5 · O/U 226.5"
+      "filtro": "aprobado",
+      "linea": "DET -3.5 · O/U 225.5"
     },
     {
       "id": "nba-401910193",
@@ -394,7 +393,7 @@
         "record": "15-15"
       },
       "contexto": "American Airlines Center · Récord 18-11 vs 15-15",
-      "filtro": "trampa",
+      "filtro": "aprobado",
       "linea": "DAL -3.5 · O/U 221.5"
     },
     {
@@ -423,7 +422,7 @@
       },
       "contexto": "Intuit Dome · Récord 6-23 vs 21-11",
       "filtro": "aprobado",
-      "linea": "MEM -8.5 · O/U 220.5"
+      "linea": "MEM -8.5 · O/U 219.5"
     }
   ],
   "futbol": {
